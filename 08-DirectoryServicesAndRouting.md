@@ -67,7 +67,7 @@ used by the router.
 ## Routing: the signal box
 
 The Regional Integration Engine already routes every order and report through
-a [Content-Based Router](05-ImplementationPatterns.md#3-content-based-router-one-inbound-channel-many-destinations).
+a [Content-Based Router](06-ImplementationPatterns.md#3-content-based-router-one-inbound-channel-many-destinations).
 A directory gives that router its rules. For an order arriving at the North
 West hub, the proposed logic, roughly following mCSD, is:
 
@@ -102,14 +102,14 @@ A directory makes change cheaper:
 - **A test moves to another lab.** The directory entry is updated once, and new
   orders follow the new route without any hospital changing its systems.
 - **A lab can't take work for a while.** The entry is suspended, and orders are
-  diverted. Combined with [event notifications](08-EventNotifications.md), the
+  diverted. Combined with [event notifications](09-EventNotifications.md), the
   requesting hospital can be told that its order has been diverted, rather
   than finding out by phone.
 - **A new hospital or lab joins.** It is added to the directory, and the
   existing routes don't change.
 - **The change is in another region.** Each region's hub publishes its own
   entries, and the hubs pass them on to each other by
-  [gossip](05-ImplementationPatterns.md#14-gossip-every-engine-learns-every-route),
+  [gossip](06-ImplementationPatterns.md#14-gossip-every-engine-learns-every-route),
   so a change in NE&Y, or in North Thames through NHS England's directory,
   reaches the North West within minutes, with no central register.
 
@@ -121,7 +121,7 @@ A directory makes change cheaper:
    agreed and recorded?
 2. Should the directory be shared across regions, so that a hub in one region
    can route to a lab in another without a bilateral agreement? Gossip
-   ([pattern 17](05-ImplementationPatterns.md#14-gossip-every-engine-learns-every-route))
+   ([pattern 17](06-ImplementationPatterns.md#14-gossip-every-engine-learns-every-route))
    now shares each region's `Endpoint`s between the RIEs; routing from them is
    not yet proposed.
 3. Could a national directory of genomic services (which GLH offers which test)
@@ -131,5 +131,5 @@ A directory makes change cheaper:
 
 - [Test Directory and routing notes](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/TestDirectory.md): the current routing rules and the mCSD proposal
 - [Test Directory, Annex A](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/TestDirectory-AnnexA-EndpointGossip.md): sharing `Endpoint`s between RIEs by gossip
-- [Chapter 5: the Content-Based Router](05-ImplementationPatterns.md#3-content-based-router-one-inbound-channel-many-destinations)
+- [Chapter 6: the Content-Based Router](06-ImplementationPatterns.md#3-content-based-router-one-inbound-channel-many-destinations)
 - [IHE Mobile Care Services Discovery (mCSD)](https://profiles.ihe.net/ITI/mCSD/volume-1.html)

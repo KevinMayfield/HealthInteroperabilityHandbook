@@ -1,4 +1,4 @@
-"""Generate two handbook diagrams for chapter 13:
+"""Generate two handbook diagrams for chapter 14:
 
 - images/trains_into_the_yard.svg: message trains arrive at the Regional Integration Engine FHIR Server, which sends
   each train on and unloads its wagons into the Regional Genomic Data Repository (the yard).

@@ -83,7 +83,7 @@ a(f'<line x1="330" y1="{LY}" x2="370" y2="{LY}" stroke="{INFO}" stroke-width="8"
 a(f'<text x="380" y="{LY + 4}" font-size="11" fill="{INK}">The result: back to the record and the clinician</text>')
 barcode(660, LY)
 a(f'<text x="684" y="{LY + 4}" font-size="11" fill="{INK}">a scan, and a tracking event</text>')
-a(f'<text x="480" y="{H - 30}" text-anchor="middle" font-size="10.5" fill="{MUTED}">Journey after GS1 UK, The Management of Pathology using GS1 Standards (p. 12). GS1 keys as described in chapter 9:</text>')
+a(f'<text x="480" y="{H - 30}" text-anchor="middle" font-size="10.5" fill="{MUTED}">Journey after GS1 UK, The Management of Pathology using GS1 Standards (p. 12). GS1 keys as described in chapter 10:</text>')
 a(f'<text x="480" y="{H - 15}" text-anchor="middle" font-size="10.5" fill="{MUTED}">GSRN patient wristband, GIAI specimen carrier, SSCC shipping box, GLN location.</text>')
 
 a('</svg>')

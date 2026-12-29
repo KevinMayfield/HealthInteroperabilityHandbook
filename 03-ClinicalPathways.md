@@ -16,7 +16,7 @@ In healthcare, the journeys are **clinical pathways**: the agreed route a patien
 care, with its steps, decisions and target timings. A pathway is the source material for
 everything that follows in this handbook. A business analyst reads it and produces the usual
 analysis outputs, including the BPMN process models in
-[Chapter 4: Process Models](04-ProcessModels.md). The technical patterns in Parts 2 and 3 then
+[Chapter 5: Process Models](05-ProcessModels.md). The technical patterns in Parts 2 and 3 then
 implement those models.
 
 ## Where pathways come from
@@ -47,16 +47,16 @@ Each part of a pathway points to a typical analysis output:
 
 | In the pathway | Ask | Typical output | Covered in |
 |---|---|---|---|
-| Steps, in order | What happens, and what triggers each step? | Current and future process narrative; **BPMN** process diagrams | [Chapter 4](04-ProcessModels.md) |
-| Roles and services | Who does each step, and in which organisation? | Swimlanes per organisation or role; actor and transaction diagrams | [Chapter 4](04-ProcessModels.md#a-process-model-mapped-to-ihe-ltw) |
-| Hand-offs between organisations | Where does work or information pass to someone else? | The exchanges between systems: orders, reports, notifications | [Chapter 5](05-ImplementationPatterns.md) |
-| Decisions and rules | Which criteria choose the next step? | **DMN** decision tables, such as reflex testing rules | [Chapter 4: reflex orders](04-ProcessModels.md#orders-the-laboratory-raises-reflex-orders) |
-| Target timings | How quickly must each step happen, and who is told when it doesn't? | Task and state models; event notifications and alerts | [Chapter 8](08-EventNotifications.md), [Chapter 10](10-JourneyAlerts.md) |
-| Information needed at each step | What must the next person know to act? | Information requirements, then a data model | [Chapter 6](06-CoreDataModel.md) |
-| Outcomes | How do we know the pathway worked? | Use case narratives and user stories, with testable statements | [Chapter 16](16-CancerPathwaysAndStandards.md#process-modelling-in-parallel-with-the-information-path) |
+| Steps, in order | What happens, and what triggers each step? | Current and future process narrative; **BPMN** process diagrams | [Chapter 5](05-ProcessModels.md) |
+| Roles and services | Who does each step, and in which organisation? | Swimlanes per organisation or role; actor and transaction diagrams | [Chapter 5](05-ProcessModels.md#a-process-model-mapped-to-ihe-ltw) |
+| Hand-offs between organisations | Where does work or information pass to someone else? | The exchanges between systems: orders, reports, notifications | [Chapter 6](06-ImplementationPatterns.md) |
+| Decisions and rules | Which criteria choose the next step? | **DMN** decision tables, such as reflex testing rules | [Chapter 5: reflex orders](05-ProcessModels.md#orders-the-laboratory-raises-reflex-orders) |
+| Target timings | How quickly must each step happen, and who is told when it doesn't? | Task and state models; event notifications and alerts | [Chapter 9](09-EventNotifications.md), [Chapter 11](11-JourneyAlerts.md) |
+| Information needed at each step | What must the next person know to act? | Information requirements, then a data model | [Chapter 7](07-CoreDataModel.md) |
+| Outcomes | How do we know the pathway worked? | Use case narratives and user stories, with testable statements | [Chapter 4](04-CancerPathwaysAndStandards.md#process-modelling-in-parallel-with-the-information-path) |
 {:.grid}
 
-[Chapter 16](16-CancerPathwaysAndStandards.md#process-modelling-in-parallel-with-the-information-path)
+[Chapter 4](04-CancerPathwaysAndStandards.md#process-modelling-in-parallel-with-the-information-path)
 lists these business analysis products in full, with cancer care examples.
 
 ### An example: from NICE DG27 to a reflex order
@@ -69,11 +69,13 @@ business analyst:
   testing.
 - **The hand-off:** from pathology to the genomic laboratory, and to clinical genetics.
 - **The process pattern:** the pathology laboratory raises a new order itself, a **reflex
-  order**, which [Chapter 4](04-ProcessModels.md#orders-the-laboratory-raises-reflex-orders)
+  order**, which [Chapter 5](05-ProcessModels.md#orders-the-laboratory-raises-reflex-orders)
   models. The rule that triggers it is a DMN decision.
 
-[Chapter 16](16-CancerPathwaysAndStandards.md#part-1-where-diagnostic-testing-fits-in-a-cancer-pathway)
+[Chapter 4](04-CancerPathwaysAndStandards.md#part-1-where-diagnostic-testing-fits-in-a-cancer-pathway)
 follows the colorectal cancer pathway in more detail, using the GIRFT timed pathway.
+It also puts the rest of the handbook in context: the wider pathway that each
+test order and report is part of.
 
 ## Pathways first, data exchanges second
 
@@ -81,7 +83,7 @@ A rule of thumb: **software engineering supports pathways.** Each exchange betwe
 exists because a step in a pathway hands work or information to someone else. An exchange
 designed without a pathway behind it, "send the data and someone will use it", is often an
 anti-pattern: the data arrives with no process to act on it, no one responsible for it, and no
-loop to close (see [Chapter 4: The closed loop](04-ProcessModels.md#the-closed-loop)).
+loop to close (see [Chapter 5: The closed loop](05-ProcessModels.md#the-closed-loop)).
 
 ## From pathway to technical patterns
 
@@ -94,11 +96,11 @@ them has to come before the build.
 
 ```mermaid
 flowchart LR
-    P["Clinical pathway<br/>NICE, GIRFT<br/>Chapter 3<br/><i>why</i>"] --> M["Process model<br/>BPMN, DMN<br/>Chapter 4<br/><i>what</i>"]
+    P["Clinical pathway<br/>NICE, GIRFT<br/>Chapter 3<br/><i>why</i>"] --> M["Process model<br/>BPMN, DMN<br/>Chapter 5<br/><i>what</i>"]
     M --> T["Technical patterns<br/>Parts 2 and 3<br/><i>how</i>"]
 ```
 
-[Chapter 16: A standards delivery chain](16-CancerPathwaysAndStandards.md#part-2-a-standards-delivery-chain-for-cancer-care)
+[Chapter 4: A standards delivery chain](04-CancerPathwaysAndStandards.md#part-2-a-standards-delivery-chain-for-cancer-care)
 shows the whole chain for cancer care, with who leads each link.
 
 ## Summary
@@ -114,8 +116,8 @@ shows the whole chain for cancer care, with who leads each link.
 
 ## Further reading
 
-- [Chapter 4: Process Models](04-ProcessModels.md): the BPMN models a business analyst produces
-- [Chapter 16: Cancer Pathways and a Standards Delivery Chain](16-CancerPathwaysAndStandards.md)
+- [Chapter 5: Process Models](05-ProcessModels.md): the BPMN models a business analyst produces
+- [Chapter 4: Cancer Pathways and a Standards Delivery Chain](04-CancerPathwaysAndStandards.md)
 
 ## References
 

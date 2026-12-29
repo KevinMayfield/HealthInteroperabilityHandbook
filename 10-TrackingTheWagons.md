@@ -28,7 +28,7 @@ have to arrive, and they have to be matched up at the other end.
 | | The order (the timetable) | The specimen (the wagon) |
 |---|---|---|
 | **What moves** | A message: HL7 v2 or FHIR | A tube, a block, slides or a DNA extract, in a box |
-| **How it's tracked** | Message acknowledgements and [event notifications](08-EventNotifications.md) | A barcode scan at each handover |
+| **How it's tracked** | Message acknowledgements and [event notifications](09-EventNotifications.md) | A barcode scan at each handover |
 | **Standard** | HL7 v2, FHIR, IHE LTW | GS1 identifiers and EPCIS events |
 | **What links them** | The specimen identifier, carried in the order | The same identifier, on the barcode |
 
@@ -93,7 +93,7 @@ maps each of our key identifiers to a GS1 key, following GS1 UK's guidance on
 | **Account or visit** (hospital spell) | **SRIN**, Service Relation Instance Number, AI (8019): a specific instance, such as an encounter, within the service relation identified by a GSRN | [GS1 SRIN](https://nw-gmsa.github.io/en/StructureDefinition-GS1SRIN.html) on `Encounter.identifier`, type `SNO` |
 | **Specimen accession number** | Reuses the GIAI, if the laboratory relabels at all | Usually assigned by the LIMS after receipt |
 | **Location** (site, department, hub, laboratory) | **GLN**, Global Location Number | Not yet in the IG |
-| **Order Placer Number** (`ORC-2`) | No GS1 key for a clinical order. The nearest options don't fit: AI (400) Customer's purchase order number is a supply-chain attribute for commercial purchase orders, not a unique key, and the [GDTI](https://ref.gs1.org/ai/253), AI (253), identifies a document, so it could identify the request form, but we found no GS1 healthcare guidance using it for laboratory orders | Identified as in [Chapter 6](06-CoreDataModel.md#closing-the-loop-identifiers): identifier type `PLAC`, qualified by the placer's ODS code; carried as text or a local barcode |
+| **Order Placer Number** (`ORC-2`) | No GS1 key for a clinical order. The nearest options don't fit: AI (400) Customer's purchase order number is a supply-chain attribute for commercial purchase orders, not a unique key, and the [GDTI](https://ref.gs1.org/ai/253), AI (253), identifies a document, so it could identify the request form, but we found no GS1 healthcare guidance using it for laboratory orders | Identified as in [Chapter 7](07-CoreDataModel.md#closing-the-loop-identifiers): identifier type `PLAC`, qualified by the placer's ODS code; carried as text or a local barcode |
 | MRN, episode number | No dedicated GS1 key | Carried as plain text or a local barcode alongside the GS1 keys |
 
 The IG notes that only two of these have well-established, GS1
@@ -177,17 +177,17 @@ moment the order can move from "requested" to "specimen received":
 The specimen events themselves are standardised by **IHE Specimen Event
 Tracking (SET)**, transaction LAB-40, using HL7 Table 0003 events such as
 `S41` departed, `S42` arrived and `S43` accepted (see the
-[events table](08-EventNotifications.md#existing-events-and-who-triggers-them)).
+[events table](09-EventNotifications.md#existing-events-and-who-triggers-them)).
 The IG describes SET as the natural specification for automating specimen
 tracking, but doesn't adopt it yet; GS1 EPCIS is the logistics equivalent.
 
-So the tracking events can feed the [station announcements](08-EventNotifications.md#the-same-words-at-every-station):
+So the tracking events can feed the [station announcements](09-EventNotifications.md#the-same-words-at-every-station):
 the hospital is told that its specimen has arrived, or that it hasn't, without
 anyone picking up the phone. And because each scan carries a time, the same
 events give the timestamps used to [monitor turnaround](20-MonitoringNetworkPerformance.md#the-telegraph-watching-the-network).
 
 Who is told is a separate question from how the event is recorded.
-[Chapter 10: Journey Alerts](10-JourneyAlerts.md#example-specimen-tracking)
+[Chapter 11: Journey Alerts](11-JourneyAlerts.md#example-specimen-tracking)
 proposes a Specimen Tracking topic: a hospital, a laboratory or a
 dashboard subscribes once, and is sent each specimen event on the channel it
 chose, such as an email, in the way an online shop sends delivery updates.
@@ -208,7 +208,7 @@ chose, such as an email, in the way an online shop sends delivery updates.
    hub, or in a shared EPCIS repository? And should they be carried as IHE SET
    (HL7 v2), GS1 EPCIS, or both?
 5. Should GLNs for laboratories and hub locations be held in the
-   [directory](07-DirectoryServicesAndRouting.md), alongside the tests each
+   [directory](08-DirectoryServicesAndRouting.md), alongside the tests each
    laboratory accepts? GLN is not yet in the IG.
 
 ## Further reading
@@ -222,4 +222,4 @@ chose, such as an email, in the way an online shop sends delivery updates.
 - GS1 Application Identifiers: [SSCC (00)](https://ref.gs1.org/ai/00), [GLN (414)](https://ref.gs1.org/ai/414), [GIAI (8004)](https://ref.gs1.org/ai/8004), [GSRN provider (8017)](https://ref.gs1.org/ai/8017), [GSRN recipient (8018)](https://ref.gs1.org/ai/8018), [SRIN (8019)](https://ref.gs1.org/ai/8019)
 - GS1 UK: [patient and staff identification](https://www.gs1uk.org/industries/healthcare/people) (GSRN wristbands linked to the NHS Number)
 - [Pathology to Genomics Reflex](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/PathologyToGenomicsReflex.md): specimen identifiers for blocks and sections sent for genomic testing
-- [Chapter 10: Journey Alerts](10-JourneyAlerts.md): topic-based subscriptions, with specimen tracking as the example
+- [Chapter 11: Journey Alerts](11-JourneyAlerts.md): topic-based subscriptions, with specimen tracking as the example

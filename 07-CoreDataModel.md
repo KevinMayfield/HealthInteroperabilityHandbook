@@ -6,7 +6,7 @@
 Draft chapter. This is currently being elaborated and subject to change.
 </div>
 
-[Chapter 4](04-ProcessModels.md) is the timetable: who sends what to whom,
+[Chapter 5](05-ProcessModels.md) is the timetable: who sends what to whom,
 and when. This chapter is about what the trains carry: the **wagons**, and the
 labels on them.
 
@@ -45,9 +45,9 @@ on every order and report, whichever locomotive pulls them:
 | [Diagnostic Report](#the-diagnostic-report-wagon) | Which order does this answer, and what is the result? | `OBR`, `OBX` (in `ORU_R01`) | `DiagnosticReport`, `Observation` |
 
 Other wagons are opened up elsewhere in the handbook: the
-[specimen wagon](09-TrackingTheWagons.md#the-specimen-wagon), the
+[specimen wagon](10-TrackingTheWagons.md#the-specimen-wagon), the
 [result wagon](01-DiagnosticRailNetwork.md#steam-diesel-and-electric) and the
-[Composition wagon](12-SharedCareRecordsAndSPR.md#the-composition-wagon) that
+[Composition wagon](13-SharedCareRecordsAndSPR.md#the-composition-wagon) that
 carries a report as a document.
 
 > **Railway analogy:** [Chapter 1: Steam, diesel and electric](01-DiagnosticRailNetwork.md#steam-diesel-and-electric) (the identifiers are part of the gauge) and [Private owners, public rules](01-DiagnosticRailNetwork.md#private-owners-public-rules)
@@ -270,7 +270,7 @@ loops as a v2 one.
 
 The same was done for the process model: the IHE LTW actors, transactions,
 order types and order status. See
-[Chapter 8: forward porting the process into FHIR](08-EventNotifications.md#forward-porting-the-process-into-fhir).
+[Chapter 9: forward porting the process into FHIR](09-EventNotifications.md#forward-porting-the-process-into-fhir).
 
 > **Railway analogy:** [Chapter 1: Steam, diesel and electric](01-DiagnosticRailNetwork.md#steam-diesel-and-electric)
 
@@ -409,7 +409,7 @@ PAS when the spell, admission or outpatient episode starts.
 
 
 It is what ties the reports from different diagnostic services together: see
-[Chapter 4: one spell, many orders](04-ProcessModels.md#one-spell-many-orders).
+[Chapter 5: one spell, many orders](05-ProcessModels.md#one-spell-many-orders).
 
 In HL7 v2 we carry it as the **Account Number** in `PV1-19`. That is a
 convention many NHS Trusts follow (from the HSCIC ITK HL7 v2 specifications),
@@ -451,8 +451,8 @@ request.
 
 How the laboratory's own orders, such as reflex orders, and tests ordered
 together are handled is part of the process: see
-[Chapter 4: reflex orders](04-ProcessModels.md#orders-the-laboratory-raises-reflex-orders)
-and [tests ordered together](04-ProcessModels.md#tests-ordered-together-the-placer-group-number).
+[Chapter 5: reflex orders](05-ProcessModels.md#orders-the-laboratory-raises-reflex-orders)
+and [tests ordered together](05-ProcessModels.md#tests-ordered-together-the-placer-group-number).
 On the wagon, the Placer Group Number is carried in `ORC-4`
 (`ServiceRequest.requisition`), and the parent order is quoted by its Filler
 Order Number (`ORC-8` Parent, `ServiceRequest.basedOn`). `basedOn` is the
@@ -467,10 +467,10 @@ another (IHE ILW `LAB-35`). The requesting laboratory's Filler Order Number
 becomes the sub-order's **Order Placer Number**, the subcontracting
 laboratory adds its own Filler Order Number, and in FHIR the sub-order has
 `intent` = `filler-order` and is `basedOn` the original order. See
-[Chapter 4: sub-contracted orders](04-ProcessModels.md#work-sent-to-another-laboratory-sub-contracted-orders).
+[Chapter 5: sub-contracted orders](05-ProcessModels.md#work-sent-to-another-laboratory-sub-contracted-orders).
 
 The **Specimen Accession Number** links orders across services that share
-one physical specimen. See [Chapter 9: Tracking the wagons](09-TrackingTheWagons.md).
+one physical specimen. See [Chapter 10: Tracking the wagons](10-TrackingTheWagons.md).
 
 Like the MRN, each order number only means something alongside the ODS code
 of the organisation that issued it.
@@ -480,7 +480,7 @@ of the organisation that issued it.
 The **test code** says what is being asked for. It is what the laboratory
 uses to decide whether it can do the work, and what the hub uses to decide
 where to send it: see
-[Chapter 7: directory services and routing](07-DirectoryServicesAndRouting.md).
+[Chapter 8: directory services and routing](08-DirectoryServicesAndRouting.md).
 The report carries the same code, so the requester can see that the answer
 matches the question.
 
@@ -558,10 +558,10 @@ or an `Observation` in FHIR, coded in LOINC or SNOMED CT. Many hospitals
 still receive the signed report as a **PDF**, carried as an encapsulated
 `OBX` (value type `ED`) or as `DiagnosticReport.presentedForm`. How a report
 becomes a document for a shared care record is in
-[Chapter 12](12-SharedCareRecordsAndSPR.md).
+[Chapter 13](13-SharedCareRecordsAndSPR.md).
 
 A report that doesn't quote one of our orders is **unsolicited**: see
-[Chapter 4: reports nobody ordered](04-ProcessModels.md#reports-nobody-ordered-unsolicited-reports).
+[Chapter 5: reports nobody ordered](05-ProcessModels.md#reports-nobody-ordered-unsolicited-reports).
 
 **DiagnosticReport**: the report coming back. It carries the laboratory's
 Filler Order Number as its own identifier, and points back to the order by
@@ -789,7 +789,7 @@ From a clinical pathway perspective this may be an issue. A cancer pathway,
 for example, can include pathology, imaging and genomics along a single
 diagnostic pathway. Each service exchanging orders and reports in its own way
 brings back the pairwise integration problem described in
-[Chapter 4: background](04-ProcessModels.md#no-national-standard-for-diagnostics),
+[Chapter 5: background](05-ProcessModels.md#no-national-standard-for-diagnostics),
 this time between diagnostic services rather than between hospitals.
 
 Within genomics we have started to work on this with **North East and
@@ -854,7 +854,7 @@ Notebooks that work through this chapter's ideas, shown with their saved outputs
 
 ## Further reading
 
-- [Chapter 4: Process Models](04-ProcessModels.md): the closed loops these wagons travel in
+- [Chapter 5: Process Models](05-ProcessModels.md): the closed loops these wagons travel in
 - [Chapter 23, 1.1 to 1.7](23-InformaticsIssues.md#11-the-closed-loop): each pathway identifier in detail
 - [Patient Demographics: matching and identifier issues](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/PatientDemographics.md): the RIE's matching logic, code review findings and proposed changes
 - [NW Genomics HL7 v2 guide](https://nw-gmsa.github.io/en/hl7v2.html): ODS-qualified identifiers

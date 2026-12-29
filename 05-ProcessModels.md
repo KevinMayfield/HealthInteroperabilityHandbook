@@ -16,7 +16,7 @@ how each report finds its way back to the order that asked for it. That
 process is modelled by **IHE Laboratory Testing Workflow (LTW)**, for
 pathology and genomics, and its radiology equivalent. What travels in each
 message, the patient, the encounter, the order and the report, is the
-subject of [Chapter 6: Core Data Model](06-CoreDataModel.md).
+subject of [Chapter 7: Core Data Model](07-CoreDataModel.md).
 
 > **Railway analogy:** [Chapter 1: One line, or a network?](01-DiagnosticRailNetwork.md#one-line-or-a-network)
 
@@ -24,7 +24,7 @@ The chapter draws on our article *Standardising HL7 v2 for a Regional Genomic
 Diagnostic Service* (draft, for HL7 Netherlands), which describes how NW
 Genomics built one model for order and report exchange with around 30
 hospitals and several laboratory systems. Its process sections are here; its
-data sections are in chapter 6.
+data sections are in chapter 7.
 
 > **Before the process: the pathway.** A process model starts from a clinical
 > pathway, usually from NICE or GIRFT. How a business analyst reads one is in
@@ -85,7 +85,7 @@ The wagon names are the FHIR resource names, but the wagons are the same
 whichever locomotive pulls them: HL7 v2 `OML_O21` and `ORU_R01`, or FHIR.
 Between the two trains, the laboratory also announces that it has accepted
 or rejected the order, quoting the same number: see
-[Chapter 8: event notifications](08-EventNotifications.md).
+[Chapter 9: event notifications](09-EventNotifications.md).
 
 The NW Genomics Implementation Guide describes this loop, IHE LTW LAB-1 and LAB-3, as a FHIR
 workflow definition:
@@ -93,10 +93,10 @@ workflow definition:
 
 ![Laboratory Order and Report: BPMN view of the PlanDefinition](images/PlanDefinition-LaboratoryOrderAndReport-bpmn.svg)
 
-*Laboratory Order and Report as BPMN, generated from the PlanDefinition: one lane per actor and a task per action. The BPMN 2.0 file, [PlanDefinition-LaboratoryOrderAndReport.bpmn](images/PlanDefinition-LaboratoryOrderAndReport.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-LaboratoryOrderAndReport&from=04-ProcessModels.html) to view and edit it in your browser.*
+*Laboratory Order and Report as BPMN, generated from the PlanDefinition: one lane per actor and a task per action. The BPMN 2.0 file, [PlanDefinition-LaboratoryOrderAndReport.bpmn](images/PlanDefinition-LaboratoryOrderAndReport.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-LaboratoryOrderAndReport&from=05-ProcessModels.html) to view and edit it in your browser.*
 
 The same pattern applies to pathology, genomics and imaging, and to clinical
-referrals: see [Chapter 16: the same bricks, a bigger build](16-CancerPathwaysAndStandards.md#the-same-bricks-a-bigger-build).
+referrals: see [Chapter 4: the same bricks, a bigger build](04-CancerPathwaysAndStandards.md#the-same-bricks-a-bigger-build).
 
 ## A process model, mapped to IHE LTW
 
@@ -128,7 +128,7 @@ report (`R01`), whose payload is the point. **Signals** mark the points where th
 collected (`S39`), dispatched (`S41`), arrived (`S42`), accepted (`S43`) or rejected (`S44`). A signal
 carries little beyond the fact that it happened, and anyone interested, such as a Specimen Event Tracker,
 can wait for it; see
-[Chapter 8: signals, when events are emitted](08-EventNotifications.md#signals-when-events-are-emitted).
+[Chapter 9: signals, when events are emitted](09-EventNotifications.md#signals-when-events-are-emitted).
 The PlanDefinitions and BPMN diagrams in this chapter show both: a BPMN message event is an envelope, and a
 signal event a triangle, filled where it is sent and hollow where it is waited for.
 
@@ -148,7 +148,7 @@ status, as `O51` with the FHIR `Task` status:
   The BPMN diagrams in this chapter have one report per order, so the completion signal is drawn on the
   report step.
 
-See [Chapter 8: Order acceptance uses O51](08-EventNotifications.md#existing-events-and-who-triggers-them).
+See [Chapter 9: Order acceptance uses O51](09-EventNotifications.md#existing-events-and-who-triggers-them).
 
 **Messages persist, at both ends.** A message is a document, and both ends keep its content in their own
 local repository. For the laboratory order (LAB-1, or LAB-35 between laboratories), the Order Placer
@@ -192,7 +192,7 @@ through the Filler Order Number.
 Laboratories also raise orders of their own, and IHE LTW gives each kind its
 own transaction. In FHIR we tell them apart with `ServiceRequest.intent`; each
 child order points back to its parent through the parent's Filler Order
-Number (see [Chapter 6: the service request wagon](06-CoreDataModel.md#the-service-request-wagon)).
+Number (see [Chapter 7: the service request wagon](07-CoreDataModel.md#the-service-request-wagon)).
 
 | Order type | FHIR intent | IHE transaction | Based on |
 | --- | --- | --- | --- |
@@ -217,7 +217,7 @@ knows its own Order Placer Number, but every report it receives quotes the
 laboratory's Filler Order Number, and so does every order the laboratory
 raises from it. In IHE terms the reflex to another laboratory is sent as an
 ILW sub-order (`LAB-35`), like a [sub-contracted order](#work-sent-to-another-laboratory-sub-contracted-orders); see
-[Chapter 6: closing the loop](06-CoreDataModel.md#closing-the-loop-identifiers)
+[Chapter 7: closing the loop](07-CoreDataModel.md#closing-the-loop-identifiers)
 for the order types and how the parent is carried in HL7 v2 and FHIR, and
 [Pathology to Genomics Reflex](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/PathologyToGenomicsReflex.md) for the use
 case. The NW Genomics Implementation Guide describes the process as a FHIR workflow definition:
@@ -225,7 +225,7 @@ case. The NW Genomics Implementation Guide describes the process as a FHIR workf
 
 ![Reflex Order: BPMN view of the PlanDefinition](images/PlanDefinition-ReflexOrder-bpmn.svg)
 
-*Reflex Order as BPMN, generated from the PlanDefinition: one lane per actor and a task per action. The BPMN 2.0 file, [PlanDefinition-ReflexOrder.bpmn](images/PlanDefinition-ReflexOrder.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-ReflexOrder&from=04-ProcessModels.html) to view and edit it in your browser.*
+*Reflex Order as BPMN, generated from the PlanDefinition: one lane per actor and a task per action. The BPMN 2.0 file, [PlanDefinition-ReflexOrder.bpmn](images/PlanDefinition-ReflexOrder.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-ReflexOrder&from=05-ProcessModels.html) to view and edit it in your browser.*
 
 
 ### Work sent to another laboratory: sub-contracted orders
@@ -251,13 +251,13 @@ the sub-order's placer number**. Laboratory B adds its own filler number, and
 quotes both on its results, so they come back to the right piece of work. In
 FHIR the sub-order is a `ServiceRequest` with `intent` = `filler-order`,
 based on the original order (see
-[Chapter 6: the service request wagon](06-CoreDataModel.md#the-service-request-wagon)). The NW
+[Chapter 7: the service request wagon](07-CoreDataModel.md#the-service-request-wagon)). The NW
 Genomics Implementation Guide describes the process as a FHIR workflow definition:
 [PlanDefinition: Sub-contracted Order](https://nw-gmsa.github.io/en/PlanDefinition-SubContractedOrder.html).
 
 ![Sub-contracted Order: BPMN view of the PlanDefinition](images/PlanDefinition-SubContractedOrder-bpmn.svg)
 
-*Sub-contracted Order as BPMN, generated from the PlanDefinition: one lane per actor and a task per action. The BPMN 2.0 file, [PlanDefinition-SubContractedOrder.bpmn](images/PlanDefinition-SubContractedOrder.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-SubContractedOrder&from=04-ProcessModels.html) to view and edit it in your browser.*
+*Sub-contracted Order as BPMN, generated from the PlanDefinition: one lane per actor and a task per action. The BPMN 2.0 file, [PlanDefinition-SubContractedOrder.bpmn](images/PlanDefinition-SubContractedOrder.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-SubContractedOrder&from=05-ProcessModels.html) to view and edit it in your browser.*
 
 What's different is who the hospital deals with:
 
@@ -288,9 +288,9 @@ from the specimen and its paperwork. Today this is generally a manual process.
 Informer** at each step sends a specimen event (`LAB-40`) to a **Specimen Event Tracker**: collected
 (`S39`), departed (`S41`), arrived (`S42`), accepted (`S43`) or rejected (`S44`), and on through
 processing, storage and disposal. See
-[Chapter 8: existing events, and who triggers them](08-EventNotifications.md#existing-events-and-who-triggers-them)
+[Chapter 9: existing events, and who triggers them](09-EventNotifications.md#existing-events-and-who-triggers-them)
 for the full set of specimen events, and
-[Chapter 9: tracking the wagons](09-TrackingTheWagons.md) for the GS1 barcodes that identify the specimen
+[Chapter 10: tracking the wagons](10-TrackingTheWagons.md) for the GS1 barcodes that identify the specimen
 and its package at each step.
 
 The NW Genomics Implementation Guide describes the process on its
@@ -301,7 +301,7 @@ page, and as a FHIR workflow definition:
 ![Specimen Transportation and Management: BPMN view of the PlanDefinition](images/PlanDefinition-SpecimenEventTracking-bpmn.svg)
 
 *Specimen Transportation and Management as BPMN, generated from the PlanDefinition: one lane per actor and a
-task per action. The BPMN 2.0 file, [PlanDefinition-SpecimenEventTracking.bpmn](images/PlanDefinition-SpecimenEventTracking.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-SpecimenEventTracking&from=04-ProcessModels.html) to view and edit it in your browser.*
+task per action. The BPMN 2.0 file, [PlanDefinition-SpecimenEventTracking.bpmn](images/PlanDefinition-SpecimenEventTracking.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-SpecimenEventTracking&from=05-ProcessModels.html) to view and edit it in your browser.*
 
 ### Tests ordered together: the Placer Group Number
 
@@ -324,7 +324,7 @@ The group number lets the hospital:
 - **know when the request is complete**: all the tests in the group have
   reported, or the remaining ones are outstanding. The laboratory can announce
   this with a single event for the group: see
-  [Chapter 8: the request is complete](08-EventNotifications.md#example-the-request-is-complete);
+  [Chapter 9: the request is complete](09-EventNotifications.md#example-the-request-is-complete);
 - **handle the request as one** when it is cancelled or the sample is
   rejected.
 
@@ -350,7 +350,7 @@ unrelated one.
 *Three orders leave the hospital for radiology, pathology and genomics. Each carries an **Encounter** wagon with the same spell number, and so does each report train that comes back. Each order still closes its own loop with its Order Placer Number; the spell number ties the loops together.*
 
 The spell number itself, and how it is carried in HL7 v2 and FHIR, is in
-[Chapter 6: the encounter wagon](06-CoreDataModel.md#the-encounter-wagon).
+[Chapter 7: the encounter wagon](07-CoreDataModel.md#the-encounter-wagon).
 
 ### Reports nobody ordered: unsolicited reports
 
@@ -396,7 +396,7 @@ Filler). They differ inside the department, and in how the results are held and 
 | Order from the department | LAB-2 Filler Order Management | RAD-3 Filler Order Management | **Same pattern**: the department creates or changes the order on its side, with the Order Filler Number |
 | Work inside the department | LAB-4 Work Order Management, LAB-5 Test Results Management (analysers, pipelines) | RAD-4 Procedure Scheduled, RAD-13 Procedure Update, RAD-5 Query Modality Worklist (modalities, DICOM) | Different: specific to each department |
 | Report back | LAB-3 Order Results Management (`ORU_R01`) | RAD-128 Send Imaging Result (Results Distribution, a trial implementation supplement); RAD-28 Structured Report Export (`ORU^R01` from the Report Manager to an Enterprise Report Repository) | Similar purpose, but radiology's report transactions sit outside the SWF.b order loop |
-| Sharing beyond the organisation | IHE XDS and XCA documents, or MHD | IHE XDS-I.b and XCA-I, for example RAD-75 Cross Gateway Retrieve Imaging Document Set, used by the [National Imaging Registry](11-APIImplementationPatterns.md#radiology-national-imaging-registry) | Both build on IHE ITI document sharing |
+| Sharing beyond the organisation | IHE XDS and XCA documents, or MHD | IHE XDS-I.b and XCA-I, for example RAD-75 Cross Gateway Retrieve Imaging Document Set, used by the [National Imaging Registry](12-APIImplementationPatterns.md#radiology-national-imaging-registry) | Both build on IHE ITI document sharing |
 
 **What this means.** The part the two profiles share is the **order lifecycle** between requester and
 department: create, accept or reject, cancel, complete and report, matched on the Order Placer and Order
@@ -416,7 +416,7 @@ Both are recorded centrally, on the hospital PAS or EPR, and every other system 
 needs to hear when they change. Unlike an order or a report, these changes are **signals**: a patient
 registered or updated, a patient admitted, transferred or discharged. Each system that receives one keeps
 its own copy in its local repository. See
-[Chapter 8: existing events, and who triggers them](08-EventNotifications.md#existing-events-and-who-triggers-them).
+[Chapter 9: existing events, and who triggers them](09-EventNotifications.md#existing-events-and-who-triggers-them).
 
 ### Patient demographics: IHE PIX
 
@@ -440,7 +440,7 @@ The NW Genomics Implementation Guide describes this as a FHIR workflow definitio
 
 *Patient demographics as BPMN, generated from the PlanDefinition: each change is a signal, and each system
 keeps the patient in its own repository. The BPMN 2.0 file,
-[PlanDefinition-PatientIdentityFeed.bpmn](images/PlanDefinition-PatientIdentityFeed.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-PatientIdentityFeed&from=04-ProcessModels.html) to view and edit it in your browser.*
+[PlanDefinition-PatientIdentityFeed.bpmn](images/PlanDefinition-PatientIdentityFeed.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-PatientIdentityFeed&from=05-ProcessModels.html) to view and edit it in your browser.*
 
 ### Admissions, transfers and discharges: IHE PAM
 
@@ -456,7 +456,7 @@ Each **Patient Encounter Consumer** keeps the encounter in its own repository:
 Outside the hospital the events go through a regional or national service rather than `ITI-31` itself;
 which one is still to be confirmed. The encounter's identifier, the spell number, is what ties a patient's
 orders and reports to the episode: see [one spell, many orders](#one-spell-many-orders) and
-[Chapter 6: the encounter wagon](06-CoreDataModel.md#the-encounter-wagon).
+[Chapter 7: the encounter wagon](07-CoreDataModel.md#the-encounter-wagon).
 
 The NW Genomics Implementation Guide describes this as a FHIR workflow definition:
 [PlanDefinition: Admissions, Transfers and Discharges (IHE PAM)](https://nw-gmsa.github.io/en/PlanDefinition-PatientEncounterManagement.html).
@@ -465,7 +465,7 @@ The NW Genomics Implementation Guide describes this as a FHIR workflow definitio
 
 *Admissions, transfers and discharges as BPMN, generated from the PlanDefinition. The GP system and social
 care are dashed: they receive the events only when they are on the patient's pathway. The BPMN 2.0 file,
-[PlanDefinition-PatientEncounterManagement.bpmn](images/PlanDefinition-PatientEncounterManagement.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-PatientEncounterManagement&from=04-ProcessModels.html) to view and edit it in your browser.*
+[PlanDefinition-PatientEncounterManagement.bpmn](images/PlanDefinition-PatientEncounterManagement.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-PatientEncounterManagement&from=05-ProcessModels.html) to view and edit it in your browser.*
 
 ## Process and data: two branches
 
@@ -506,7 +506,7 @@ This split helped us recognise four common ways projects go wrong:
 - **Modelling in one standard only.** Discarding a working Base, Core and Specialty stack in one standard to rebuild it in another.
 
 The data branch, and the canonical model where the two meet, are in
-[Chapter 6: Core Data Model](06-CoreDataModel.md).
+[Chapter 7: Core Data Model](07-CoreDataModel.md).
 
 ## Use case examples
 
@@ -564,7 +564,7 @@ analysis:
 - **The PTC should be a recipient in its own right.** As an Order Result Tracker it would receive the
   report directly, rather than by forwarding.
 - **The phone calls are missing events.** "Results sent" and "results received" are exactly the workflow
-  events in [Chapter 8: event notifications](08-EventNotifications.md). A prescription change is an
+  events in [Chapter 9: event notifications](09-EventNotifications.md). A prescription change is an
   event too, outside the laboratory workflow.
 - **The PTC has no copy of its own.** The data stores show who keeps the order and the report: the
   Community Nurse or POSCU and the laboratory each keep both. But the report reaches the PTC by email, so
@@ -579,9 +579,9 @@ The NW Genomics Implementation Guide describes this process as a FHIR workflow d
 
 ![NW Children's Cancer: blood tests during treatment: BPMN view of the PlanDefinition](images/PlanDefinition-NWChildrensCancerBloodTest-bpmn.svg)
 
-*NW Children's Cancer: blood tests during treatment as BPMN, generated from the PlanDefinition: one lane per actor and a task per action. The BPMN 2.0 file, [PlanDefinition-NWChildrensCancerBloodTest.bpmn](images/PlanDefinition-NWChildrensCancerBloodTest.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-NWChildrensCancerBloodTest&from=04-ProcessModels.html) to view and edit it in your browser.*
+*NW Children's Cancer: blood tests during treatment as BPMN, generated from the PlanDefinition: one lane per actor and a task per action. The BPMN 2.0 file, [PlanDefinition-NWChildrensCancerBloodTest.bpmn](images/PlanDefinition-NWChildrensCancerBloodTest.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-NWChildrensCancerBloodTest&from=05-ProcessModels.html) to view and edit it in your browser.*
 
-See also [Chapter 16: NHS North West Children Cancer example](16-CancerPathwaysAndStandards.md#nhs-north-west-children-cancer-example).
+See also [Chapter 4: NHS North West Children Cancer example](04-CancerPathwaysAndStandards.md#nhs-north-west-children-cancer-example).
 
 ### Pathology to genomics: a reflex order
 
@@ -659,7 +659,7 @@ The NW Genomics Implementation Guide describes this process as a FHIR workflow d
 ![Pathology to genomics reflex: BPMN view of the PlanDefinition](images/PlanDefinition-PathologyToGenomicsReflexLynch-bpmn.svg)
 
 *Pathology to genomics reflex as BPMN, generated from the PlanDefinition. The BPMN 2.0 file,
-[PlanDefinition-PathologyToGenomicsReflexLynch.bpmn](images/PlanDefinition-PathologyToGenomicsReflexLynch.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-PathologyToGenomicsReflexLynch&from=04-ProcessModels.html) to view and edit it in your browser.*
+[PlanDefinition-PathologyToGenomicsReflexLynch.bpmn](images/PlanDefinition-PathologyToGenomicsReflexLynch.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-PathologyToGenomicsReflexLynch&from=05-ProcessModels.html) to view and edit it in your browser.*
 
 ### Cancer MDT: imaging, pathology and genomic reports together
 
@@ -712,12 +712,12 @@ The as-is process, as far as the handbook describes it:
   automatically: see [one spell, many orders](#one-spell-many-orders).
 - **Gathering by hand is a missing query.** The reports are already persisted in the EPR. Finding them
   for the MDT is a query across repositories, the
-  [API Composition](11-APIImplementationPatterns.md#3-api-composition-one-call-many-systems-one-result)
+  [API Composition](12-APIImplementationPatterns.md#3-api-composition-one-call-many-systems-one-result)
   pattern, or a document search in a shared care record
-  ([Chapter 12](12-SharedCareRecordsAndSPR.md)).
+  ([Chapter 13](13-SharedCareRecordsAndSPR.md)).
 - **The outcome references the reports.** The MDT outcome is a new record, persisted by the MDT system. It
   should refer to the imaging and laboratory reports, not copy them: see
-  [Chapter 16: the MDT outcome](16-CancerPathwaysAndStandards.md#worked-example-the-mdt-outcome).
+  [Chapter 4: the MDT outcome](04-CancerPathwaysAndStandards.md#worked-example-the-mdt-outcome).
 
 The NW Genomics Implementation Guide describes this process as a draft FHIR workflow definition, to be
 confirmed with an MDT:
@@ -727,7 +727,7 @@ confirmed with an MDT:
 
 *Cancer MDT as BPMN, generated from the draft PlanDefinition. The imaging order has no MessageDefinition in
 the Implementation Guide yet, but is still drawn as a message. The BPMN 2.0 file,
-[PlanDefinition-CancerMDT.bpmn](images/PlanDefinition-CancerMDT.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-CancerMDT&from=04-ProcessModels.html) to view and edit it in your browser.*
+[PlanDefinition-CancerMDT.bpmn](images/PlanDefinition-CancerMDT.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-CancerMDT&from=05-ProcessModels.html) to view and edit it in your browser.*
 
 ## Worked examples
 
@@ -737,7 +737,7 @@ Notebooks that work through this chapter's ideas, shown with their saved outputs
 
 ## Further reading
 
-- [Chapter 6: Core Data Model](06-CoreDataModel.md): what each message carries, and the identifiers that close the loops
+- [Chapter 7: Core Data Model](07-CoreDataModel.md): what each message carries, and the identifiers that close the loops
 - [Chapter 23, 1.1 to 1.7](23-InformaticsIssues.md#11-the-closed-loop): the closed loop and each pathway identifier in detail
 - [Order Hierarchy - ServiceRequest and Task](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/OrderHierarchyServiceRequestAndTask.md): parent and child orders
 - [Pathology to Genomics Reflex](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/PathologyToGenomicsReflex.md)

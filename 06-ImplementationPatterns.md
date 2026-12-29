@@ -54,7 +54,7 @@ and the report is issued.
 In practice one HL7 v2 message often does more than one job. The new order (`OML_O21`) is a command in intent,
 "do this test", but it carries the whole order, so it travels as a document. The final report (`ORU_R01`) is a
 document, and its arrival is also the event "the report has been issued". That is why HL7 v2 is described as
-full payload messaging: [the message is the event](08-EventNotifications.md#three-kinds-of-announcement).
+full payload messaging: [the message is the event](09-EventNotifications.md#three-kinds-of-announcement).
 
 ### Refactoring: from document messages to events and FHIR REST APIs
 
@@ -65,13 +65,13 @@ refactoring replaces each document message with two things:
 - an **event message**, saying what has happened, such as the order has been placed or the report has been
   issued, with little or no clinical content; and
 - a **FHIR RESTful query API**, where the receiver reads the order or the report when it needs it
-  ([REST API](11-APIImplementationPatterns.md#1-rest-api-share-persisted-data-as-resources)).
+  ([REST API](12-APIImplementationPatterns.md#1-rest-api-share-persisted-data-as-resources)).
 
 **FHIR REST APIs are the prerequisite.** An event saying "the report has been issued" is only useful if the
 receiver can then read the report. So the order has to be readable where the Order Placer holds it, and the
 report where the Order Filler holds it, or in a shared care record or FHIR Repository that holds it for them.
 Where a system has no FHIR API, one can be provided for it: the NW Genomics FHIR Repository provides the API for
-the NW LIMS ([Chapter 13](13-GenomicClinicalRepository.md)). Without the APIs, there is nothing for an event to
+the NW LIMS ([Chapter 14](14-GenomicClinicalRepository.md)). Without the APIs, there is nothing for an event to
 point to, and the document messages have to stay.
 
 [HL7 FHIR Clinical Order Workflows (CoW)](https://build.fhir.org/ig/HL7/fhir-cow-ig/en/index.html) describes
@@ -83,7 +83,7 @@ but each changes:
 | Kind | What changes with CoW | In a laboratory order with CoW |
 |---|---|---|
 | **Command** | A command becomes a `Task`, delivered as an event. The order is held once, as a `ServiceRequest` on the Order Placer's FHIR server, and only the party that created a request may change it. A shared **Coordination Task**, on the Order Placer's or the Order Filler's FHIR server as the two agree, asks for the work to be done. | **Order placed.** The Order Placer creates the `ServiceRequest` and a Coordination Task with status `requested`. The Order Filler is told of the new Task as an event, then reads the order, the `ServiceRequest`, with a RESTful `GET`. |
-| **Event** | An event is a change to the Coordination Task, and the other party is told of it. | **Order accepted, rejected or completed.** The Order Filler sets the Coordination Task to `accepted` or `rejected`, and to `completed` when the report has been issued. The Order Placer is told by a FHIR Subscription notification, or by a FHIR Event Message with the `Task` in `MessageHeader.focus`.<br/>**Specimen arrived.** The Order Filler updates the Coordination Task's `Task.businessStatus`, for example to `sample-received`, the value GOMS uses. `Task.status` doesn't change. The Order Placer is told in the same way. The HL7 v2 equivalent is `S42` (IHE SET LAB-40), which is at Trial Implementation. See [Chapter 8](08-EventNotifications.md). |
+| **Event** | An event is a change to the Coordination Task, and the other party is told of it. | **Order accepted, rejected or completed.** The Order Filler sets the Coordination Task to `accepted` or `rejected`, and to `completed` when the report has been issued. The Order Placer is told by a FHIR Subscription notification, or by a FHIR Event Message with the `Task` in `MessageHeader.focus`.<br/>**Specimen arrived.** The Order Filler updates the Coordination Task's `Task.businessStatus`, for example to `sample-received`, the value GOMS uses. `Task.status` doesn't change. The Order Placer is told in the same way. The HL7 v2 equivalent is `S42` (IHE SET LAB-40), which is at Trial Implementation. See [Chapter 9](09-EventNotifications.md). |
 | **Document** | The report isn't sent. The Order Filler makes it available on its own FHIR server, and the Order Placer is told it is there: a document notification, with no clinical content. | **Report issued.** The Order Filler publishes the `DiagnosticReport`, or a FHIR Document, with a `DocumentReference`, and references it from the Coordination Task's `Task.output`. The Order Placer is notified that a report is available, the FHIR form of `MDM_T01`, as profiled by [IHE Document Subscription for Mobile (DSUBm)](https://profiles.ihe.net/ITI/DSUBm/). It then reads the report with a RESTful `GET` (IHE MHD [ITI-68] for a document), and may keep its own copy. The regional shared care records subscribe in the same way, and read the report when they are told it is available. |
 
 ![The three kinds of message with HL7 FHIR Clinical Order Workflows](images/rie-message-kinds-cow.svg)
@@ -92,7 +92,7 @@ So each step is an event message followed by a RESTful read: the order and the r
 and the Order Placer and the Order Filler only tell each other what has happened. This is pattern 10,
 [Event Message](#10-event-message-notify-dont-send-the-document). CoW is at ballot (1.0.0-ballot, trial use), so
 this is a direction rather than something to build on today. See
-[Chapter 8: FHIR Workflow alongside IHE LTW](08-EventNotifications.md#future-fhir-workflow-alongside-ihe-ltw).
+[Chapter 9: FHIR Workflow alongside IHE LTW](09-EventNotifications.md#future-fhir-workflow-alongside-ihe-ltw).
 
 ### Messaging, REST and FHIR: what replaces what
 
@@ -103,11 +103,11 @@ Three points are often confused.
 receiver, as with an MLLP connection or a MESH mailbox. Or it can be published to a topic, where whoever has
 subscribed receives it, as with MNS or FHIR Subscriptions
 ([Publish-Subscribe Channel](#11-publish-subscribe-channel-every-subscriber-gets-the-event), and
-[Chapter 10: Journey Alerts](10-JourneyAlerts.md)). The kind of message, command, event or document, does not
+[Chapter 11: Journey Alerts](11-JourneyAlerts.md)). The kind of message, command, event or document, does not
 depend on the kind of channel.
 
 **REST doesn't replace messaging.** A REST API shares what a system has persisted: a consumer reads or searches
-it when it needs it ([Chapter 11: API Implementation Patterns](11-APIImplementationPatterns.md)). It does not
+it when it needs it ([Chapter 12: API Implementation Patterns](12-APIImplementationPatterns.md)). It does not
 move work from one organisation to another, or tell anyone that something has happened. The two work together:
 an event message says what has changed, and the REST API is where the receiver reads it. MNS and the NHS
 England Patient Data Manager (PDM) already work this way.
@@ -129,7 +129,7 @@ pipe shows the message format. Most are Enterprise Integration Patterns. Pattern
 Systems, comes from systems engineering and describes how systems are built from other systems.
 Pattern 14, Gossip, comes from distributed systems, and keeps the engines' knowledge of each other's
 destinations in step. The patterns for sharing data and documents through APIs, REST API, API Gateway and API
-Composition, are in [Chapter 11: API Implementation Patterns](11-APIImplementationPatterns.md).
+Composition, are in [Chapter 12: API Implementation Patterns](12-APIImplementationPatterns.md).
 
 ### The general pattern
 
@@ -223,7 +223,7 @@ laboratory means adding a routing rule. Existing interfaces do not change.
 The rules are held as data where possible. Each destination is a FHIR `Endpoint`, and the tests it takes
 are a `ValueSet` (for example, StarLIMS takes the tests in `StarLIMSOrders` for requesters in one ICB).
 The router is generated from these resources, so people can read the same rules the router uses. See
-[Chapter 7: directory services and routing](07-DirectoryServicesAndRouting.md).
+[Chapter 8: directory services and routing](08-DirectoryServicesAndRouting.md).
 
 **One report, several recipients: the Recipient List.** A report often goes to more than one place: the
 NHS Trust that ordered it, and also, when the content calls for it, a partner GLH, the haemato-oncology
@@ -285,7 +285,7 @@ order and specimen identifiers (the aggregate of
 [Chapter 21](21-InformaticsModels.md#assembling-the-aggregate-from-many-messages)). Enrichment reads
 from that assembled genomic record: by the time the report arrives, the order, sub-orders, work orders,
 specimens and structured results for the same request are already there. See
-[Chapter 13: The Rail Yard](13-GenomicClinicalRepository.md) for the repository itself.
+[Chapter 14: The Rail Yard](14-GenomicClinicalRepository.md) for the repository itself.
 
 **When a report passes the Results Switch, the RIE picks up wagons from the yard.** It looks in
 the FHIR Repository for structured results that belong to the same order, matching on the
@@ -372,7 +372,7 @@ add results that weren't part of the reviewed report. This keeps the rules simpl
 
 The recipient gets one report with both the attested narrative and the structured results, in
 HL7 v2 or FHIR. That is what the HTML + structured document train for shared care records and the
-Single Patient Record (UGR) needs ([Chapter 12](12-SharedCareRecordsAndSPR.md#marshalling-the-document-train)). Most LIMS
+Single Patient Record (UGR) needs ([Chapter 13](13-SharedCareRecordsAndSPR.md#marshalling-the-document-train)). Most LIMS
 cannot produce this kind of report on their own, and none of them have to: the analyser and the
 LIMS each send what they already have.
 
@@ -390,7 +390,7 @@ order on as it arrived. See [Pathology to Genomics Reflex, option
 ![Content Enricher: order enriched with the pathology report](images/rie-enricher-order.svg)
 
 For a less technical version, see
-[Chapter 13: The Rail Yard](13-GenomicClinicalRepository.md#picking-up-wagons-message-enrichment).
+[Chapter 14: The Rail Yard](14-GenomicClinicalRepository.md#picking-up-wagons-message-enrichment).
 
 > **Railway analogy:** [Chapter 1: Depots and yards: where the UGR fits](01-DiagnosticRailNetwork.md#depots-and-yards-where-the-ugr-fits)
 
@@ -646,7 +646,7 @@ happened.
 > document messages, such as orders and reports, with events, not for events in general. Orders and
 > reports are held once, where both parties can read them: in the regional shared care records, in the
 > NHS England Single Patient Record (UGR and PDM) or in the regional FHIR Repository. See
-> [Chapter 12](12-SharedCareRecordsAndSPR.md#diagnostic-reports-for-single-patient-record).
+> [Chapter 13](13-SharedCareRecordsAndSPR.md#diagnostic-reports-for-single-patient-record).
 
 - **Events, not documents.** The Order Placer writes the order to the shared record and sends **Order
   Created**. The Order Filler reads the order and replies **Order Accepted** or **Order Rejected**. When
@@ -716,12 +716,12 @@ carries on to its destination unchanged.
 | What is tapped | Where | What the audit record says |
 |---|---|---|
 | Message exchanges: orders, reports, status updates and events (HL7 v2 and FHIR Messages) | The Order Switch and Results Switch, the [Messaging Bridge](#9-messaging-bridge-joining-two-integration-engines) and the [Messaging Gateway](#4-messaging-gateway-one-way-to-reach-every-external-api) (for example to NHS England GOMS) | Who sent it, who received it, when, the message type (for example `OML_O21`, `ORU_R01`) and the patient it concerns |
-| API queries: FHIR RESTful reads and searches | The RIE's FHIR server and the regional FHIR APIs in front of the FHIR Repository ([Chapter 13](13-GenomicClinicalRepository.md)) | Which client (and user, where known) asked, when, what was asked for, and the patient it concerns |
+| API queries: FHIR RESTful reads and searches | The RIE's FHIR server and the regional FHIR APIs in front of the FHIR Repository ([Chapter 14](14-GenomicClinicalRepository.md)) | Which client (and user, where known) asked, when, what was asked for, and the patient it concerns |
 
 Audit consumers, such as information governance, search the repository with IHE Retrieve ATNA Audit
 Event [ITI-81] (`GET /AuditEvent`). They can answer the questions that matter for accountability: who sent
 which patient's order or report, to whom, and when; and who looked at which patient's data. See
-[Chapter 15: Audit logging](15-SecurityConsiderations.md#audit-logging).
+[Chapter 16: Audit logging](16-SecurityConsiderations.md#audit-logging).
 
 The clinical content itself reaches the
 [FHIR Repository](#5-message-enrichment-narrative-and-structured-results-in-one-report) and the
@@ -772,7 +772,7 @@ Widening the use case then means changing the filter, not the interface.
 A filter applied on an API is often used to implement role-based access restrictions. For example, it
 stops administrative staff from accessing clinical records: the same query returns the clinical
 resources to a clinician and leaves them out for an administrator, based on the role in the caller's
-access token. See [Chapter 15: access control and authorisation](15-SecurityConsiderations.md#access-control-and-authorisation).
+access token. See [Chapter 16: access control and authorisation](16-SecurityConsiderations.md#access-control-and-authorisation).
 
 Because filter rules decide who sees a patient's results, they should be agreed with the clinical
 safety and information governance leads, and changed with the same care.
@@ -1092,7 +1092,7 @@ Notebooks that work through this chapter's ideas, shown with their saved outputs
 
 ## Further reading
 
-- [Chapter 11: API Implementation Patterns](11-APIImplementationPatterns.md): REST API, API Gateway and API Composition
+- [Chapter 12: API Implementation Patterns](12-APIImplementationPatterns.md): REST API, API Gateway and API Composition
 - [Regional Integration Engine (RIE)](https://nw-gmsa.github.io/en/overview.html)
 - [Genomic Order Management Service](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/GenomicOrderManagementService.md)
 - [dWGS](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/dWGS.md) and [BCR-ABL1 Monitoring (Cepheid)](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/BCRABLMonitoring.md)

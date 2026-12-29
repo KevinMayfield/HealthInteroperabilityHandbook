@@ -1,4 +1,4 @@
-"""Generate the handbook diagram images/document_from_wagons.svg (chapter 12): the reverse of the
+"""Generate the handbook diagram images/document_from_wagons.svg (chapter 13): the reverse of the
 order entry form (chapter 22). The wagons that arrive on the report train are assembled into a
 document (a FHIR Composition, or CDA) for a shared care record or the Single Patient Record.
 

@@ -84,14 +84,15 @@ nav:
       - "1. Building a Diagnostic Rail Network": 01-DiagnosticRailNetwork.md
       - "2. Distributed Systems/Organisations Integration Patterns": 02-DistributedIntegrationPatterns.md
       - "3. Clinical Pathways: Where Processes Come From": 03-ClinicalPathways.md
-      - "4. Process Models": 04-ProcessModels.md
+      - "4. Cancer Pathways and a Standards Delivery Chain": 04-CancerPathwaysAndStandards.md
+      - "5. Process Models": 05-ProcessModels.md
   - "Part 2: Workflow":
-      - "5. Health (Diagnostics) Implementation Patterns": 05-ImplementationPatterns.md
-      - "6. Core Data Model": 06-CoreDataModel.md
-      - "7. Which Station Takes Which Train: Directory Services and Routing": 07-DirectoryServicesAndRouting.md
-      - "8. Station Announcements: Event Notifications": 08-EventNotifications.md
-      - "9. Tracking the Wagons: Specimen Tracking with GS1": 09-TrackingTheWagons.md
-      - "10. Journey Alerts: Topic-Based Subscriptions": 10-JourneyAlerts.md
+      - "6. Health (Diagnostics) Implementation Patterns": 06-ImplementationPatterns.md
+      - "7. Core Data Model": 07-CoreDataModel.md
+      - "8. Which Station Takes Which Train: Directory Services and Routing": 08-DirectoryServicesAndRouting.md
+      - "9. Station Announcements: Event Notifications": 09-EventNotifications.md
+      - "10. Tracking the Wagons: Specimen Tracking with GS1": 10-TrackingTheWagons.md
+      - "11. Journey Alerts: Topic-Based Subscriptions": 11-JourneyAlerts.md
       - Worked examples:
           - "Notebook 02: Work orders with Task": notebooks/02-work-orders-worked-example.ipynb
           - "Notebook 04: HL7 v2 ORU_R01 to a FHIR Message": notebooks/04-laboratory-report-fhir-from-hl7v2.ipynb
@@ -99,12 +100,11 @@ nav:
           - "Notebook 09: GOMS: FHIR to HL7 v2 for a LIMS": notebooks/09-genomic-order-management-fhir-to-hl7v2-for-lims.ipynb
           - "Notebook 10: H&I: HL7 v2 NW standard": notebooks/10-histocompatibility-immunogenetics-hl7v2-nw-standard.ipynb
   - "Part 3: Data and document sharing":
-      - "11. API Implementation Patterns": 11-APIImplementationPatterns.md
-      - "12. Reports at the Depot: Regional Shared Care Records and the Single Patient Record": 12-SharedCareRecordsAndSPR.md
-      - "13. The Rail Yard: A Genomic Clinical Repository": 13-GenomicClinicalRepository.md
-      - "14. EU Reports and the NHS England Single Patient Record": 14-EUReportsAndSPR.md
-      - "15. Security Considerations": 15-SecurityConsiderations.md
-      - "16. Cancer Pathways and a Standards Delivery Chain": 16-CancerPathwaysAndStandards.md
+      - "12. API Implementation Patterns": 12-APIImplementationPatterns.md
+      - "13. Reports at the Depot: Regional Shared Care Records and the Single Patient Record": 13-SharedCareRecordsAndSPR.md
+      - "14. The Rail Yard: A Genomic Clinical Repository": 14-GenomicClinicalRepository.md
+      - "15. EU Reports and the NHS England Single Patient Record": 15-EUReportsAndSPR.md
+      - "16. Security Considerations": 16-SecurityConsiderations.md
       - Worked examples:
           - "Notebook 01: FHIR search basics": notebooks/01-fhir-search-basics.ipynb
           - "Notebook 16: PractitionerRole in five stacks": notebooks/16-practitionerrole-across-languages.ipynb

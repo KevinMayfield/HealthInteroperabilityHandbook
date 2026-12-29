@@ -98,7 +98,7 @@ for (x, y, w, colour, text) in [(34, 70, 238, MSG, "Message line: orders and rep
 # footer
 a(f'<rect x="40" y="586" width="890" height="56" rx="8" fill="#f4f6f8" stroke="#d8dde1" stroke-width="2"/>')
 a(f'<text x="485" y="609" text-anchor="middle" font-size="13" font-weight="bold" fill="{INK}">A signal is where something changes state: a message is sent or accepted, or a specimen is scanned at a handover</text>')
-a(f'<text x="485" y="628" text-anchor="middle" font-size="11" fill="{MUTED}">Codes are HL7 Table 0003 event types. The specimen line is tracked with IHE Specimen Event Tracking and GS1 scans (chapter 9).</text>')
+a(f'<text x="485" y="628" text-anchor="middle" font-size="11" fill="{MUTED}">Codes are HL7 Table 0003 event types. The specimen line is tracked with IHE Specimen Event Tracking and GS1 scans (chapter 10).</text>')
 
 a('</svg>')
 

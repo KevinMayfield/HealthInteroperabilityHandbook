@@ -42,7 +42,7 @@ Draw that out and you get a rail map: local lines from hospitals, junctions at t
 
 *NHS Trusts send orders along local lines to their regional hub. The hubs route them along the main line to the lab that runs the test.*
 
-> **In this handbook:** [Chapter 5: why a regional integration engine matters](05-ImplementationPatterns.md#why-it-matters) · [Chapter 4: NW Genomics, the regional service behind this network](04-ProcessModels.md#nw-genomics)
+> **In this handbook:** [Chapter 6: why a regional integration engine matters](06-ImplementationPatterns.md#why-it-matters) · [Chapter 5: NW Genomics, the regional service behind this network](05-ProcessModels.md#nw-genomics)
 
 ### The gauge problem
 
@@ -56,7 +56,7 @@ Today we call it "bespoke mapping". Every time a message crosses from one organi
 
 ![HL7 v2 differences as a break of gauge](images/hl7v2_break_of_gauge.svg)
 
-> **In this handbook:** [Chapter 4: no national standard for diagnostics](04-ProcessModels.md#no-national-standard-for-diagnostics) · [Chapter 23, 2.4: HL7 v2 versions](23-InformaticsIssues.md#24-hl7-v2-versions)
+> **In this handbook:** [Chapter 5: no national standard for diagnostics](05-ProcessModels.md#no-national-standard-for-diagnostics) · [Chapter 23, 2.4: HL7 v2 versions](23-InformaticsIssues.md#24-hl7-v2-versions)
 
 ### How the railways fixed it
 
@@ -68,7 +68,7 @@ Parliament came later. The Gauge Act of 1846 made the narrow gauge the standard 
 
 The lesson for us is that the operators agreed the shared rules among themselves first. Legislation followed, and the full change took decades.
 
-> **In this handbook:** [Chapter 6: from a local standard to a shared one](06-CoreDataModel.md#from-a-local-standard-to-a-shared-one) · [Chapter 16: making a standards delivery chain work](16-CancerPathwaysAndStandards.md#making-it-work)
+> **In this handbook:** [Chapter 7: from a local standard to a shared one](07-CoreDataModel.md#from-a-local-standard-to-a-shared-one) · [Chapter 4: making a standards delivery chain work](04-CancerPathwaysAndStandards.md#making-it-work)
 
 ### Steam, diesel and electric
 
@@ -107,7 +107,7 @@ That also means no one has to wait for the whole network to be electrified. A ho
 
 *A data train leaves a FHIR stretch, changes to an HL7 v2 locomotive at the integration engine and carries on with the same wagons. Where neither is available, CSV still hauls the load.*
 
-> **In this handbook:** [Chapter 6: identifying the patient](06-CoreDataModel.md#the-patient-wagon) · [Chapter 5: the Message Translator](05-ImplementationPatterns.md#2-message-translator-any-format-in-the-regional-standard-out) · [Chapter 5: the Canonical Data Model](05-ImplementationPatterns.md#6-canonical-data-model-the-reason-the-other-patterns-stay-simple) · [Chapter 6: a canonical data model, built use case by use case](06-CoreDataModel.md#a-canonical-data-model-built-use-case-by-use-case) · [Chapter 6: backporting from FHIR to HL7 v2](06-CoreDataModel.md#backporting-from-fhir-to-hl7-v2) · [Chapter 6: forward porting IHE LTW identifiers and process into FHIR](06-CoreDataModel.md#forward-porting-ihe-ltw-identifiers-into-fhir) · [Chapter 23, 3.3: define data standards in FHIR, backport to HL7 v2](23-InformaticsIssues.md#33-define-data-standards-in-fhir-backport-to-hl7-v2)
+> **In this handbook:** [Chapter 7: identifying the patient](07-CoreDataModel.md#the-patient-wagon) · [Chapter 6: the Message Translator](06-ImplementationPatterns.md#2-message-translator-any-format-in-the-regional-standard-out) · [Chapter 6: the Canonical Data Model](06-ImplementationPatterns.md#6-canonical-data-model-the-reason-the-other-patterns-stay-simple) · [Chapter 7: a canonical data model, built use case by use case](07-CoreDataModel.md#a-canonical-data-model-built-use-case-by-use-case) · [Chapter 7: backporting from FHIR to HL7 v2](07-CoreDataModel.md#backporting-from-fhir-to-hl7-v2) · [Chapter 7: forward porting IHE LTW identifiers and process into FHIR](07-CoreDataModel.md#forward-porting-ihe-ltw-identifiers-into-fhir) · [Chapter 23, 3.3: define data standards in FHIR, backport to HL7 v2](23-InformaticsIssues.md#33-define-data-standards-in-fhir-backport-to-hl7-v2)
 
 ### One line, or a network?
 
@@ -123,7 +123,7 @@ That's what IHE profiles do. IHE Laboratory Testing Workflow (LTW) defines the a
 
 A single connection can get by without them. A network can't. And because IHE LTW is built on HL7 v2, and its model carries over into FHIR, adopting it doesn't mean choosing a locomotive. It's part of the gauge.
 
-> **In this handbook:** [Chapter 4: a process model, mapped to IHE LTW](04-ProcessModels.md#a-process-model-mapped-to-ihe-ltw) · [Chapter 4: the interaction models already matched](04-ProcessModels.md#several-closed-related-loops) · [Chapter 6: forward porting IHE LTW identifiers and process into FHIR](06-CoreDataModel.md#forward-porting-ihe-ltw-identifiers-into-fhir) · [Chapter 23, 1.1: the closed loop (IHE LTW and RAD)](23-InformaticsIssues.md#11-the-closed-loop)
+> **In this handbook:** [Chapter 5: a process model, mapped to IHE LTW](05-ProcessModels.md#a-process-model-mapped-to-ihe-ltw) · [Chapter 5: the interaction models already matched](05-ProcessModels.md#several-closed-related-loops) · [Chapter 7: forward porting IHE LTW identifiers and process into FHIR](07-CoreDataModel.md#forward-porting-ihe-ltw-identifiers-into-fhir) · [Chapter 23, 1.1: the closed loop (IHE LTW and RAD)](23-InformaticsIssues.md#11-the-closed-loop)
 
 ### Which station takes which train
 
@@ -141,7 +141,7 @@ A directory doesn't just answer questions. It can do the routing too. A signal b
 
 That also makes changes easier. When a test moves to another lab, or a lab can't take work for a while, the directory is updated once, and new orders follow the new route without every hospital changing its systems.
 
-> **In this handbook:** [Chapter 7: directory services and routing](07-DirectoryServicesAndRouting.md) · [Chapter 5: the Content-Based Router](05-ImplementationPatterns.md#3-content-based-router-one-inbound-channel-many-destinations)
+> **In this handbook:** [Chapter 8: directory services and routing](08-DirectoryServicesAndRouting.md) · [Chapter 6: the Content-Based Router](06-ImplementationPatterns.md#3-content-based-router-one-inbound-channel-many-destinations)
 
 ### A new station, or a train that no longer stops
 
@@ -177,7 +177,7 @@ Three rules keep the gossip trustworthy:
 
 A notice changes what everyone knows, not where the trains go. Each company still sets its own signals: routing rules are still reviewed and agreed. Gossip makes sure every hub is reading the same timetable.
 
-> **In this handbook:** [Chapter 5, pattern 17: Gossip](05-ImplementationPatterns.md#14-gossip-every-engine-learns-every-route) · [Chapter 7: when the route changes](07-DirectoryServicesAndRouting.md#when-the-route-changes) · [Test Directory, Annex A: sharing Endpoints between RIEs (gossip)](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/TestDirectory-AnnexA-EndpointGossip.md)
+> **In this handbook:** [Chapter 6, pattern 17: Gossip](06-ImplementationPatterns.md#14-gossip-every-engine-learns-every-route) · [Chapter 8: when the route changes](08-DirectoryServicesAndRouting.md#when-the-route-changes) · [Test Directory, Annex A: sharing Endpoints between RIEs (gossip)](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/TestDirectory-AnnexA-EndpointGossip.md)
 
 ### Tracking the wagons
 
@@ -193,7 +193,7 @@ Picture the specimen itself as a wagon. It's labelled the same way wherever it g
 
 ![The specimen wagon](images/specimen_wagon.svg)
 
-> **In this handbook:** [Chapter 9: tracking the wagons, specimen tracking with GS1](09-TrackingTheWagons.md)
+> **In this handbook:** [Chapter 10: tracking the wagons, specimen tracking with GS1](10-TrackingTheWagons.md)
 
 ### Station announcements
 
@@ -220,7 +220,7 @@ That's something a network can work on. Once the stations share a common set of 
 
 *An illustrative diversion: an order from Alder Hey for the Manchester lab can't be fulfilled, so it's rerouted to Leeds. Each step is announced to Alder Hey and the hub as it happens.*
 
-> **In this handbook:** [Chapter 8: event notifications](08-EventNotifications.md) · [Chapter 23, 1.1: the closed loop](23-InformaticsIssues.md#11-the-closed-loop) · [Chapter 16: the North West children's cancer example](16-CancerPathwaysAndStandards.md#nhs-north-west-children-cancer-example)
+> **In this handbook:** [Chapter 9: event notifications](09-EventNotifications.md) · [Chapter 23, 1.1: the closed loop](23-InformaticsIssues.md#11-the-closed-loop) · [Chapter 4: the North West children's cancer example](04-CancerPathwaysAndStandards.md#nhs-north-west-children-cancer-example)
 
 ### What's already on our network
 
@@ -230,7 +230,7 @@ We aren't starting from nothing. Some of the network is already in place.
 
 **The national ticket office.** NHS England's Genomic Order Management Service is an online system for ordering genomic tests, rather like booking a through ticket. It isn't connected to our network yet, but we've already shown that its orders can be converted into our HL7 v2 messages and passed to a lab. When it connects, the track should fit.
 
-> **In this handbook:** [Chapter 20: monitoring network performance](20-MonitoringNetworkPerformance.md) · [Chapter 5: the Messaging Bridge between regional engines](05-ImplementationPatterns.md#9-messaging-bridge-joining-two-integration-engines) · [Chapter 5: GOMS, national order entry](05-ImplementationPatterns.md#goms-national-order-entry)
+> **In this handbook:** [Chapter 20: monitoring network performance](20-MonitoringNetworkPerformance.md) · [Chapter 6: the Messaging Bridge between regional engines](06-ImplementationPatterns.md#9-messaging-bridge-joining-two-integration-engines) · [Chapter 6: GOMS, national order entry](06-ImplementationPatterns.md#goms-national-order-entry)
 
 ### Private owners, public rules
 
@@ -256,7 +256,7 @@ This also points to something bigger. NPEx already connects pathology labs, and 
 
 So perhaps the real goal isn't a genomic network at all, but a diagnostic network: one gauge for pathology and genomic orders and results, with networks like NPEx forming key routes on it. Imaging follows the same pattern of orders out and reports back, and so do clinical referrals, so the same line can carry them too. That's also how many of us are already organised, in regional diagnostic services that bring pathology and genomics together.
 
-> **In this handbook:** [Chapter 16, Part 1: where diagnostic testing fits in a cancer pathway](16-CancerPathwaysAndStandards.md#part-1-where-diagnostic-testing-fits-in-a-cancer-pathway) · [Chapter 23, 4.2: diagnostic standards along the pathway](23-InformaticsIssues.md#42-diagnostic-standards-along-the-pathway)
+> **In this handbook:** [Chapter 4, Part 1: where diagnostic testing fits in a cancer pathway](04-CancerPathwaysAndStandards.md#part-1-where-diagnostic-testing-fits-in-a-cancer-pathway) · [Chapter 23, 4.2: diagnostic standards along the pathway](23-InformaticsIssues.md#42-diagnostic-standards-along-the-pathway)
 
 ### A Northern Powerhouse Rail for genomics
 
@@ -276,7 +276,7 @@ Nothing changes gauge on the way. Both hubs run the same agreed standard, so the
 
 Adding the next region, or a link to NHS England's national service, is the same job again: one more line between junctions, and a change to each hub's routing table.
 
-> **In this handbook:** [Chapter 5: the Messaging Bridge pattern](05-ImplementationPatterns.md#9-messaging-bridge-joining-two-integration-engines)
+> **In this handbook:** [Chapter 6: the Messaging Bridge pattern](06-ImplementationPatterns.md#9-messaging-bridge-joining-two-integration-engines)
 
 ### The Channel Tunnel
 
@@ -292,7 +292,7 @@ We've started small. We code specimen types using SNOMED CT value sets in both H
 
 The northern line and the tunnel need to fit alongside NHS England's national work, but they aren't the same thing, so it's worth being clear about the difference.
 
-> **In this handbook:** [Chapter 23, 3.5: national data models and EU standards](23-InformaticsIssues.md#35-national-data-models-and-eu-standards) · [Chapter 16: the shared report layer](16-CancerPathwaysAndStandards.md#shared-report-layer-laboratory-discharge-and-imaging-reports)
+> **In this handbook:** [Chapter 23, 3.5: national data models and EU standards](23-InformaticsIssues.md#35-national-data-models-and-eu-standards) · [Chapter 4: the shared report layer](04-CancerPathwaysAndStandards.md#shared-report-layer-laboratory-discharge-and-imaging-reports)
 
 ### Depots and yards: where the UGR fits
 
@@ -314,7 +314,7 @@ So the running line carries the original traffic, and the yards receive copies. 
 
 Regional workflow networks like this sit outside the scope of the UGR and the Single Patient Record. Someone else has to build them.
 
-> **In this handbook:** [Chapter 12: from running line to depot](12-SharedCareRecordsAndSPR.md#from-running-line-to-depot) · [Chapter 5: the Single Patient Record (UGR)](05-ImplementationPatterns.md#single-patient-record-ugr) · [Chapter 5: the Single Patient Record (UGR)](05-ImplementationPatterns.md#single-patient-record-ugr) · [Chapter 23, 4.6: sharing reports as documents](23-InformaticsIssues.md#46-sharing-reports-as-documents)
+> **In this handbook:** [Chapter 13: from running line to depot](13-SharedCareRecordsAndSPR.md#from-running-line-to-depot) · [Chapter 6: the Single Patient Record (UGR)](06-ImplementationPatterns.md#single-patient-record-ugr) · [Chapter 6: the Single Patient Record (UGR)](06-ImplementationPatterns.md#single-patient-record-ugr) · [Chapter 23, 4.6: sharing reports as documents](23-InformaticsIssues.md#46-sharing-reports-as-documents)
 
 ### Emergency nationalisation of the network: COVID-19
 
@@ -383,7 +383,7 @@ It doesn't need to be grand. A group of NHS organisations that agree how they us
 
 The track is mostly laid. We just need to agree the gauge.
 
-> **In this handbook:** [Chapter 23: recommendations to NHS England](23-InformaticsIssues.md#recommendations) · [Chapter 16: start small](16-CancerPathwaysAndStandards.md#start-small)
+> **In this handbook:** [Chapter 23: recommendations to NHS England](23-InformaticsIssues.md#recommendations) · [Chapter 4: start small](04-CancerPathwaysAndStandards.md#start-small)
 
 ---
 
@@ -440,13 +440,13 @@ The table can go at the end of the article if wanted; LinkedIn articles don't su
 
 ## Publishing notes
 
-- The "In this handbook" notes at the end of sections link to the detail in chapters 4 to 9. Remove them before posting to LinkedIn, or replace them with one closing link to the handbook on GitHub.
+- The "In this handbook" notes at the end of sections link to the detail in chapters 5 to 10. Remove them before posting to LinkedIn, or replace them with one closing link to the handbook on GitHub.
 - LinkedIn articles accept images but not SVG: upload the PNG versions where the SVGs appear above: [genomic_rail_network_map.png](images/genomic_rail_network_map.png), [hl7v2_break_of_gauge.png](images/hl7v2_break_of_gauge.png), [data_train_locomotive_swap.png](images/data_train_locomotive_swap.png), [channel_tunnel_extension.png](images/channel_tunnel_extension.png), [private_owner_junctions.png](images/private_owner_junctions.png), [running_lines_and_yards.png](images/running_lines_and_yards.png), [order_diversion_alder_hey.png](images/order_diversion_alder_hey.png), [covid_results_network.png](images/covid_results_network.png), [covid_pass_tunnel.png](images/covid_pass_tunnel.png), [specimen_wagon.png](images/specimen_wagon.png), [result_wagon_loinc.png](images/result_wagon_loinc.png), [directory_services_routing.png](images/directory_services_routing.png), [gossip_notices.png](images/gossip_notices.png), [gossip_spread.png](images/gossip_spread.png).
 - Result wagon codes: LOINC 69548-6 Genetic variant assessment, 48018-6 Gene studied, 48004-6 DNA change (c.HGVS), 53037-8 Genetic variation clinical significance, answer LA6668-3 Pathogenic; the BRCA1 variant is an example. Check the openEHR archetype LOINC bindings you want to cite.
 - Specimen wagon codes are examples: 119376003 |Tissue specimen| and 71854001 |Colon structure|; the barcode number is illustrative.
 - The Alder Hey diversion diagram is illustrative: times and the reason for diversion are examples, not a real case.
 - Define once, apply to many formats: see [DataSecurity.md](https://nw-gmsa.github.io/en/DataSecurity.html) and the [NW Genomics IG](https://nw-gmsa.github.io/) (builds on HL7 Europe Laboratory Report, HL7 Europe Core, HL7 Genomics Reporting and UK Core).
-- Station announcements: the phone-call example is from [16-CancerPathwaysAndStandards.md](16-CancerPathwaysAndStandards.md) (North West children's cancer, as-is process); MNS genomic order events are reviewed in [MNSGenomicOrderEvent.md](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/MNSGenomicOrderEvent.md).
+- Station announcements: the phone-call example is from [04-CancerPathwaysAndStandards.md](04-CancerPathwaysAndStandards.md) (North West children's cancer, as-is process); MNS genomic order events are reviewed in [MNSGenomicOrderEvent.md](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/MNSGenomicOrderEvent.md).
 - COVID section, to verify before publishing: the message types (e.g. HL7 v2 ORU_R01 from labs, HL7 v3 onward to NHS Digital), the analysers used (e.g. Cepheid), and that the FHIR API fed the NHS COVID Pass. These are kept general in the text.
 - COVID-19 vaccinations section is from the author's own work (GP system child immunisation export; COVID-19 vaccination CSV over MESH and the FHIR API). Before publishing, decide whether to name the GP system supplier, and check the UK Core and HL7 Europe vaccine code mapping against the current versions of both profiles.
 - NHS COVID Pass section: check that the vaccine code mapping into the EU certificate (vaccine type and medicinal product as separate fields) is described correctly, and whether the Pass drew on both FHIR APIs directly or through another service. The QR code in the diagram is illustrative, not a real code. The 1914 point: the Railway Executive Committee ran the railways under the Regulation of the Forces Act 1871; control ended with the Railways Act 1921 (the Big Four from 1923) and nationalisation came under the Transport Act 1947.
@@ -457,10 +457,10 @@ The table can go at the end of the article if wanted; LinkedIn articles don't su
 - Share the article with the short post in [GenomicRailNetwork-LinkedInPost.md](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/proposals/GenomicRailNetwork-LinkedInPost.md).
 - Avoid referencing HS2 East/West legs: HS2 Phase 2 was cancelled in October 2023.
 - Possible extra image: Illustrated London News engraving of the break of gauge at Gloucester (1846). The Science Museum Group shares a version under CC BY-NC-SA 4.0; credit as required.
-- Directory services section is based on [TestDirectory.md](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/TestDirectory.md): routing follows the operational pathway, some test codes go only to StarLIMS for Cheshire and Mersey, and the proposal is to route roughly following IHE mCSD, with the routing CSV converted to FHIR `HealthcareService`. Automatic routing is the Content-Based Router pattern in [chapter 5](05-ImplementationPatterns.md#3-content-based-router-one-inbound-channel-many-destinations). The directory diagram is illustrative: R210 is used as the example test, and the lab assignments are examples, not the actual routing.
+- Directory services section is based on [TestDirectory.md](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/TestDirectory.md): routing follows the operational pathway, some test codes go only to StarLIMS for Cheshire and Mersey, and the proposal is to route roughly following IHE mCSD, with the routing CSV converted to FHIR `HealthcareService`. Automatic routing is the Content-Based Router pattern in [chapter 6](06-ImplementationPatterns.md#3-content-based-router-one-inbound-channel-many-destinations). The directory diagram is illustrative: R210 is used as the example test, and the lab assignments are examples, not the actual routing.
 - "A new station, or a train that no longer stops" is based on [TestDirectory-AnnexA-EndpointGossip.md](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/TestDirectory-AnnexA-EndpointGossip.md) (built on the development RIEs, December 2026, not yet agreed with NE&Y Genomics or NHS England). The numbered notices passed on where lines meet are an illustration of a gossip protocol, not a claim about how the railway companies exchanged notices; verify before publishing: Bradshaw's monthly guide from December 1841, and the companies' printed working and weekly notices to staff. GOSH as one of North Thames's organisations comes from the network directory (`network/` in RIE-SourceCode: 69A70's onboarded Trusts RP4, RPY, RYJ) and isn't confirmed by NHS England. On the development RIE the GOMS production stands in for NHS England's directory. The NE&Y hospital and the lab upgrade are examples.
 - GOMS section is based on [GenomicOrderManagementService.md](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/GenomicOrderManagementService.md): no live integration yet; worked example converts GOMS FHIR Transaction Bundles to HL7 v2 `OML_O21`/`ORM_O01` for an internal LIMS.
-- EHDS/UK point is based on [16-CancerPathwaysAndStandards.md](16-CancerPathwaysAndStandards.md#part-2-a-standards-delivery-chain-for-cancer-care).
+- EHDS/UK point is based on [04-CancerPathwaysAndStandards.md](04-CancerPathwaysAndStandards.md#part-2-a-standards-delivery-chain-for-cancer-care).
 - Alternative opening: Charles Rolls met Henry Royce at the Midland Hotel in 1904.
 - Liverpool and Manchester bicentenary: 2026 is 200 years since the Act and the start of construction; the opening bicentenary is September 2030. Before publishing, confirm the go-live date and whether to name the labs and systems (e.g. Liverpool StarLIMS and Manchester iGene).
 

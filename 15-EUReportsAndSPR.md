@@ -9,7 +9,7 @@
 
 ## One pattern, three reports
 
-[Chapter 12: Reports at the Depot](12-SharedCareRecordsAndSPR.md) described reports leaving the
+[Chapter 13: Reports at the Depot](13-SharedCareRecordsAndSPR.md) described reports leaving the
 running line and being delivered to the depots: regional shared care records
 and the SPR. It asked how each report should arrive: as a PDF, as a readable
 HTML document, or as a readable document with structured data.
@@ -25,7 +25,7 @@ believed to be similar. Three report sources are in view:
 | **UGR**, the Unified Genomic Record | Genomic test reports | [HL7 Europe Laboratory Report](https://build.fhir.org/ig/hl7-eu/laboratory/), with genomic content added |
 
 NIR already has most of its infrastructure in place (see
-[Chapter 11: National Imaging Registry](11-APIImplementationPatterns.md#radiology-national-imaging-registry)).
+[Chapter 12: National Imaging Registry](12-APIImplementationPatterns.md#radiology-national-imaging-registry)).
 However, an Imaging Report has **not yet been specified for NIR**: current work
 is looking at sharing the images themselves through the National Record
 Locator (NRL). The HL7 Europe Imaging Report is shown here as the likely
@@ -142,7 +142,7 @@ messages. The narrative is usually in one of two forms:
 
 Neither form tells the receiver where one section ends and the next begins. A
 PDF is a sealed container, and as the attested report it can't safely be taken
-apart (see [Chapter 12](12-SharedCareRecordsAndSPR.md#the-three-questions-in-railway-terms)).
+apart (see [Chapter 13](13-SharedCareRecordsAndSPR.md#the-three-questions-in-railway-terms)).
 Text lines have headings only as words in capitals, which a receiver would have
 to guess at. Neither can fill a Composition's sections reliably.
 
@@ -478,7 +478,7 @@ summary or a hospital course. In England, NHS England's Transfer of Care
 specifications define discharge summaries as FHIR Documents, but in practice many are still
 sent in other formats, such as Kettering XML (see
 [Introduction: the right standard in the wrong context](00-Introduction.md#summary-avoiding-snake-oil-and-evangelism)
-and [Chapter 12](12-SharedCareRecordsAndSPR.md#diagnostic-reports-for-single-patient-record)).
+and [Chapter 13](13-SharedCareRecordsAndSPR.md#diagnostic-reports-for-single-patient-record)).
 
 Most sections carry entries: diagnoses and problems (`Condition`), procedures,
 devices, medicines, allergies, immunisations and the care plan. Some stay
@@ -507,7 +507,7 @@ Five sections are required: **problems**, **allergies and intolerances**,
 **medication summary**, **history of procedures** and **medical devices**. If
 there is nothing to record, the section says so. The rest are optional, from
 immunisations and results to advance directives, pregnancy, social and travel
-history. As [Chapter 12: Diagnostic Reports for Single Patient Record](12-SharedCareRecordsAndSPR.md#are-laboratory-and-imaging-reports-next-in-line-for-the-move-from-pdf-to-html)
+history. As [Chapter 13: Diagnostic Reports for Single Patient Record](13-SharedCareRecordsAndSPR.md#are-laboratory-and-imaging-reports-next-in-line-for-the-move-from-pdf-to-html)
 noted, the IPS puts problems before allergies.
 
 Almost every section has entries, so the patient summary leans most towards
@@ -540,7 +540,7 @@ same archetypes.
   summaries follow the same pattern, and can include the diagnostic reports.
 - **Narrative first, structure in steps.** A report can start as readable,
   coded sections and add structured entries as systems allow, as described in
-  [Chapter 12: Reports at the Depot](12-SharedCareRecordsAndSPR.md#the-three-questions-in-railway-terms).
+  [Chapter 13: Reports at the Depot](13-SharedCareRecordsAndSPR.md#the-three-questions-in-railway-terms).
   The Composition doesn't change; more of its sections carry data.
 - **The narrative needs to arrive in sections.** Today's HL7 v2 reports carry
   the narrative as one PDF or as lines of text. Sending the same text with each
@@ -556,7 +556,7 @@ same archetypes.
 - **The content comes from the running line.** Every section is filled from data
   that already travels the network: the order, the specimen, the results and
   the attested report. The better that data is coded on the way
-  ([Chapter 6](06-CoreDataModel.md)), the less work at the depot gate.
+  ([Chapter 7](07-CoreDataModel.md)), the less work at the depot gate.
 - **Imaging is the least settled.** NIR has the infrastructure, but its
   current work is on sharing images through the NRL. The report format is still
   to be specified.
@@ -574,8 +574,8 @@ Notebooks that work through this chapter's ideas, shown with their saved outputs
 ## Further reading
 
 - [Chapter 21: Compositions, the record as documents](21-InformaticsModels.md#compositions-the-record-as-documents)
-- [Chapter 12: Reports at the Depot](12-SharedCareRecordsAndSPR.md), including [the Composition wagon](12-SharedCareRecordsAndSPR.md#the-composition-wagon)
-- [Chapter 13: The Rail Yard](13-GenomicClinicalRepository.md)
+- [Chapter 13: Reports at the Depot](13-SharedCareRecordsAndSPR.md), including [the Composition wagon](13-SharedCareRecordsAndSPR.md#the-composition-wagon)
+- [Chapter 14: The Rail Yard](14-GenomicClinicalRepository.md)
 - [UGR Delivery](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/UGRDelivery.md)
 - [HL7 Europe Imaging Report](https://hl7.eu/fhir/imaging/1.0.0-ballot/en/index.html) (1.0.0 ballot)
 - [HL7 Europe Laboratory Report](https://build.fhir.org/ig/hl7-eu/laboratory/) (continuous build)

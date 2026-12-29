@@ -4,14 +4,87 @@
 This is for information/analysis purposes only and is not a planned piece of work. It is not clinically validated, does not represent actual service behaviour, and is a draft for discussion.
 </div>
 
-Parts 2 and 3 broke the problem into pieces: orders and reports, routing,
-notifications and tracking, then documents, shared care records and national
-services. This chapter, at the end of Part 3, puts those pieces back together
-for one real, complex pathway. The pathway itself, and how a business analyst
-reads one, is introduced in [Chapter 3: Clinical Pathways](03-ClinicalPathways.md).
+[Chapter 3](03-ClinicalPathways.md) described how a business analyst reads a
+clinical pathway. This chapter works through one: cancer. It is the largest
+chapter in Part 1, and you can skim it on a first reading and come back to it
+after Parts 2 and 3.
+
+## Why such a big pathway, so early
+
+Most of this handbook is about one part of the work: a diagnostic test
+ordered, carried out and reported. So why describe a whole cancer pathway
+before any of it?
+
+The reason is the [second law](00-Introduction.md#second-law-why-is-more-important-than-how):
+**why is more important than how**. A team that only sees its own piece of
+work can build it well and still build the wrong thing. That is the
+**out-of-context trap**: a design that looks right in isolation, built without
+knowing what it is part of (see the
+[discharge notification example](#an-example-the-discharge-notification) below).
+
+Military orders deal with the same problem. In British Army and NATO
+doctrine, orders give a unit the intent of the commanders **one up** and **two
+up**: the two levels above it. The unit knows its own task, the purpose of
+the task it is part of, and the wider fight, so it can act sensibly when
+things don't go to plan. This chapter does the same for the handbook:
+
+| Level | In military orders | In this handbook |
+|---|---|---|
+| **Own task** | What my unit must do | One loop: a genomic or pathology order, carried out and reported (Parts 2 and 3) |
+| **One up** | The task of the formation above me | The diagnostic pathway the loop belongs to: imaging, pathology and genomics together, leading to a diagnosis and an MDT discussion |
+| **Two up** | The wider operation | The whole cancer pathway: Diagnosis, Treatment and After Treatment, across GPs, hospitals, laboratories, community services and national services |
+{:.grid}
+
+### An example: the discharge notification
+
+A development team is asked to deliver a **discharge notification**. It is a
+simple, mostly solved problem: an HL7 v2 `ADT` event (`ADT_A03`, discharge)
+saying that the patient has been discharged, or a pre-discharge event saying
+that they are about to be.
+
+Without context, the requirement grows. Clinicians ask for the discharge
+notes to be added, then the diagnoses, then the medications. Gradually the
+`ADT_A03` starts to describe the entire episode, and the notification turns
+into a **discharge report**, carried in a message that was never designed
+for it.
+
+- **One up** shows the discharge process the notification belongs to. It
+  includes a discharge report (a Transfer of Care document, or an HL7 Europe
+  Hospital Discharge Report), so any clinician looking at the process can see
+  that the notes they want are **in the report, not the notification**.
+- **Two up** shows the wider pathway. Laboratory and imaging reports are
+  delivered by their own loops, so nobody asks for them to be added to the
+  discharge notification too.
+
+With that context, the notification stays what it should be: a simple event
+saying "the patient is about to be discharged" or "the patient has been
+discharged". The report, and the results, travel in the messages and
+documents designed for them.
+
+### Context for non-engineers, too
+
+The same context protects people who aren't engineers. A clinician, a
+service manager or a project sponsor sees a requirement in clinical terms,
+"we need the discharge information", and has no reason to know whether it
+belongs in a notification, a report or a results feed. Many technical
+managers are in a similar position: experienced in part of the engineering
+space, but not all of it. Without the wider picture, a sensible clinical
+request can turn into a confused engineering one, as it did with the
+discharge notification.
+
+A pathway they recognise, with the technical pieces placed on it, lets
+everyone see what each piece is for. Clinicians can see where the
+information they want already lives. Managers can see which team, message or
+document is responsible for it, and which requests to push back to another
+part of the pathway.
+
+The wider pathway is described **briefly**, to give context, not as a
+specification. The aim is that developers, analysts and integration engineers
+know where their work fits, what the services either side of them are doing,
+and why the network is built the way it is.
 
 This chapter opens with [the same bricks, a bigger build](#the-same-bricks-a-bigger-build):
-how the network from the earlier chapters scales to a complex pathway like
+how the network described in Parts 2 and 3 scales to a complex pathway like
 cancer. It then has two parts:
 
 - [Part 1](#part-1-where-diagnostic-testing-fits-in-a-cancer-pathway) follows a patient's cancer journey through **Diagnosis**, **Treatment** and **After Treatment**, and shows where diagnostic and genomic testing fits, and how reports and results move between the people involved.
@@ -42,10 +115,10 @@ cancer. It then has two parts:
 
 ## The same bricks, a bigger build
 
-The earlier chapters were built around one journey: an order goes out, a
-report comes back to whoever asked for it, matched to the original order. A
+Parts 2 and 3 are built around one journey: an order goes out, a report
+comes back to whoever asked for it, matched to the original order. A
 hospital orders a genomic test, the lab reports, the loop closes. Along the
-way we agreed the gauge, standardised the wagons, built an integration
+way they agree the gauge, standardised the wagons, built an integration
 engine, a directory, the patient identifiers, the station announcements and
 the yards where reports are kept.
 
@@ -58,7 +131,7 @@ Think of it as Lego. If every brick had to be engineered for each model, a
 complex model would mean a complex engineering problem, brick by brick. Lego
 works because the bricks were standardised first: the studs are the same on
 every brick, so any brick fits any other, and a bigger model is a matter of
-assembly, not engineering. That is what the earlier chapters were doing.
+assembly, not engineering. That is what Parts 2 and 3 do.
 Standardising the HL7 v2 and FHIR wagons early on (the patient, the specimen,
 the order, the result and the report) was standardising the bricks. A cancer
 pathway is a more technical Lego model, built from the same bricks.
@@ -113,7 +186,7 @@ flowchart LR
 ```
 
 Most of these are the **closed-loop referrals** described in
-[chapter 6](06-CoreDataModel.md#closing-the-loop-identifiers)
+[chapter 7](07-CoreDataModel.md#closing-the-loop-identifiers)
 and [chapter 23](23-InformaticsIssues.md#11-the-closed-loop): a request goes
 out, it is accepted or rejected, and an outcome comes back to whoever made the
 request. A blood test, a dietetic referral and a falls referral differ in
@@ -121,7 +194,7 @@ their content, not in their shape.
 
 | Loop | Triggered by | Request | Outcome | Same brick as |
 |---|---|---|---|---|
-| Pathology and genomics | Referral, reflex from pathology | Laboratory order (`LAB-1`, `OML_O21`) | Laboratory report (`LAB-3`, `ORU_R01`) | IHE LTW and ILW ([chapter 6](06-CoreDataModel.md)) |
+| Pathology and genomics | Referral, reflex from pathology | Laboratory order (`LAB-1`, `OML_O21`) | Laboratory report (`LAB-3`, `ORU_R01`) | IHE LTW and ILW ([chapter 7](07-CoreDataModel.md)) |
 | Staging imaging | Diagnosis, MDT | Imaging order (`RAD-2`, `OMG_O19`) | Imaging report (`ORU_R01`) | IHE RAD, same order and report pattern |
 | Dietetics | Diagnosis, planned surgery | Referral (`ServiceRequest`, `REF_I12`) | Clinic letter (Transfer of Care, `MDM_T02`) | IHE 360X closed-loop referral |
 | Genetic counselling | Genomic result | Referral | Clinic letter, family letter | IHE 360X closed-loop referral |
@@ -161,7 +234,7 @@ That has two consequences for the network:
   connection to eRS, EPS and GOMS, each in its own style
   ([chapter 23, 2.1](23-InformaticsIssues.md#21-one-cancer-pathway-many-national-services)).
   The regional integration engine's
-  [Messaging Gateway](05-ImplementationPatterns.md#4-messaging-gateway-one-way-to-reach-every-external-api)
+  [Messaging Gateway](06-ImplementationPatterns.md#4-messaging-gateway-one-way-to-reach-every-external-api)
   can do it once for everyone, and translate to the same wagons.
 - **Not every journey has a ticket office.** eRS is only available to GPs, so
   a hospital-to-hospital referral, such as genomics to genetic counselling, or
@@ -171,18 +244,18 @@ That has two consequences for the network:
 ### Same principles, wider scope
 
 As the scope widens, from a single diagnostic test to a whole cancer pathway,
-the principles from the earlier chapters still apply:
+the principles of Parts 2 and 3 still apply:
 
-| Principle | Earlier chapter | On a cancer pathway |
+| Principle | Chapter | On a cancer pathway |
 |---|---|---|
-| **Agree the gauge**, standard wagons | [3](06-CoreDataModel.md) | Every loop uses the same order and report shape. Only the content changes: TNM staging and synoptic pathology are new cargo in standard wagons |
-| **One engine per region**, connected as a mesh | [6](05-ImplementationPatterns.md) | Loops cross Trusts, community services, GLHs and regions without a new connection for each |
-| **Directory and routing** | [4](07-DirectoryServicesAndRouting.md) | Which dietetic or falls service covers this patient's address, as well as which lab takes which test |
-| **Identify the patient**, NHS Number and MRN | [2](06-CoreDataModel.md#the-patient-wagon) | The same patient, matched in every organisation the pathway touches |
-| **Station announcements** | [5](08-EventNotifications.md) | Pathway events as well as test events: diagnosis communicated, MDT outcome agreed, deterioration flagged. One event model, several carriers |
-| **Depots and yards**: shared care records, NRL, UGR | [7](12-SharedCareRecordsAndSPR.md) | Each loop only shares its report between two parties. The yards are where every loop's reports become visible to the whole care team |
-| **The telegraph** | [8](20-MonitoringNetworkPerformance.md) | Cancer Waiting Times and the Faster Diagnosis Standard measured from the same events, not re-keyed |
-| **Tracking the wagons** | [11](09-TrackingTheWagons.md) | Biopsies and blood samples followed from collection to the lab |
+| **Agree the gauge**, standard wagons | [7](07-CoreDataModel.md) | Every loop uses the same order and report shape. Only the content changes: TNM staging and synoptic pathology are new cargo in standard wagons |
+| **One engine per region**, connected as a mesh | [6](06-ImplementationPatterns.md) | Loops cross Trusts, community services, GLHs and regions without a new connection for each |
+| **Directory and routing** | [8](08-DirectoryServicesAndRouting.md) | Which dietetic or falls service covers this patient's address, as well as which lab takes which test |
+| **Identify the patient**, NHS Number and MRN | [7](07-CoreDataModel.md#the-patient-wagon) | The same patient, matched in every organisation the pathway touches |
+| **Station announcements** | [9](09-EventNotifications.md) | Pathway events as well as test events: diagnosis communicated, MDT outcome agreed, deterioration flagged. One event model, several carriers |
+| **Depots and yards**: shared care records, NRL, UGR | [13](13-SharedCareRecordsAndSPR.md) | Each loop only shares its report between two parties. The yards are where every loop's reports become visible to the whole care team |
+| **The telegraph** | [20](20-MonitoringNetworkPerformance.md) | Cancer Waiting Times and the Faster Diagnosis Standard measured from the same events, not re-keyed |
+| **Tracking the wagons** | [10](10-TrackingTheWagons.md) | Biopsies and blood samples followed from collection to the lab |
 
 The one thing the pathway adds is a way of **linking the loops together**. A
 single loop is held together by its order numbers. A pathway needs an
@@ -200,7 +273,7 @@ and the
 Because the bricks are standard, adding a new loop to the pathway is assembly.
 A dietetic referral or a falls referral needs its content agreed (what the
 dietitian or the falls team needs to know, captured as a
-[data requirements model](06-CoreDataModel.md#the-data-contract)),
+[data requirements model](07-CoreDataModel.md#the-data-contract)),
 but it reuses the same order and report shape, the same identifiers, the same
 announcements, the same engine and the same yards. Nothing new has to be
 built underneath it.
