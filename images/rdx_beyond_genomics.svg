@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" font-family="Helvetica, Arial, sans-serif">
+<title>Beyond genomics: the Regional Diagnostic Exchange for genomics, pathology and imaging</title>
+<defs>
+<marker id="arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1d2b36"/></marker>
+<marker id="arr-gen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0072ce"/></marker>
+<marker id="arr-path" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#009639"/></marker>
+<marker id="arr-img" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7c2855"/></marker>
+<marker id="arr-nat" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#00a499"/></marker>
+</defs>
+<rect width="1000" height="720" fill="#fff"/>
+<text x="500.0" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#1d2b36">One exchange, three diagnostic services</text>
+<text x="500.0" y="60" text-anchor="middle" font-size="13" fill="#55636e">The RDX carries the order and report workflow where no network does, and delivers reports to the national record</text>
+<rect x="20" y="82" width="960" height="190" rx="14" fill="#eef4fb"/>
+<rect x="20" y="82" width="34" height="190" rx="14" fill="#0072ce"/>
+<rect x="40" y="82" width="14" height="190" fill="#0072ce"/>
+<text transform="translate(42,177) rotate(-90)" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">Genomics</text>
+<rect x="105.0" y="108.0" width="200" height="58" rx="10" fill="#fff" stroke="#0072ce" stroke-width="3"/>
+<text x="205" y="133" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d2b36">NHS Trust</text>
+<text x="205" y="152" text-anchor="middle" font-size="11" fill="#55636e">EPR (Order Placer)</text>
+<rect x="415.0" y="108.0" width="200" height="58" rx="10" fill="#fff" stroke="#1d2b36" stroke-width="3"/>
+<text x="515" y="133" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d2b36">RDX</text>
+<text x="515" y="152" text-anchor="middle" font-size="11" fill="#55636e">routes and converts</text>
+<rect x="725.0" y="108.0" width="200" height="58" rx="10" fill="#fff" stroke="#0072ce" stroke-width="3"/>
+<text x="825" y="133" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d2b36">Genomic laboratory</text>
+<text x="825" y="152" text-anchor="middle" font-size="11" fill="#55636e">GLH LIMS (Order Filler)</text>
+<line x1="309.0" y1="128" x2="411.0" y2="128" stroke="#0072ce" stroke-width="3" marker-end="url(#arr-gen)"/>
+<text x="360.0" y="118" text-anchor="middle" font-size="11" fill="#1d2b36">order (LAB-1)</text>
+<line x1="411.0" y1="146" x2="309.0" y2="146" stroke="#0072ce" stroke-width="3" marker-end="url(#arr-gen)"/>
+<text x="360.0" y="166" text-anchor="middle" font-size="11" fill="#1d2b36">report (LAB-3)</text>
+<line x1="619.0" y1="128" x2="721.0" y2="128" stroke="#0072ce" stroke-width="3" marker-end="url(#arr-gen)"/>
+<text x="670.0" y="118" text-anchor="middle" font-size="11" fill="#1d2b36">order (LAB-1)</text>
+<line x1="721.0" y1="146" x2="619.0" y2="146" stroke="#0072ce" stroke-width="3" marker-end="url(#arr-gen)"/>
+<text x="670.0" y="166" text-anchor="middle" font-size="11" fill="#1d2b36">report (LAB-3)</text>
+<rect x="415.0" y="193.0" width="200" height="58" rx="10" fill="#fff" stroke="#00a499" stroke-width="3"/>
+<text x="515" y="218" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d2b36">Unified Genomic Record</text>
+<text x="515" y="237" text-anchor="middle" font-size="11" fill="#55636e">NHS England Single Patient Record</text>
+<line x1="515" y1="168.0" x2="515" y2="189.0" stroke="#00a499" stroke-width="3" marker-end="url(#arr-nat)"/>
+<text x="525" y="183.5" text-anchor="start" font-size="11" fill="#1d2b36">final reports</text>
+<text x="825" y="226" text-anchor="middle" font-size="12" fill="#55636e">IHE LTW and ILW; sub-orders</text>
+<text x="825" y="242" text-anchor="middle" font-size="12" fill="#55636e">between laboratories (LAB-35, LAB-36)</text>
+<rect x="20" y="290" width="960" height="190" rx="14" fill="#eef7f0"/>
+<rect x="20" y="290" width="34" height="190" rx="14" fill="#009639"/>
+<rect x="40" y="290" width="14" height="190" fill="#009639"/>
+<text transform="translate(42,385) rotate(-90)" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">Pathology</text>
+<rect x="105.0" y="316.0" width="200" height="58" rx="10" fill="#fff" stroke="#009639" stroke-width="3"/>
+<text x="205" y="341" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d2b36">NHS Trust</text>
+<text x="205" y="360" text-anchor="middle" font-size="11" fill="#55636e">EPR (Order Placer)</text>
+<rect x="415.0" y="316.0" width="200" height="58" rx="10" fill="#fff" stroke="#009639" stroke-width="3"/>
+<text x="515" y="341" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d2b36">NPEx</text>
+<text x="515" y="360" text-anchor="middle" font-size="11" fill="#55636e">the pathology network</text>
+<rect x="725.0" y="316.0" width="200" height="58" rx="10" fill="#fff" stroke="#009639" stroke-width="3"/>
+<text x="825" y="341" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d2b36">Pathology laboratory</text>
+<text x="825" y="360" text-anchor="middle" font-size="11" fill="#55636e">LIMS (Order Filler)</text>
+<line x1="309.0" y1="336" x2="411.0" y2="336" stroke="#009639" stroke-width="3" marker-end="url(#arr-path)"/>
+<text x="360.0" y="326" text-anchor="middle" font-size="11" fill="#1d2b36">order</text>
+<line x1="411.0" y1="354" x2="309.0" y2="354" stroke="#009639" stroke-width="3" marker-end="url(#arr-path)"/>
+<text x="360.0" y="374" text-anchor="middle" font-size="11" fill="#1d2b36">report</text>
+<line x1="619.0" y1="336" x2="721.0" y2="336" stroke="#009639" stroke-width="3" marker-end="url(#arr-path)"/>
+<text x="670.0" y="326" text-anchor="middle" font-size="11" fill="#1d2b36">order</text>
+<line x1="721.0" y1="354" x2="619.0" y2="354" stroke="#009639" stroke-width="3" marker-end="url(#arr-path)"/>
+<text x="670.0" y="374" text-anchor="middle" font-size="11" fill="#1d2b36">report</text>
+<rect x="725.0" y="401.0" width="200" height="58" rx="10" fill="#fff" stroke="#1d2b36" stroke-width="3"/>
+<text x="825" y="426" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d2b36">RDX</text>
+<text x="825" y="445" text-anchor="middle" font-size="11" fill="#55636e">delivery to the national record</text>
+<rect x="415.0" y="401.0" width="200" height="58" rx="10" fill="#fff" stroke="#00a499" stroke-width="3"/>
+<text x="515" y="426" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d2b36">Single Patient Record</text>
+<text x="515" y="445" text-anchor="middle" font-size="11" fill="#55636e">NHS England (pathology reports)</text>
+<line x1="825" y1="376.0" x2="825" y2="397.0" stroke="#009639" stroke-width="3" marker-end="url(#arr-path)"/>
+<text x="835" y="391.5" text-anchor="start" font-size="11" fill="#1d2b36">reports</text>
+<line x1="723.0" y1="430" x2="619.0" y2="430" stroke="#00a499" stroke-width="3" marker-end="url(#arr-nat)"/>
+<text x="671.0" y="420" text-anchor="middle" font-size="11" fill="#1d2b36">in the form</text>
+<text x="670.0" y="450" text-anchor="middle" font-size="11" fill="#1d2b36">it asks for</text>
+<rect x="20" y="498" width="960" height="190" rx="14" fill="#f6eef3"/>
+<rect x="20" y="498" width="34" height="190" rx="14" fill="#7c2855"/>
+<rect x="40" y="498" width="14" height="190" fill="#7c2855"/>
+<text transform="translate(42,593) rotate(-90)" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">Imaging</text>
+<rect x="105.0" y="524.0" width="200" height="58" rx="10" fill="#fff" stroke="#7c2855" stroke-width="3"/>
+<text x="205" y="549" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d2b36">NHS Trust</text>
+<text x="205" y="568" text-anchor="middle" font-size="11" fill="#55636e">EPR (Order Placer)</text>
+<rect x="415.0" y="524.0" width="200" height="58" rx="10" fill="#fff" stroke="#1d2b36" stroke-width="3"/>
+<text x="515" y="549" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d2b36">RDX</text>
+<text x="515" y="568" text-anchor="middle" font-size="11" fill="#55636e">routes and converts</text>
+<rect x="725.0" y="524.0" width="200" height="58" rx="10" fill="#fff" stroke="#7c2855" stroke-width="3"/>
+<text x="825" y="549" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d2b36">Imaging department</text>
+<text x="825" y="568" text-anchor="middle" font-size="11" fill="#55636e">RIS (Order Filler), PACS</text>
+<line x1="309.0" y1="544" x2="411.0" y2="544" stroke="#7c2855" stroke-width="3" marker-end="url(#arr-img)"/>
+<text x="360.0" y="534" text-anchor="middle" font-size="11" fill="#1d2b36">order (RAD-2)</text>
+<line x1="411.0" y1="562" x2="309.0" y2="562" stroke="#7c2855" stroke-width="3" marker-end="url(#arr-img)"/>
+<text x="360.0" y="582" text-anchor="middle" font-size="11" fill="#1d2b36">report (RAD-128)</text>
+<line x1="619.0" y1="544" x2="721.0" y2="544" stroke="#7c2855" stroke-width="3" marker-end="url(#arr-img)"/>
+<text x="670.0" y="534" text-anchor="middle" font-size="11" fill="#1d2b36">order (RAD-2)</text>
+<line x1="721.0" y1="562" x2="619.0" y2="562" stroke="#7c2855" stroke-width="3" marker-end="url(#arr-img)"/>
+<text x="670.0" y="582" text-anchor="middle" font-size="11" fill="#1d2b36">report (RAD-128)</text>
+<rect x="415.0" y="609.0" width="200" height="58" rx="10" fill="#fff" stroke="#00a499" stroke-width="3"/>
+<text x="515" y="634" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d2b36">Single Patient Record</text>
+<text x="515" y="653" text-anchor="middle" font-size="11" fill="#55636e">NHS England (imaging reports)</text>
+<line x1="515" y1="584.0" x2="515" y2="605.0" stroke="#00a499" stroke-width="3" marker-end="url(#arr-nat)"/>
+<text x="525" y="599.5" text-anchor="start" font-size="11" fill="#1d2b36">reports (EU Imaging Report)</text>
+<rect x="725.0" y="609.0" width="200" height="58" rx="10" fill="#fff" stroke="#00a499" stroke-width="3"/>
+<text x="825" y="634" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d2b36">National Imaging Registry</text>
+<text x="825" y="653" text-anchor="middle" font-size="11" fill="#55636e">indexes and shares the images</text>
+<line x1="825" y1="584.0" x2="825" y2="605.0" stroke="#00a499" stroke-width="3" marker-end="url(#arr-nat)"/>
+<text x="835" y="599.5" text-anchor="start" font-size="11" fill="#1d2b36">images</text>
+<text x="205" y="634" text-anchor="middle" font-size="12" fill="#55636e">IHE Radiology Scheduled Workflow;</text>
+<text x="205" y="650" text-anchor="middle" font-size="12" fill="#55636e">inside the department, RIS to</text>
+<text x="205" y="666" text-anchor="middle" font-size="12" fill="#55636e">PACS: RAD-4, RAD-13</text>
+<text x="500.0" y="708" text-anchor="middle" font-size="11" font-style="italic" fill="#55636e">Illustrative. Genomic orders and reports are live today, the UGR is planned; pathology and imaging reports to the Single Patient Record, and the imaging workflow, are possible extensions.</text>
+</svg>

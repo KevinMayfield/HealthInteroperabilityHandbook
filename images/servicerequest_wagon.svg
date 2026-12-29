@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 618" font-family="Helvetica, Arial, sans-serif">
+<title>The service request wagon: The order: what is asked for, by whom, and the numbers that close the loop</title>
+<rect width="960" height="618" fill="#fff"/>
+<text x="480" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#1d2b36">The service request wagon</text>
+<text x="480" y="60" text-anchor="middle" font-size="13" fill="#55636e">The order: what is asked for, by whom, and the numbers that close the loop</text>
+<rect x="130" y="84" width="700" height="218" rx="8" fill="#f3e9ee" stroke="#7c2855" stroke-width="3"/>
+<rect x="130" y="84" width="700" height="30" rx="8" fill="#7c2855"/>
+<rect x="130" y="104" width="700" height="10" fill="#7c2855"/>
+<text x="480" y="105" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff" letter-spacing="2">SERVICE REQUEST  ·  HL7 v2 ORC / OBR</text>
+<text x="154" y="146" font-size="12" font-weight="bold" fill="#1d2b36">Order Placer Number</text>
+<text x="320" y="146" font-size="12" fill="#1d2b36" font-family="Menlo, Consolas, monospace">ORD-0001  (REM)</text>
+<text x="510" y="146" font-size="11" fill="#55636e">the consignment number, quoted on every reply</text>
+<text x="154" y="172" font-size="12" font-weight="bold" fill="#1d2b36">Filler Order Number</text>
+<text x="320" y="172" font-size="12" fill="#1d2b36" font-family="Menlo, Consolas, monospace">LAB-9001  (699C0)</text>
+<text x="510" y="172" font-size="11" fill="#55636e">added by the laboratory</text>
+<text x="154" y="198" font-size="12" font-weight="bold" fill="#1d2b36">Placer Group Number</text>
+<text x="320" y="198" font-size="12" fill="#1d2b36" font-family="Menlo, Consolas, monospace">GRP-01  (REM)</text>
+<text x="510" y="198" font-size="11" fill="#55636e">tests ordered together</text>
+<text x="154" y="224" font-size="12" font-weight="bold" fill="#1d2b36">Test code</text>
+<text x="320" y="224" font-size="12" fill="#1d2b36" font-family="Menlo, Consolas, monospace">R210</text>
+<text x="510" y="224" font-size="11" fill="#55636e">National Genomic Test Directory</text>
+<text x="154" y="250" font-size="12" font-weight="bold" fill="#1d2b36">Requester</text>
+<text x="320" y="250" font-size="12" fill="#1d2b36" font-family="Menlo, Consolas, monospace">C1234567, REM</text>
+<text x="510" y="250" font-size="11" fill="#55636e">health professional and ODS codes</text>
+<text x="154" y="276" font-size="12" font-weight="bold" fill="#1d2b36">Parent order</text>
+<text x="320" y="276" font-size="12" fill="#1d2b36" font-family="Menlo, Consolas, monospace">LAB-9001</text>
+<text x="510" y="276" font-size="11" fill="#55636e">for orders the laboratory raises</text>
+<circle cx="190" cy="310" r="13" fill="#1d2b36"/>
+<circle cx="270" cy="310" r="13" fill="#1d2b36"/>
+<circle cx="690" cy="310" r="13" fill="#1d2b36"/>
+<circle cx="770" cy="310" r="13" fill="#1d2b36"/>
+<line x1="100" y1="324" x2="860" y2="324" stroke="#7c2855" stroke-width="4"/>
+<rect x="70" y="352" width="400" height="202" rx="8" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
+<text x="270" y="376" text-anchor="middle" font-size="13" font-weight="bold" fill="#0072ce">Pulled by FHIR (electric)</text>
+<text x="88" y="404" font-size="12" fill="#55636e">Order Placer No. →</text>
+<text x="238" y="404" font-size="11.5" font-weight="bold" fill="#1d2b36" font-family="Menlo, Consolas, monospace">identifier (type PLAC)</text>
+<text x="88" y="430" font-size="12" fill="#55636e">Filler Order No. →</text>
+<text x="238" y="430" font-size="11.5" font-weight="bold" fill="#1d2b36" font-family="Menlo, Consolas, monospace">identifier (type FILL)</text>
+<text x="88" y="456" font-size="12" fill="#55636e">Placer Group No. →</text>
+<text x="238" y="456" font-size="11.5" font-weight="bold" fill="#1d2b36" font-family="Menlo, Consolas, monospace">ServiceRequest.requisition</text>
+<text x="88" y="482" font-size="12" fill="#55636e">Test code →</text>
+<text x="238" y="482" font-size="11.5" font-weight="bold" fill="#1d2b36" font-family="Menlo, Consolas, monospace">ServiceRequest.code</text>
+<text x="88" y="508" font-size="12" fill="#55636e">Requester →</text>
+<text x="238" y="508" font-size="11.5" font-weight="bold" fill="#1d2b36" font-family="Menlo, Consolas, monospace">ServiceRequest.requester</text>
+<text x="88" y="534" font-size="12" fill="#55636e">Parent order →</text>
+<text x="238" y="534" font-size="11.5" font-weight="bold" fill="#1d2b36" font-family="Menlo, Consolas, monospace">basedOn (type FILL)</text>
+<rect x="490" y="352" width="400" height="202" rx="8" fill="#fff" stroke="#ed8b00" stroke-width="2.5"/>
+<text x="690" y="376" text-anchor="middle" font-size="13" font-weight="bold" fill="#ed8b00">Pulled by HL7 v2 (diesel)</text>
+<text x="508" y="404" font-size="12" fill="#55636e">Order Placer No. →</text>
+<text x="658" y="404" font-size="11.5" font-weight="bold" fill="#1d2b36" font-family="Menlo, Consolas, monospace">ORC-2 / OBR-2</text>
+<text x="508" y="430" font-size="12" fill="#55636e">Filler Order No. →</text>
+<text x="658" y="430" font-size="11.5" font-weight="bold" fill="#1d2b36" font-family="Menlo, Consolas, monospace">ORC-3 / OBR-3</text>
+<text x="508" y="456" font-size="12" fill="#55636e">Placer Group No. →</text>
+<text x="658" y="456" font-size="11.5" font-weight="bold" fill="#1d2b36" font-family="Menlo, Consolas, monospace">ORC-4</text>
+<text x="508" y="482" font-size="12" fill="#55636e">Test code →</text>
+<text x="658" y="482" font-size="11.5" font-weight="bold" fill="#1d2b36" font-family="Menlo, Consolas, monospace">OBR-4</text>
+<text x="508" y="508" font-size="12" fill="#55636e">Requester →</text>
+<text x="658" y="508" font-size="11.5" font-weight="bold" fill="#1d2b36" font-family="Menlo, Consolas, monospace">ORC-12, ORC-21</text>
+<text x="508" y="534" font-size="12" fill="#55636e">Parent order →</text>
+<text x="658" y="534" font-size="11.5" font-weight="bold" fill="#1d2b36" font-family="Menlo, Consolas, monospace">ORC-8 Parent</text>
+<text x="480" y="578" text-anchor="middle" font-size="12" fill="#55636e">Same labels, same meaning, in either format. Values are examples.</text>
+<text x="480" y="604" text-anchor="middle" font-size="12" font-weight="bold" fill="#7c2855">Every message about this order quotes the Order Placer Number, with the ODS code of its issuer.</text>
+</svg>

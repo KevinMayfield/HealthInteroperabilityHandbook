@@ -1,0 +1,284 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 790" font-family="Helvetica, Arial, sans-serif">
+<title>Marshalling the document train: message trains re-formed as PDF, HTML or HTML plus structured document trains for the shared care record</title>
+<rect width="960" height="790" fill="#fff"/>
+<text x="480" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#1d2b36">Marshalling the document train</text>
+<text x="480" y="60" text-anchor="middle" font-size="13" fill="#55636e">At the depot, each message train is re-formed into a document train for the shared care record</text>
+<text x="40" y="88" font-size="13" font-weight="bold" fill="#55636e">Messages in: message trains arrive from the running line</text>
+<line x1="30" y1="104" x2="470" y2="104" stroke="#1d2b36" stroke-width="2"/>
+<line x1="30" y1="186" x2="540" y2="186" stroke="#7c2855" stroke-width="4"/>
+<line x1="30" y1="198" x2="540" y2="198" stroke="#7c2855" stroke-width="4"/>
+<line x1="40" y1="182" x2="40" y2="202" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="70" y1="182" x2="70" y2="202" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="100" y1="182" x2="100" y2="202" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="130" y1="182" x2="130" y2="202" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="160" y1="182" x2="160" y2="202" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="190" y1="182" x2="190" y2="202" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="220" y1="182" x2="220" y2="202" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="250" y1="182" x2="250" y2="202" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="280" y1="182" x2="280" y2="202" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="310" y1="182" x2="310" y2="202" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="340" y1="182" x2="340" y2="202" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="370" y1="182" x2="370" y2="202" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="400" y1="182" x2="400" y2="202" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="430" y1="182" x2="430" y2="202" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="460" y1="182" x2="460" y2="202" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="490" y1="182" x2="490" y2="202" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="520" y1="182" x2="520" y2="202" stroke="#c9a3b6" stroke-width="3"/>
+<rect x="60" y="116" width="76" height="52" rx="4" fill="#f3e9ee" stroke="#7c2855" stroke-width="2.5"/>
+<text x="98.0" y="139" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d2b36">Patient</text>
+<text x="98.0" y="156" text-anchor="middle" font-size="10" fill="#55636e">NHS Number</text>
+<circle cx="74" cy="174" r="8" fill="#1d2b36"/>
+<circle cx="122" cy="174" r="8" fill="#1d2b36"/>
+<line x1="136" y1="158" x2="142" y2="158" stroke="#1d2b36" stroke-width="3"/>
+<rect x="142" y="116" width="76" height="52" rx="4" fill="#f3e9ee" stroke="#7c2855" stroke-width="2.5"/>
+<text x="180.0" y="139" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d2b36">Report</text>
+<text x="180.0" y="156" text-anchor="middle" font-size="10" fill="#55636e">text/html, PDF</text>
+<circle cx="156" cy="174" r="8" fill="#1d2b36"/>
+<circle cx="204" cy="174" r="8" fill="#1d2b36"/>
+<line x1="218" y1="158" x2="224" y2="158" stroke="#1d2b36" stroke-width="3"/>
+<rect x="224" y="116" width="76" height="52" rx="4" fill="#f3e9ee" stroke="#7c2855" stroke-width="2.5"/>
+<text x="262.0" y="139" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d2b36">Results</text>
+<text x="262.0" y="156" text-anchor="middle" font-size="10" fill="#55636e">LOINC</text>
+<circle cx="238" cy="174" r="8" fill="#1d2b36"/>
+<circle cx="286" cy="174" r="8" fill="#1d2b36"/>
+<line x1="300" y1="158" x2="306" y2="158" stroke="#1d2b36" stroke-width="3"/>
+<rect x="306" y="116" width="96" height="52" rx="6" fill="#0072ce"/>
+<rect x="376" y="124" width="18" height="14" rx="2" fill="#ffffff" opacity="0.8"/>
+<text x="343.0" y="152" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">Message</text>
+<text x="354.0" y="164" text-anchor="middle" font-size="9" fill="#fff">FHIR</text>
+<circle cx="320" cy="174" r="8" fill="#1d2b36"/>
+<circle cx="388" cy="174" r="8" fill="#1d2b36"/>
+<polyline points="336,116 326,110 346,104" fill="none" stroke="#1d2b36" stroke-width="2.5"/>
+<line x1="30" y1="306" x2="540" y2="306" stroke="#7c2855" stroke-width="4"/>
+<line x1="30" y1="318" x2="540" y2="318" stroke="#7c2855" stroke-width="4"/>
+<line x1="40" y1="302" x2="40" y2="322" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="70" y1="302" x2="70" y2="322" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="100" y1="302" x2="100" y2="322" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="130" y1="302" x2="130" y2="322" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="160" y1="302" x2="160" y2="322" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="190" y1="302" x2="190" y2="322" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="220" y1="302" x2="220" y2="322" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="250" y1="302" x2="250" y2="322" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="280" y1="302" x2="280" y2="322" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="310" y1="302" x2="310" y2="322" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="340" y1="302" x2="340" y2="322" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="370" y1="302" x2="370" y2="322" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="400" y1="302" x2="400" y2="322" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="430" y1="302" x2="430" y2="322" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="460" y1="302" x2="460" y2="322" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="490" y1="302" x2="490" y2="322" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="520" y1="302" x2="520" y2="322" stroke="#c9a3b6" stroke-width="3"/>
+<rect x="60" y="236" width="76" height="52" rx="4" fill="#f3e9ee" stroke="#7c2855" stroke-width="2.5"/>
+<text x="98.0" y="259" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d2b36">Patient</text>
+<text x="98.0" y="276" text-anchor="middle" font-size="10" fill="#55636e">NHS Number</text>
+<circle cx="74" cy="294" r="8" fill="#1d2b36"/>
+<circle cx="122" cy="294" r="8" fill="#1d2b36"/>
+<line x1="136" y1="278" x2="142" y2="278" stroke="#1d2b36" stroke-width="3"/>
+<rect x="142" y="236" width="76" height="52" rx="4" fill="#f3e9ee" stroke="#7c2855" stroke-width="2.5"/>
+<text x="180.0" y="259" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d2b36">Report</text>
+<text x="180.0" y="276" text-anchor="middle" font-size="10" fill="#55636e">text/html, PDF</text>
+<circle cx="156" cy="294" r="8" fill="#1d2b36"/>
+<circle cx="204" cy="294" r="8" fill="#1d2b36"/>
+<line x1="218" y1="278" x2="224" y2="278" stroke="#1d2b36" stroke-width="3"/>
+<rect x="224" y="236" width="76" height="52" rx="4" fill="#f3e9ee" stroke="#7c2855" stroke-width="2.5"/>
+<text x="262.0" y="259" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d2b36">Results</text>
+<text x="262.0" y="276" text-anchor="middle" font-size="10" fill="#55636e">LOINC</text>
+<circle cx="238" cy="294" r="8" fill="#1d2b36"/>
+<circle cx="286" cy="294" r="8" fill="#1d2b36"/>
+<line x1="300" y1="278" x2="306" y2="278" stroke="#1d2b36" stroke-width="3"/>
+<rect x="306" y="236" width="96" height="52" rx="6" fill="#ed8b00"/>
+<rect x="376" y="244" width="18" height="14" rx="2" fill="#ffffff" opacity="0.8"/>
+<text x="343.0" y="272" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">Message</text>
+<text x="354.0" y="284" text-anchor="middle" font-size="9" fill="#fff">HL7 v2 ORU_R01</text>
+<circle cx="320" cy="294" r="8" fill="#1d2b36"/>
+<circle cx="388" cy="294" r="8" fill="#1d2b36"/>
+<circle cx="326" cy="228" r="5" fill="#b8bec4"/>
+<circle cx="320" cy="216" r="7" fill="#b8bec4"/>
+<circle cx="312" cy="202" r="9" fill="#b8bec4"/>
+<rect x="580" y="132" width="340" height="178" rx="10" fill="#fff4e5" stroke="#ed8b00" stroke-width="3"/>
+<text x="750.0" y="162" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d2b36">Marshalling yard</text>
+<text x="750.0" y="180" text-anchor="middle" font-size="12" fill="#55636e">the depot gate: messages in, documents out</text>
+<text x="602" y="216" font-size="12" fill="#1d2b36">•</text>
+<text x="612" y="216" font-size="12" fill="#1d2b36">Uncouples the wagons the depot needs</text>
+<text x="602" y="236" font-size="12" fill="#1d2b36">•</text>
+<text x="612" y="236" font-size="12" fill="#1d2b36">Takes the PDF from the message, or builds</text>
+<text x="612" y="256" font-size="12" fill="#1d2b36">it from the attested text/html</text>
+<text x="602" y="276" font-size="12" fill="#1d2b36">•</text>
+<text x="612" y="276" font-size="12" fill="#1d2b36">Re-forms them as one of three document trains</text>
+<path d="M548 152 l18 0" stroke="#1d2b36" stroke-width="3" fill="none"/>
+<path d="M562 146 l8 6 l-8 6" fill="#1d2b36"/>
+<path d="M548 272 l18 0" stroke="#1d2b36" stroke-width="3" fill="none"/>
+<path d="M562 266 l8 6 l-8 6" fill="#1d2b36"/>
+<line x1="30" y1="346" x2="930" y2="346" stroke="#d8dde1" stroke-width="2"/>
+<text x="40" y="376" font-size="13" font-weight="bold" fill="#55636e">Documents out: document trains leave for the shared care record</text>
+<rect x="790" y="400" width="140" height="300" rx="6" fill="#eef1f4" stroke="#1d2b36" stroke-width="3"/>
+<path d="M782 402 L860 366 L938 402 z" fill="#1d2b36"/>
+<text x="860" y="428" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d2b36">Depot</text>
+<text x="860" y="444" text-anchor="middle" font-size="11" fill="#55636e">shared care record</text>
+<line x1="250" y1="482" x2="790" y2="482" stroke="#00a499" stroke-width="4"/>
+<line x1="250" y1="494" x2="790" y2="494" stroke="#00a499" stroke-width="4"/>
+<line x1="260" y1="478" x2="260" y2="498" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="290" y1="478" x2="290" y2="498" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="320" y1="478" x2="320" y2="498" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="350" y1="478" x2="350" y2="498" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="380" y1="478" x2="380" y2="498" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="410" y1="478" x2="410" y2="498" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="440" y1="478" x2="440" y2="498" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="470" y1="478" x2="470" y2="498" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="500" y1="478" x2="500" y2="498" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="530" y1="478" x2="530" y2="498" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="560" y1="478" x2="560" y2="498" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="590" y1="478" x2="590" y2="498" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="620" y1="478" x2="620" y2="498" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="650" y1="478" x2="650" y2="498" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="680" y1="478" x2="680" y2="498" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="710" y1="478" x2="710" y2="498" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="740" y1="478" x2="740" y2="498" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="770" y1="478" x2="770" y2="498" stroke="#c9a3b6" stroke-width="3"/>
+<text x="40" y="412" font-size="14" font-weight="bold" fill="#1d2b36">1. PDF</text>
+<text x="40" y="430" font-size="11" fill="#55636e">The report as a sealed PDF,</text>
+<text x="40" y="444" font-size="11" fill="#55636e">with metadata on the outside.</text>
+<text x="40" y="458" font-size="11" fill="#55636e">Extracted from the message,</text>
+<text x="40" y="472" font-size="11" fill="#55636e">or built from its text/html.</text>
+<rect x="262" y="412" width="76" height="52" rx="4" fill="#f3e9ee" stroke="#7c2855" stroke-width="2.5"/>
+<text x="300.0" y="435" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d2b36">Metadata</text>
+<text x="300.0" y="452" text-anchor="middle" font-size="10" fill="#55636e">patient, type</text>
+<circle cx="276" cy="470" r="8" fill="#1d2b36"/>
+<circle cx="324" cy="470" r="8" fill="#1d2b36"/>
+<line x1="338" y1="454" x2="344" y2="454" stroke="#1d2b36" stroke-width="3"/>
+<rect x="344" y="408" width="96" height="56" rx="3" fill="#6b747c" stroke="#1d2b36" stroke-width="2"/>
+<line x1="356" y1="412" x2="356" y2="460" stroke="#58616a" stroke-width="2"/>
+<line x1="370" y1="412" x2="370" y2="460" stroke="#58616a" stroke-width="2"/>
+<line x1="384" y1="412" x2="384" y2="460" stroke="#58616a" stroke-width="2"/>
+<line x1="398" y1="412" x2="398" y2="460" stroke="#58616a" stroke-width="2"/>
+<line x1="412" y1="412" x2="412" y2="460" stroke="#58616a" stroke-width="2"/>
+<line x1="426" y1="412" x2="426" y2="460" stroke="#58616a" stroke-width="2"/>
+<rect x="366" y="422" width="52" height="24" rx="3" fill="#c8102e"/>
+<text x="392" y="439" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">PDF</text>
+<text x="392.0" y="458" text-anchor="middle" font-size="9" fill="#fff">sealed</text>
+<circle cx="358" cy="470" r="8" fill="#1d2b36"/>
+<circle cx="426" cy="470" r="8" fill="#1d2b36"/>
+<line x1="440" y1="454" x2="446" y2="454" stroke="#1d2b36" stroke-width="3"/>
+<rect x="446" y="412" width="96" height="52" rx="6" fill="#00a499"/>
+<rect x="516" y="420" width="18" height="14" rx="2" fill="#ffffff" opacity="0.8"/>
+<text x="483.0" y="448" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">Document</text>
+<text x="494.0" y="460" text-anchor="middle" font-size="9" fill="#fff">XDS · MHD · v2</text>
+<circle cx="460" cy="470" r="8" fill="#1d2b36"/>
+<circle cx="528" cy="470" r="8" fill="#1d2b36"/>
+<rect x="790" y="408" width="10" height="70" fill="#1d2b36"/>
+<line x1="250" y1="582" x2="790" y2="582" stroke="#00a499" stroke-width="4"/>
+<line x1="250" y1="594" x2="790" y2="594" stroke="#00a499" stroke-width="4"/>
+<line x1="260" y1="578" x2="260" y2="598" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="290" y1="578" x2="290" y2="598" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="320" y1="578" x2="320" y2="598" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="350" y1="578" x2="350" y2="598" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="380" y1="578" x2="380" y2="598" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="410" y1="578" x2="410" y2="598" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="440" y1="578" x2="440" y2="598" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="470" y1="578" x2="470" y2="598" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="500" y1="578" x2="500" y2="598" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="530" y1="578" x2="530" y2="598" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="560" y1="578" x2="560" y2="598" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="590" y1="578" x2="590" y2="598" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="620" y1="578" x2="620" y2="598" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="650" y1="578" x2="650" y2="598" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="680" y1="578" x2="680" y2="598" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="710" y1="578" x2="710" y2="598" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="740" y1="578" x2="740" y2="598" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="770" y1="578" x2="770" y2="598" stroke="#c9a3b6" stroke-width="3"/>
+<text x="40" y="512" font-size="14" font-weight="bold" fill="#1d2b36">2. HTML</text>
+<text x="40" y="530" font-size="11" fill="#55636e">FHIR Document or CDA:</text>
+<text x="40" y="544" font-size="11" fill="#55636e">readable sections, metadata</text>
+<text x="40" y="558" font-size="11" fill="#55636e">only. Needs text/html in</text>
+<text x="40" y="572" font-size="11" fill="#55636e">the message.</text>
+<rect x="262" y="512" width="76" height="52" rx="4" fill="#f3e9ee" stroke="#7c2855" stroke-width="2.5"/>
+<text x="300.0" y="535" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d2b36">Metadata</text>
+<text x="300.0" y="552" text-anchor="middle" font-size="10" fill="#55636e">patient, type</text>
+<circle cx="276" cy="570" r="8" fill="#1d2b36"/>
+<circle cx="324" cy="570" r="8" fill="#1d2b36"/>
+<line x1="338" y1="554" x2="344" y2="554" stroke="#1d2b36" stroke-width="3"/>
+<rect x="344" y="508" width="96" height="56" rx="3" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
+<rect x="344" y="508" width="96" height="15" rx="3" fill="#0072ce"/>
+<text x="392.0" y="519" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">Composition</text>
+<rect x="350" y="527" width="84" height="9" fill="#eaf2fb"/>
+<text x="354" y="534" font-size="8" fill="#1d2b36">Findings</text>
+<rect x="350" y="538" width="84" height="9" fill="#eaf2fb"/>
+<text x="354" y="545" font-size="8" fill="#1d2b36">Conclusion</text>
+<rect x="350" y="549" width="84" height="9" fill="#eaf2fb"/>
+<text x="354" y="556" font-size="8" fill="#1d2b36">Comments</text>
+<circle cx="358" cy="570" r="8" fill="#1d2b36"/>
+<circle cx="426" cy="570" r="8" fill="#1d2b36"/>
+<line x1="440" y1="554" x2="446" y2="554" stroke="#1d2b36" stroke-width="3"/>
+<rect x="446" y="512" width="96" height="52" rx="6" fill="#00a499"/>
+<rect x="516" y="520" width="18" height="14" rx="2" fill="#ffffff" opacity="0.8"/>
+<text x="483.0" y="548" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">Document</text>
+<text x="494.0" y="560" text-anchor="middle" font-size="9" fill="#fff">XDS · MHD · v2</text>
+<circle cx="460" cy="570" r="8" fill="#1d2b36"/>
+<circle cx="528" cy="570" r="8" fill="#1d2b36"/>
+<rect x="790" y="508" width="10" height="70" fill="#1d2b36"/>
+<line x1="250" y1="682" x2="790" y2="682" stroke="#00a499" stroke-width="4"/>
+<line x1="250" y1="694" x2="790" y2="694" stroke="#00a499" stroke-width="4"/>
+<line x1="260" y1="678" x2="260" y2="698" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="290" y1="678" x2="290" y2="698" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="320" y1="678" x2="320" y2="698" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="350" y1="678" x2="350" y2="698" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="380" y1="678" x2="380" y2="698" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="410" y1="678" x2="410" y2="698" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="440" y1="678" x2="440" y2="698" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="470" y1="678" x2="470" y2="698" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="500" y1="678" x2="500" y2="698" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="530" y1="678" x2="530" y2="698" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="560" y1="678" x2="560" y2="698" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="590" y1="678" x2="590" y2="698" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="620" y1="678" x2="620" y2="698" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="650" y1="678" x2="650" y2="698" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="680" y1="678" x2="680" y2="698" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="710" y1="678" x2="710" y2="698" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="740" y1="678" x2="740" y2="698" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="770" y1="678" x2="770" y2="698" stroke="#c9a3b6" stroke-width="3"/>
+<text x="40" y="612" font-size="14" font-weight="bold" fill="#1d2b36">3. HTML + structured</text>
+<text x="40" y="630" font-size="11" fill="#55636e">The same document, plus</text>
+<text x="40" y="644" font-size="11" fill="#55636e">structured clinical content</text>
+<text x="40" y="658" font-size="11" fill="#55636e">labelled with LOINC and</text>
+<text x="40" y="672" font-size="11" fill="#55636e">SNOMED CT.</text>
+<rect x="262" y="612" width="76" height="52" rx="4" fill="#f3e9ee" stroke="#7c2855" stroke-width="2.5"/>
+<text x="300.0" y="635" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d2b36">Metadata</text>
+<text x="300.0" y="652" text-anchor="middle" font-size="10" fill="#55636e">patient, type</text>
+<circle cx="276" cy="670" r="8" fill="#1d2b36"/>
+<circle cx="324" cy="670" r="8" fill="#1d2b36"/>
+<line x1="338" y1="654" x2="344" y2="654" stroke="#1d2b36" stroke-width="3"/>
+<rect x="344" y="608" width="96" height="56" rx="3" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
+<rect x="344" y="608" width="96" height="15" rx="3" fill="#0072ce"/>
+<text x="392.0" y="619" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">Composition</text>
+<rect x="350" y="627" width="84" height="9" fill="#eaf2fb"/>
+<text x="354" y="634" font-size="8" fill="#1d2b36">Findings</text>
+<rect x="350" y="638" width="84" height="9" fill="#eaf2fb"/>
+<text x="354" y="645" font-size="8" fill="#1d2b36">Conclusion</text>
+<rect x="350" y="649" width="84" height="9" fill="#eaf2fb"/>
+<text x="354" y="656" font-size="8" fill="#1d2b36">Comments</text>
+<circle cx="358" cy="670" r="8" fill="#1d2b36"/>
+<circle cx="426" cy="670" r="8" fill="#1d2b36"/>
+<line x1="440" y1="654" x2="446" y2="654" stroke="#1d2b36" stroke-width="3"/>
+<rect x="446" y="612" width="76" height="52" rx="4" fill="#f3e9ee" stroke="#7c2855" stroke-width="2.5"/>
+<text x="484.0" y="635" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d2b36">Results</text>
+<text x="484.0" y="652" text-anchor="middle" font-size="10" fill="#55636e">LOINC</text>
+<circle cx="460" cy="670" r="8" fill="#1d2b36"/>
+<circle cx="508" cy="670" r="8" fill="#1d2b36"/>
+<line x1="522" y1="654" x2="528" y2="654" stroke="#1d2b36" stroke-width="3"/>
+<rect x="528" y="612" width="76" height="52" rx="4" fill="#f3e9ee" stroke="#7c2855" stroke-width="2.5"/>
+<text x="566.0" y="635" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d2b36">Diagnosis</text>
+<text x="566.0" y="652" text-anchor="middle" font-size="10" fill="#55636e">SNOMED CT</text>
+<circle cx="542" cy="670" r="8" fill="#1d2b36"/>
+<circle cx="590" cy="670" r="8" fill="#1d2b36"/>
+<line x1="604" y1="654" x2="610" y2="654" stroke="#1d2b36" stroke-width="3"/>
+<rect x="610" y="612" width="96" height="52" rx="6" fill="#00a499"/>
+<rect x="680" y="620" width="18" height="14" rx="2" fill="#ffffff" opacity="0.8"/>
+<text x="647.0" y="648" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">Document</text>
+<text x="658.0" y="660" text-anchor="middle" font-size="9" fill="#fff">XDS · MHD · v2</text>
+<circle cx="624" cy="670" r="8" fill="#1d2b36"/>
+<circle cx="692" cy="670" r="8" fill="#1d2b36"/>
+<rect x="790" y="608" width="10" height="70" fill="#1d2b36"/>
+<rect x="30" y="724" width="900" height="56" rx="8" fill="#e6f6f5" stroke="#00a499" stroke-width="2"/>
+<text x="480" y="747" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d2b36">The same locomotives pull all three: XDS ITI-41 · MHD ITI-65 · HL7 v2 MDM_T02</text>
+<text x="480" y="767" text-anchor="middle" font-size="12" fill="#55636e">A basic shared care record tends to accept one of these; many regional shared care records accept them all</text>
+</svg>

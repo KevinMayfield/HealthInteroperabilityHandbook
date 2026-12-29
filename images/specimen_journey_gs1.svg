@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 570" font-family="Helvetica, Arial, sans-serif">
+<title>From sample to result: the specimen journey, with a GS1 scan at each handover</title>
+<rect width="960" height="570" fill="#fff"/>
+<text x="480" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#1d2b36">From sample to result</text>
+<text x="480" y="60" text-anchor="middle" font-size="13" fill="#55636e">Each handover is a scan; the barcode carries the same identifier from the ward to the result</text>
+<path d="M90 210 H870 C 940 210, 940 320, 870 320 H285" fill="none" stroke="#7c2855" stroke-width="8" stroke-linecap="round"/>
+<path d="M675 320 H285" fill="none" stroke="#0072ce" stroke-width="8" stroke-linecap="round"/>
+<circle cx="90" cy="210" r="15" fill="#fff" stroke="#7c2855" stroke-width="5"/>
+<text x="90" y="215" text-anchor="middle" font-size="13" font-weight="bold" fill="#7c2855">1</text>
+<rect x="75" y="158" width="30" height="20" rx="2" fill="#fff" stroke="#1d2b36" stroke-width="1.5"/>
+<rect x="79.0" y="161" width="2" height="14" fill="#1d2b36"/>
+<rect x="81.6" y="161" width="1" height="14" fill="#1d2b36"/>
+<rect x="84.2" y="161" width="2" height="14" fill="#1d2b36"/>
+<rect x="86.8" y="161" width="1" height="14" fill="#1d2b36"/>
+<rect x="89.4" y="161" width="1" height="14" fill="#1d2b36"/>
+<rect x="92.0" y="161" width="2" height="14" fill="#1d2b36"/>
+<rect x="94.6" y="161" width="1" height="14" fill="#1d2b36"/>
+<rect x="97.2" y="161" width="2" height="14" fill="#1d2b36"/>
+<rect x="99.8" y="161" width="1" height="14" fill="#1d2b36"/>
+<text x="90" y="90" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1d2b36">Sample taken</text>
+<text x="90" y="105" text-anchor="middle" font-size="10.5" fill="#55636e">patient wristband</text>
+<text x="90" y="118" text-anchor="middle" font-size="10.5" fill="#55636e">scanned</text>
+<rect x="71.4" y="127" width="37.2" height="18" rx="9" fill="#7c2855"/>
+<text x="90" y="140" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#fff" font-family="Menlo, Consolas, monospace">GSRN</text>
+<circle cx="285" cy="210" r="15" fill="#fff" stroke="#7c2855" stroke-width="5"/>
+<text x="285" y="215" text-anchor="middle" font-size="13" font-weight="bold" fill="#7c2855">2</text>
+<text x="285" y="120" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1d2b36">Order raised</text>
+<text x="285" y="135" text-anchor="middle" font-size="10.5" fill="#55636e">in the EPR, under</text>
+<text x="285" y="148" text-anchor="middle" font-size="10.5" fill="#55636e">the patient record</text>
+<circle cx="480" cy="210" r="15" fill="#fff" stroke="#7c2855" stroke-width="5"/>
+<text x="480" y="215" text-anchor="middle" font-size="13" font-weight="bold" fill="#7c2855">3</text>
+<rect x="465" y="158" width="30" height="20" rx="2" fill="#fff" stroke="#1d2b36" stroke-width="1.5"/>
+<rect x="469.0" y="161" width="2" height="14" fill="#1d2b36"/>
+<rect x="471.6" y="161" width="1" height="14" fill="#1d2b36"/>
+<rect x="474.2" y="161" width="2" height="14" fill="#1d2b36"/>
+<rect x="476.8" y="161" width="1" height="14" fill="#1d2b36"/>
+<rect x="479.4" y="161" width="1" height="14" fill="#1d2b36"/>
+<rect x="482.0" y="161" width="2" height="14" fill="#1d2b36"/>
+<rect x="484.6" y="161" width="1" height="14" fill="#1d2b36"/>
+<rect x="487.2" y="161" width="2" height="14" fill="#1d2b36"/>
+<rect x="489.8" y="161" width="1" height="14" fill="#1d2b36"/>
+<text x="480" y="90" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1d2b36">Labelled</text>
+<text x="480" y="105" text-anchor="middle" font-size="10.5" fill="#55636e">barcode attached</text>
+<text x="480" y="118" text-anchor="middle" font-size="10.5" fill="#55636e">to the sample</text>
+<rect x="461.4" y="127" width="37.2" height="18" rx="9" fill="#7c2855"/>
+<text x="480" y="140" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#fff" font-family="Menlo, Consolas, monospace">GIAI</text>
+<circle cx="675" cy="210" r="15" fill="#fff" stroke="#7c2855" stroke-width="5"/>
+<text x="675" y="215" text-anchor="middle" font-size="13" font-weight="bold" fill="#7c2855">4</text>
+<rect x="660" y="158" width="30" height="20" rx="2" fill="#fff" stroke="#1d2b36" stroke-width="1.5"/>
+<rect x="664.0" y="161" width="2" height="14" fill="#1d2b36"/>
+<rect x="666.6" y="161" width="1" height="14" fill="#1d2b36"/>
+<rect x="669.2" y="161" width="2" height="14" fill="#1d2b36"/>
+<rect x="671.8" y="161" width="1" height="14" fill="#1d2b36"/>
+<rect x="674.4" y="161" width="1" height="14" fill="#1d2b36"/>
+<rect x="677.0" y="161" width="2" height="14" fill="#1d2b36"/>
+<rect x="679.6" y="161" width="1" height="14" fill="#1d2b36"/>
+<rect x="682.2" y="161" width="2" height="14" fill="#1d2b36"/>
+<rect x="684.8" y="161" width="1" height="14" fill="#1d2b36"/>
+<text x="675" y="90" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1d2b36">Picked up</text>
+<text x="675" y="105" text-anchor="middle" font-size="10.5" fill="#55636e">box scanned</text>
+<text x="675" y="118" text-anchor="middle" font-size="10.5" fill="#55636e">by the courier</text>
+<rect x="656.4" y="127" width="37.2" height="18" rx="9" fill="#7c2855"/>
+<text x="675" y="140" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#fff" font-family="Menlo, Consolas, monospace">SSCC</text>
+<circle cx="870" cy="210" r="15" fill="#fff" stroke="#7c2855" stroke-width="5"/>
+<text x="870" y="215" text-anchor="middle" font-size="13" font-weight="bold" fill="#7c2855">5</text>
+<rect x="855" y="158" width="30" height="20" rx="2" fill="#fff" stroke="#1d2b36" stroke-width="1.5"/>
+<rect x="859.0" y="161" width="2" height="14" fill="#1d2b36"/>
+<rect x="861.6" y="161" width="1" height="14" fill="#1d2b36"/>
+<rect x="864.2" y="161" width="2" height="14" fill="#1d2b36"/>
+<rect x="866.8" y="161" width="1" height="14" fill="#1d2b36"/>
+<rect x="869.4" y="161" width="1" height="14" fill="#1d2b36"/>
+<rect x="872.0" y="161" width="2" height="14" fill="#1d2b36"/>
+<rect x="874.6" y="161" width="1" height="14" fill="#1d2b36"/>
+<rect x="877.2" y="161" width="2" height="14" fill="#1d2b36"/>
+<rect x="879.8" y="161" width="1" height="14" fill="#1d2b36"/>
+<text x="870" y="90" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1d2b36">Dropped off</text>
+<text x="870" y="105" text-anchor="middle" font-size="10.5" fill="#55636e">box scanned</text>
+<text x="870" y="118" text-anchor="middle" font-size="10.5" fill="#55636e">at the laboratory</text>
+<rect x="831.0" y="127" width="78.0" height="18" rx="9" fill="#7c2855"/>
+<text x="870" y="140" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#fff" font-family="Menlo, Consolas, monospace">SSCC + GLN</text>
+<circle cx="870" cy="320" r="15" fill="#fff" stroke="#7c2855" stroke-width="5"/>
+<text x="870" y="325" text-anchor="middle" font-size="13" font-weight="bold" fill="#7c2855">6</text>
+<rect x="855" y="352" width="30" height="20" rx="2" fill="#fff" stroke="#1d2b36" stroke-width="1.5"/>
+<rect x="859.0" y="355" width="2" height="14" fill="#1d2b36"/>
+<rect x="861.6" y="355" width="1" height="14" fill="#1d2b36"/>
+<rect x="864.2" y="355" width="2" height="14" fill="#1d2b36"/>
+<rect x="866.8" y="355" width="1" height="14" fill="#1d2b36"/>
+<rect x="869.4" y="355" width="1" height="14" fill="#1d2b36"/>
+<rect x="872.0" y="355" width="2" height="14" fill="#1d2b36"/>
+<rect x="874.6" y="355" width="1" height="14" fill="#1d2b36"/>
+<rect x="877.2" y="355" width="2" height="14" fill="#1d2b36"/>
+<rect x="879.8" y="355" width="1" height="14" fill="#1d2b36"/>
+<text x="870" y="390" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1d2b36">Into the workflow</text>
+<text x="870" y="405" text-anchor="middle" font-size="10.5" fill="#55636e">sample scanned and</text>
+<text x="870" y="418" text-anchor="middle" font-size="10.5" fill="#55636e">tracked through the lab</text>
+<rect x="851.4" y="427" width="37.2" height="18" rx="9" fill="#7c2855"/>
+<text x="870" y="440" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#fff" font-family="Menlo, Consolas, monospace">GIAI</text>
+<circle cx="675" cy="320" r="15" fill="#fff" stroke="#7c2855" stroke-width="5"/>
+<text x="675" y="325" text-anchor="middle" font-size="13" font-weight="bold" fill="#7c2855">7</text>
+<rect x="660" y="352" width="30" height="20" rx="2" fill="#fff" stroke="#1d2b36" stroke-width="1.5"/>
+<rect x="664.0" y="355" width="2" height="14" fill="#1d2b36"/>
+<rect x="666.6" y="355" width="1" height="14" fill="#1d2b36"/>
+<rect x="669.2" y="355" width="2" height="14" fill="#1d2b36"/>
+<rect x="671.8" y="355" width="1" height="14" fill="#1d2b36"/>
+<rect x="674.4" y="355" width="1" height="14" fill="#1d2b36"/>
+<rect x="677.0" y="355" width="2" height="14" fill="#1d2b36"/>
+<rect x="679.6" y="355" width="1" height="14" fill="#1d2b36"/>
+<rect x="682.2" y="355" width="2" height="14" fill="#1d2b36"/>
+<rect x="684.8" y="355" width="1" height="14" fill="#1d2b36"/>
+<text x="675" y="390" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1d2b36">Results recorded</text>
+<text x="675" y="405" text-anchor="middle" font-size="10.5" fill="#55636e">against the patient,</text>
+<text x="675" y="418" text-anchor="middle" font-size="10.5" fill="#55636e">from the barcode</text>
+<rect x="656.4" y="427" width="37.2" height="18" rx="9" fill="#7c2855"/>
+<text x="675" y="440" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#fff" font-family="Menlo, Consolas, monospace">GIAI</text>
+<circle cx="480" cy="320" r="15" fill="#fff" stroke="#0072ce" stroke-width="5"/>
+<text x="480" y="325" text-anchor="middle" font-size="13" font-weight="bold" fill="#0072ce">8</text>
+<text x="480" y="360" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1d2b36">Posted to the record</text>
+<text x="480" y="375" text-anchor="middle" font-size="10.5" fill="#55636e">matched by the barcode</text>
+<text x="480" y="388" text-anchor="middle" font-size="10.5" fill="#55636e">or reference number</text>
+<circle cx="285" cy="320" r="15" fill="#fff" stroke="#0072ce" stroke-width="5"/>
+<text x="285" y="325" text-anchor="middle" font-size="13" font-weight="bold" fill="#0072ce">9</text>
+<text x="285" y="360" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1d2b36">Clinician alerted</text>
+<text x="285" y="375" text-anchor="middle" font-size="10.5" fill="#55636e">linked to the record</text>
+<text x="285" y="388" text-anchor="middle" font-size="10.5" fill="#55636e">and the result</text>
+<line x1="70" y1="498" x2="110" y2="498" stroke="#7c2855" stroke-width="8" stroke-linecap="round"/>
+<text x="120" y="502" font-size="11" fill="#1d2b36">The specimen: physical handovers</text>
+<line x1="330" y1="498" x2="370" y2="498" stroke="#0072ce" stroke-width="8" stroke-linecap="round"/>
+<text x="380" y="502" font-size="11" fill="#1d2b36">The result: back to the record and the clinician</text>
+<rect x="645" y="488" width="30" height="20" rx="2" fill="#fff" stroke="#1d2b36" stroke-width="1.5"/>
+<rect x="649.0" y="491" width="2" height="14" fill="#1d2b36"/>
+<rect x="651.6" y="491" width="1" height="14" fill="#1d2b36"/>
+<rect x="654.2" y="491" width="2" height="14" fill="#1d2b36"/>
+<rect x="656.8" y="491" width="1" height="14" fill="#1d2b36"/>
+<rect x="659.4" y="491" width="1" height="14" fill="#1d2b36"/>
+<rect x="662.0" y="491" width="2" height="14" fill="#1d2b36"/>
+<rect x="664.6" y="491" width="1" height="14" fill="#1d2b36"/>
+<rect x="667.2" y="491" width="2" height="14" fill="#1d2b36"/>
+<rect x="669.8" y="491" width="1" height="14" fill="#1d2b36"/>
+<text x="684" y="502" font-size="11" fill="#1d2b36">a scan, and a tracking event</text>
+<text x="480" y="540" text-anchor="middle" font-size="10.5" fill="#55636e">Journey after GS1 UK, The Management of Pathology using GS1 Standards (p. 12). GS1 keys as described in chapter 9:</text>
+<text x="480" y="555" text-anchor="middle" font-size="10.5" fill="#55636e">GSRN patient wristband, GIAI specimen carrier, SSCC shipping box, GLN location.</text>
+</svg>

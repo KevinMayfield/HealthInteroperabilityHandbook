@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 675" font-family="Helvetica, Arial, sans-serif">
+<title>Types of interoperability: operational workflows supported by software engineering, and analytics supported by data engineering, at each level from NHS Trust to national</title>
+<rect width="1000" height="675" fill="#fff"/>
+<text x="500.0" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#1d2b36">Operational and analytical, at every level</text>
+<text x="500.0" y="60" text-anchor="middle" font-size="13" fill="#55636e">Workflows and sharing for direct care are software engineering; copies for analytics are data engineering</text>
+<rect x="150" y="84" width="400" height="56" rx="10" fill="#eef4fb" stroke="#2f6db5" stroke-width="2.5"/>
+<text x="350.0" y="106" text-anchor="middle" font-size="15" font-weight="bold" fill="#2f6db5">Operational: software engineering</text>
+<text x="350.0" y="126" text-anchor="middle" font-size="12" font-weight="normal" fill="#55636e">workflow (orders, reports), data and document sharing</text>
+<rect x="650" y="84" width="330" height="56" rx="10" fill="#eef7f1" stroke="#2e8b57" stroke-width="2.5"/>
+<text x="815.0" y="106" text-anchor="middle" font-size="15" font-weight="bold" fill="#2e8b57">Analytical: data engineering</text>
+<text x="815.0" y="126" text-anchor="middle" font-size="12" font-weight="normal" fill="#55636e">copies for reporting, registries, research</text>
+<text x="20" y="210.0" text-anchor="start" font-size="15" font-weight="bold" fill="#7c2855">National</text>
+<rect x="150" y="160" width="400" height="90" rx="10" fill="#fff" stroke="#7c2855" stroke-width="2.5"/>
+<text x="350.0" y="209.0" text-anchor="middle" font-size="12.5" font-weight="normal" fill="#1d2b36">e-RS, EPS, GOMS, NRL and PDM, care directories</text>
+<rect x="650" y="160" width="330" height="90" rx="10" fill="#fff" stroke="#7c2855" stroke-width="2.5"/>
+<text x="815.0" y="201.0" text-anchor="middle" font-size="12.5" font-weight="normal" fill="#1d2b36">NDRS registries (COSD), SUS, the</text>
+<text x="815.0" y="217.0" text-anchor="middle" font-size="12.5" font-weight="normal" fill="#1d2b36">Federated Data Platform</text>
+<line x1="558" y1="205.0" x2="638" y2="205.0" stroke="#8a96a0" stroke-width="2.5"/>
+<polygon points="646,205.0 636,199.0 636,211.0" fill="#8a96a0"/>
+<text x="600.0" y="197.0" text-anchor="middle" font-size="11" font-weight="normal" fill="#55636e">copies</text>
+<text x="20" y="316.0" text-anchor="start" font-size="15" font-weight="bold" fill="#00a499">Region</text>
+<rect x="150" y="266" width="400" height="90" rx="10" fill="#fff" stroke="#00a499" stroke-width="2.5"/>
+<text x="350.0" y="307.0" text-anchor="middle" font-size="12.5" font-weight="normal" fill="#1d2b36">Genomics: RIE, Genomic LIMS, operational data</text>
+<text x="350.0" y="323.0" text-anchor="middle" font-size="12.5" font-weight="normal" fill="#1d2b36">platform</text>
+<rect x="650" y="266" width="330" height="90" rx="10" fill="#fff" stroke="#00a499" stroke-width="2.5"/>
+<text x="815.0" y="307.0" text-anchor="middle" font-size="12.5" font-weight="normal" fill="#1d2b36">Secure Data Environments for research,</text>
+<text x="815.0" y="323.0" text-anchor="middle" font-size="12.5" font-weight="normal" fill="#1d2b36">regional reporting</text>
+<line x1="558" y1="311.0" x2="638" y2="311.0" stroke="#8a96a0" stroke-width="2.5"/>
+<polygon points="646,311.0 636,305.0 636,317.0" fill="#8a96a0"/>
+<text x="600.0" y="303.0" text-anchor="middle" font-size="11" font-weight="normal" fill="#55636e">copies</text>
+<text x="20" y="422.0" text-anchor="start" font-size="15" font-weight="bold" fill="#0072ce">ICS</text>
+<rect x="150" y="372" width="400" height="90" rx="10" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
+<text x="350.0" y="413.0" text-anchor="middle" font-size="12.5" font-weight="normal" fill="#1d2b36">Shared care record (IHE XDS); pathology and</text>
+<text x="350.0" y="429.0" text-anchor="middle" font-size="12.5" font-weight="normal" fill="#1d2b36">imaging networks (shared LIMS, RIS, PACS)</text>
+<rect x="650" y="372" width="330" height="90" rx="10" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
+<text x="815.0" y="413.0" text-anchor="middle" font-size="12.5" font-weight="normal" fill="#1d2b36">Population health management, ICS data</text>
+<text x="815.0" y="429.0" text-anchor="middle" font-size="12.5" font-weight="normal" fill="#1d2b36">platform, FDP</text>
+<line x1="558" y1="417.0" x2="638" y2="417.0" stroke="#8a96a0" stroke-width="2.5"/>
+<polygon points="646,417.0 636,411.0 636,423.0" fill="#8a96a0"/>
+<text x="600.0" y="409.0" text-anchor="middle" font-size="11" font-weight="normal" fill="#55636e">copies</text>
+<text x="20" y="528.0" text-anchor="start" font-size="15" font-weight="bold" fill="#425563">NHS Trust</text>
+<rect x="150" y="478" width="400" height="90" rx="10" fill="#fff" stroke="#425563" stroke-width="2.5"/>
+<text x="350.0" y="519.0" text-anchor="middle" font-size="12.5" font-weight="normal" fill="#1d2b36">EPR and PAS, order comms, LIMS, RIS, PACS, EDMS,</text>
+<text x="350.0" y="535.0" text-anchor="middle" font-size="12.5" font-weight="normal" fill="#1d2b36">EPMA, joined by the TIE</text>
+<rect x="650" y="478" width="330" height="90" rx="10" fill="#fff" stroke="#425563" stroke-width="2.5"/>
+<text x="815.0" y="519.0" text-anchor="middle" font-size="12.5" font-weight="normal" fill="#1d2b36">Trust data warehouse and reporting;</text>
+<text x="815.0" y="535.0" text-anchor="middle" font-size="12.5" font-weight="normal" fill="#1d2b36">national dataset submissions</text>
+<line x1="558" y1="523.0" x2="638" y2="523.0" stroke="#8a96a0" stroke-width="2.5"/>
+<polygon points="646,523.0 636,517.0 636,529.0" fill="#8a96a0"/>
+<text x="600.0" y="515.0" text-anchor="middle" font-size="11" font-weight="normal" fill="#55636e">copies</text>
+<text x="350.0" y="596" text-anchor="middle" font-size="12" font-weight="bold" fill="#2f6db5">HL7 v2, FHIR Messaging and REST APIs, IHE LTW, XDS and XCA</text>
+<text x="350.0" y="614" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#55636e">as care happens</text>
+<text x="815.0" y="596" text-anchor="middle" font-size="12" font-weight="bold" fill="#2e8b57">pipelines, national datasets, OMOP</text>
+<text x="815.0" y="614" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#55636e">after the event</text>
+<rect x="150" y="628" width="400" height="34" rx="8" fill="#fff" stroke="#8a96a0" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="350.0" y="650" text-anchor="middle" font-size="12" font-weight="normal" fill="#55636e">EHR standards sit inside each application: templates and forms</text>
+</svg>

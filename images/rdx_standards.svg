@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" font-family="Helvetica, Arial, sans-serif">
+<title>The standards the Regional Diagnostic Exchange follows: international, European, and UK (NHS England and Wales)</title>
+<rect width="960" height="720" fill="#fff"/>
+<text x="480.0" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#1d2b36">Built on published standards</text>
+<text x="480.0" y="60" text-anchor="middle" font-size="13" fill="#55636e">Each layer builds on the one above; the RDX uses one agreed data model across them all</text>
+<rect x="20" y="78" width="920" height="270" rx="14" fill="#eef3f8"/>
+<text x="40" y="102" font-size="13" font-weight="bold" fill="#1d2b36">International</text>
+<g transform="translate(40.0,108)">
+<rect x="0" y="0" width="284.0" height="104" rx="12" fill="#fff" stroke="#c8102e" stroke-width="2.5"/>
+<rect x="0" y="0" width="284.0" height="46" rx="12" fill="#c8102e"/>
+<rect x="0" y="30" width="284.0" height="16" fill="#c8102e"/>
+<text x="142.0" y="31" text-anchor="middle" font-size="19" font-weight="bold" fill="#fff">HL7 v2</text>
+<text x="142.0" y="70" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d2b36">HL7 Version 2</text>
+<text x="142.0" y="88" text-anchor="middle" font-size="11" fill="#55636e">orders and reports today</text>
+</g>
+<g transform="translate(338.0,108)">
+<rect x="0" y="0" width="284.0" height="104" rx="12" fill="#fff" stroke="#c8102e" stroke-width="2.5"/>
+<rect x="0" y="0" width="284.0" height="46" rx="12" fill="#c8102e"/>
+<rect x="0" y="30" width="284.0" height="16" fill="#c8102e"/>
+<text x="142.0" y="31" text-anchor="middle" font-size="19" font-weight="bold" fill="#fff">FHIR</text>
+<text x="142.0" y="70" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d2b36">HL7 FHIR R4</text>
+<text x="142.0" y="88" text-anchor="middle" font-size="11" fill="#55636e">messages, documents and APIs</text>
+</g>
+<g transform="translate(636.0,108)">
+<rect x="0" y="0" width="284.0" height="104" rx="12" fill="#fff" stroke="#c8102e" stroke-width="2.5"/>
+<rect x="0" y="0" width="284.0" height="46" rx="12" fill="#c8102e"/>
+<rect x="0" y="30" width="284.0" height="16" fill="#c8102e"/>
+<text x="142.0" y="31" text-anchor="middle" font-size="19" font-weight="bold" fill="#fff">Genomics</text>
+<text x="142.0" y="70" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d2b36">FHIR Genomics Reporting</text>
+<text x="142.0" y="88" text-anchor="middle" font-size="11" fill="#55636e">variants and findings</text>
+</g>
+<g transform="translate(40.0,226)">
+<rect x="0" y="0" width="284.0" height="104" rx="12" fill="#fff" stroke="#00558c" stroke-width="2.5"/>
+<rect x="0" y="0" width="284.0" height="46" rx="12" fill="#00558c"/>
+<rect x="0" y="30" width="284.0" height="16" fill="#00558c"/>
+<text x="142.0" y="31" text-anchor="middle" font-size="19" font-weight="bold" fill="#fff">IHE LTW</text>
+<text x="142.0" y="70" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d2b36">Laboratory Testing Workflow</text>
+<text x="142.0" y="88" text-anchor="middle" font-size="11" fill="#55636e">from order to report</text>
+</g>
+<g transform="translate(338.0,226)">
+<rect x="0" y="0" width="284.0" height="104" rx="12" fill="#fff" stroke="#00558c" stroke-width="2.5"/>
+<rect x="0" y="0" width="284.0" height="46" rx="12" fill="#00558c"/>
+<rect x="0" y="30" width="284.0" height="16" fill="#00558c"/>
+<text x="142.0" y="31" text-anchor="middle" font-size="19" font-weight="bold" fill="#fff">IHE ILW</text>
+<text x="142.0" y="70" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d2b36">Inter-Laboratory Workflow</text>
+<text x="142.0" y="88" text-anchor="middle" font-size="11" fill="#55636e">from laboratory to laboratory</text>
+</g>
+<g transform="translate(636.0,226)">
+<rect x="0" y="0" width="284.0" height="104" rx="12" fill="#fff" stroke="#00558c" stroke-width="2.5"/>
+<rect x="0" y="0" width="284.0" height="46" rx="12" fill="#00558c"/>
+<rect x="0" y="30" width="284.0" height="16" fill="#00558c"/>
+<text x="142.0" y="31" text-anchor="middle" font-size="19" font-weight="bold" fill="#fff">IHE MHD · XDS</text>
+<text x="142.0" y="70" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d2b36">Document sharing</text>
+<text x="142.0" y="88" text-anchor="middle" font-size="11" fill="#55636e">shared care records</text>
+</g>
+<rect x="20" y="360" width="920" height="150" rx="14" fill="#eef5ee"/>
+<text x="40" y="384" font-size="13" font-weight="bold" fill="#1d2b36">European</text>
+<g transform="translate(40.0,392)">
+<rect x="0" y="0" width="284.0" height="104" rx="12" fill="#fff" stroke="#003399" stroke-width="2.5"/>
+<rect x="0" y="0" width="284.0" height="46" rx="12" fill="#003399"/>
+<rect x="0" y="30" width="284.0" height="16" fill="#003399"/>
+<text x="142.0" y="31" text-anchor="middle" font-size="19" font-weight="bold" fill="#fff">EHDS</text>
+<text x="142.0" y="70" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d2b36">European Health Data Space</text>
+<text x="142.0" y="88" text-anchor="middle" font-size="11" fill="#55636e">the EU framework for health data</text>
+</g>
+<g transform="translate(338.0,392)">
+<rect x="0" y="0" width="284.0" height="104" rx="12" fill="#fff" stroke="#003399" stroke-width="2.5"/>
+<rect x="0" y="0" width="284.0" height="46" rx="12" fill="#003399"/>
+<rect x="0" y="30" width="284.0" height="16" fill="#003399"/>
+<text x="142.0" y="31" text-anchor="middle" font-size="19" font-weight="bold" fill="#fff">EU Lab Report</text>
+<text x="142.0" y="70" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d2b36">HL7 Europe Laboratory Report</text>
+<text x="142.0" y="88" text-anchor="middle" font-size="11" fill="#55636e">the report as a FHIR Document</text>
+</g>
+<g transform="translate(636.0,392)">
+<rect x="0" y="0" width="284.0" height="104" rx="12" fill="#fff" stroke="#003399" stroke-width="2.5"/>
+<rect x="0" y="0" width="284.0" height="46" rx="12" fill="#003399"/>
+<rect x="0" y="30" width="284.0" height="16" fill="#003399"/>
+<text x="142.0" y="31" text-anchor="middle" font-size="19" font-weight="bold" fill="#fff">EU Health Data API</text>
+<text x="142.0" y="70" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d2b36">HL7 Europe Health Data API</text>
+<text x="142.0" y="88" text-anchor="middle" font-size="11" fill="#55636e">the RDX's FHIR APIs</text>
+</g>
+<rect x="20" y="522" width="920" height="150" rx="14" fill="#f6eef3"/>
+<text x="40" y="546" font-size="13" font-weight="bold" fill="#1d2b36">UK: NHS England and Wales</text>
+<g transform="translate(40.0,554)">
+<rect x="0" y="0" width="209.5" height="104" rx="12" fill="#fff" stroke="#7c2855" stroke-width="2.5"/>
+<rect x="0" y="0" width="209.5" height="46" rx="12" fill="#7c2855"/>
+<rect x="0" y="30" width="209.5" height="16" fill="#7c2855"/>
+<text x="104.75" y="31" text-anchor="middle" font-size="19" font-weight="bold" fill="#fff">UK Core</text>
+<text x="104.75" y="70" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d2b36">HL7 UK Core</text>
+<text x="104.75" y="88" text-anchor="middle" font-size="11" fill="#55636e">the UK's FHIR base</text>
+</g>
+<g transform="translate(263.5,554)">
+<rect x="0" y="0" width="209.5" height="104" rx="12" fill="#fff" stroke="#005eb8" stroke-width="2.5"/>
+<rect x="0" y="0" width="209.5" height="46" rx="12" fill="#005eb8"/>
+<rect x="0" y="30" width="209.5" height="16" fill="#005eb8"/>
+<text x="104.75" y="31" text-anchor="middle" font-size="19" font-weight="bold" fill="#fff">NHS Genomics</text>
+<text x="104.75" y="70" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d2b36">NHS England genomics</text>
+<text x="104.75" y="88" text-anchor="middle" font-size="11" fill="#55636e">FHIR (GOMS, UGR)</text>
+</g>
+<g transform="translate(487.0,554)">
+<rect x="0" y="0" width="209.5" height="104" rx="12" fill="#fff" stroke="#005eb8" stroke-width="2.5"/>
+<rect x="0" y="0" width="209.5" height="46" rx="12" fill="#005eb8"/>
+<rect x="0" y="30" width="209.5" height="16" fill="#005eb8"/>
+<text x="104.75" y="31" text-anchor="middle" font-size="19" font-weight="bold" fill="#fff">NHS ADT</text>
+<text x="104.75" y="70" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d2b36">NHS England HL7 v2 ADT</text>
+<text x="104.75" y="88" text-anchor="middle" font-size="11" fill="#55636e">patient and visit</text>
+</g>
+<g transform="translate(710.5,554)">
+<rect x="0" y="0" width="209.5" height="104" rx="12" fill="#fff" stroke="#7c2855" stroke-width="2.5"/>
+<rect x="0" y="0" width="209.5" height="46" rx="12" fill="#7c2855"/>
+<rect x="0" y="30" width="209.5" height="16" fill="#7c2855"/>
+<text x="104.75" y="31" text-anchor="middle" font-size="19" font-weight="bold" fill="#fff">DHCW ORU</text>
+<text x="104.75" y="70" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d2b36">DHCW HL7 v2 ORU_R01</text>
+<text x="104.75" y="88" text-anchor="middle" font-size="11" fill="#55636e">laboratory reports</text>
+</g>
+<text x="480.0" y="706" text-anchor="middle" font-size="11" font-style="italic" fill="#55636e">Badges drawn for this diagram; they are not the standards bodies' logos.</text>
+</svg>

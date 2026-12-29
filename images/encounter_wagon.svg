@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 462" font-family="Helvetica, Arial, sans-serif">
+<title>The encounter wagon: Which period of care the order belongs to</title>
+<rect width="960" height="462" fill="#fff"/>
+<text x="480" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#1d2b36">The encounter wagon</text>
+<text x="480" y="60" text-anchor="middle" font-size="13" fill="#55636e">Which period of care the order belongs to</text>
+<rect x="130" y="84" width="700" height="140" rx="8" fill="#f3e9ee" stroke="#7c2855" stroke-width="3"/>
+<rect x="130" y="84" width="700" height="30" rx="8" fill="#7c2855"/>
+<rect x="130" y="104" width="700" height="10" fill="#7c2855"/>
+<text x="480" y="105" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff" letter-spacing="2">ENCOUNTER  ·  HL7 v2 PV1</text>
+<text x="154" y="146" font-size="12" font-weight="bold" fill="#1d2b36">Spell number</text>
+<text x="320" y="146" font-size="12" fill="#1d2b36" font-family="Menlo, Consolas, monospace">SP123456  (REM)</text>
+<text x="510" y="146" font-size="11" fill="#55636e">Hospital Provider Spell Number, with its ODS code</text>
+<text x="154" y="172" font-size="12" font-weight="bold" fill="#1d2b36">Patient class</text>
+<text x="320" y="172" font-size="12" fill="#1d2b36" font-family="Menlo, Consolas, monospace">O</text>
+<text x="510" y="172" font-size="11" fill="#55636e">outpatient (I inpatient, E emergency)</text>
+<text x="154" y="198" font-size="12" font-weight="bold" fill="#1d2b36">Patient</text>
+<text x="320" y="198" font-size="12" fill="#1d2b36" font-family="Menlo, Consolas, monospace">→ the patient wagon</text>
+<circle cx="190" cy="232" r="13" fill="#1d2b36"/>
+<circle cx="270" cy="232" r="13" fill="#1d2b36"/>
+<circle cx="690" cy="232" r="13" fill="#1d2b36"/>
+<circle cx="770" cy="232" r="13" fill="#1d2b36"/>
+<line x1="100" y1="246" x2="860" y2="246" stroke="#7c2855" stroke-width="4"/>
+<rect x="70" y="274" width="400" height="124" rx="8" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
+<text x="270" y="298" text-anchor="middle" font-size="13" font-weight="bold" fill="#0072ce">Pulled by FHIR (electric)</text>
+<text x="88" y="326" font-size="12" fill="#55636e">Spell number →</text>
+<text x="238" y="326" font-size="11.5" font-weight="bold" fill="#1d2b36" font-family="Menlo, Consolas, monospace">Encounter.identifier (AN)</text>
+<text x="88" y="352" font-size="12" fill="#55636e">Patient class →</text>
+<text x="238" y="352" font-size="11.5" font-weight="bold" fill="#1d2b36" font-family="Menlo, Consolas, monospace">Encounter.class</text>
+<text x="88" y="378" font-size="12" fill="#55636e">Patient →</text>
+<text x="238" y="378" font-size="11.5" font-weight="bold" fill="#1d2b36" font-family="Menlo, Consolas, monospace">Encounter.subject</text>
+<rect x="490" y="274" width="400" height="124" rx="8" fill="#fff" stroke="#ed8b00" stroke-width="2.5"/>
+<text x="690" y="298" text-anchor="middle" font-size="13" font-weight="bold" fill="#ed8b00">Pulled by HL7 v2 (diesel)</text>
+<text x="508" y="326" font-size="12" fill="#55636e">Spell number →</text>
+<text x="658" y="326" font-size="11.5" font-weight="bold" fill="#1d2b36" font-family="Menlo, Consolas, monospace">PV1-19  (type AN)</text>
+<text x="508" y="352" font-size="12" fill="#55636e">Patient class →</text>
+<text x="658" y="352" font-size="11.5" font-weight="bold" fill="#1d2b36" font-family="Menlo, Consolas, monospace">PV1-2</text>
+<text x="508" y="378" font-size="12" fill="#55636e">Patient →</text>
+<text x="658" y="378" font-size="11.5" font-weight="bold" fill="#1d2b36" font-family="Menlo, Consolas, monospace">PID in the same message</text>
+<text x="480" y="422" text-anchor="middle" font-size="12" fill="#55636e">Same labels, same meaning, in either format. Values are examples.</text>
+<text x="480" y="448" text-anchor="middle" font-size="12" font-weight="bold" fill="#7c2855">One spell, many orders: the spell number ties radiology, pathology and genomics together.</text>
+</svg>

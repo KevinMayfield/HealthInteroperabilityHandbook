@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 650" font-family="Helvetica, Arial, sans-serif">
+<title>Distribution levels as a pyramid: care settings at the base, then ICS, region and national services at the top</title>
+<rect width="1000" height="650" fill="#fff"/>
+<text x="500.0" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#1d2b36">Systems of systems: four levels</text>
+<text x="500.0" y="60" text-anchor="middle" font-size="13" fill="#55636e">Four levels of scope: many organisations at the base, one at the top</text>
+<polygon points="420.0,90.0 580.0,90.0 662.4,195.7 337.6,195.7" fill="#f6eef3" stroke="#7c2855" stroke-width="3" stroke-linejoin="round"/>
+<text x="500.0" y="128.84782608695653" text-anchor="middle" font-size="16" font-weight="bold" fill="#1d2b36">Level 4: national</text>
+<text x="500.0" y="150.84782608695653" text-anchor="middle" font-size="13" font-weight="normal" fill="#55636e">NHS England: directories,</text>
+<text x="500.0" y="167.84782608695653" text-anchor="middle" font-size="13" font-weight="normal" fill="#55636e">e-RS, EPS,</text>
+<text x="500.0" y="184.84782608695653" text-anchor="middle" font-size="13" font-weight="normal" fill="#55636e">HIE (operational data platforms)</text>
+<text x="643.2" y="140.8" font-size="15" font-weight="bold" fill="#7c2855">1</text>
+<text x="643.2" y="158.8" font-size="12" fill="#55636e">national</text>
+<polygon points="332.9,201.7 667.1,201.7 747.2,304.4 252.8,304.4" fill="#eef7f6" stroke="#00a499" stroke-width="3" stroke-linejoin="round"/>
+<text x="500.0" y="249.0434782608696" text-anchor="middle" font-size="16" font-weight="bold" fill="#1d2b36">Level 3: region</text>
+<text x="500.0" y="271.0434782608696" text-anchor="middle" font-size="13" font-weight="normal" fill="#55636e">Genomics: RIE, Genomic LIMS, HIE (operational data platform)</text>
+<text x="729.2" y="251.0" font-size="15" font-weight="bold" fill="#00a499">7 regions</text>
+<text x="729.2" y="269.0" font-size="12" fill="#55636e">7 Genomic Laboratory Hubs</text>
+<polygon points="248.1,310.4 751.9,310.4 832.0,413.1 168.0,413.1" fill="#eef4fb" stroke="#0072ce" stroke-width="3" stroke-linejoin="round"/>
+<text x="500.0" y="357.7391304347826" text-anchor="middle" font-size="16" font-weight="bold" fill="#1d2b36">Level 2: Integrated Care System</text>
+<text x="500.0" y="379.7391304347826" text-anchor="middle" font-size="13" font-weight="normal" fill="#55636e">HIE (shared care records, operational data platforms), shared RIS, PACS and LIMS</text>
+<text x="814.0" y="359.7" font-size="15" font-weight="bold" fill="#0072ce">36 ICSs</text>
+<text x="814.0" y="377.7" font-size="12" fill="#55636e">about 5 a region</text>
+<polygon points="163.3,419.1 836.7,419.1 967.7,587.0 32.3,587.0" fill="#f3f5f6" stroke="#425563" stroke-width="3" stroke-linejoin="round"/>
+<text x="500.0" y="445.0869565217391" text-anchor="middle" font-size="16" font-weight="bold" fill="#1d2b36">Level 1: care settings</text>
+<line x1="279.3" y1="459.1" x2="224.1" y2="577.0" stroke="#425563" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="426.4" y1="459.1" x2="408.0" y2="577.0" stroke="#425563" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="573.6" y1="459.1" x2="592.0" y2="577.0" stroke="#425563" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="720.7" y1="459.1" x2="775.9" y2="577.0" stroke="#425563" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="174.48973913043477" y="509.0869565217391" text-anchor="middle" font-size="14" font-weight="bold" fill="#1d2b36">Primary</text>
+<text x="163.25773913043477" y="527.0869565217391" text-anchor="middle" font-size="14" font-weight="bold" fill="#1d2b36">care</text>
+<text x="149.52973913043473" y="549.0869565217391" text-anchor="middle" font-size="12" font-weight="normal" fill="#55636e">GP practices</text>
+<text x="137.04973913043477" y="569.0869565217391" text-anchor="middle" font-size="13" font-weight="bold" fill="#425563">about 6,200</text>
+<text x="337.2448695652174" y="509.0869565217391" text-anchor="middle" font-size="14" font-weight="bold" fill="#1d2b36">Secondary</text>
+<text x="331.6288695652174" y="527.0869565217391" text-anchor="middle" font-size="14" font-weight="bold" fill="#1d2b36">care</text>
+<text x="324.7648695652174" y="549.0869565217391" text-anchor="middle" font-size="12" font-weight="normal" fill="#55636e">NHS Trusts</text>
+<text x="318.5248695652174" y="569.0869565217391" text-anchor="middle" font-size="13" font-weight="bold" fill="#425563">about 200 trusts</text>
+<text x="500.0" y="509.0869565217391" text-anchor="middle" font-size="14" font-weight="bold" fill="#1d2b36">Tertiary</text>
+<text x="500.0" y="527.0869565217391" text-anchor="middle" font-size="14" font-weight="bold" fill="#1d2b36">care</text>
+<text x="500.0" y="549.0869565217391" text-anchor="middle" font-size="12" font-weight="normal" fill="#55636e">specialist centres</text>
+<text x="500.0" y="569.0869565217391" text-anchor="middle" font-size="13" font-weight="bold" fill="#425563">within the trusts</text>
+<text x="662.7551304347826" y="509.0869565217391" text-anchor="middle" font-size="14" font-weight="bold" fill="#1d2b36">Social</text>
+<text x="668.3711304347826" y="527.0869565217391" text-anchor="middle" font-size="14" font-weight="bold" fill="#1d2b36">care</text>
+<text x="675.2351304347826" y="549.0869565217391" text-anchor="middle" font-size="12" font-weight="normal" fill="#55636e">local authorities</text>
+<text x="681.4751304347826" y="569.0869565217391" text-anchor="middle" font-size="13" font-weight="bold" fill="#425563">153</text>
+<text x="825.5102608695652" y="509.0869565217391" text-anchor="middle" font-size="14" font-weight="bold" fill="#1d2b36">Community-</text>
+<text x="836.7422608695653" y="527.0869565217391" text-anchor="middle" font-size="14" font-weight="bold" fill="#1d2b36">based support</text>
+<text x="850.4702608695652" y="549.0869565217391" text-anchor="middle" font-size="12" font-weight="normal" fill="#55636e">community services</text>
+<text x="862.9502608695652" y="569.0869565217391" text-anchor="middle" font-size="13" font-weight="bold" fill="#425563">many providers</text>
+<text x="500.0" y="636" text-anchor="middle" font-size="11" fill="#55636e">Indicative numbers of organisations in England, 2026: ICSs after the April 2026 mergers (42 before); trusts and GP practices, mid 2025</text>
+</svg>

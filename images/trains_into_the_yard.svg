@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" font-family="Helvetica, Arial, sans-serif">
+<title>Trains into the yard: message trains arrive at the Regional Integration Engine FHIR Server, which sends each train on and unloads its wagons into the Regional Genomic Data Repository, sorted by patient, order and specimen</title>
+<rect width="960" height="720" fill="#fff"/>
+<text x="480" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#1d2b36">Trains into the yard</text>
+<text x="480" y="60" text-anchor="middle" font-size="13" fill="#55636e">Every train is sent on as before, and a copy of each of its wagons is unloaded into the yard</text>
+<text x="40" y="96" font-size="13" font-weight="bold" fill="#55636e">Trains in: messages from hospitals and laboratories</text>
+<line x1="30" y1="112" x2="290" y2="112" stroke="#1d2b36" stroke-width="2"/>
+<line x1="30" y1="186" x2="330" y2="186" stroke="#7c2855" stroke-width="4"/>
+<line x1="30" y1="198" x2="330" y2="198" stroke="#7c2855" stroke-width="4"/>
+<line x1="40" y1="182" x2="40" y2="202" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="70" y1="182" x2="70" y2="202" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="100" y1="182" x2="100" y2="202" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="130" y1="182" x2="130" y2="202" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="160" y1="182" x2="160" y2="202" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="190" y1="182" x2="190" y2="202" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="220" y1="182" x2="220" y2="202" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="250" y1="182" x2="250" y2="202" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="280" y1="182" x2="280" y2="202" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="310" y1="182" x2="310" y2="202" stroke="#c9a3b6" stroke-width="3"/>
+<rect x="40" y="116" width="76" height="52" rx="4" fill="#f3e9ee" stroke="#7c2855" stroke-width="2.5"/>
+<text x="78.0" y="139" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d2b36">Patient</text>
+<text x="78.0" y="156" text-anchor="middle" font-size="10" fill="#55636e">NHS Number</text>
+<circle cx="54" cy="174" r="8" fill="#1d2b36"/>
+<circle cx="102" cy="174" r="8" fill="#1d2b36"/>
+<line x1="116" y1="158" x2="122" y2="158" stroke="#1d2b36" stroke-width="3"/>
+<rect x="122" y="116" width="76" height="52" rx="4" fill="#f3e9ee" stroke="#7c2855" stroke-width="2.5"/>
+<text x="160.0" y="139" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d2b36">Order</text>
+<text x="160.0" y="156" text-anchor="middle" font-size="10" fill="#55636e">test, requester</text>
+<circle cx="136" cy="174" r="8" fill="#1d2b36"/>
+<circle cx="184" cy="174" r="8" fill="#1d2b36"/>
+<line x1="198" y1="158" x2="204" y2="158" stroke="#1d2b36" stroke-width="3"/>
+<rect x="204" y="116" width="96" height="52" rx="6" fill="#0072ce"/>
+<rect x="274" y="124" width="18" height="14" rx="2" fill="#ffffff" opacity="0.8"/>
+<text x="241.0" y="152" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">Message</text>
+<text x="252.0" y="164" text-anchor="middle" font-size="9" fill="#fff">FHIR</text>
+<circle cx="218" cy="174" r="8" fill="#1d2b36"/>
+<circle cx="286" cy="174" r="8" fill="#1d2b36"/>
+<polyline points="234,116 224,110 244,104" fill="none" stroke="#1d2b36" stroke-width="2.5"/>
+<line x1="30" y1="286" x2="330" y2="286" stroke="#7c2855" stroke-width="4"/>
+<line x1="30" y1="298" x2="330" y2="298" stroke="#7c2855" stroke-width="4"/>
+<line x1="40" y1="282" x2="40" y2="302" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="70" y1="282" x2="70" y2="302" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="100" y1="282" x2="100" y2="302" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="130" y1="282" x2="130" y2="302" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="160" y1="282" x2="160" y2="302" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="190" y1="282" x2="190" y2="302" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="220" y1="282" x2="220" y2="302" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="250" y1="282" x2="250" y2="302" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="280" y1="282" x2="280" y2="302" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="310" y1="282" x2="310" y2="302" stroke="#c9a3b6" stroke-width="3"/>
+<rect x="40" y="216" width="76" height="52" rx="4" fill="#f3e9ee" stroke="#7c2855" stroke-width="2.5"/>
+<text x="78.0" y="239" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d2b36">Patient</text>
+<text x="78.0" y="256" text-anchor="middle" font-size="10" fill="#55636e">NHS Number</text>
+<circle cx="54" cy="274" r="8" fill="#1d2b36"/>
+<circle cx="102" cy="274" r="8" fill="#1d2b36"/>
+<line x1="116" y1="258" x2="122" y2="258" stroke="#1d2b36" stroke-width="3"/>
+<rect x="122" y="216" width="76" height="52" rx="4" fill="#f3e9ee" stroke="#7c2855" stroke-width="2.5"/>
+<text x="160.0" y="239" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d2b36">Report</text>
+<text x="160.0" y="256" text-anchor="middle" font-size="10" fill="#55636e">PDF, results</text>
+<circle cx="136" cy="274" r="8" fill="#1d2b36"/>
+<circle cx="184" cy="274" r="8" fill="#1d2b36"/>
+<line x1="198" y1="258" x2="204" y2="258" stroke="#1d2b36" stroke-width="3"/>
+<rect x="204" y="216" width="96" height="52" rx="6" fill="#ed8b00"/>
+<rect x="274" y="224" width="18" height="14" rx="2" fill="#ffffff" opacity="0.8"/>
+<text x="241.0" y="252" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">Message</text>
+<text x="252.0" y="264" text-anchor="middle" font-size="9" fill="#fff">HL7 v2</text>
+<circle cx="218" cy="274" r="8" fill="#1d2b36"/>
+<circle cx="286" cy="274" r="8" fill="#1d2b36"/>
+<circle cx="224" cy="208" r="5" fill="#b8bec4"/>
+<circle cx="218" cy="196" r="7" fill="#b8bec4"/>
+<circle cx="210" cy="182" r="9" fill="#b8bec4"/>
+<line x1="336" y1="160" x2="366" y2="160" stroke="#1d2b36" stroke-width="3"/>
+<path d="M356 153 L366 160 L356 167 z" fill="#1d2b36"/>
+<line x1="336" y1="260" x2="366" y2="260" stroke="#1d2b36" stroke-width="3"/>
+<path d="M356 253 L366 260 L356 267 z" fill="#1d2b36"/>
+<rect x="376" y="120" width="300" height="150" rx="10" fill="#eaf2fb" stroke="#0072ce" stroke-width="3"/>
+<rect x="390" y="109" width="128" height="22" rx="11" fill="#0072ce"/>
+<text x="398" y="124" font-size="11" font-weight="bold" fill="#fff">WAY IN: external</text>
+<text x="526.0" y="152" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d2b36">Regional Integration Engine</text>
+<text x="526.0" y="170" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d2b36">FHIR Server</text>
+<text x="396" y="196" font-size="12" fill="#1d2b36">•</text>
+<text x="406" y="196" font-size="12" fill="#1d2b36">Receives each train</text>
+<text x="396" y="214" font-size="12" fill="#1d2b36">•</text>
+<text x="406" y="214" font-size="12" fill="#1d2b36">Unloads its wagons into the yard</text>
+<text x="396" y="232" font-size="12" fill="#1d2b36">•</text>
+<text x="406" y="232" font-size="12" fill="#1d2b36">Sends the train on</text>
+<line x1="682" y1="208" x2="760" y2="208" stroke="#1d2b36" stroke-width="3"/>
+<path d="M750 201 L760 208 L750 215 z" fill="#1d2b36"/>
+<text x="723" y="230" text-anchor="middle" font-size="11" fill="#55636e">carries on</text>
+<rect x="770" y="160" width="160" height="96" rx="6" fill="#eef1f4" stroke="#1d2b36" stroke-width="2"/>
+<text x="850" y="196" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d2b36">Laboratories</text>
+<text x="850" y="214" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d2b36">and hospitals</text>
+<text x="850" y="236" text-anchor="middle" font-size="11" fill="#55636e">the order or report</text>
+<text x="850" y="250" text-anchor="middle" font-size="11" fill="#55636e">arrives as before</text>
+<line x1="526.0" y1="274" x2="526.0" y2="326" stroke="#0072ce" stroke-width="3"/>
+<path d="M519.0 316 L526.0 326 L533.0 316 z" fill="#0072ce"/>
+<text x="538.0" y="300" font-size="11" fill="#55636e">wagons unloaded</text>
+<rect x="30" y="330" width="900" height="270" rx="12" fill="#fff4e5" stroke="#ed8b00" stroke-width="3" stroke-dasharray="10 6"/>
+<rect x="44" y="319" width="114" height="22" rx="11" fill="#ed8b00"/>
+<text x="52" y="334" font-size="11" font-weight="bold" fill="#fff">YARD: internal</text>
+<text x="52" y="366" font-size="16" font-weight="bold" fill="#1d2b36">Regional Genomic Data Repository</text>
+<text x="52" y="385" font-size="12" fill="#55636e">Every wagon from every train, sorted into sidings by patient, order and specimen</text>
+<line x1="140" y1="470" x2="500" y2="470" stroke="#ed8b00" stroke-width="4"/>
+<line x1="140" y1="482" x2="500" y2="482" stroke="#ed8b00" stroke-width="4"/>
+<line x1="150" y1="466" x2="150" y2="486" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="180" y1="466" x2="180" y2="486" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="210" y1="466" x2="210" y2="486" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="240" y1="466" x2="240" y2="486" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="270" y1="466" x2="270" y2="486" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="300" y1="466" x2="300" y2="486" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="330" y1="466" x2="330" y2="486" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="360" y1="466" x2="360" y2="486" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="390" y1="466" x2="390" y2="486" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="420" y1="466" x2="420" y2="486" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="450" y1="466" x2="450" y2="486" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="480" y1="466" x2="480" y2="486" stroke="#c9a3b6" stroke-width="3"/>
+<text x="54" y="446" font-size="12" font-weight="bold" fill="#1d2b36">Patient A</text>
+<rect x="150" y="400" width="76" height="52" rx="4" fill="#f3e9ee" stroke="#7c2855" stroke-width="2.5"/>
+<text x="188.0" y="423" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d2b36">Patient</text>
+<text x="188.0" y="440" text-anchor="middle" font-size="10" fill="#55636e">NHS Number</text>
+<circle cx="164" cy="458" r="8" fill="#1d2b36"/>
+<circle cx="212" cy="458" r="8" fill="#1d2b36"/>
+<line x1="226" y1="442" x2="232" y2="442" stroke="#1d2b36" stroke-width="3"/>
+<rect x="232" y="400" width="76" height="52" rx="4" fill="#f3e9ee" stroke="#7c2855" stroke-width="2.5"/>
+<text x="270.0" y="423" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d2b36">Order</text>
+<text x="270.0" y="440" text-anchor="middle" font-size="10" fill="#55636e">test, requester</text>
+<circle cx="246" cy="458" r="8" fill="#1d2b36"/>
+<circle cx="294" cy="458" r="8" fill="#1d2b36"/>
+<line x1="308" y1="442" x2="314" y2="442" stroke="#1d2b36" stroke-width="3"/>
+<rect x="314" y="400" width="76" height="52" rx="4" fill="#f3e9ee" stroke="#7c2855" stroke-width="2.5"/>
+<text x="352.0" y="423" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d2b36">Specimen</text>
+<text x="352.0" y="440" text-anchor="middle" font-size="10" fill="#55636e">accession</text>
+<circle cx="328" cy="458" r="8" fill="#1d2b36"/>
+<circle cx="376" cy="458" r="8" fill="#1d2b36"/>
+<line x1="390" y1="442" x2="396" y2="442" stroke="#1d2b36" stroke-width="3"/>
+<rect x="396" y="400" width="76" height="52" rx="4" fill="#f3e9ee" stroke="#7c2855" stroke-width="2.5"/>
+<text x="434.0" y="423" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d2b36">Results</text>
+<text x="434.0" y="440" text-anchor="middle" font-size="10" fill="#55636e">analyser</text>
+<circle cx="410" cy="458" r="8" fill="#1d2b36"/>
+<circle cx="458" cy="458" r="8" fill="#1d2b36"/>
+<line x1="140" y1="570" x2="500" y2="570" stroke="#ed8b00" stroke-width="4"/>
+<line x1="140" y1="582" x2="500" y2="582" stroke="#ed8b00" stroke-width="4"/>
+<line x1="150" y1="566" x2="150" y2="586" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="180" y1="566" x2="180" y2="586" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="210" y1="566" x2="210" y2="586" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="240" y1="566" x2="240" y2="586" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="270" y1="566" x2="270" y2="586" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="300" y1="566" x2="300" y2="586" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="330" y1="566" x2="330" y2="586" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="360" y1="566" x2="360" y2="586" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="390" y1="566" x2="390" y2="586" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="420" y1="566" x2="420" y2="586" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="450" y1="566" x2="450" y2="586" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="480" y1="566" x2="480" y2="586" stroke="#c9a3b6" stroke-width="3"/>
+<text x="54" y="546" font-size="12" font-weight="bold" fill="#1d2b36">Patient B</text>
+<rect x="150" y="500" width="76" height="52" rx="4" fill="#f3e9ee" stroke="#7c2855" stroke-width="2.5"/>
+<text x="188.0" y="523" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d2b36">Patient</text>
+<text x="188.0" y="540" text-anchor="middle" font-size="10" fill="#55636e">NHS Number</text>
+<circle cx="164" cy="558" r="8" fill="#1d2b36"/>
+<circle cx="212" cy="558" r="8" fill="#1d2b36"/>
+<line x1="226" y1="542" x2="232" y2="542" stroke="#1d2b36" stroke-width="3"/>
+<rect x="232" y="500" width="76" height="52" rx="4" fill="#f3e9ee" stroke="#7c2855" stroke-width="2.5"/>
+<text x="270.0" y="523" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d2b36">Order</text>
+<text x="270.0" y="540" text-anchor="middle" font-size="10" fill="#55636e">test, requester</text>
+<circle cx="246" cy="558" r="8" fill="#1d2b36"/>
+<circle cx="294" cy="558" r="8" fill="#1d2b36"/>
+<line x1="308" y1="542" x2="314" y2="542" stroke="#1d2b36" stroke-width="3"/>
+<rect x="314" y="500" width="76" height="52" rx="4" fill="#f3e9ee" stroke="#7c2855" stroke-width="2.5"/>
+<text x="352.0" y="523" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d2b36">Variants</text>
+<text x="352.0" y="540" text-anchor="middle" font-size="10" fill="#55636e">analysis</text>
+<circle cx="328" cy="558" r="8" fill="#1d2b36"/>
+<circle cx="376" cy="558" r="8" fill="#1d2b36"/>
+<line x1="390" y1="542" x2="396" y2="542" stroke="#1d2b36" stroke-width="3"/>
+<rect x="396" y="500" width="76" height="52" rx="4" fill="#f3e9ee" stroke="#7c2855" stroke-width="2.5"/>
+<text x="434.0" y="523" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d2b36">Report</text>
+<text x="434.0" y="540" text-anchor="middle" font-size="10" fill="#55636e">PDF</text>
+<circle cx="410" cy="558" r="8" fill="#1d2b36"/>
+<circle cx="458" cy="558" r="8" fill="#1d2b36"/>
+<rect x="640" y="416" width="270" height="150" rx="8" fill="#fff" stroke="#ed8b00" stroke-width="2"/>
+<text x="775" y="442" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d2b36">Sorted by their labels</text>
+<text x="658" y="468" font-size="12" fill="#1d2b36">•</text>
+<text x="670" y="468" font-size="12" fill="#1d2b36">Patient: NHS Number</text>
+<text x="658" y="487" font-size="12" fill="#1d2b36">•</text>
+<text x="670" y="487" font-size="12" fill="#1d2b36">Order: order number</text>
+<text x="658" y="506" font-size="12" fill="#1d2b36">•</text>
+<text x="670" y="506" font-size="12" fill="#1d2b36">Specimen: accession number</text>
+<text x="658" y="525" font-size="12" fill="#1d2b36"></text>
+<text x="658" y="525" font-size="12" fill="#55636e">Wagons from different trains, days</text>
+<text x="658" y="544" font-size="12" fill="#1d2b36"></text>
+<text x="658" y="544" font-size="12" fill="#55636e">apart, land in the same siding</text>
+<text x="480" y="638" text-anchor="middle" font-size="12" font-weight="bold" fill="#55636e">Each has an inventory (a CapabilityStatement)</text>
+<g opacity="1">
+<rect x="30.0" y="650" width="444.0" height="44" rx="8" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
+<text x="252.0" y="669" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d2b36">Way in: the trains it accepts</text>
+<text x="252.0" y="685" text-anchor="middle" font-size="10" fill="#55636e">RegionalIntegrationEngine</text>
+</g>
+<g opacity="1">
+<rect x="486.0" y="650" width="444.0" height="44" rx="8" fill="#fff" stroke="#ed8b00" stroke-width="2.5"/>
+<text x="708.0" y="669" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d2b36">Repository: the wagons it holds</text>
+<text x="708.0" y="685" text-anchor="middle" font-size="10" fill="#55636e">RegionalGenomicDataRepository</text>
+</g>
+</svg>

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 880" font-family="Helvetica, Arial, sans-serif">
+<title>Between organisations: a Health Information Exchange defines document and data sharing, but orders and reports are often not defined, except where, as NW Genomics did, IHE LTW and ILW are added</title>
+<rect width="1000" height="880" fill="#fff"/>
+<text x="500.0" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#1d2b36">Between organisations: sharing is defined, workflow often isn’t</text>
+<text x="500.0" y="60" text-anchor="middle" font-size="13" fill="#55636e">A Health Information Exchange joins the organisations for documents and data; orders and reports are left to each pair</text>
+<line x1="500" y1="385" x2="500" y2="125" stroke="#0072ce" stroke-width="3"/>
+<line x1="500" y1="385" x2="130" y2="165" stroke="#0072ce" stroke-width="3"/>
+<line x1="500" y1="385" x2="870" y2="165" stroke="#0072ce" stroke-width="3"/>
+<line x1="500" y1="385" x2="115" y2="385" stroke="#0072ce" stroke-width="3"/>
+<line x1="500" y1="385" x2="885" y2="385" stroke="#0072ce" stroke-width="3"/>
+<line x1="500" y1="385" x2="215" y2="615" stroke="#0072ce" stroke-width="3"/>
+<line x1="500" y1="385" x2="785" y2="615" stroke="#0072ce" stroke-width="3"/>
+<line x1="500" y1="385" x2="500" y2="775" stroke="#0072ce" stroke-width="3"/>
+<line x1="130" y1="165" x2="115" y2="385" stroke="#8a96a0" stroke-width="2" stroke-dasharray="6 5"/>
+<line x1="215" y1="615" x2="115" y2="385" stroke="#8a96a0" stroke-width="2" stroke-dasharray="6 5"/>
+<line x1="785" y1="615" x2="885" y2="385" stroke="#8a96a0" stroke-width="2" stroke-dasharray="6 5"/>
+<line x1="215" y1="615" x2="785" y2="615" stroke="#8a96a0" stroke-width="2" stroke-dasharray="6 5"/>
+<line x1="500" y1="775" x2="215" y2="615" stroke="#2e8b57" stroke-width="3"/>
+<line x1="500" y1="775" x2="785" y2="615" stroke="#2e8b57" stroke-width="3"/>
+<rect x="395.0" y="97.0" width="210" height="56" rx="10" fill="#fff" stroke="#7c2855" stroke-width="2.5"/>
+<text x="500" y="121" text-anchor="middle" font-size="14" font-weight="bold" fill="#7c2855">NHS England</text>
+<text x="500" y="139" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#55636e">NRL, PDM, NIR, GOMS</text>
+<rect x="425.0" y="230.5" width="150" height="23" rx="6" fill="#fff" stroke="#0072ce" stroke-width="1.5"/>
+<text x="500.0" y="246.5" text-anchor="middle" font-size="11" font-weight="bold" fill="#0072ce">IHE XCA, NRL</text>
+<rect x="25.0" y="137.0" width="210" height="56" rx="10" fill="#fff" stroke="#425563" stroke-width="2.5"/>
+<text x="130" y="161" text-anchor="middle" font-size="14" font-weight="bold" fill="#425563">GP practice</text>
+<text x="130" y="179" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#55636e">GP clinical system</text>
+<rect x="240.0" y="263.5" width="150" height="23" rx="6" fill="#fff" stroke="#0072ce" stroke-width="1.5"/>
+<text x="315.0" y="279.5" text-anchor="middle" font-size="11" font-weight="bold" fill="#0072ce">IHE XDS or MHD</text>
+<rect x="765.0" y="137.0" width="210" height="56" rx="10" fill="#fff" stroke="#425563" stroke-width="2.5"/>
+<text x="870" y="161" text-anchor="middle" font-size="14" font-weight="bold" fill="#425563">Community and social care</text>
+<text x="870" y="179" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#55636e">community and case records</text>
+<rect x="610.0" y="263.5" width="150" height="23" rx="6" fill="#fff" stroke="#0072ce" stroke-width="1.5"/>
+<text x="685.0" y="279.5" text-anchor="middle" font-size="11" font-weight="bold" fill="#0072ce">IHE XDS or MHD</text>
+<rect x="10.0" y="357.0" width="210" height="56" rx="10" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
+<text x="115" y="381" text-anchor="middle" font-size="14" font-weight="bold" fill="#0072ce">Pathology network</text>
+<text x="115" y="399" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#55636e">shared LIMS</text>
+<rect x="230.55" y="373.5" width="100" height="23" rx="6" fill="#fff" stroke="#0072ce" stroke-width="1.5"/>
+<text x="280.55" y="389.5" text-anchor="middle" font-size="11" font-weight="bold" fill="#0072ce">XDS or MHD</text>
+<rect x="780.0" y="357.0" width="210" height="56" rx="10" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
+<text x="885" y="381" text-anchor="middle" font-size="14" font-weight="bold" fill="#0072ce">Imaging network</text>
+<text x="885" y="399" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#55636e">shared RIS and PACS</text>
+<rect x="669.45" y="373.5" width="100" height="23" rx="6" fill="#fff" stroke="#0072ce" stroke-width="1.5"/>
+<text x="719.45" y="389.5" text-anchor="middle" font-size="11" font-weight="bold" fill="#0072ce">XDS or MHD</text>
+<rect x="110.0" y="587.0" width="210" height="56" rx="10" fill="#fff" stroke="#425563" stroke-width="2.5"/>
+<text x="215" y="611" text-anchor="middle" font-size="14" font-weight="bold" fill="#425563">NHS Trust A</text>
+<text x="215" y="629" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#55636e">TIE, EPR, order comms</text>
+<rect x="282.5" y="481.0" width="150" height="38" rx="6" fill="#fff" stroke="#0072ce" stroke-width="1.5"/>
+<text x="357.5" y="497.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#0072ce">IHE XDS or MHD,</text>
+<text x="357.5" y="512.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#0072ce">data APIs</text>
+<rect x="680.0" y="587.0" width="210" height="56" rx="10" fill="#fff" stroke="#425563" stroke-width="2.5"/>
+<text x="785" y="611" text-anchor="middle" font-size="14" font-weight="bold" fill="#425563">NHS Trust B</text>
+<text x="785" y="629" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#55636e">TIE, EPR, order comms</text>
+<rect x="567.5" y="481.0" width="150" height="38" rx="6" fill="#fff" stroke="#0072ce" stroke-width="1.5"/>
+<text x="642.5" y="497.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#0072ce">IHE XDS or MHD,</text>
+<text x="642.5" y="512.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#0072ce">data APIs</text>
+<rect x="395.0" y="747.0" width="210" height="56" rx="10" fill="#fff" stroke="#00a499" stroke-width="2.5"/>
+<text x="500" y="771" text-anchor="middle" font-size="14" font-weight="bold" fill="#00a499">Region: genomics</text>
+<text x="500" y="789" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#55636e">RIE, Genomic LIMS</text>
+<rect x="440.0" y="646.5" width="120" height="23" rx="6" fill="#fff" stroke="#0072ce" stroke-width="1.5"/>
+<text x="500.0" y="662.5" text-anchor="middle" font-size="11" font-weight="bold" fill="#0072ce">IHE XDS or MHD</text>
+<circle cx="122.5" cy="275.0" r="12" fill="#fff" stroke="#8a96a0" stroke-width="2"/>
+<text x="122.5" y="280.0" text-anchor="middle" font-size="15" font-weight="bold" fill="#55636e">?</text>
+<circle cx="165.0" cy="500.0" r="12" fill="#fff" stroke="#8a96a0" stroke-width="2"/>
+<text x="165.0" y="505.0" text-anchor="middle" font-size="15" font-weight="bold" fill="#55636e">?</text>
+<circle cx="835.0" cy="500.0" r="12" fill="#fff" stroke="#8a96a0" stroke-width="2"/>
+<text x="835.0" y="505.0" text-anchor="middle" font-size="15" font-weight="bold" fill="#55636e">?</text>
+<circle cx="410" cy="615" r="12" fill="#fff" stroke="#8a96a0" stroke-width="2"/>
+<text x="410" y="620" text-anchor="middle" font-size="15" font-weight="bold" fill="#55636e">?</text>
+<text x="410" y="645" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#55636e">orders and reports?</text>
+<rect x="287.5" y="676.0" width="140" height="38" rx="6" fill="#fff" stroke="#2e8b57" stroke-width="1.5"/>
+<text x="357.5" y="692.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#2e8b57">IHE LTW and ILW</text>
+<text x="357.5" y="707.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#2e8b57">OML_O21, ORU_R01</text>
+<rect x="572.5" y="676.0" width="140" height="38" rx="6" fill="#fff" stroke="#2e8b57" stroke-width="1.5"/>
+<text x="642.5" y="692.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#2e8b57">IHE LTW and ILW</text>
+<text x="642.5" y="707.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#2e8b57">OML_O21, ORU_R01</text>
+<rect x="340" y="333" width="320" height="104" rx="12" fill="#eef4fb" stroke="#0072ce" stroke-width="3"/>
+<text x="500" y="361" text-anchor="middle" font-size="15" font-weight="bold" fill="#0072ce">Health Information Exchange (HIE)</text>
+<text x="500" y="381" text-anchor="middle" font-size="12" font-weight="normal" fill="#55636e">shared care record, at ICS or regional level</text>
+<text x="500" y="403" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1d2b36">IHE XDS: One London, L&amp;SC, C&amp;M</text>
+<text x="500" y="421" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1d2b36">next generation, MHD and data APIs: YHCR, SIDeR</text>
+<line x1="40" y1="835" x2="80" y2="835" stroke="#0072ce" stroke-width="3"/>
+<text x="88" y="839" text-anchor="start" font-size="12" font-weight="normal" fill="#55636e">sharing: defined by the HIE</text>
+<line x1="300" y1="835" x2="340" y2="835" stroke="#8a96a0" stroke-width="2" stroke-dasharray="6 5"/>
+<circle cx="358" cy="835" r="10" fill="#fff" stroke="#8a96a0" stroke-width="2"/>
+<text x="358" y="839" text-anchor="middle" font-size="13" font-weight="bold" fill="#55636e">?</text>
+<text x="376" y="839" text-anchor="start" font-size="12" font-weight="normal" fill="#55636e">orders and reports: often not defined</text>
+<line x1="630" y1="835" x2="670" y2="835" stroke="#2e8b57" stroke-width="3"/>
+<text x="678" y="839" text-anchor="start" font-size="12" font-weight="normal" fill="#55636e">workflow defined on top (NW Genomics)</text>
+<text x="500.0" y="865" text-anchor="middle" font-size="11" font-weight="normal" fill="#55636e">NW Genomics added IHE LTW and ILW, through the RIE, on top of the existing sharing: the same way the workflows are defined inside a Trust.</text>
+</svg>

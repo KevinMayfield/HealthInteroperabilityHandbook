@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 618" font-family="Helvetica, Arial, sans-serif">
+<title>The diagnostic report wagon: The answer: which order it answers, its status, and the results behind it</title>
+<rect width="960" height="618" fill="#fff"/>
+<text x="480" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#1d2b36">The diagnostic report wagon</text>
+<text x="480" y="60" text-anchor="middle" font-size="13" fill="#55636e">The answer: which order it answers, its status, and the results behind it</text>
+<rect x="130" y="84" width="700" height="218" rx="8" fill="#f3e9ee" stroke="#7c2855" stroke-width="3"/>
+<rect x="130" y="84" width="700" height="30" rx="8" fill="#7c2855"/>
+<rect x="130" y="104" width="700" height="10" fill="#7c2855"/>
+<text x="480" y="105" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff" letter-spacing="2">DIAGNOSTIC REPORT  ·  HL7 v2 OBR / OBX</text>
+<text x="154" y="146" font-size="12" font-weight="bold" fill="#1d2b36">Filler Order Number</text>
+<text x="320" y="146" font-size="12" fill="#1d2b36" font-family="Menlo, Consolas, monospace">LAB-9001  (699C0)</text>
+<text x="510" y="146" font-size="11" fill="#55636e">the laboratory's reference</text>
+<text x="154" y="172" font-size="12" font-weight="bold" fill="#1d2b36">Answers order</text>
+<text x="320" y="172" font-size="12" fill="#1d2b36" font-family="Menlo, Consolas, monospace">ORD-0001  (REM)</text>
+<text x="510" y="172" font-size="11" fill="#55636e">the Order Placer Number: closes the loop</text>
+<text x="154" y="198" font-size="12" font-weight="bold" fill="#1d2b36">Test code</text>
+<text x="320" y="198" font-size="12" fill="#1d2b36" font-family="Menlo, Consolas, monospace">R210</text>
+<text x="510" y="198" font-size="11" fill="#55636e">the same code as the order</text>
+<text x="154" y="224" font-size="12" font-weight="bold" fill="#1d2b36">Status</text>
+<text x="320" y="224" font-size="12" fill="#1d2b36" font-family="Menlo, Consolas, monospace">F</text>
+<text x="510" y="224" font-size="11" fill="#55636e">final (P preliminary, C corrected)</text>
+<text x="154" y="250" font-size="12" font-weight="bold" fill="#1d2b36">Results</text>
+<text x="320" y="250" font-size="12" fill="#1d2b36" font-family="Menlo, Consolas, monospace">OBX ...</text>
+<text x="510" y="250" font-size="11" fill="#55636e">coded in LOINC or SNOMED CT</text>
+<text x="154" y="276" font-size="12" font-weight="bold" fill="#1d2b36">Report PDF</text>
+<text x="320" y="276" font-size="12" fill="#1d2b36" font-family="Menlo, Consolas, monospace">application/pdf</text>
+<text x="510" y="276" font-size="11" fill="#55636e">the signed report, if sent</text>
+<circle cx="190" cy="310" r="13" fill="#1d2b36"/>
+<circle cx="270" cy="310" r="13" fill="#1d2b36"/>
+<circle cx="690" cy="310" r="13" fill="#1d2b36"/>
+<circle cx="770" cy="310" r="13" fill="#1d2b36"/>
+<line x1="100" y1="324" x2="860" y2="324" stroke="#7c2855" stroke-width="4"/>
+<rect x="70" y="352" width="400" height="202" rx="8" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
+<text x="270" y="376" text-anchor="middle" font-size="13" font-weight="bold" fill="#0072ce">Pulled by FHIR (electric)</text>
+<text x="88" y="404" font-size="12" fill="#55636e">Filler Order No. →</text>
+<text x="238" y="404" font-size="11.5" font-weight="bold" fill="#1d2b36" font-family="Menlo, Consolas, monospace">identifier (type FILL)</text>
+<text x="88" y="430" font-size="12" fill="#55636e">Answers order →</text>
+<text x="238" y="430" font-size="11.5" font-weight="bold" fill="#1d2b36" font-family="Menlo, Consolas, monospace">basedOn (type PLAC)</text>
+<text x="88" y="456" font-size="12" fill="#55636e">Test code →</text>
+<text x="238" y="456" font-size="11.5" font-weight="bold" fill="#1d2b36" font-family="Menlo, Consolas, monospace">DiagnosticReport.code</text>
+<text x="88" y="482" font-size="12" fill="#55636e">Status →</text>
+<text x="238" y="482" font-size="11.5" font-weight="bold" fill="#1d2b36" font-family="Menlo, Consolas, monospace">DiagnosticReport.status</text>
+<text x="88" y="508" font-size="12" fill="#55636e">Results →</text>
+<text x="238" y="508" font-size="11.5" font-weight="bold" fill="#1d2b36" font-family="Menlo, Consolas, monospace">result → Observation</text>
+<text x="88" y="534" font-size="12" fill="#55636e">Report PDF →</text>
+<text x="238" y="534" font-size="11.5" font-weight="bold" fill="#1d2b36" font-family="Menlo, Consolas, monospace">presentedForm</text>
+<rect x="490" y="352" width="400" height="202" rx="8" fill="#fff" stroke="#ed8b00" stroke-width="2.5"/>
+<text x="690" y="376" text-anchor="middle" font-size="13" font-weight="bold" fill="#ed8b00">Pulled by HL7 v2 (diesel)</text>
+<text x="508" y="404" font-size="12" fill="#55636e">Filler Order No. →</text>
+<text x="658" y="404" font-size="11.5" font-weight="bold" fill="#1d2b36" font-family="Menlo, Consolas, monospace">OBR-3</text>
+<text x="508" y="430" font-size="12" fill="#55636e">Answers order →</text>
+<text x="658" y="430" font-size="11.5" font-weight="bold" fill="#1d2b36" font-family="Menlo, Consolas, monospace">OBR-2</text>
+<text x="508" y="456" font-size="12" fill="#55636e">Test code →</text>
+<text x="658" y="456" font-size="11.5" font-weight="bold" fill="#1d2b36" font-family="Menlo, Consolas, monospace">OBR-4</text>
+<text x="508" y="482" font-size="12" fill="#55636e">Status →</text>
+<text x="658" y="482" font-size="11.5" font-weight="bold" fill="#1d2b36" font-family="Menlo, Consolas, monospace">OBR-25</text>
+<text x="508" y="508" font-size="12" fill="#55636e">Results →</text>
+<text x="658" y="508" font-size="11.5" font-weight="bold" fill="#1d2b36" font-family="Menlo, Consolas, monospace">OBX segments</text>
+<text x="508" y="534" font-size="12" fill="#55636e">Report PDF →</text>
+<text x="658" y="534" font-size="11.5" font-weight="bold" fill="#1d2b36" font-family="Menlo, Consolas, monospace">OBX-5 (ED)</text>
+<text x="480" y="578" text-anchor="middle" font-size="12" fill="#55636e">Same labels, same meaning, in either format. Values are examples.</text>
+<text x="480" y="604" text-anchor="middle" font-size="12" font-weight="bold" fill="#7c2855">Without the Order Placer Number the report is unsolicited: it can only be matched to the patient.</text>
+</svg>

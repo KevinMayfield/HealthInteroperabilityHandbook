@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800" font-family="Helvetica, Arial, sans-serif">
+<title>Interoperability: the hard parts. One golden record, or pipes and filters, topics and APIs</title>
+<defs>
+<marker id="arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1d2b36"/></marker>
+<marker id="arr-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#da291c"/></marker>
+<marker id="arr-pipe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0072ce"/></marker>
+<marker id="arr-topic" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7c2855"/></marker>
+<marker id="arr-api" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#009639"/></marker>
+<marker id="arr-comp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#00a499"/></marker>
+</defs>
+<rect width="1000" height="800" fill="#fff"/>
+<text x="500.0" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#1d2b36">Interoperability: the hard parts</text>
+<text x="500.0" y="60" text-anchor="middle" font-size="13" fill="#55636e">The golden record is where the debate often starts; the architecture is built from three patterns, and the Composition comes last</text>
+<rect x="20" y="82" width="960" height="150" rx="14" fill="#fdf0ef"/>
+<rect x="20" y="82" width="34" height="150" rx="14" fill="#da291c"/>
+<rect x="40" y="82" width="14" height="150" fill="#da291c"/>
+<text transform="translate(42,157.0) rotate(-90)" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">Golden record</text>
+<rect x="115.0" y="130.0" width="170" height="54" rx="10" fill="#fff" stroke="#1d2b36" stroke-width="3"/>
+<text x="200" y="154" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d2b36">EHR</text>
+<text x="200" y="172" text-anchor="middle" font-size="11" fill="#55636e">every Trust's record</text>
+<rect x="415.0" y="130.0" width="170" height="54" rx="10" fill="#fff" stroke="#da291c" stroke-width="3"/>
+<text x="500" y="154" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d2b36">openEHR / FHIR</text>
+<text x="500" y="172" text-anchor="middle" font-size="11" fill="#55636e">profiles or Compositions</text>
+<rect x="710.0" y="130.0" width="230" height="54" rx="10" fill="#fff" stroke="#da291c" stroke-width="3" stroke-dasharray="7 5"/>
+<text x="825" y="154" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d2b36">Single Source of Truth EHR</text>
+<text x="825" y="172" text-anchor="middle" font-size="11" fill="#55636e">in practice, an analytic platform</text>
+<line x1="289.0" y1="157" x2="411.0" y2="157" stroke="#da291c" stroke-width="3" marker-end="url(#arr-bad)"/>
+<text x="344.0" y="129" text-anchor="middle" font-size="11" fill="#1d2b36">often CSV</text>
+<text x="344.0" y="144" text-anchor="middle" font-size="11" fill="#1d2b36">extracts, ETL</text>
+<line x1="589.0" y1="157" x2="706" y2="157" stroke="#da291c" stroke-width="3" marker-end="url(#arr-bad)"/>
+<text x="647.0" y="129" text-anchor="middle" font-size="11" fill="#1d2b36">often bulk</text>
+<text x="647.0" y="144" text-anchor="middle" font-size="11" fill="#1d2b36">loads, ETL</text>
+<text x="500" y="207" text-anchor="middle" font-size="12" font-style="italic" fill="#da291c">quickly fails: no workflow, no events, no routing, a day behind: analytical, not operational</text>
+<rect x="20" y="250" width="960" height="150" rx="14" fill="#eef4fb"/>
+<rect x="20" y="250" width="34" height="150" rx="14" fill="#0072ce"/>
+<rect x="40" y="250" width="14" height="150" fill="#0072ce"/>
+<text transform="translate(42,325.0) rotate(-90)" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">Pipes + filters</text>
+<rect x="115.0" y="298.0" width="170" height="54" rx="10" fill="#fff" stroke="#1d2b36" stroke-width="3"/>
+<text x="200" y="322" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d2b36">EHR A</text>
+<text x="200" y="340" text-anchor="middle" font-size="11" fill="#55636e">sends what happened</text>
+<rect x="415.0" y="298.0" width="170" height="54" rx="10" fill="#fff" stroke="#0072ce" stroke-width="3"/>
+<text x="500" y="322" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d2b36">Queue + engine</text>
+<text x="500" y="340" text-anchor="middle" font-size="11" fill="#55636e">route, translate, enrich</text>
+<line x1="289.0" y1="325" x2="411.0" y2="325" stroke="#0072ce" stroke-width="3" marker-end="url(#arr-pipe)"/>
+<text x="344.0" y="297" text-anchor="middle" font-size="11" fill="#1d2b36">event and</text>
+<text x="344.0" y="312" text-anchor="middle" font-size="11" fill="#1d2b36">document messages</text>
+<rect x="750" y="275" width="120" height="28" rx="7" fill="#fff" stroke="#0072ce" stroke-width="2"/>
+<text x="810" y="294" text-anchor="middle" font-size="13" fill="#1d2b36">EHR 1</text>
+<line x1="589.0" y1="325" x2="746" y2="289" stroke="#0072ce" stroke-width="2.5" marker-end="url(#arr-pipe)"/>
+<rect x="750" y="311" width="120" height="28" rx="7" fill="#fff" stroke="#0072ce" stroke-width="2"/>
+<text x="810" y="330" text-anchor="middle" font-size="13" fill="#1d2b36">EHR 2</text>
+<line x1="589.0" y1="325" x2="746" y2="325" stroke="#0072ce" stroke-width="2.5" marker-end="url(#arr-pipe)"/>
+<rect x="750" y="347" width="120" height="28" rx="7" fill="#fff" stroke="#0072ce" stroke-width="2"/>
+<text x="810" y="366" text-anchor="middle" font-size="13" fill="#1d2b36">EHR 3</text>
+<line x1="589.0" y1="325" x2="746" y2="361" stroke="#0072ce" stroke-width="2.5" marker-end="url(#arr-pipe)"/>
+<text x="667.5" y="275" text-anchor="middle" font-size="11" fill="#1d2b36"></text>
+<text x="500" y="371" text-anchor="middle" font-size="11" fill="#55636e">HL7 v2; IHE LTW, ILW,</text>
+<text x="500" y="386" text-anchor="middle" font-size="11" fill="#55636e">RAD, 360X closed loops</text>
+<rect x="20" y="418" width="960" height="150" rx="14" fill="#f6eef3"/>
+<rect x="20" y="418" width="34" height="150" rx="14" fill="#7c2855"/>
+<rect x="40" y="418" width="14" height="150" fill="#7c2855"/>
+<text transform="translate(42,493.0) rotate(-90)" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">Topics + pub-sub</text>
+<rect x="115.0" y="466.0" width="170" height="54" rx="10" fill="#fff" stroke="#1d2b36" stroke-width="3"/>
+<text x="200" y="490" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d2b36">EHR B</text>
+<text x="200" y="508" text-anchor="middle" font-size="11" fill="#55636e">announces an event</text>
+<rect x="415.0" y="466.0" width="170" height="54" rx="10" fill="#fff" stroke="#7c2855" stroke-width="3"/>
+<text x="500" y="490" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d2b36">Topic</text>
+<text x="500" y="508" text-anchor="middle" font-size="11" fill="#55636e">whoever subscribed hears it</text>
+<line x1="289.0" y1="493" x2="411.0" y2="493" stroke="#7c2855" stroke-width="3" marker-end="url(#arr-topic)"/>
+<text x="344.0" y="465" text-anchor="middle" font-size="11" fill="#1d2b36">events,</text>
+<text x="344.0" y="480" text-anchor="middle" font-size="11" fill="#1d2b36">not documents</text>
+<rect x="750" y="443" width="120" height="28" rx="7" fill="#fff" stroke="#7c2855" stroke-width="2"/>
+<text x="810" y="462" text-anchor="middle" font-size="13" fill="#1d2b36">EHR 1</text>
+<line x1="589.0" y1="493" x2="746" y2="457" stroke="#7c2855" stroke-width="2.5" marker-end="url(#arr-topic)"/>
+<rect x="750" y="479" width="120" height="28" rx="7" fill="#fff" stroke="#7c2855" stroke-width="2"/>
+<text x="810" y="498" text-anchor="middle" font-size="13" fill="#1d2b36">EHR 2</text>
+<line x1="589.0" y1="493" x2="746" y2="493" stroke="#7c2855" stroke-width="2.5" marker-end="url(#arr-topic)"/>
+<rect x="750" y="515" width="120" height="28" rx="7" fill="#fff" stroke="#7c2855" stroke-width="2"/>
+<text x="810" y="534" text-anchor="middle" font-size="13" fill="#1d2b36">EHR 3</text>
+<line x1="589.0" y1="493" x2="746" y2="529" stroke="#7c2855" stroke-width="2.5" marker-end="url(#arr-topic)"/>
+<text x="667.5" y="443" text-anchor="middle" font-size="11" fill="#1d2b36"></text>
+<text x="500" y="539" text-anchor="middle" font-size="11" fill="#55636e">FHIR Subscription,</text>
+<text x="500" y="554" text-anchor="middle" font-size="11" fill="#55636e">NHS England MNS</text>
+<rect x="20" y="586" width="960" height="150" rx="14" fill="#eef7f0"/>
+<rect x="20" y="586" width="34" height="150" rx="14" fill="#009639"/>
+<rect x="40" y="586" width="14" height="150" fill="#009639"/>
+<text transform="translate(42,661.0) rotate(-90)" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">APIs</text>
+<rect x="115.0" y="634.0" width="170" height="54" rx="10" fill="#fff" stroke="#1d2b36" stroke-width="3"/>
+<text x="200" y="658" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d2b36">EHR 1 / 2 / 3</text>
+<text x="200" y="676" text-anchor="middle" font-size="11" fill="#55636e">data held at source</text>
+<rect x="415.0" y="634.0" width="170" height="54" rx="10" fill="#fff" stroke="#009639" stroke-width="3"/>
+<text x="500" y="658" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d2b36">API</text>
+<text x="500" y="676" text-anchor="middle" font-size="11" fill="#55636e">IHE XDS, MHD; FHIR RESTful</text>
+<rect x="725.0" y="634.0" width="170" height="54" rx="10" fill="#fff" stroke="#1d2b36" stroke-width="3"/>
+<text x="810" y="658" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d2b36">Any consumer</text>
+<text x="810" y="676" text-anchor="middle" font-size="11" fill="#55636e">queries when it needs to</text>
+<line x1="411.0" y1="661" x2="289.0" y2="661" stroke="#009639" stroke-width="3" marker-end="url(#arr-api)"/>
+<text x="350.0" y="652.0" text-anchor="middle" font-size="11" fill="#1d2b36">read</text>
+<line x1="721.0" y1="661" x2="589.0" y2="661" stroke="#009639" stroke-width="3" marker-end="url(#arr-api)"/>
+<text x="655.0" y="652.0" text-anchor="middle" font-size="11" fill="#1d2b36">query</text>
+<text x="500" y="707" text-anchor="middle" font-size="11" fill="#55636e">US Core, EU Health Data API</text>
+<text x="500.0" y="764" text-anchor="middle" font-size="13" font-weight="bold" fill="#00a499">Events say what happened, messages carry the work, APIs assemble the record:</text>
+<text x="500.0" y="784" text-anchor="middle" font-size="13" font-weight="bold" fill="#00a499">a Composition is built from all three. Starting with it is putting the cart before the horse.</text>
+</svg>

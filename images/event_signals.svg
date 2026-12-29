@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 660" font-family="Helvetica, Arial, sans-serif">
+<title>Where events are emitted: when a message or a specimen passes a signal</title>
+<rect width="960" height="660" fill="#fff"/>
+<text x="480" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#1d2b36">Where events are emitted</text>
+<text x="480" y="60" text-anchor="middle" font-size="13" fill="#55636e">An event is emitted when a message or a specimen passes a signal: the point where something changes state</text>
+<line x1="40" y1="216" x2="930" y2="216" stroke="#0072ce" stroke-width="8" stroke-linecap="round"/>
+<circle cx="70" cy="216" r="11" fill="#fff" stroke="#0072ce" stroke-width="4"/>
+<text x="70" y="246" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d2b36">Hospital</text>
+<text x="70" y="260" text-anchor="middle" font-size="10" fill="#55636e">Order Placer</text>
+<circle cx="360" cy="216" r="11" fill="#fff" stroke="#0072ce" stroke-width="4"/>
+<text x="360" y="246" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d2b36">Hub</text>
+<text x="360" y="260" text-anchor="middle" font-size="10" fill="#55636e">routes</text>
+<circle cx="560" cy="216" r="11" fill="#fff" stroke="#0072ce" stroke-width="4"/>
+<text x="560" y="246" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d2b36">Laboratory</text>
+<text x="560" y="260" text-anchor="middle" font-size="10" fill="#55636e">Order Filler (LIMS)</text>
+<circle cx="905" cy="216" r="11" fill="#fff" stroke="#0072ce" stroke-width="4"/>
+<text x="905" y="246" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d2b36">Depot</text>
+<text x="905" y="260" text-anchor="middle" font-size="10" fill="#55636e">shared care record</text>
+<line x1="150" y1="210" x2="150" y2="182" stroke="#1d2b36" stroke-width="3"/>
+<rect x="142" y="154" width="16" height="30" rx="4" fill="#1d2b36"/>
+<circle cx="150" cy="162" r="4" fill="#5a2a2a"/>
+<circle cx="150" cy="175" r="4.5" fill="#3ddc84"/>
+<rect x="119.6" y="128" width="60.800000000000004" height="18" rx="4" fill="#1d2b36"/>
+<text x="150" y="141" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff" font-family="Menlo, Consolas, monospace">A28/A31</text>
+<text x="150" y="104" text-anchor="middle" font-size="11" fill="#1d2b36">patient registered</text>
+<text x="150" y="117" text-anchor="middle" font-size="11" fill="#1d2b36">or updated</text>
+<line x1="150" y1="222" x2="150" y2="306" stroke="#ed8b00" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M145 299 L150 307 L155 299" fill="none" stroke="#ed8b00" stroke-width="2"/>
+<line x1="250" y1="210" x2="250" y2="182" stroke="#1d2b36" stroke-width="3"/>
+<rect x="242" y="154" width="16" height="30" rx="4" fill="#1d2b36"/>
+<circle cx="250" cy="162" r="4" fill="#5a2a2a"/>
+<circle cx="250" cy="175" r="4.5" fill="#3ddc84"/>
+<rect x="234.4" y="128" width="31.200000000000003" height="18" rx="4" fill="#1d2b36"/>
+<text x="250" y="141" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff" font-family="Menlo, Consolas, monospace">O21</text>
+<text x="250" y="104" text-anchor="middle" font-size="11" fill="#1d2b36">order placed</text>
+<text x="250" y="117" text-anchor="middle" font-size="11" fill="#1d2b36">or cancelled</text>
+<line x1="250" y1="222" x2="250" y2="306" stroke="#ed8b00" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M245 299 L250 307 L255 299" fill="none" stroke="#ed8b00" stroke-width="2"/>
+<line x1="470" y1="210" x2="470" y2="182" stroke="#1d2b36" stroke-width="3"/>
+<rect x="462" y="154" width="16" height="30" rx="4" fill="#1d2b36"/>
+<circle cx="470" cy="162" r="4" fill="#5a2a2a"/>
+<circle cx="470" cy="175" r="4.5" fill="#3ddc84"/>
+<rect x="454.4" y="128" width="31.200000000000003" height="18" rx="4" fill="#1d2b36"/>
+<text x="470" y="141" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff" font-family="Menlo, Consolas, monospace">O51</text>
+<text x="470" y="104" text-anchor="middle" font-size="11" fill="#1d2b36">order accepted, rejected</text>
+<text x="470" y="117" text-anchor="middle" font-size="11" fill="#1d2b36">or status changed</text>
+<line x1="470" y1="222" x2="470" y2="306" stroke="#ed8b00" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M465 299 L470 307 L475 299" fill="none" stroke="#ed8b00" stroke-width="2"/>
+<line x1="745" y1="210" x2="745" y2="182" stroke="#1d2b36" stroke-width="3"/>
+<rect x="737" y="154" width="16" height="30" rx="4" fill="#1d2b36"/>
+<circle cx="745" cy="162" r="4" fill="#5a2a2a"/>
+<circle cx="745" cy="175" r="4.5" fill="#3ddc84"/>
+<rect x="729.4" y="128" width="31.200000000000003" height="18" rx="4" fill="#1d2b36"/>
+<text x="745" y="141" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff" font-family="Menlo, Consolas, monospace">R01</text>
+<text x="745" y="104" text-anchor="middle" font-size="11" fill="#1d2b36">report preliminary,</text>
+<text x="745" y="117" text-anchor="middle" font-size="11" fill="#1d2b36">final or corrected</text>
+<line x1="745" y1="222" x2="745" y2="306" stroke="#ed8b00" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M740 299 L745 307 L750 299" fill="none" stroke="#ed8b00" stroke-width="2"/>
+<line x1="835" y1="210" x2="835" y2="182" stroke="#1d2b36" stroke-width="3"/>
+<rect x="827" y="154" width="16" height="30" rx="4" fill="#1d2b36"/>
+<circle cx="835" cy="162" r="4" fill="#5a2a2a"/>
+<circle cx="835" cy="175" r="4.5" fill="#3ddc84"/>
+<rect x="804.6" y="128" width="60.800000000000004" height="18" rx="4" fill="#1d2b36"/>
+<text x="835" y="141" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff" font-family="Menlo, Consolas, monospace">T01/T02</text>
+<text x="835" y="104" text-anchor="middle" font-size="11" fill="#1d2b36">document</text>
+<text x="835" y="117" text-anchor="middle" font-size="11" fill="#1d2b36">published</text>
+<line x1="835" y1="222" x2="835" y2="306" stroke="#ed8b00" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M830 299 L835 307 L840 299" fill="none" stroke="#ed8b00" stroke-width="2"/>
+<rect x="40" y="308" width="890" height="50" rx="8" fill="#fff4e5" stroke="#ed8b00" stroke-width="2"/>
+<text x="485" y="329" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d2b36">Announcement: an event notification</text>
+<text x="485" y="347" text-anchor="middle" font-size="11" fill="#55636e">to whoever needs to know: the requesting hospital, the hub, the laboratory, national services (MNS)</text>
+<line x1="40" y1="456" x2="930" y2="456" stroke="#7c2855" stroke-width="8" stroke-linecap="round"/>
+<circle cx="70" cy="456" r="11" fill="#fff" stroke="#7c2855" stroke-width="4"/>
+<text x="70" y="486" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d2b36">Ward</text>
+<circle cx="245" cy="456" r="11" fill="#fff" stroke="#7c2855" stroke-width="4"/>
+<text x="245" y="486" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d2b36">Dispatch</text>
+<circle cx="430" cy="456" r="11" fill="#fff" stroke="#7c2855" stroke-width="4"/>
+<text x="430" y="486" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d2b36">Hub</text>
+<circle cx="610" cy="456" r="11" fill="#fff" stroke="#7c2855" stroke-width="4"/>
+<text x="610" y="486" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d2b36">Reception</text>
+<circle cx="790" cy="456" r="11" fill="#fff" stroke="#7c2855" stroke-width="4"/>
+<text x="790" y="486" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d2b36">Processing</text>
+<line x1="155" y1="450" x2="155" y2="422" stroke="#1d2b36" stroke-width="3"/>
+<rect x="147" y="394" width="16" height="30" rx="4" fill="#1d2b36"/>
+<circle cx="155" cy="402" r="4" fill="#5a2a2a"/>
+<circle cx="155" cy="415" r="4.5" fill="#3ddc84"/>
+<rect x="124.6" y="504" width="60.800000000000004" height="18" rx="4" fill="#1d2b36"/>
+<text x="155" y="517" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff" font-family="Menlo, Consolas, monospace">S38/S39</text>
+<text x="155" y="536" text-anchor="middle" font-size="11" fill="#1d2b36">containers prepared,</text>
+<text x="155" y="549" text-anchor="middle" font-size="11" fill="#1d2b36">specimen collected</text>
+<line x1="155" y1="392" x2="155" y2="360" stroke="#ed8b00" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M150 367 L155 359 L160 367" fill="none" stroke="#ed8b00" stroke-width="2"/>
+<line x1="335" y1="450" x2="335" y2="422" stroke="#1d2b36" stroke-width="3"/>
+<rect x="327" y="394" width="16" height="30" rx="4" fill="#1d2b36"/>
+<circle cx="335" cy="402" r="4" fill="#5a2a2a"/>
+<circle cx="335" cy="415" r="4.5" fill="#3ddc84"/>
+<rect x="319.4" y="504" width="31.200000000000003" height="18" rx="4" fill="#1d2b36"/>
+<text x="335" y="517" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff" font-family="Menlo, Consolas, monospace">S41</text>
+<text x="335" y="536" text-anchor="middle" font-size="11" fill="#1d2b36">specimen</text>
+<text x="335" y="549" text-anchor="middle" font-size="11" fill="#1d2b36">departed</text>
+<line x1="335" y1="392" x2="335" y2="360" stroke="#ed8b00" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M330 367 L335 359 L340 367" fill="none" stroke="#ed8b00" stroke-width="2"/>
+<line x1="520" y1="450" x2="520" y2="422" stroke="#1d2b36" stroke-width="3"/>
+<rect x="512" y="394" width="16" height="30" rx="4" fill="#1d2b36"/>
+<circle cx="520" cy="402" r="4" fill="#5a2a2a"/>
+<circle cx="520" cy="415" r="4.5" fill="#3ddc84"/>
+<rect x="504.4" y="504" width="31.200000000000003" height="18" rx="4" fill="#1d2b36"/>
+<text x="520" y="517" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff" font-family="Menlo, Consolas, monospace">S42</text>
+<text x="520" y="536" text-anchor="middle" font-size="11" fill="#1d2b36">specimen</text>
+<text x="520" y="549" text-anchor="middle" font-size="11" fill="#1d2b36">arrived</text>
+<line x1="520" y1="392" x2="520" y2="360" stroke="#ed8b00" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M515 367 L520 359 L525 367" fill="none" stroke="#ed8b00" stroke-width="2"/>
+<line x1="700" y1="450" x2="700" y2="422" stroke="#1d2b36" stroke-width="3"/>
+<rect x="692" y="394" width="16" height="30" rx="4" fill="#1d2b36"/>
+<circle cx="700" cy="402" r="4" fill="#5a2a2a"/>
+<circle cx="700" cy="415" r="4.5" fill="#3ddc84"/>
+<rect x="669.6" y="504" width="60.800000000000004" height="18" rx="4" fill="#1d2b36"/>
+<text x="700" y="517" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff" font-family="Menlo, Consolas, monospace">S43/S44</text>
+<text x="700" y="536" text-anchor="middle" font-size="11" fill="#1d2b36">specimen accepted</text>
+<text x="700" y="549" text-anchor="middle" font-size="11" fill="#1d2b36">or rejected</text>
+<line x1="700" y1="392" x2="700" y2="360" stroke="#ed8b00" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M695 367 L700 359 L705 367" fill="none" stroke="#ed8b00" stroke-width="2"/>
+<line x1="880" y1="450" x2="880" y2="422" stroke="#1d2b36" stroke-width="3"/>
+<rect x="872" y="394" width="16" height="30" rx="4" fill="#1d2b36"/>
+<circle cx="880" cy="402" r="4" fill="#5a2a2a"/>
+<circle cx="880" cy="415" r="4.5" fill="#3ddc84"/>
+<rect x="864.4" y="504" width="31.200000000000003" height="18" rx="4" fill="#1d2b36"/>
+<text x="880" y="517" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff" font-family="Menlo, Consolas, monospace">S50</text>
+<text x="880" y="536" text-anchor="middle" font-size="11" fill="#1d2b36">derived specimen,</text>
+<text x="880" y="549" text-anchor="middle" font-size="11" fill="#1d2b36">e.g. DNA extract</text>
+<line x1="880" y1="392" x2="880" y2="360" stroke="#ed8b00" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M875 367 L880 359 L885 367" fill="none" stroke="#ed8b00" stroke-width="2"/>
+<rect x="34" y="70" width="238" height="20" fill="#fff"/>
+<text x="40" y="85" font-size="13" font-weight="bold" fill="#0072ce">Message line: orders and reports</text>
+<rect x="34" y="378" width="250" height="20" fill="#fff"/>
+<text x="40" y="393" font-size="13" font-weight="bold" fill="#7c2855">Specimen line: the physical journey</text>
+<rect x="40" y="586" width="890" height="56" rx="8" fill="#f4f6f8" stroke="#d8dde1" stroke-width="2"/>
+<text x="485" y="609" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d2b36">A signal is where something changes state: a message is sent or accepted, or a specimen is scanned at a handover</text>
+<text x="485" y="628" text-anchor="middle" font-size="11" fill="#55636e">Codes are HL7 Table 0003 event types. The specimen line is tracked with IHE Specimen Event Tracking and GS1 scans (chapter 9).</text>
+</svg>

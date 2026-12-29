@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 566" font-family="Helvetica, Arial, sans-serif">
+<title>The patient wagon: Who the train is for: two numbers, each with the organisation that issued it</title>
+<rect width="960" height="566" fill="#fff"/>
+<text x="480" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#1d2b36">The patient wagon</text>
+<text x="480" y="60" text-anchor="middle" font-size="13" fill="#55636e">Who the train is for: two numbers, each with the organisation that issued it</text>
+<rect x="130" y="84" width="700" height="192" rx="8" fill="#f3e9ee" stroke="#7c2855" stroke-width="3"/>
+<rect x="130" y="84" width="700" height="30" rx="8" fill="#7c2855"/>
+<rect x="130" y="104" width="700" height="10" fill="#7c2855"/>
+<text x="480" y="105" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff" letter-spacing="2">PATIENT  ·  HL7 v2 PID</text>
+<text x="154" y="146" font-size="12" font-weight="bold" fill="#1d2b36">NHS Number</text>
+<text x="320" y="146" font-size="12" fill="#1d2b36" font-family="Menlo, Consolas, monospace">9000000009</text>
+<text x="510" y="146" font-size="11" fill="#55636e">national, from PDS; with its verification status</text>
+<text x="154" y="172" font-size="12" font-weight="bold" fill="#1d2b36">MRN</text>
+<text x="320" y="172" font-size="12" fill="#1d2b36" font-family="Menlo, Consolas, monospace">M123456  (REM)</text>
+<text x="510" y="172" font-size="11" fill="#55636e">the hospital's own number, with its ODS code</text>
+<text x="154" y="198" font-size="12" font-weight="bold" fill="#1d2b36">Name</text>
+<text x="320" y="198" font-size="12" fill="#1d2b36" font-family="Menlo, Consolas, monospace">SMITH, Jane</text>
+<text x="154" y="224" font-size="12" font-weight="bold" fill="#1d2b36">Date of birth</text>
+<text x="320" y="224" font-size="12" fill="#1d2b36" font-family="Menlo, Consolas, monospace">1970-01-01</text>
+<text x="154" y="250" font-size="12" font-weight="bold" fill="#1d2b36">Sex</text>
+<text x="320" y="250" font-size="12" fill="#1d2b36" font-family="Menlo, Consolas, monospace">F</text>
+<circle cx="190" cy="284" r="13" fill="#1d2b36"/>
+<circle cx="270" cy="284" r="13" fill="#1d2b36"/>
+<circle cx="690" cy="284" r="13" fill="#1d2b36"/>
+<circle cx="770" cy="284" r="13" fill="#1d2b36"/>
+<line x1="100" y1="298" x2="860" y2="298" stroke="#7c2855" stroke-width="4"/>
+<rect x="70" y="326" width="400" height="176" rx="8" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
+<text x="270" y="350" text-anchor="middle" font-size="13" font-weight="bold" fill="#0072ce">Pulled by FHIR (electric)</text>
+<text x="88" y="378" font-size="12" fill="#55636e">NHS Number →</text>
+<text x="238" y="378" font-size="11.5" font-weight="bold" fill="#1d2b36" font-family="Menlo, Consolas, monospace">Patient.identifier</text>
+<text x="88" y="404" font-size="12" fill="#55636e">MRN →</text>
+<text x="238" y="404" font-size="11.5" font-weight="bold" fill="#1d2b36" font-family="Menlo, Consolas, monospace">identifier: type MR, assigner</text>
+<text x="88" y="430" font-size="12" fill="#55636e">Name →</text>
+<text x="238" y="430" font-size="11.5" font-weight="bold" fill="#1d2b36" font-family="Menlo, Consolas, monospace">Patient.name</text>
+<text x="88" y="456" font-size="12" fill="#55636e">Date of birth →</text>
+<text x="238" y="456" font-size="11.5" font-weight="bold" fill="#1d2b36" font-family="Menlo, Consolas, monospace">Patient.birthDate</text>
+<text x="88" y="482" font-size="12" fill="#55636e">Sex →</text>
+<text x="238" y="482" font-size="11.5" font-weight="bold" fill="#1d2b36" font-family="Menlo, Consolas, monospace">Patient.gender</text>
+<rect x="490" y="326" width="400" height="176" rx="8" fill="#fff" stroke="#ed8b00" stroke-width="2.5"/>
+<text x="690" y="350" text-anchor="middle" font-size="13" font-weight="bold" fill="#ed8b00">Pulled by HL7 v2 (diesel)</text>
+<text x="508" y="378" font-size="12" fill="#55636e">NHS Number →</text>
+<text x="658" y="378" font-size="11.5" font-weight="bold" fill="#1d2b36" font-family="Menlo, Consolas, monospace">PID-3  (type NH)</text>
+<text x="508" y="404" font-size="12" fill="#55636e">MRN →</text>
+<text x="658" y="404" font-size="11.5" font-weight="bold" fill="#1d2b36" font-family="Menlo, Consolas, monospace">PID-3  (type MR, CX.4)</text>
+<text x="508" y="430" font-size="12" fill="#55636e">Name →</text>
+<text x="658" y="430" font-size="11.5" font-weight="bold" fill="#1d2b36" font-family="Menlo, Consolas, monospace">PID-5</text>
+<text x="508" y="456" font-size="12" fill="#55636e">Date of birth →</text>
+<text x="658" y="456" font-size="11.5" font-weight="bold" fill="#1d2b36" font-family="Menlo, Consolas, monospace">PID-7</text>
+<text x="508" y="482" font-size="12" fill="#55636e">Sex →</text>
+<text x="658" y="482" font-size="11.5" font-weight="bold" fill="#1d2b36" font-family="Menlo, Consolas, monospace">PID-8</text>
+<text x="480" y="526" text-anchor="middle" font-size="12" fill="#55636e">Same labels, same meaning, in either format. Values are examples.</text>
+<text x="480" y="552" text-anchor="middle" font-size="12" font-weight="bold" fill="#7c2855">Send both numbers. The MRN is the second check when an NHS Number is wrong or missing.</text>
+</svg>
