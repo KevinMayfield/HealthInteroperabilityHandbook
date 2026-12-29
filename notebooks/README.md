@@ -6,24 +6,26 @@ forms and terminology. Each is saved with its outputs, so you can read it withou
 
 Each notebook is shown here with its saved outputs; on GitHub, the links open GitHub's notebook view.
 
-| # | Notebook |
-|---|---|
-| 01 | [FHIR Basics — Part 1: Searching](01-fhir-search-basics.ipynb) |
-| 02 | [Work Orders — Part 2: A Worked Example (Task-Based)](02-work-orders-worked-example.ipynb) |
-| 03 | [Orders — Part 3: Building a FHIR Order Message from a CSV](03-laboratory-order-from-csv.ipynb) |
-| 04 | [Reports — Part 4: Converting HL7 v2 `ORU^R01` into a FHIR Message](04-laboratory-report-fhir-from-hl7v2.ipynb) |
-| 05 | [Test Results — Part 5: GA4GH VCF → FHIR Genomics Reporting + NW-GMSA R01](05-test-results-from-vcf.ipynb) |
-| 06 | [EU Laboratory Report — Part 6: From FHIR Messages to a FHIR Document](06-eu-laboratory-report-fhir-document.ipynb) |
-| 07 | [FHIR Repository — Part 7: RESTful Events and Aggregates](07-fhir-repository-events-and-aggregates.ipynb) |
-| 08 | [dWGS — Part 8: Data Requirements (NEY GMS → NW GMS, RGL to SGL)](08-subcontracted-laboratory-order-from-external-glh.ipynb) |
-| 09 | [LIMS Integration with the Genomic Order Management Service — FHIR to HL7 v2](09-genomic-order-management-fhir-to-hl7v2-for-lims.ipynb) |
-| 10 | [Histocompatibility and Immunogenetics — HL7 v2 to and from the NW Standard](10-histocompatibility-immunogenetics-hl7v2-nw-standard.ipynb) |
-| 11 | [Forms — From `Questionnaire` to a FHIR `O21` Order](11-order-entry-forms-questionnaire-to-fhir-o21.ipynb) |
-| 12 | [Haemato-Oncology Cytogenetics: From Free-Text HL7 v2 to Structured Observations](12-haemato-oncology-cytogenetics-structured-observations.ipynb) |
-| 13 | [Suspected Condition: SNOMED CT in the EPR, HPO on the Order Form](13-snomed-to-hpo-genomic-clinical-indication.ipynb) |
-| 14 | [Refreshing the National Genomic Test Directory CodeSystems](14-national-genomic-test-directory-codesystems.ipynb) |
-| 15 | [Closing the Loop: Genomic Results Back Onto the EPR Problem List](15-genomic-results-to-epr-problem-list.ipynb) |
-| 16 | [PractitionerRole — Part 16: Building One Resource in Five Stacks](16-practitionerrole-across-languages.ipynb) |
+Each notebook is a worked example for a chapter; the chapter says what it shows.
+
+| # | Notebook | Chapter |
+|---|---|---|
+| 01 | [FHIR Basics — Part 1: Searching](01-fhir-search-basics.ipynb) | [11. API Implementation Patterns](../11-APIImplementationPatterns.md) |
+| 02 | [Work Orders — Part 2: A Worked Example (Task-Based)](02-work-orders-worked-example.ipynb) | [3. Process Models](../03-ProcessModels.md) |
+| 03 | [Orders — Part 3: Building a FHIR Order Message from a CSV](03-laboratory-order-from-csv.ipynb) | [16. Loading the Wagons](../16-DataPipelines.md) |
+| 04 | [Reports — Part 4: Converting HL7 v2 `ORU^R01` into a FHIR Message](04-laboratory-report-fhir-from-hl7v2.ipynb) | [4. Health (Diagnostics) Implementation Patterns](../04-ImplementationPatterns.md) |
+| 05 | [Test Results — Part 5: GA4GH VCF → FHIR Genomics Reporting + NW-GMSA R01](05-test-results-from-vcf.ipynb) | [16. Loading the Wagons](../16-DataPipelines.md) |
+| 06 | [EU Laboratory Report — Part 6: From FHIR Messages to a FHIR Document](06-eu-laboratory-report-fhir-document.ipynb) | [14. EU Reports and the NHS England Single Patient Record](../14-EUReportsAndSPR.md) |
+| 07 | [FHIR Repository — Part 7: RESTful Events and Aggregates](07-fhir-repository-events-and-aggregates.ipynb) | [13. The Rail Yard](../13-GenomicClinicalRepository.md) |
+| 08 | [dWGS — Part 8: Data Requirements (NEY GMS → NW GMS, RGL to SGL)](08-subcontracted-laboratory-order-from-external-glh.ipynb) | [5. Core Data Model](../05-CoreDataModel.md) |
+| 09 | [LIMS Integration with the Genomic Order Management Service — FHIR to HL7 v2](09-genomic-order-management-fhir-to-hl7v2-for-lims.ipynb) | [4. Health (Diagnostics) Implementation Patterns](../04-ImplementationPatterns.md) |
+| 10 | [Histocompatibility and Immunogenetics — HL7 v2 to and from the NW Standard](10-histocompatibility-immunogenetics-hl7v2-nw-standard.ipynb) | [5. Core Data Model](../05-CoreDataModel.md) |
+| 11 | [Forms — From `Questionnaire` to a FHIR `O21` Order](11-order-entry-forms-questionnaire-to-fhir-o21.ipynb) | [20. The Order Entry Form](../20-OrderEntryForm.md) |
+| 12 | [Haemato-Oncology Cytogenetics: From Free-Text HL7 v2 to Structured Observations](12-haemato-oncology-cytogenetics-structured-observations.ipynb) | [17. Labelling the Wagons](../17-StructuredData.md) |
+| 13 | [Suspected Condition: SNOMED CT in the EPR, HPO on the Order Form](13-snomed-to-hpo-genomic-clinical-indication.ipynb) | [17. Labelling the Wagons](../17-StructuredData.md) |
+| 14 | [Refreshing the National Genomic Test Directory CodeSystems](14-national-genomic-test-directory-codesystems.ipynb) | [16. Loading the Wagons](../16-DataPipelines.md) |
+| 15 | [Closing the Loop: Genomic Results Back Onto the EPR Problem List](15-genomic-results-to-epr-problem-list.ipynb) | [17. Labelling the Wagons](../17-StructuredData.md) |
+| 16 | [PractitionerRole — Part 16: Building One Resource in Five Stacks](16-practitionerrole-across-languages.ipynb) | [11. API Implementation Patterns](../11-APIImplementationPatterns.md) |
 
 ## Running them
 

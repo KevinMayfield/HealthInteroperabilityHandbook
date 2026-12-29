@@ -173,6 +173,12 @@ find its way back to the order, the spell or the right patient record. An
 electronic form, pre-populated from the EPR and extracted into the wagons,
 carries them automatically.
 
+## Worked examples
+
+Notebooks that work through this chapter's ideas, shown with their saved outputs:
+
+- [Notebook 11: Order entry forms: from a Questionnaire to a FHIR O21 order](notebooks/11-order-entry-forms-questionnaire-to-fhir-o21.ipynb)
+
 ## Further reading
 
 - NW Genomics Implementation Guide: [Genomic Test Order](https://nw-gmsa.github.io/en/StructureDefinition-GenomicTestOrder.html) (the logical model, its [diagnostic order](https://nw-gmsa.github.io/en/StructureDefinition-GenomicTestOrder.html#diagnostic-order) extraction, [order entry questions](https://nw-gmsa.github.io/en/StructureDefinition-GenomicTestOrder.html#order-entry-questions) and the [paper test request forms](https://nw-gmsa.github.io/en/StructureDefinition-GenomicTestOrder.html#nw-glh-paper-test-request-forms)), and the [Genomic Test Order questionnaire](https://nw-gmsa.github.io/en/Questionnaire-GenomicTestOrder.html)

@@ -1,0 +1,6 @@
+/* The chapters use Bootstrap alert boxes (they also render on GitHub and in the FHIR IG); style them here. */
+.md-typeset .alert { border-left: .25rem solid; border-radius: .2rem; padding: .6rem 1rem; margin: 1em 0; font-size: .9em; }
+.md-typeset .alert-danger  { border-color: #d32f2f; background: rgba(211, 47, 47, .08); }
+.md-typeset .alert-warning { border-color: #f57c00; background: rgba(245, 124, 0, .08); }
+.md-typeset .alert-info    { border-color: #1976d2; background: rgba(25, 118, 210, .08); }
+.md-typeset .alert-success { border-color: #388e3c; background: rgba(56, 142, 60, .08); }

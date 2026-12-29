@@ -153,6 +153,13 @@ interface: it finds and retrieves documents in the same way, whichever service h
 | One secure front door for many APIs | API Gateway: authentication, rate limiting, role-based access (Message Filter) and audit (Wire Tap) |
 | One query across many systems | API Composition, for example NIR across the imaging networks |
 
+## Worked examples
+
+Notebooks that work through this chapter's ideas, shown with their saved outputs:
+
+- [Notebook 01: FHIR search basics: querying a FHIR repository](notebooks/01-fhir-search-basics.ipynb)
+- [Notebook 16: PractitionerRole: one resource built in five stacks](notebooks/16-practitionerrole-across-languages.ipynb)
+
 ## Further reading
 
 - [Chapter 4: Implementation Patterns](04-ImplementationPatterns.md): the messaging patterns for workflow

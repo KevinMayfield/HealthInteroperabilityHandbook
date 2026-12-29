@@ -311,7 +311,7 @@ possible too. GOMS points the same way. In the near term we do not see FHIR
 Workflow replacing IHE LTW and HL7 v2.5.1. We see them **working alongside**
 each other, over the same canonical model, the same identifiers and the same
 aggregate in the FHIR repository. Over time it gives a path to replacing
-HL7 v2 (see [Future: a delivery path](17-InformaticsModels.md#a-delivery-path)).
+HL7 v2 (see [Future: a delivery path](19-InformaticsModels.md#a-delivery-path)).
 
 Today every Trust works with us by **messaging**: the order and the report
 travel as `OML_O21` and `ORU_R01` following IHE LTW, or their direct

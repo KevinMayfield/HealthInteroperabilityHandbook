@@ -1,7 +1,7 @@
 # Material for MkDocs site, built by .github/workflows/pages.yml.
 # MkDocs can't use the repository root as its docs folder, so build-site.sh first copies the
 # pages into .site-src/ (not committed). Preview locally with:  ./build-site.sh serve
-site_name: Diagnostics Interoperability Handbook
+site_name: Health Interoperability Handbook
 site_description: How diagnostic orders, specimens, reports and results move between NHS Trusts, laboratories, regional and national services.
 site_url: https://kevinmayfield.github.io/HealthInteroperabilityHandbook/
 repo_url: https://github.com/KevinMayfield/HealthInteroperabilityHandbook
@@ -35,6 +35,9 @@ theme:
       toggle:
         icon: material/weather-sunny
         name: Light mode
+
+extra_css:
+  - site-assets/extra.css
 
 plugins:
   - search
@@ -76,9 +79,8 @@ validation:
   anchors: warn
 
 nav:
-  - Home: README.md
+  - Home: 00-Introduction.md
   - "Part 1: Foundations":
-      - "0. Introduction: Interoperability, the Hard Parts": 00-Introduction.md
       - "1. Building a Diagnostic Rail Network": 01-DiagnosticRailNetwork.md
       - "2. Distributed Systems/Organisations Integration Patterns": 02-DistributedIntegrationPatterns.md
   - "Part 2: Workflow":
@@ -90,37 +92,43 @@ nav:
       - "8. Cancer Pathways and a Standards Delivery Chain": 08-CancerPathwaysAndStandards.md
       - "9. Tracking the Wagons: Specimen Tracking with GS1": 09-TrackingTheWagons.md
       - "10. Journey Alerts: Topic-Based Subscriptions": 10-JourneyAlerts.md
+      - Worked examples:
+          - "Notebook 02: Work orders with Task": notebooks/02-work-orders-worked-example.ipynb
+          - "Notebook 04: HL7 v2 ORU_R01 to a FHIR Message": notebooks/04-laboratory-report-fhir-from-hl7v2.ipynb
+          - "Notebook 08: Sub-contracted dWGS order data": notebooks/08-subcontracted-laboratory-order-from-external-glh.ipynb
+          - "Notebook 09: GOMS: FHIR to HL7 v2 for a LIMS": notebooks/09-genomic-order-management-fhir-to-hl7v2-for-lims.ipynb
+          - "Notebook 10: H&I: HL7 v2 NW standard": notebooks/10-histocompatibility-immunogenetics-hl7v2-nw-standard.ipynb
   - "Part 3: Data and document sharing":
       - "11. API Implementation Patterns": 11-APIImplementationPatterns.md
       - "12. Reports at the Depot: Regional Shared Care Records and the Single Patient Record": 12-SharedCareRecordsAndSPR.md
       - "13. The Rail Yard: A Genomic Clinical Repository": 13-GenomicClinicalRepository.md
       - "14. EU Reports and the NHS England Single Patient Record": 14-EUReportsAndSPR.md
       - "15. Security Considerations": 15-SecurityConsiderations.md
-  - "Part 4: Data engineering and analytics":
-      - "16. Monitoring Network Performance: Data Engineering with NDRS, FDP and OMOP": 16-MonitoringNetworkPerformance.md
+      - Worked examples:
+          - "Notebook 01: FHIR search basics": notebooks/01-fhir-search-basics.ipynb
+          - "Notebook 16: PractitionerRole in five stacks": notebooks/16-practitionerrole-across-languages.ipynb
+          - "Notebook 07: RESTful writes to a FHIR repository": notebooks/07-fhir-repository-events-and-aggregates.ipynb
+          - "Notebook 06: EU Laboratory Report Document": notebooks/06-eu-laboratory-report-fhir-document.ipynb
+  - "Part 4: Data engineering: from messages to data":
+      - "16. Loading the Wagons: Data Pipelines from Files to FHIR": 16-DataPipelines.md
+      - "17. Labelling the Wagons: From Free Text to Coded Data": 17-StructuredData.md
+      - "18. Monitoring Network Performance: Data Engineering with NDRS, FDP and OMOP": 18-MonitoringNetworkPerformance.md
+      - Worked examples:
+          - "Notebook 03: An order from a CSV": notebooks/03-laboratory-order-from-csv.ipynb
+          - "Notebook 05: Test results from a VCF": notebooks/05-test-results-from-vcf.ipynb
+          - "Notebook 14: Test Directory CodeSystems": notebooks/14-national-genomic-test-directory-codesystems.ipynb
+          - "Notebook 12: Cytogenetics: free text to coded": notebooks/12-haemato-oncology-cytogenetics-structured-observations.ipynb
+          - "Notebook 13: SNOMED CT to HPO": notebooks/13-snomed-to-hpo-genomic-clinical-indication.ipynb
+          - "Notebook 15: Genomic results to the problem list": notebooks/15-genomic-results-to-epr-problem-list.ipynb
   - "Part 5: EHR standards":
-      - "17. Informatics Models": 17-InformaticsModels.md
-      - "18. The Order Entry Form": 18-OrderEntryForm.md
+      - "19. Informatics Models": 19-InformaticsModels.md
+      - "20. The Order Entry Form": 20-OrderEntryForm.md
+      - Worked examples:
+          - "Notebook 11: Questionnaire to an O21 order": notebooks/11-order-entry-forms-questionnaire-to-fhir-o21.ipynb
   - "Part 6: Across all four":
-      - "19. Informatics Issues for NHS England": 19-InformaticsIssues.md
-      - "20. Terminology Patterns: Translating Codes and Units": 20-TerminologyPatterns.md
-  - Notebooks:
-      - Overview: notebooks/README.md
-      - "01. FHIR Basics \u2014 Part 1: Searching": notebooks/01-fhir-search-basics.ipynb
-      - "02. Work Orders \u2014 Part 2: A Worked Example (Task-Based)": notebooks/02-work-orders-worked-example.ipynb
-      - "03. Orders \u2014 Part 3: Building a FHIR Order Message from a CSV": notebooks/03-laboratory-order-from-csv.ipynb
-      - "04. Reports \u2014 Part 4: Converting HL7 v2 ORU^R01 into a FHIR Message": notebooks/04-laboratory-report-fhir-from-hl7v2.ipynb
-      - "05. Test Results \u2014 Part 5: GA4GH VCF \u2192 FHIR Genomics Reporting + NW-GMSA R01": notebooks/05-test-results-from-vcf.ipynb
-      - "06. EU Laboratory Report \u2014 Part 6: From FHIR Messages to a FHIR Document": notebooks/06-eu-laboratory-report-fhir-document.ipynb
-      - "07. FHIR Repository \u2014 Part 7: RESTful Events and Aggregates": notebooks/07-fhir-repository-events-and-aggregates.ipynb
-      - "08. dWGS \u2014 Part 8: Data Requirements (NEY GMS \u2192 NW GMS, RGL to SGL)": notebooks/08-subcontracted-laboratory-order-from-external-glh.ipynb
-      - "09. LIMS Integration with the Genomic Order Management Service \u2014 FHIR to HL7 v2": notebooks/09-genomic-order-management-fhir-to-hl7v2-for-lims.ipynb
-      - "10. Histocompatibility and Immunogenetics \u2014 HL7 v2 to and from the NW Standard": notebooks/10-histocompatibility-immunogenetics-hl7v2-nw-standard.ipynb
-      - "11. Forms \u2014 From Questionnaire to a FHIR O21 Order": notebooks/11-order-entry-forms-questionnaire-to-fhir-o21.ipynb
-      - "12. Haemato-Oncology Cytogenetics: From Free-Text HL7 v2 to Structured Observations": notebooks/12-haemato-oncology-cytogenetics-structured-observations.ipynb
-      - "13. Suspected Condition: SNOMED CT in the EPR, HPO on the Order Form": notebooks/13-snomed-to-hpo-genomic-clinical-indication.ipynb
-      - "14. Refreshing the National Genomic Test Directory CodeSystems": notebooks/14-national-genomic-test-directory-codesystems.ipynb
-      - "15. Closing the Loop: Genomic Results Back Onto the EPR Problem List": notebooks/15-genomic-results-to-epr-problem-list.ipynb
-      - "16. PractitionerRole \u2014 Part 16: Building One Resource in Five Stacks": notebooks/16-practitionerrole-across-languages.ipynb
+      - "21. Informatics Issues for NHS England": 21-InformaticsIssues.md
+      - "22. Terminology Patterns: Translating Codes and Units": 22-TerminologyPatterns.md
   - About:
+      - Contents: contents.md
+      - All notebooks: notebooks/README.md
       - Diagram scripts: scripts/README.md

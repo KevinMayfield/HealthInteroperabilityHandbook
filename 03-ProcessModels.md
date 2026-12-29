@@ -89,7 +89,7 @@ workflow definition:
 
 ![Laboratory Order and Report: BPMN view of the PlanDefinition](images/PlanDefinition-LaboratoryOrderAndReport-bpmn.svg)
 
-*Laboratory Order and Report as BPMN, generated from the PlanDefinition: one lane per actor and a task per action. The BPMN 2.0 file, [PlanDefinition-LaboratoryOrderAndReport.bpmn](images/PlanDefinition-LaboratoryOrderAndReport.bpmn), opens in BPMN tools such as bpmn.io or Camunda Modeler.*
+*Laboratory Order and Report as BPMN, generated from the PlanDefinition: one lane per actor and a task per action. The BPMN 2.0 file, [PlanDefinition-LaboratoryOrderAndReport.bpmn](images/PlanDefinition-LaboratoryOrderAndReport.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-LaboratoryOrderAndReport&from=03-ProcessModels.html) to view and edit it in your browser.*
 
 The same pattern applies to pathology, genomics and imaging, and to clinical
 referrals: see [Chapter 8: the same bricks, a bigger build](08-CancerPathwaysAndStandards.md#the-same-bricks-a-bigger-build).
@@ -152,7 +152,7 @@ persists the **Order** it sends, and the Order Filler persists the Order it rece
 report (LAB-3, or LAB-36), the laboratory persists the **Report** when it creates it, alongside the order
 it received, and the receiver persists the Report it receives. An Order Placer generally writes its
 orders and reports to a single **Electronic Patient Record (EPR)**, and an Order Filler to a single
-**Laboratory Information Management System (LIMS)**; see [Chapter 17: aggregates](17-InformaticsModels.md#aggregates).
+**Laboratory Information Management System (LIMS)**; see [Chapter 19: aggregates](19-InformaticsModels.md#aggregates).
 In the BPMN diagrams a data store (a cylinder) under a task shows the system the Order or Report is
 written to, and what it keeps.
 
@@ -221,7 +221,7 @@ case. The NW Genomics Implementation Guide describes the process as a FHIR workf
 
 ![Reflex Order: BPMN view of the PlanDefinition](images/PlanDefinition-ReflexOrder-bpmn.svg)
 
-*Reflex Order as BPMN, generated from the PlanDefinition: one lane per actor and a task per action. The BPMN 2.0 file, [PlanDefinition-ReflexOrder.bpmn](images/PlanDefinition-ReflexOrder.bpmn), opens in BPMN tools such as bpmn.io or Camunda Modeler.*
+*Reflex Order as BPMN, generated from the PlanDefinition: one lane per actor and a task per action. The BPMN 2.0 file, [PlanDefinition-ReflexOrder.bpmn](images/PlanDefinition-ReflexOrder.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-ReflexOrder&from=03-ProcessModels.html) to view and edit it in your browser.*
 
 
 ### Work sent to another laboratory: sub-contracted orders
@@ -253,7 +253,7 @@ Genomics Implementation Guide describes the process as a FHIR workflow definitio
 
 ![Sub-contracted Order: BPMN view of the PlanDefinition](images/PlanDefinition-SubContractedOrder-bpmn.svg)
 
-*Sub-contracted Order as BPMN, generated from the PlanDefinition: one lane per actor and a task per action. The BPMN 2.0 file, [PlanDefinition-SubContractedOrder.bpmn](images/PlanDefinition-SubContractedOrder.bpmn), opens in BPMN tools such as bpmn.io or Camunda Modeler.*
+*Sub-contracted Order as BPMN, generated from the PlanDefinition: one lane per actor and a task per action. The BPMN 2.0 file, [PlanDefinition-SubContractedOrder.bpmn](images/PlanDefinition-SubContractedOrder.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-SubContractedOrder&from=03-ProcessModels.html) to view and edit it in your browser.*
 
 What's different is who the hospital deals with:
 
@@ -268,9 +268,9 @@ Sub-contracting is everyday work in NW Genomics. Some orders received in iGene
 are sub-contracted to StarLIMS in Liverpool, cytogenetic results come back
 from another laboratory system as sub-order results, and dWGS sub-orders from
 North East and Yorkshire Genomics are being added. See
-[Chapter 19, Appendix C](19-InformaticsIssues.md#appendix-c-how-organisations-connect-to-the-canonical-model)
+[Chapter 21, Appendix C](21-InformaticsIssues.md#appendix-c-how-organisations-connect-to-the-canonical-model)
 for the current flows, and
-[Chapter 19: the same pathway at local level](19-InformaticsIssues.md#the-same-pathway-at-local-level)
+[Chapter 21: the same pathway at local level](21-InformaticsIssues.md#the-same-pathway-at-local-level)
 for where ILW sits alongside LTW.
 
 ### Following the specimen: IHE Specimen Event Tracking
@@ -297,8 +297,7 @@ page, and as a FHIR workflow definition:
 ![Specimen Transportation and Management: BPMN view of the PlanDefinition](images/PlanDefinition-SpecimenEventTracking-bpmn.svg)
 
 *Specimen Transportation and Management as BPMN, generated from the PlanDefinition: one lane per actor and a
-task per action. The BPMN 2.0 file, [PlanDefinition-SpecimenEventTracking.bpmn](images/PlanDefinition-SpecimenEventTracking.bpmn),
-opens in BPMN tools such as bpmn.io or Camunda Modeler.*
+task per action. The BPMN 2.0 file, [PlanDefinition-SpecimenEventTracking.bpmn](images/PlanDefinition-SpecimenEventTracking.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-SpecimenEventTracking&from=03-ProcessModels.html) to view and edit it in your browser.*
 
 ### Tests ordered together: the Placer Group Number
 
@@ -307,7 +306,7 @@ blood count, urea and electrolytes, liver function) is requested together,
 from one request form and often one sample. Each test is still its own order
 with its own Order Placer Number, because each is reported separately, often
 hours apart. What says they belong together is the **Placer Group Number**
-(`ORC-4`; [chapter 19](19-InformaticsIssues.md#16-order-group-number) calls
+(`ORC-4`; [chapter 21](21-InformaticsIssues.md#16-order-group-number) calls
 it the Order Group Number).
 
 ![Tests ordered together](images/placer_group_trains.svg)
@@ -330,7 +329,7 @@ The same idea appears in genomics, in both directions. A family test (a
 family member, grouped by the referral. And one genomic order can produce
 several reports, such as an early report on a targetable variant and a later
 full panel report, which the group number keeps together. See
-[Chapter 19, 1.6: Order Group Number](19-InformaticsIssues.md#16-order-group-number).
+[Chapter 21, 1.6: Order Group Number](21-InformaticsIssues.md#16-order-group-number).
 
 ### One spell, many orders
 
@@ -437,8 +436,7 @@ The NW Genomics Implementation Guide describes this as a FHIR workflow definitio
 
 *Patient demographics as BPMN, generated from the PlanDefinition: each change is a signal, and each system
 keeps the patient in its own repository. The BPMN 2.0 file,
-[PlanDefinition-PatientIdentityFeed.bpmn](images/PlanDefinition-PatientIdentityFeed.bpmn), opens in BPMN
-tools such as bpmn.io or Camunda Modeler.*
+[PlanDefinition-PatientIdentityFeed.bpmn](images/PlanDefinition-PatientIdentityFeed.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-PatientIdentityFeed&from=03-ProcessModels.html) to view and edit it in your browser.*
 
 ### Admissions, transfers and discharges: IHE PAM
 
@@ -463,8 +461,7 @@ The NW Genomics Implementation Guide describes this as a FHIR workflow definitio
 
 *Admissions, transfers and discharges as BPMN, generated from the PlanDefinition. The GP system and social
 care are dashed: they receive the events only when they are on the patient's pathway. The BPMN 2.0 file,
-[PlanDefinition-PatientEncounterManagement.bpmn](images/PlanDefinition-PatientEncounterManagement.bpmn),
-opens in BPMN tools such as bpmn.io or Camunda Modeler.*
+[PlanDefinition-PatientEncounterManagement.bpmn](images/PlanDefinition-PatientEncounterManagement.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-PatientEncounterManagement&from=03-ProcessModels.html) to view and edit it in your browser.*
 
 ## Process and data: two branches
 
@@ -571,14 +568,14 @@ analysis:
   receive the report as a message and keep it.
 - **Unreadable results are a data contract problem.** A report the PTC can't read was sent in a form the
   receiving system doesn't accept: see
-  [Chapter 17: data contracts](17-InformaticsModels.md#data-contracts).
+  [Chapter 19: data contracts](19-InformaticsModels.md#data-contracts).
 
 The NW Genomics Implementation Guide describes this process as a FHIR workflow definition:
 [PlanDefinition: NW Children's Cancer](https://nw-gmsa.github.io/en/PlanDefinition-NWChildrensCancerBloodTest.html).
 
 ![NW Children's Cancer: blood tests during treatment: BPMN view of the PlanDefinition](images/PlanDefinition-NWChildrensCancerBloodTest-bpmn.svg)
 
-*NW Children's Cancer: blood tests during treatment as BPMN, generated from the PlanDefinition: one lane per actor and a task per action. The BPMN 2.0 file, [PlanDefinition-NWChildrensCancerBloodTest.bpmn](images/PlanDefinition-NWChildrensCancerBloodTest.bpmn), opens in BPMN tools such as bpmn.io or Camunda Modeler.*
+*NW Children's Cancer: blood tests during treatment as BPMN, generated from the PlanDefinition: one lane per actor and a task per action. The BPMN 2.0 file, [PlanDefinition-NWChildrensCancerBloodTest.bpmn](images/PlanDefinition-NWChildrensCancerBloodTest.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-NWChildrensCancerBloodTest&from=03-ProcessModels.html) to view and edit it in your browser.*
 
 See also [Chapter 8: NHS North West Children Cancer example](08-CancerPathwaysAndStandards.md#nhs-north-west-children-cancer-example).
 
@@ -658,8 +655,7 @@ The NW Genomics Implementation Guide describes this process as a FHIR workflow d
 ![Pathology to genomics reflex: BPMN view of the PlanDefinition](images/PlanDefinition-PathologyToGenomicsReflexLynch-bpmn.svg)
 
 *Pathology to genomics reflex as BPMN, generated from the PlanDefinition. The BPMN 2.0 file,
-[PlanDefinition-PathologyToGenomicsReflexLynch.bpmn](images/PlanDefinition-PathologyToGenomicsReflexLynch.bpmn),
-opens in BPMN tools such as bpmn.io or Camunda Modeler.*
+[PlanDefinition-PathologyToGenomicsReflexLynch.bpmn](images/PlanDefinition-PathologyToGenomicsReflexLynch.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-PathologyToGenomicsReflexLynch&from=03-ProcessModels.html) to view and edit it in your browser.*
 
 ### Cancer MDT: imaging, pathology and genomic reports together
 
@@ -727,13 +723,18 @@ confirmed with an MDT:
 
 *Cancer MDT as BPMN, generated from the draft PlanDefinition. The imaging order has no MessageDefinition in
 the Implementation Guide yet, but is still drawn as a message. The BPMN 2.0 file,
-[PlanDefinition-CancerMDT.bpmn](images/PlanDefinition-CancerMDT.bpmn), opens in BPMN tools such as bpmn.io
-or Camunda Modeler.*
+[PlanDefinition-CancerMDT.bpmn](images/PlanDefinition-CancerMDT.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-CancerMDT&from=03-ProcessModels.html) to view and edit it in your browser.*
+
+## Worked examples
+
+Notebooks that work through this chapter's ideas, shown with their saved outputs:
+
+- [Notebook 02: Work orders: a worked example with Task](notebooks/02-work-orders-worked-example.ipynb)
 
 ## Further reading
 
 - [Chapter 5: Core Data Model](05-CoreDataModel.md): what each message carries, and the identifiers that close the loops
-- [Chapter 19, 1.1 to 1.7](19-InformaticsIssues.md#11-the-closed-loop): the closed loop and each pathway identifier in detail
+- [Chapter 21, 1.1 to 1.7](21-InformaticsIssues.md#11-the-closed-loop): the closed loop and each pathway identifier in detail
 - [Order Hierarchy - ServiceRequest and Task](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/OrderHierarchyServiceRequestAndTask.md): parent and child orders
 - [Pathology to Genomics Reflex](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/PathologyToGenomicsReflex.md)
 

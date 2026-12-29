@@ -398,7 +398,7 @@ and the running system are the same document.
 
 The Genomic Clinical Repository is an **operational data repository**. It is
 part of running the railway, not of studying it afterwards
-([Chapter 16: Where operational ends and analytics begins](16-MonitoringNetworkPerformance.md#where-operational-ends-and-analytics-begins)).
+([Chapter 18: Where operational ends and analytics begins](18-MonitoringNetworkPerformance.md#where-operational-ends-and-analytics-begins)).
 
 | | Genomic Clinical Repository (operational) | Analytics platforms (the clearing house) |
 |---|---|---|
@@ -460,6 +460,12 @@ care.
 - **It is operational, not analytical.** It supports care and laboratory work
   as it happens. Population analysis belongs to platforms such as OMOP, FDP and
   NDRS, which can take their copies from it.
+
+## Worked examples
+
+Notebooks that work through this chapter's ideas, shown with their saved outputs:
+
+- [Notebook 07: RESTful writes to a FHIR repository: aggregates, transactions and status changes](notebooks/07-fhir-repository-events-and-aggregates.ipynb)
 
 ## Further reading
 

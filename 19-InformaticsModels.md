@@ -10,7 +10,7 @@ they answer different questions.
 
 Analytics uses a third set of models again: registries, data platforms and research databases such as
 OMOP, built from copies of the operational data. See
-[Chapter 16: different models for different jobs](16-MonitoringNetworkPerformance.md#different-models-for-different-jobs).
+[Chapter 18: different models for different jobs](18-MonitoringNetworkPerformance.md#different-models-for-different-jobs).
 
 ## 1. Why the link is hard
 
@@ -105,7 +105,7 @@ templates, so a specimen means the same thing on a request form and in a report.
 *To write: templates are mostly about data capture, such as an order entry form.*
 
 openEHR templates also define forms, as FHIR Questionnaires do: see
-[Chapter 18](18-OrderEntryForm.md#from-paper-to-electronic-forms). How archetypes and templates fit a
+[Chapter 20](20-OrderEntryForm.md#from-paper-to-electronic-forms). How archetypes and templates fit a
 national standards chain is described in
 [Chapter 8: a standards delivery chain](08-CancerPathwaysAndStandards.md#part-2-a-standards-delivery-chain-for-cancer-care).
 
@@ -166,7 +166,7 @@ each with its own models and standards:
 | **Laboratory informatics** | The work of the laboratory: orders, specimens, results | LIMS, HL7 v2 and FHIR orders and results, IHE PaLM |
 | **Bioinformatics** | Genomic data and its analysis | Sequence and variant files (for example VCF), analysis pipelines, GA4GH standards, FHIR Genomics Reporting, openEHR Genomics |
 | **Imaging informatics** | Images and imaging reports | DICOM, PACS, IHE RAD |
-| **Health data science** | Data for analytics, registries and research | OMOP, registries, data platforms (see [Chapter 16](16-MonitoringNetworkPerformance.md)) |
+| **Health data science** | Data for analytics, registries and research | OMOP, registries, data platforms (see [Chapter 18](18-MonitoringNetworkPerformance.md)) |
 
 Laboratory informatics, bioinformatics and imaging informatics belong together as **diagnostic
 informatics**. They share a common data model, for orders, specimens, results and reports, and a common
@@ -195,7 +195,7 @@ one domain's data is handed to another.
 In this handbook, FHIR profiles and HL7 v2 conformance profiles are the data contracts between systems:
 see [Chapter 5: the data contract](05-CoreDataModel.md#the-data-contract). Where the contract is defined
 matters as much as what it says: see
-[Chapter 16: putting the contract in the wrong place](16-MonitoringNetworkPerformance.md#putting-the-contract-in-the-wrong-place).
+[Chapter 18: putting the contract in the wrong place](18-MonitoringNetworkPerformance.md#putting-the-contract-in-the-wrong-place).
 
 Alongside the data contract, on the same boundary, sits an **Open Host Service**: the protocol the
 providing context offers to anyone who needs its data, such as a FHIR API or an HL7 v2 feed. The Open
@@ -242,7 +242,7 @@ fills a section.
 ![Events to Composition: events assembled into the report](images/informatics-events-to-composition.svg)
 
 *To write: link to the wagon versions of these two steps, in
-[Chapter 18: from the form to the wagons](18-OrderEntryForm.md#from-the-form-to-the-wagons) and
+[Chapter 20: from the form to the wagons](20-OrderEntryForm.md#from-the-form-to-the-wagons) and
 [Chapter 12: assembling the document from the wagons](12-SharedCareRecordsAndSPR.md#assembling-the-document-from-the-wagons).*
 
 #### Assembling the aggregate from many messages
@@ -319,7 +319,7 @@ decoupled PDF.
 ### Commands
 
 *To write: a command is an intent to change something, such as "place this order". It often results
-from an order entry template, see [Chapter 18: from the form to the wagons](18-OrderEntryForm.md#from-the-form-to-the-wagons).*
+from an order entry template, see [Chapter 20: from the form to the wagons](20-OrderEntryForm.md#from-the-form-to-the-wagons).*
 
 ### Domain Events
 
@@ -347,7 +347,7 @@ The [terminology diagram](#a-ubiquitous-language-problem) gives the full set of 
 | HL7 v2 segments (`PID`, `PV1`, `ORC`, `OBR`, `OBX`, `SPM`) and FHIR resources | What each message carries | [Chapter 5: the wagons](05-CoreDataModel.md#the-patient-wagon) |
 | The canonical data model, built on EU Core and the EU Laboratory Report | One definition per data item, applied to HL7 v2 and FHIR | [Chapter 5](05-CoreDataModel.md#a-canonical-data-model-built-use-case-by-use-case), [Chapter 4, pattern 6](04-ImplementationPatterns.md#6-canonical-data-model-the-reason-the-other-patterns-stay-simple) |
 | FHIR profiles and HL7 v2 conformance profiles | The data contract between systems | [Chapter 5: the data contract](05-CoreDataModel.md#the-data-contract) |
-| FHIR Questionnaires | The order entry form, `$populate` and `$extract` | [Chapter 18](18-OrderEntryForm.md) |
+| FHIR Questionnaires | The order entry form, `$populate` and `$extract` | [Chapter 20](20-OrderEntryForm.md) |
 | Messages, events and APIs (IHE LTW, FHIR Messaging, the EU Health Data API) | How the data moves | [Chapter 3](03-ProcessModels.md), [Chapter 7](07-EventNotifications.md), [Chapter 4](04-ImplementationPatterns.md) |
 
 ## 5. From document messaging to Domain Events and Resource APIs

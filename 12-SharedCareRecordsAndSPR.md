@@ -171,12 +171,12 @@ attachment in `OBX-5`, alongside the coded results. At the depot gate they
 are moved into the matching compartments of the Composition.
 
 The sections shown are the proposed layout for the Genomic Test Report; see
-[Chapter 19, 4.4: Clinical documents](19-InformaticsIssues.md#44-clinical-documents)
+[Chapter 21, 4.4: Clinical documents](21-InformaticsIssues.md#44-clinical-documents)
 for that layout, and the same pattern for pathology and imaging reports.
 
 ### Assembling the document from the wagons
 
-[Chapter 18](18-OrderEntryForm.md#from-the-form-to-the-wagons) showed the
+[Chapter 20](20-OrderEntryForm.md#from-the-form-to-the-wagons) showed the
 order entry form being unloaded into wagons. At the depot gate the same
 happens in reverse: the wagons that arrive on the report train are
 assembled into one document, a FHIR `Composition` (or its CDA equivalent),
@@ -184,7 +184,7 @@ with a header and a section for each part of the report.
 
 ![Assembling the document from the wagons: the Patient, Encounter, PractitionerRole, ServiceRequest, Specimen, DiagnosticReport and Observation wagons from the report train fill the Composition's header (subject, encounter, author and attester) and its sections (Referral, Specimen, Result summary, Results, Interpretation, Presented form); the report text fills the narrative of the Result summary, Results and Interpretation sections, and a PDF, if sent, the Presented form. The document leaves for the shared care record with its metadata, by XDS ITI-41, MHD ITI-65 or HL7 v2 MDM_T02](images/document_from_wagons.svg)
 
-*The reverse of [loading the wagons from the order form](18-OrderEntryForm.md#from-the-form-to-the-wagons). The sections follow the proposed Genomic Test Report layout.*
+*The reverse of [loading the wagons from the order form](20-OrderEntryForm.md#from-the-form-to-the-wagons). The sections follow the proposed Genomic Test Report layout.*
 
 | Wagon (FHIR) | HL7 v2 (`ORU_R01`) | Fills in the document |
 |---|---|---|

@@ -52,7 +52,7 @@ built:
 
 ### What a composition is
 
-[Chapter 17](17-InformaticsModels.md#compositions-the-record-as-documents)
+[Chapter 19](19-InformaticsModels.md#compositions-the-record-as-documents)
 introduced the **composition**: the record as a document, with a header (who,
 when, where) and sections under agreed clinical headings. Each section has a
 code, a title and its **narrative**: the readable text for that heading. In a
@@ -60,7 +60,7 @@ FHIR Document the narrative is held in `section.text`, and the EU standards make
 it mandatory: every section must have some.
 
 The diagrams below show the narrative sections of each report, using the same
-colours as [Chapter 17](17-InformaticsModels.md#compositions-the-record-as-documents). On the left is who or what writes each section. Sections
+colours as [Chapter 19](19-InformaticsModels.md#compositions-the-record-as-documents). On the left is who or what writes each section. Sections
 with a solid border are required by the EU standard, dashed ones are optional,
 and **amber** ones are not yet covered by the EU standard, so the NHS would need
 to add them. Each section name is followed by its LOINC code in brackets, or
@@ -281,7 +281,7 @@ LIMS or the reporting system, not be extracted from the PDF afterwards.
 
 A section can also carry **entries**: the coded data behind its text, such as a
 specimen, a variant or a TNM stage. Each kind of entry is defined once, as an
-**archetype** ([Chapter 17](17-InformaticsModels.md#archetypes)): a FHIR profile
+**archetype** ([Chapter 19](19-InformaticsModels.md#archetypes)): a FHIR profile
 or an openEHR archetype for one clinical concept. The structured data is also
 gathered on a `DiagnosticReport` paired with the Composition, which is what the
 SPR's Patient Data Manager holds.
@@ -564,9 +564,15 @@ same archetypes.
   laboratory standard is a continuous build. The detail in the diagrams may
   change; the shape is unlikely to.
 
+## Worked examples
+
+Notebooks that work through this chapter's ideas, shown with their saved outputs:
+
+- [Notebook 06: From FHIR Messages to an EU Laboratory Report FHIR Document](notebooks/06-eu-laboratory-report-fhir-document.ipynb)
+
 ## Further reading
 
-- [Chapter 17: Compositions, the record as documents](17-InformaticsModels.md#compositions-the-record-as-documents)
+- [Chapter 19: Compositions, the record as documents](19-InformaticsModels.md#compositions-the-record-as-documents)
 - [Chapter 12: Reports at the Depot](12-SharedCareRecordsAndSPR.md), including [the Composition wagon](12-SharedCareRecordsAndSPR.md#the-composition-wagon)
 - [Chapter 13: The Rail Yard](13-GenomicClinicalRepository.md)
 - [UGR Delivery](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/UGRDelivery.md)

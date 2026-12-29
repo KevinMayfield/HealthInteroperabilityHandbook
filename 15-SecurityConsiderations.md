@@ -135,7 +135,7 @@ records it in the audit repository. NHS Trust TIEs could do the same, and
 IHE XDS shared care records already audit their transactions with IHE ATNA.
 
 This is the station log. Like the
-[telegraph](16-MonitoringNetworkPerformance.md#the-telegraph-watching-the-network),
+[telegraph](18-MonitoringNetworkPerformance.md#the-telegraph-watching-the-network),
 it records what happened on the network, but its purpose is accountability:
 who looked at which patient's data, when, and from where.
 

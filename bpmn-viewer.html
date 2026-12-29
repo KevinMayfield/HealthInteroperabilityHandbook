@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BPMN editor - Health Interoperability Handbook</title>
+<!-- bpmn-js, the bpmn.io editor (also used by Camunda Modeler). Its licence asks that the bpmn.io mark stays visible. -->
+<link rel="stylesheet" href="https://unpkg.com/bpmn-js@18.33.1/dist/assets/diagram-js.css">
+<link rel="stylesheet" href="https://unpkg.com/bpmn-js@18.33.1/dist/assets/bpmn-js.css">
+<link rel="stylesheet" href="https://unpkg.com/bpmn-js@18.33.1/dist/assets/bpmn-font/css/bpmn.css">
+<style>
+  html, body { height: 100%; margin: 0; font-family: Roboto, -apple-system, "Segoe UI", sans-serif; }
+  body { display: flex; flex-direction: column; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; padding: .6rem 1rem;
+           background: #3f51b5; color: #fff; }
+  header h1 { font-size: 1rem; font-weight: 500; margin: 0; flex: 1 1 auto; }
+  header a, header button { color: #fff; font: inherit; font-size: .85rem; background: rgba(255,255,255,.15);
+           border: 0; border-radius: 4px; padding: .35rem .7rem; cursor: pointer; text-decoration: none; }
+  header a:hover, header button:hover { background: rgba(255,255,255,.3); }
+  #note { font-size: .8rem; padding: .4rem 1rem; background: #f5f5f5; color: #444; border-bottom: 1px solid #ddd; }
+  #canvas { flex: 1 1 auto; position: relative; }
+  #error { display: none; padding: 2rem; color: #b00020; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">BPMN editor</h1>
+  <button id="fit" type="button">Fit</button>
+  <button id="save-bpmn" type="button">Download BPMN</button>
+  <button id="save-svg" type="button">Download SVG</button>
+  <a id="back" href="03-ProcessModels.html">Back to Process Models</a>
+</header>
+<div id="note">You can edit the diagram here; changes stay in your browser until you download them.
+  To keep working in Camunda Modeler, download the BPMN file and open it there.</div>
+<div id="error"></div>
+<div id="canvas"></div>
+<script src="https://unpkg.com/bpmn-js@18.33.1/dist/bpmn-modeler.production.min.js"></script>
+<script>
+(async () => {
+  const params = new URLSearchParams(location.search);
+  const name = params.get("diagram") || "";
+  const error = (msg) => {
+    const e = document.getElementById("error"); e.textContent = msg; e.style.display = "block";
+    document.getElementById("canvas").style.display = "none";
+  };
+  // Only the handbook's own diagrams, from its images folder
+  if (!/^[A-Za-z0-9-]+$/.test(name)) { error("No diagram named. Open this page from a diagram in the handbook."); return; }
+  const file = `images/${name}.bpmn`;
+  document.getElementById("title").textContent = name.replace(/^PlanDefinition-/, "") + " (BPMN)";
+  document.title = `${name} - BPMN editor`;
+  const from = params.get("from");
+  if (from && /^[0-9]{2}-[A-Za-z]+\.html(#[\w-]+)?$/.test(from)) document.getElementById("back").href = from;
+
+  const modeler = new BpmnJS({ container: "#canvas", keyboard: { bindTo: document } });
+  try {
+    const r = await fetch(file);
+    if (!r.ok) throw new Error(`${file}: ${r.status}`);
+    await modeler.importXML(await r.text());
+    modeler.get("canvas").zoom("fit-viewport");
+  } catch (e) { error(`Could not open ${file}: ${e.message}`); return; }
+
+  const download = (text, type, filename) => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([text], { type })); a.download = filename; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+  document.getElementById("fit").onclick = () => modeler.get("canvas").zoom("fit-viewport");
+  document.getElementById("save-bpmn").onclick = async () => {
+    const { xml } = await modeler.saveXML({ format: true }); download(xml, "application/xml", `${name}.bpmn`);
+  };
+  document.getElementById("save-svg").onclick = async () => {
+    const { svg } = await modeler.saveSVG(); download(svg, "image/svg+xml", `${name}.svg`);
+  };
+})();
+</script>
+</body>
+</html>

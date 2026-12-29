@@ -4,7 +4,7 @@ Status: draft, December 2026. A first iteration: it starts with the simplest pat
 
 Every railway company described the goods it carried in its own words. That worked on its own line, but a wagon
 travelling across three companies' lines needed a description all three understood, so the clearing house kept one
-classification that every company's descriptions could be matched to ([Chapter 16](16-MonitoringNetworkPerformance.md)).
+classification that every company's descriptions could be matched to ([Chapter 18](18-MonitoringNetworkPerformance.md)).
 
 Diagnostic data has the same problem. Laboratories, analysers and EPRs name the same specimen, test and unit
 differently. A specimen is `FFPET` in one LIMS and `TISSUE-FFPE` in another; a unit is `% (IS)` on one analyser and `%`
@@ -775,6 +775,13 @@ laboratory still signs off its own maps.
 - **No standard code is an answer.** Record it as unmatched, and keep the local code.
 - **Never convert a value from its unit alone.** Code the unit; leave the value as sent.
 - **The laboratory signs off its own maps.** Software can suggest a match, but not approve one.
+
+## Worked examples
+
+Notebooks that work through this chapter's ideas, shown with their saved outputs:
+
+- [Notebook 13: SNOMED CT in the EPR, HPO on the order form](notebooks/13-snomed-to-hpo-genomic-clinical-indication.ipynb)
+- [Notebook 14: Refreshing the National Genomic Test Directory CodeSystems](notebooks/14-national-genomic-test-directory-codesystems.ipynb)
 
 ## Further reading
 
