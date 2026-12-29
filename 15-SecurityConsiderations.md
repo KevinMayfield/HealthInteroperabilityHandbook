@@ -129,13 +129,13 @@ Audit creators record events in an audit repository (ITI-20), and audit
 consumers retrieve them (ITI-81).
 
 In the Regional Integration Engine, a
-[Wire Tap](04-ImplementationPatterns.md#12-wire-tap-an-audit-record-of-every-exchange)
+[Wire Tap](05-ImplementationPatterns.md#12-wire-tap-an-audit-record-of-every-exchange)
 copies every message exchange and API query to an audit creator, which
 records it in the audit repository. NHS Trust TIEs could do the same, and
 IHE XDS shared care records already audit their transactions with IHE ATNA.
 
 This is the station log. Like the
-[telegraph](19-MonitoringNetworkPerformance.md#the-telegraph-watching-the-network),
+[telegraph](20-MonitoringNetworkPerformance.md#the-telegraph-watching-the-network),
 it records what happened on the network, but its purpose is accountability:
 who looked at which patient's data, when, and from where.
 

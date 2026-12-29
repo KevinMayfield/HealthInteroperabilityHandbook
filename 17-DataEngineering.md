@@ -30,14 +30,14 @@ the same railway described in the terms you already use:
 | What you know | What the earlier parts call it | Where to read about it |
 |---|---|---|
 | Source system | A system of record: the EPR, the laboratory system (LIMS), the radiology system | [Chapter 2](02-DistributedIntegrationPatterns.md) |
-| Change data capture, a change feed | **Event messages**: HL7 v2 `ADT` (admitted, discharged), `ORU_R01` (a result), FHIR Event Messages and subscriptions | [Chapter 7](07-EventNotifications.md), [Chapter 10](10-JourneyAlerts.md) |
-| A row, a record | A **message** (one order, one result) or a **resource** (one `Patient`, one `Observation`) | [Chapter 4](04-ImplementationPatterns.md) |
-| Table schema | A **profile**: a FHIR profile or an HL7 v2 conformance profile | [Chapter 5](05-CoreDataModel.md) |
-| Primary and foreign keys | **Identifiers** (NHS Number, hospital number, spell number, order numbers) and **references** between resources | [Chapter 5: Closing the loop](05-CoreDataModel.md#closing-the-loop-identifiers) |
-| Reference data, dimension tables | **Code systems** and value sets: SNOMED CT, LOINC, ODS, the National Genomic Test Directory | [Chapter 23](23-TerminologyPatterns.md) |
+| Change data capture, a change feed | **Event messages**: HL7 v2 `ADT` (admitted, discharged), `ORU_R01` (a result), FHIR Event Messages and subscriptions | [Chapter 8](08-EventNotifications.md), [Chapter 10](10-JourneyAlerts.md) |
+| A row, a record | A **message** (one order, one result) or a **resource** (one `Patient`, one `Observation`) | [Chapter 5](05-ImplementationPatterns.md) |
+| Table schema | A **profile**: a FHIR profile or an HL7 v2 conformance profile | [Chapter 6](06-CoreDataModel.md) |
+| Primary and foreign keys | **Identifiers** (NHS Number, hospital number, spell number, order numbers) and **references** between resources | [Chapter 6: Closing the loop](06-CoreDataModel.md#closing-the-loop-identifiers) |
+| Reference data, dimension tables | **Code systems** and value sets: SNOMED CT, LOINC, ODS, the National Genomic Test Directory | [Chapter 24](24-TerminologyPatterns.md) |
 | A source API or extract endpoint | **Data and document APIs**: FHIR REST, IHE document sharing | [Chapter 11](11-APIImplementationPatterns.md) |
-| Schema tests, data quality rules | **Validation** against a profile | [Chapter 17](17-DataPipelines.md#the-same-four-steps-every-time) |
-| The integration layer | The **integration engine**: it routes, translates and enriches messages | [Chapter 4](04-ImplementationPatterns.md) |
+| Schema tests, data quality rules | **Validation** against a profile | [Chapter 18](18-DataPipelines.md#the-same-four-steps-every-time) |
+| The integration layer | The **integration engine**: it routes, translates and enriches messages | [Chapter 5](05-ImplementationPatterns.md) |
 
 Two differences matter most.
 
@@ -55,8 +55,8 @@ Two differences matter most.
 Software engineering in health increasingly follows **Domain Driven Design**. Each
 organisation, or each service within one, is a **bounded context**: it owns its own model, in
 its own words, and what is standardised is the exchange between contexts, not the inside of
-each system (see [Chapter 3: Bounded contexts](03-ProcessModels.md#bounded-contexts) and
-[Chapter 20: Domain Driven Design](20-InformaticsModels.md#3-domain-driven-design-the-hidden-bridge)).
+each system (see [Chapter 4: Bounded contexts](04-ProcessModels.md#bounded-contexts) and
+[Chapter 21: Domain Driven Design](21-InformaticsModels.md#3-domain-driven-design-the-hidden-bridge)).
 The laboratory owns the result. The Trust owns the hospital stay. Neither redesigns its system
 around the other; they agree what crosses the boundary.
 
@@ -77,7 +77,7 @@ differ.
 ## FHIR profiles as data contracts
 
 This handbook uses **FHIR profiles as data contracts**, and you can start with
-[Chapter 5: Core Data Model](05-CoreDataModel.md). It describes five "wagons" that appear in
+[Chapter 6: Core Data Model](06-CoreDataModel.md). It describes five "wagons" that appear in
 every diagnostic exchange: the patient, the encounter (hospital spell), the service request (the
 order), the specimen, and the diagnostic report.
 
@@ -92,17 +92,17 @@ A profile gives you what you would expect from a data contract:
 | Versioning | A published, versioned Implementation Guide |
 | Ownership | A publisher, and the domains that agreed it |
 
-Chapter 5 also describes how the contract was agreed: as a flat list of data items, first in
+Chapter 6 also describes how the contract was agreed: as a flat list of data items, first in
 FHIR Questionnaires, which the chapter compares to a model in first normal form, before deciding
 how the items are grouped into resources or HL7 v2 segments. It was agreed **between the
 producer and the consumer**, the Trust placing the order and the laboratory filling it, the way
 data mesh recommends (see
-[Chapter 5: The data contract](05-CoreDataModel.md#the-data-contract)). The same contract is
+[Chapter 6: The data contract](06-CoreDataModel.md#the-data-contract)). The same contract is
 carried in HL7 v2 and in FHIR, so it doesn't depend on the wire format.
 
 One rule follows, and it is the most important one for data engineers: **define the contract
 where the data is created, not where it lands.** A field the source system doesn't send can't
-be recovered reliably downstream. [Chapter 19](19-MonitoringNetworkPerformance.md#putting-the-contract-in-the-wrong-place)
+be recovered reliably downstream. [Chapter 20](20-MonitoringNetworkPerformance.md#putting-the-contract-in-the-wrong-place)
 gives the examples, such as clinical codes defined in an analytics model that no source system
 sends.
 
@@ -158,7 +158,7 @@ Sourcing from these APIs has real advantages over extracts:
   contract fixes your feed too.
 - **Events tell you when to read.** Event messages and subscriptions say that something has
   changed. The API gives you the current state. Together they work like change data capture
-  (see [Chapter 7](07-EventNotifications.md)).
+  (see [Chapter 8](08-EventNotifications.md)).
 - **Identifiers and codes come with the data.** They are part of the contract, not
   reconstructed afterwards.
 
@@ -171,12 +171,12 @@ an API built for direct care doesn't automatically permit secondary use.
 
 The rest of this part follows data from the railway into data engineering:
 
-- [Chapter 17: Loading the Wagons](17-DataPipelines.md) is the reverse journey: pipelines that
+- [Chapter 18: Loading the Wagons](18-DataPipelines.md) is the reverse journey: pipelines that
   load files, such as CSVs, VCFs and spreadsheets, onto the network's wagons, validated against
   the profiles.
-- [Chapter 18: Labelling the Wagons](18-StructuredData.md) covers coded data: why analytics
+- [Chapter 19: Labelling the Wagons](19-StructuredData.md) covers coded data: why analytics
   depends on codes that only operational systems can add.
-- [Chapter 19: Monitoring Network Performance](19-MonitoringNetworkPerformance.md) is where the
+- [Chapter 20: Monitoring Network Performance](20-MonitoringNetworkPerformance.md) is where the
   data goes afterwards: the telegraph that watches the network, and the registries and
   platforms that reuse its data.
 
@@ -186,7 +186,7 @@ The rest of this part follows data from the railway into data engineering:
   engineer, these are change feeds, records and query interfaces, with a contract on each.
 - Software engineering follows Domain Driven Design; data engineering follows data mesh. They
   are the same domain approach: domains own their data, and publish it to an agreed contract.
-- FHIR profiles are the data contracts, starting with the five wagons in Chapter 5. Define the
+- FHIR profiles are the data contracts, starting with the five wagons in Chapter 6. Define the
   contract where the data is created, not where it lands.
 - The two sides share a root in the NHS Data Dictionary. Its identifiers and codes are the join
   keys between operational and analytical models.
@@ -201,10 +201,10 @@ The rest of this part follows data from the railway into data engineering:
 
 ## Further reading
 
-- [Chapter 5: Core Data Model](05-CoreDataModel.md): the data contract and the five wagons
+- [Chapter 6: Core Data Model](06-CoreDataModel.md): the data contract and the five wagons
 - [Chapter 11: API Implementation Patterns](11-APIImplementationPatterns.md): sharing data and
   documents through APIs
-- [Chapter 19: Same railway, different words](19-MonitoringNetworkPerformance.md#same-railway-different-words)
+- [Chapter 20: Same railway, different words](20-MonitoringNetworkPerformance.md#same-railway-different-words)
 - [NHS FDP Canonical Data Model and the upstream operational models](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/FDPCanonicalDataModel.md)
 - [EU Health Data API](https://build.fhir.org/ig/euridice-org/eu-health-data-api/en/): resource
   access and document exchange

@@ -10,7 +10,7 @@ catching, and it texts you if it is delayed, changes platform or is
 cancelled. You chose the train, you chose how to be told, and the railway
 sends the same alert to everyone who asked about that train.
 
-[Chapter 7: Station Announcements](07-EventNotifications.md) set out the
+[Chapter 8: Station Announcements](08-EventNotifications.md) set out the
 events the diagnostic network should announce, and the words to use for
 them. This chapter is about who hears each announcement, and how they ask
 to.
@@ -28,7 +28,7 @@ who did.
 Today the Regional Integration Engine (RIE) doesn't raise events from the
 FHIR Repository. It distributes the **messages** that pass through it: each
 message is stored on the way, and then routed in one of two ways, using the
-patterns from [Chapter 4](04-ImplementationPatterns.md#3-content-based-router-one-inbound-channel-many-destinations).
+patterns from [Chapter 5](05-ImplementationPatterns.md#3-content-based-router-one-inbound-channel-many-destinations).
 
 **Orders and order status: a Content-Based Router.** Each order or order
 status update goes to **one** destination, which the RIE picks from what the
@@ -139,7 +139,7 @@ sends today for an order complete.
 ![The two example topics and the updates in each](images/alerts-topics.svg)
 
 The full set of events is in
-[Chapter 7: Existing events, and who triggers them](07-EventNotifications.md#existing-events-and-who-triggers-them).
+[Chapter 8: Existing events, and who triggers them](08-EventNotifications.md#existing-events-and-who-triggers-them).
 
 ### Step 2: subscribe
 
@@ -234,7 +234,7 @@ code.
 - **Who provides the subscriptions.** Whether the FHIR Repository can
   support topic-based subscriptions itself, or the RIE has to provide them.
 - **How it fits with MNS.** NHS England's
-  [Multicast Notification Service](07-EventNotifications.md#the-national-public-address-system-mns)
+  [Multicast Notification Service](08-EventNotifications.md#the-national-public-address-system-mns)
   is the national equivalent. The network could publish to MNS as one more
   subscriber, and consume MNS events from GOMS as one more source.
 
@@ -243,4 +243,4 @@ code.
 - [Enterprise Integration Patterns](https://www.enterpriseintegrationpatterns.com/): [Publish-Subscribe Channel](https://www.enterpriseintegrationpatterns.com/patterns/messaging/PublishSubscribeChannel.html), [Dynamic Router](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DynamicRouter.html), [Durable Subscriber](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DurableSubscription.html)
 - HL7 FHIR [SubscriptionTopic (R4B)](https://hl7.org/fhir/R4B/subscriptiontopic.html) and the [Subscriptions R5 Backport IG](https://build.fhir.org/ig/HL7/fhir-subscription-backport-ig/)
 - [LIMS Synchronisation](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/LIMSSynchronisation.md): a use case for getting LIMS changes into the FHIR Repository, and raising events from it
-- [Chapter 7: Station Announcements](07-EventNotifications.md) and [Chapter 9: Tracking the Wagons](09-TrackingTheWagons.md)
+- [Chapter 8: Station Announcements](08-EventNotifications.md) and [Chapter 9: Tracking the Wagons](09-TrackingTheWagons.md)

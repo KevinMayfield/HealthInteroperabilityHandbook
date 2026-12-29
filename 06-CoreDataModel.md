@@ -6,7 +6,7 @@
 Draft chapter. This is currently being elaborated and subject to change.
 </div>
 
-[Chapter 3](03-ProcessModels.md) is the timetable: who sends what to whom,
+[Chapter 4](04-ProcessModels.md) is the timetable: who sends what to whom,
 and when. This chapter is about what the trains carry: the **wagons**, and the
 labels on them.
 
@@ -78,7 +78,7 @@ answers travel as `OBX` segments in `OML_O21`, and as Observations
 referenced from `ServiceRequest.supportingInfo` in FHIR. The questionnaire
 is the data contract; v2 and FHIR are ways of carrying it.
 How the form is built, pre-populated and turned into an order is in
-[Chapter 21: The Order Entry Form](21-OrderEntryForm.md).
+[Chapter 22: The Order Entry Form](22-OrderEntryForm.md).
 
 ### What the hospitals actually asked for
 
@@ -177,7 +177,7 @@ similar elements. Four things moved us from UK Core to the European models:
 1. **Stronger definitions.** In UK Core these elements were often generic or loosely defined. UK Core is a general-purpose base for England, not a laboratory model. The EU Laboratory Report is built for exactly our domain: order, specimen, results and report, with clear definitions and bindings.
 2. **Direction of travel in England.** Pathology and genomics in NHS England were already favouring the EU Laboratory Report.
 3. **Our European partners.** Hospitals in Ireland and Norway send us tests (LAB-1 and LAB-3), and an analytic supplier in Germany interprets variants for us (LAB-4 and LAB-5). These exchanges cross national boundaries, and the UK is not in the EU. For now the practical option is HL7 v2 that follows European Health Data Space (EHDS) semantics. We expect the German supplier already supports the HL7 v2.5.1 Lab Results Interface (LRI) because it integrates with Epic, so an NW standard built on LRI and EHDS definitions should need little new work on their side.
-4. **It fits the aggregate.** The EU Laboratory Report describes the same aggregate we assemble along the workflow (see [Chapter 20: assembling the aggregate](20-InformaticsModels.md#assembling-the-aggregate-from-many-messages)), so it gives us a ready-made output format for it.
+4. **It fits the aggregate.** The EU Laboratory Report describes the same aggregate we assemble along the workflow (see [Chapter 21: assembling the aggregate](21-InformaticsModels.md#assembling-the-aggregate-from-many-messages)), so it gives us a ready-made output format for it.
 
 We also separate **core** and **domain** semantics. Core semantics, such as
 identifiers, specimen, body site and report status, are shared across all
@@ -270,7 +270,7 @@ loops as a v2 one.
 
 The same was done for the process model: the IHE LTW actors, transactions,
 order types and order status. See
-[Chapter 7: forward porting the process into FHIR](07-EventNotifications.md#forward-porting-the-process-into-fhir).
+[Chapter 8: forward porting the process into FHIR](08-EventNotifications.md#forward-porting-the-process-into-fhir).
 
 > **Railway analogy:** [Chapter 1: Steam, diesel and electric](01-DiagnosticRailNetwork.md#steam-diesel-and-electric)
 
@@ -344,7 +344,7 @@ services that accept **only** the NHS Number work against that design:
   died.
 
 The detail, including what happens in each of those situations, is in
-[Chapter 22, 1.5: Local Patient Identifier (MRN)](22-InformaticsIssues.md#15-local-patient-identifier-mrn).
+[Chapter 23, 1.5: Local Patient Identifier (MRN)](23-InformaticsIssues.md#15-local-patient-identifier-mrn).
 
 ### When an identifier is misused
 
@@ -409,13 +409,13 @@ PAS when the spell, admission or outpatient episode starts.
 
 
 It is what ties the reports from different diagnostic services together: see
-[Chapter 3: one spell, many orders](03-ProcessModels.md#one-spell-many-orders).
+[Chapter 4: one spell, many orders](04-ProcessModels.md#one-spell-many-orders).
 
 In HL7 v2 we carry it as the **Account Number** in `PV1-19`. That is a
 convention many NHS Trusts follow (from the HSCIC ITK HL7 v2 specifications),
 not billing: it is not the `PID-18` Patient Account Number. See
 [what the hospitals actually asked for](#what-the-hospitals-actually-asked-for)
-and [Chapter 22, 1.3](22-InformaticsIssues.md#13-hospital-provider-spell-number).
+and [Chapter 23, 1.3](23-InformaticsIssues.md#13-hospital-provider-spell-number).
 
 ```json
 {
@@ -451,8 +451,8 @@ request.
 
 How the laboratory's own orders, such as reflex orders, and tests ordered
 together are handled is part of the process: see
-[Chapter 3: reflex orders](03-ProcessModels.md#orders-the-laboratory-raises-reflex-orders)
-and [tests ordered together](03-ProcessModels.md#tests-ordered-together-the-placer-group-number).
+[Chapter 4: reflex orders](04-ProcessModels.md#orders-the-laboratory-raises-reflex-orders)
+and [tests ordered together](04-ProcessModels.md#tests-ordered-together-the-placer-group-number).
 On the wagon, the Placer Group Number is carried in `ORC-4`
 (`ServiceRequest.requisition`), and the parent order is quoted by its Filler
 Order Number (`ORC-8` Parent, `ServiceRequest.basedOn`). `basedOn` is the
@@ -467,7 +467,7 @@ another (IHE ILW `LAB-35`). The requesting laboratory's Filler Order Number
 becomes the sub-order's **Order Placer Number**, the subcontracting
 laboratory adds its own Filler Order Number, and in FHIR the sub-order has
 `intent` = `filler-order` and is `basedOn` the original order. See
-[Chapter 3: sub-contracted orders](03-ProcessModels.md#work-sent-to-another-laboratory-sub-contracted-orders).
+[Chapter 4: sub-contracted orders](04-ProcessModels.md#work-sent-to-another-laboratory-sub-contracted-orders).
 
 The **Specimen Accession Number** links orders across services that share
 one physical specimen. See [Chapter 9: Tracking the wagons](09-TrackingTheWagons.md).
@@ -480,7 +480,7 @@ of the organisation that issued it.
 The **test code** says what is being asked for. It is what the laboratory
 uses to decide whether it can do the work, and what the hub uses to decide
 where to send it: see
-[Chapter 6: directory services and routing](06-DirectoryServicesAndRouting.md).
+[Chapter 7: directory services and routing](07-DirectoryServicesAndRouting.md).
 The report carries the same code, so the requester can see that the answer
 matches the question.
 
@@ -505,7 +505,7 @@ code and the organisation's ODS code. Health professional codes are not only
 GMC numbers: many tests are requested by nurses and other staff registered
 with the NMC or HCPC, and genomic reports are often authorised by Genomic
 Clinical Scientists registered with the HCPC. See
-[Chapter 22, 1.7: common diagnostic coding](22-InformaticsIssues.md#17-common-diagnostic-coding).
+[Chapter 23, 1.7: common diagnostic coding](23-InformaticsIssues.md#17-common-diagnostic-coding).
 
 **ServiceRequest**: the order, with the Order Placer Number, the Placer Group
 Number and the test code.
@@ -561,7 +561,7 @@ becomes a document for a shared care record is in
 [Chapter 12](12-SharedCareRecordsAndSPR.md).
 
 A report that doesn't quote one of our orders is **unsolicited**: see
-[Chapter 3: reports nobody ordered](03-ProcessModels.md#reports-nobody-ordered-unsolicited-reports).
+[Chapter 4: reports nobody ordered](04-ProcessModels.md#reports-nobody-ordered-unsolicited-reports).
 
 **DiagnosticReport**: the report coming back. It carries the laboratory's
 Filler Order Number as its own identifier, and points back to the order by
@@ -693,7 +693,7 @@ OBR|1|ORD-0001^REM||R210^Inherited MMR deficiency (Lynch syndrome)^...
 
 Most of these come down to national services that don't carry the
 identifiers, so the gaps are filled locally. See
-[Chapter 22, 1: Workflow modelling](22-InformaticsIssues.md#1-workflow-modelling).
+[Chapter 23, 1: Workflow modelling](23-InformaticsIssues.md#1-workflow-modelling).
 
 ## Different groups, different languages
 
@@ -716,7 +716,7 @@ versus openEHR. That debate does not apply to the other groups, especially
 for workflow. Neither FHIR nor openEHR is a common solution there; HL7 v2 and
 IHE LTW are.
 
-The `Composition` issue in [Chapter 20: assembling the aggregate](20-InformaticsModels.md#assembling-the-aggregate-from-many-messages) is a symptom of this. To clinical
+The `Composition` issue in [Chapter 21: assembling the aggregate](21-InformaticsModels.md#assembling-the-aggregate-from-many-messages) is a symptom of this. To clinical
 informatics, the FHIR Document, with its `Composition` and human-readable
 narrative, *is* FHIR. In the workflow it has no natural home: none of the
 order and result messages (LAB-1, LAB-4, LAB-35, LAB-5) carries one, and the
@@ -768,7 +768,7 @@ FHIR path and its place in the questionnaire, we can show each group the
 same thing in its own terms. But translation depends on people who speak all
 three languages, and that does not scale on its own.
 
-[Chapter 20: Informatics Models](20-InformaticsModels.md)
+[Chapter 21: Informatics Models](21-InformaticsModels.md)
 describes the models each group works with, and how a logical model, mapped to each, joins them.
 
 ## From a local standard to a shared one
@@ -789,7 +789,7 @@ From a clinical pathway perspective this may be an issue. A cancer pathway,
 for example, can include pathology, imaging and genomics along a single
 diagnostic pathway. Each service exchanging orders and reports in its own way
 brings back the pairwise integration problem described in
-[Chapter 3: background](03-ProcessModels.md#no-national-standard-for-diagnostics),
+[Chapter 4: background](04-ProcessModels.md#no-national-standard-for-diagnostics),
 this time between diagnostic services rather than between hospitals.
 
 Within genomics we have started to work on this with **North East and
@@ -854,8 +854,8 @@ Notebooks that work through this chapter's ideas, shown with their saved outputs
 
 ## Further reading
 
-- [Chapter 3: Process Models](03-ProcessModels.md): the closed loops these wagons travel in
-- [Chapter 22, 1.1 to 1.7](22-InformaticsIssues.md#11-the-closed-loop): each pathway identifier in detail
+- [Chapter 4: Process Models](04-ProcessModels.md): the closed loops these wagons travel in
+- [Chapter 23, 1.1 to 1.7](23-InformaticsIssues.md#11-the-closed-loop): each pathway identifier in detail
 - [Patient Demographics: matching and identifier issues](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/PatientDemographics.md): the RIE's matching logic, code review findings and proposed changes
 - [NW Genomics HL7 v2 guide](https://nw-gmsa.github.io/en/hl7v2.html): ODS-qualified identifiers
 

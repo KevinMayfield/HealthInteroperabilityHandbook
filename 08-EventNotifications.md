@@ -166,7 +166,7 @@ It's also what chapter 12 calls a [message train](12-SharedCareRecordsAndSPR.md#
 
 ## Example: the request is complete
 
-[Chapter 3](03-ProcessModels.md#tests-ordered-together-the-placer-group-number)
+[Chapter 4](04-ProcessModels.md#tests-ordered-together-the-placer-group-number)
 follows a request for three blood tests: a full blood count, urea and
 electrolytes, and liver function. Each test is its own order with its own
 Order Placer Number (`ORD-0001` to `ORD-0003`), and all three share the
@@ -300,18 +300,18 @@ Events also come from the physical journey. A GS1 scan at a handover can
 announce that a specimen has been dispatched or has arrived (see
 [Chapter 9: Tracking the wagons](09-TrackingTheWagons.md#from-scan-to-announcement)),
 and a directory change can announce that orders for a test are being diverted
-(see [Chapter 6](06-DirectoryServicesAndRouting.md#when-the-route-changes)).
+(see [Chapter 7](07-DirectoryServicesAndRouting.md#when-the-route-changes)).
 
 ## Future: FHIR Workflow alongside IHE LTW
 
-*Moved from [Chapter 3](03-ProcessModels.md), which now focuses on process models.*
+*Moved from [Chapter 4](04-ProcessModels.md), which now focuses on process models.*
 
 Once the data is exposed through a FHIR repository, FHIR Workflow becomes
 possible too. GOMS points the same way. In the near term we do not see FHIR
 Workflow replacing IHE LTW and HL7 v2.5.1. We see them **working alongside**
 each other, over the same canonical model, the same identifiers and the same
 aggregate in the FHIR repository. Over time it gives a path to replacing
-HL7 v2 (see [Future: a delivery path](20-InformaticsModels.md#a-delivery-path)).
+HL7 v2 (see [Future: a delivery path](21-InformaticsModels.md#a-delivery-path)).
 
 Today every Trust works with us by **messaging**: the order and the report
 travel as `OML_O21` and `ORU_R01` following IHE LTW, or their direct
@@ -329,7 +329,7 @@ holds the `ServiceRequest` and who creates the `Task`.
 ### Forward porting the process into FHIR
 
 The same applies to the process model in
-[IHE LTW](03-ProcessModels.md#a-process-model-mapped-to-ihe-ltw). IHE LTW defines the
+[IHE LTW](04-ProcessModels.md#a-process-model-mapped-to-ihe-ltw). IHE LTW defines the
 actors, the transactions between them and the life of an order. FHIR has the
 building blocks, but not the agreed workflow. We forward ported the IHE LTW
 model into them:
@@ -369,7 +369,7 @@ updates the `Task` from the messages it sees, so the Trust never has to.
 This takes the job of finding a filler away from the Order Placer, which
 suits a regional hub: we already sit between 30 Trusts and several
 laboratories, and already know their capabilities and routing rules. In
-effect it is what our [general pattern](04-ImplementationPatterns.md#the-general-pattern) already does. GOMS could
+effect it is what our [general pattern](05-ImplementationPatterns.md#the-general-pattern) already does. GOMS could
 play the same broker role nationally. The cost is that the broker has to know
 every filler and the business rules for changes and cancellations.
 

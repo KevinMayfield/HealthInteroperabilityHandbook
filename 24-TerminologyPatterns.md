@@ -4,7 +4,7 @@ Status: draft, December 2026. A first iteration: it starts with the simplest pat
 
 Every railway company described the goods it carried in its own words. That worked on its own line, but a wagon
 travelling across three companies' lines needed a description all three understood, so the clearing house kept one
-classification that every company's descriptions could be matched to ([Chapter 19](19-MonitoringNetworkPerformance.md)).
+classification that every company's descriptions could be matched to ([Chapter 20](20-MonitoringNetworkPerformance.md)).
 
 Diagnostic data has the same problem. Laboratories, analysers and EPRs name the same specimen, test and unit
 differently. A specimen is `FFPET` in one LIMS and `TISSUE-FFPE` in another; a unit is `% (IS)` on one analyser and `%`
@@ -67,7 +67,7 @@ so a receiver can always see what was sent.
 The first pattern an integration engine reaches for is a lookup table inside its
 [Message Translator](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageTranslator.html). The RIE
 already has a Message Translator for each laboratory system, converting its format into the regional standard
-([Chapter 4](04-ImplementationPatterns.md#2-message-translator-any-format-in-the-regional-standard-out)). Translating
+([Chapter 5](05-ImplementationPatterns.md#2-message-translator-any-format-in-the-regional-standard-out)). Translating
 the format is only half the job: the codes inside the message need translating too, and a lookup table is how the
 translator does it.
 
@@ -789,7 +789,7 @@ Notebooks that work through this chapter's ideas, shown with their saved outputs
 - NHS England [Mapping local lab test result codes to SNOMED CT PaLM](https://digital.nhs.uk/services/pathology-standards-and-implementation/mapping-legacy-specific-request-and-result-codes-to-snomed-ct), and its [SNOMED CT PaLM Mapping Best Practice](https://digital.nhs.uk/data-and-information/information-standards/governance/latest-activity/standards-and-collections/dapb4101-pathology-and-laboratory-medicine-reporting-information-standard/implementation/mapping-local-lab-test-result-codes-to-snomed-palm/snomed-ct-palm-mapping-best-practice), April 2025: the [appendix](https://digital.nhs.uk/data-and-information/information-standards/governance/latest-activity/standards-and-collections/dapb4101-pathology-and-laboratory-medicine-reporting-information-standard/implementation/mapping-local-lab-test-result-codes-to-snomed-palm/snomed-ct-palm-mapping-best-practice/appendix) for the middleware and terminology server design; [Pre-processing](https://digital.nhs.uk/data-and-information/information-standards/governance/latest-activity/standards-and-collections/dapb4101-pathology-and-laboratory-medicine-reporting-information-standard/implementation/mapping-local-lab-test-result-codes-to-snomed-palm/snomed-ct-palm-mapping-best-practice/pre-processing-source-and-target-terminology) and [Mapping software](https://digital.nhs.uk/data-and-information/information-standards/governance/latest-activity/standards-and-collections/dapb4101-pathology-and-laboratory-medicine-reporting-information-standard/implementation/mapping-local-lab-test-result-codes-to-snomed-palm/snomed-ct-palm-mapping-best-practice/mapping-software) on LLMs and mapping tools ([PDF copy](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/reference/NHSEnglandPathology/PaLM%20Mapping%20Project%20-%20Best%20Practice.pdf))
 - NHS England [SNOMED CT PaLM Mapping Project Options Paper](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/reference/NHSEnglandPathology/SNOMED%20CT%20PaLM%20Mapping%20Project%20-%20Options%20Paper.pdf), 2025: mapping tools, LLMs and the options for a central mapping service (available from NHS England on request; copy in this repository)
 - [Primary Sample](https://nw-gmsa.github.io/en/StructureDefinition-PrimarySample.html) and its MDS mappings
-- Enterprise Integration Patterns: [Message Translator](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageTranslator.html) and [Content Enricher](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DataEnricher.html); [Chapter 4: Message Translator](04-ImplementationPatterns.md#2-message-translator-any-format-in-the-regional-standard-out)
+- Enterprise Integration Patterns: [Message Translator](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageTranslator.html) and [Content Enricher](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DataEnricher.html); [Chapter 5: Message Translator](05-ImplementationPatterns.md#2-message-translator-any-format-in-the-regional-standard-out)
 - IHE [SVCM](https://profiles.ihe.net/ITI/SVCM/index.html), HL7 FHIR [ConceptMap/$translate](https://hl7.org/fhir/R4/conceptmap-operation-translate.html)
 - [UCUM](https://ucum.org/) and the HL7 Europe Laboratory Report [Specimen Types](https://build.fhir.org/ig/hl7-eu/laboratory/ValueSet-lab-specimenType-eu-lab.html)
-- [Chapter 5: Core Data Model](05-CoreDataModel.md): the coded fields in each wagon
+- [Chapter 6: Core Data Model](06-CoreDataModel.md): the coded fields in each wagon

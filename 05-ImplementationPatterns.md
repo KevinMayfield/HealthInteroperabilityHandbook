@@ -54,7 +54,7 @@ and the report is issued.
 In practice one HL7 v2 message often does more than one job. The new order (`OML_O21`) is a command in intent,
 "do this test", but it carries the whole order, so it travels as a document. The final report (`ORU_R01`) is a
 document, and its arrival is also the event "the report has been issued". That is why HL7 v2 is described as
-full payload messaging: [the message is the event](07-EventNotifications.md#three-kinds-of-announcement).
+full payload messaging: [the message is the event](08-EventNotifications.md#three-kinds-of-announcement).
 
 ### Refactoring: from document messages to events and FHIR REST APIs
 
@@ -83,7 +83,7 @@ but each changes:
 | Kind | What changes with CoW | In a laboratory order with CoW |
 |---|---|---|
 | **Command** | A command becomes a `Task`, delivered as an event. The order is held once, as a `ServiceRequest` on the Order Placer's FHIR server, and only the party that created a request may change it. A shared **Coordination Task**, on the Order Placer's or the Order Filler's FHIR server as the two agree, asks for the work to be done. | **Order placed.** The Order Placer creates the `ServiceRequest` and a Coordination Task with status `requested`. The Order Filler is told of the new Task as an event, then reads the order, the `ServiceRequest`, with a RESTful `GET`. |
-| **Event** | An event is a change to the Coordination Task, and the other party is told of it. | **Order accepted, rejected or completed.** The Order Filler sets the Coordination Task to `accepted` or `rejected`, and to `completed` when the report has been issued. The Order Placer is told by a FHIR Subscription notification, or by a FHIR Event Message with the `Task` in `MessageHeader.focus`.<br/>**Specimen arrived.** The Order Filler updates the Coordination Task's `Task.businessStatus`, for example to `sample-received`, the value GOMS uses. `Task.status` doesn't change. The Order Placer is told in the same way. The HL7 v2 equivalent is `S42` (IHE SET LAB-40), which is at Trial Implementation. See [Chapter 7](07-EventNotifications.md). |
+| **Event** | An event is a change to the Coordination Task, and the other party is told of it. | **Order accepted, rejected or completed.** The Order Filler sets the Coordination Task to `accepted` or `rejected`, and to `completed` when the report has been issued. The Order Placer is told by a FHIR Subscription notification, or by a FHIR Event Message with the `Task` in `MessageHeader.focus`.<br/>**Specimen arrived.** The Order Filler updates the Coordination Task's `Task.businessStatus`, for example to `sample-received`, the value GOMS uses. `Task.status` doesn't change. The Order Placer is told in the same way. The HL7 v2 equivalent is `S42` (IHE SET LAB-40), which is at Trial Implementation. See [Chapter 8](08-EventNotifications.md). |
 | **Document** | The report isn't sent. The Order Filler makes it available on its own FHIR server, and the Order Placer is told it is there: a document notification, with no clinical content. | **Report issued.** The Order Filler publishes the `DiagnosticReport`, or a FHIR Document, with a `DocumentReference`, and references it from the Coordination Task's `Task.output`. The Order Placer is notified that a report is available, the FHIR form of `MDM_T01`, as profiled by [IHE Document Subscription for Mobile (DSUBm)](https://profiles.ihe.net/ITI/DSUBm/). It then reads the report with a RESTful `GET` (IHE MHD [ITI-68] for a document), and may keep its own copy. The regional shared care records subscribe in the same way, and read the report when they are told it is available. |
 
 ![The three kinds of message with HL7 FHIR Clinical Order Workflows](images/rie-message-kinds-cow.svg)
@@ -92,7 +92,7 @@ So each step is an event message followed by a RESTful read: the order and the r
 and the Order Placer and the Order Filler only tell each other what has happened. This is pattern 10,
 [Event Message](#10-event-message-notify-dont-send-the-document). CoW is at ballot (1.0.0-ballot, trial use), so
 this is a direction rather than something to build on today. See
-[Chapter 7: FHIR Workflow alongside IHE LTW](07-EventNotifications.md#future-fhir-workflow-alongside-ihe-ltw).
+[Chapter 8: FHIR Workflow alongside IHE LTW](08-EventNotifications.md#future-fhir-workflow-alongside-ihe-ltw).
 
 ### Messaging, REST and FHIR: what replaces what
 
@@ -203,7 +203,7 @@ In Domain Driven Design terms a Message Translator is an
 a translating layer at the boundary between two systems, which stops one system's model leaking into
 the other's. Each LIMS keeps its own model, the network keeps the canonical model, and only the
 translator knows both. See
-[Chapter 20: a ubiquitous language problem](20-InformaticsModels.md#a-ubiquitous-language-problem).
+[Chapter 21: a ubiquitous language problem](21-InformaticsModels.md#a-ubiquitous-language-problem).
 
 > **Railway analogy:** [Chapter 1: Steam, diesel and electric](01-DiagnosticRailNetwork.md#steam-diesel-and-electric)
 
@@ -223,7 +223,7 @@ laboratory means adding a routing rule. Existing interfaces do not change.
 The rules are held as data where possible. Each destination is a FHIR `Endpoint`, and the tests it takes
 are a `ValueSet` (for example, StarLIMS takes the tests in `StarLIMSOrders` for requesters in one ICB).
 The router is generated from these resources, so people can read the same rules the router uses. See
-[Chapter 6: directory services and routing](06-DirectoryServicesAndRouting.md).
+[Chapter 7: directory services and routing](07-DirectoryServicesAndRouting.md).
 
 **One report, several recipients: the Recipient List.** A report often goes to more than one place: the
 NHS Trust that ordered it, and also, when the content calls for it, a partner GLH, the haemato-oncology
@@ -282,7 +282,7 @@ yard beside the line. Wagons from earlier trains wait in its sidings.
 **The patient's genomic record is assembled during the pathway.** No single message carries the whole
 test request, so the repository builds it up as each message passes, correlated on the patient,
 order and specimen identifiers (the aggregate of
-[Chapter 20](20-InformaticsModels.md#assembling-the-aggregate-from-many-messages)). Enrichment reads
+[Chapter 21](21-InformaticsModels.md#assembling-the-aggregate-from-many-messages)). Enrichment reads
 from that assembled genomic record: by the time the report arrives, the order, sub-orders, work orders,
 specimens and structured results for the same request are already there. See
 [Chapter 13: The Rail Yard](13-GenomicClinicalRepository.md) for the repository itself.
@@ -1009,7 +1009,7 @@ what goes to it.
 > the order comms software, which created the order and gets the report back from the LIMS. The actual
 > laboratory middleware is the RIE described in this chapter, which sits between the LIMS and every other
 > system. See
-> [Chapter 22, Appendix E](22-InformaticsIssues.md#how-it-works-from-an-nhs-trust-or-regional-diagnostic-service).
+> [Chapter 23, Appendix E](23-InformaticsIssues.md#how-it-works-from-an-nhs-trust-or-regional-diagnostic-service).
 
 Sending the results (the numbered steps):
 

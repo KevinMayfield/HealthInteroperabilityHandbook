@@ -91,7 +91,7 @@ flowchart LR
 - **LIMS, RIS and PACS**: the diagnostic systems: the laboratory, the radiology information system and the image
   archive.
 - **EDMS**: the electronic document management system, where reports and letters are filed.
-- **TIE**: joins them, using the closed loops described in [Chapter 3](03-ProcessModels.md): orders out to each
+- **TIE**: joins them, using the closed loops described in [Chapter 4](04-ProcessModels.md): orders out to each
   diagnostic system, and reports back to the EPR and EDMS.
 
 ## Level 2: Integrated Care System (ICS)
@@ -135,10 +135,10 @@ flowchart LR
 > documents or data across organisations, for direct care. An HIE can sit at ICS level (a shared care record), at
 > regional level (the genomics operational data platform) or at national level (the Single Patient Record).
 - **Shared diagnostics: RIS, PACS and LIMS.** Pathology and imaging are being consolidated into networks that
-  serve several Trusts, so the LIMS, RIS and PACS move from each Trust to the ICS (see [Chapter 5](05-CoreDataModel.md#summary)).
+  serve several Trusts, so the LIMS, RIS and PACS move from each Trust to the ICS (see [Chapter 6](06-CoreDataModel.md#summary)).
   This is a new structure, and it is expected to become more apparent. It changes who the Order Filler is: a
   Trust's order goes to a shared system outside the Trust, which is why the closed loops and identifiers in
-  [Chapter 3](03-ProcessModels.md) need to work across organisations, not only within one.
+  [Chapter 4](04-ProcessModels.md) need to work across organisations, not only within one.
 
 ## Level 3: region
 
@@ -168,7 +168,7 @@ flowchart LR
 ```
 
 - **The RIE** joins every Trust in the region to the genomics laboratory, and the region to the other regions
-  ([Chapter 4](04-ImplementationPatterns.md)).
+  ([Chapter 5](05-ImplementationPatterns.md)).
 - The **Genomic LIMS** does the testing, and the **operational data platform** keeps a copy of every order and
   report ([Chapter 13](13-GenomicClinicalRepository.md)).
 - Genomic reports are published to each ICS's shared care record, so they sit alongside the pathology and imaging
@@ -204,14 +204,14 @@ flowchart LR
 - **Care directory services**: several national directories that the other levels look things up in, such as the
   Personal Demographics Service (PDS) for patients and NHS Numbers, the Organisation Data Service (ODS) for
   organisation codes, and the Directory of Services for the services organisations offer. See
-  [Chapter 6](06-DirectoryServicesAndRouting.md).
+  [Chapter 7](07-DirectoryServicesAndRouting.md).
 - **Helper services**: services that carry a particular kind of exchange between care settings, such as the
   e-Referral Service (e-RS) for referrals and the Electronic Prescription Service (EPS) for prescriptions.
 - **Operational data platforms**: HIEs also work at national level, such as the Single Patient Record ([Chapter 12](12-SharedCareRecordsAndSPR.md)), holding copies of reports from the levels below.
 
 Other national services described in this handbook, such as the Multicast Notification Service (MNS), the
 Genomic Order Management Service (GOMS), the National Imaging Registry (NIR) and the Single Patient Record (SPR),
-are covered in [Chapter 4: Use cases](04-ImplementationPatterns.md#use-cases).
+are covered in [Chapter 5: Use cases](05-ImplementationPatterns.md#use-cases).
 
 ## Health standards at each level
 
@@ -242,8 +242,8 @@ flowchart LR
 | Level | Standards | What they add |
 | --- | --- | --- |
 | **1. Within an organisation** (GP practice, NHS Trust) | **HL7 v2** and **FHIR APIs** | HL7 v2 carries orders, results and patient updates between the EPR, LIMS, RIS and the TIE. FHIR APIs give apps and other systems access to the data. Both define the message or resource, but not the workflow between organisations |
-| **2. Across organisations in an ICS** | **IHE XDS** and **IHE LTW** (with IHE RAD for imaging) | XDS lets each organisation publish its documents once to the shared care record, for the others to find and read. LTW defines the closed loop when the Order Placer and Order Filler are in different organisations, as with shared LIMS, RIS and PACS: the actors, the transactions and the identifiers that match each report to its order ([Chapter 3](03-ProcessModels.md)) |
-| **3 and 4. Across communities** (region, national) | **IHE XCA** with **IHE mCSD** | XCA joins communities, such as ICS shared care records, so a query in one reaches the documents held in others, as the [National Imaging Registry](11-APIImplementationPatterns.md#radiology-national-imaging-registry) does for imaging. mCSD is the directory that makes this work at scale: which organisations exist, the services they offer, and the endpoints to reach them ([Chapter 6](06-DirectoryServicesAndRouting.md)) |
+| **2. Across organisations in an ICS** | **IHE XDS** and **IHE LTW** (with IHE RAD for imaging) | XDS lets each organisation publish its documents once to the shared care record, for the others to find and read. LTW defines the closed loop when the Order Placer and Order Filler are in different organisations, as with shared LIMS, RIS and PACS: the actors, the transactions and the identifiers that match each report to its order ([Chapter 4](04-ProcessModels.md)) |
+| **3 and 4. Across communities** (region, national) | **IHE XCA** with **IHE mCSD** | XCA joins communities, such as ICS shared care records, so a query in one reaches the documents held in others, as the [National Imaging Registry](11-APIImplementationPatterns.md#radiology-national-imaging-registry) does for imaging. mCSD is the directory that makes this work at scale: which organisations exist, the services they offer, and the endpoints to reach them ([Chapter 7](07-DirectoryServicesAndRouting.md)) |
 {:.grid}
 
 Each level keeps the standards of the level below: XDS documents and LTW messages are still HL7 v2, CDA or FHIR
@@ -253,8 +253,8 @@ communities.
 
 ## Further reading
 
-- [Chapter 4: System of Systems](04-ImplementationPatterns.md#8-system-of-systems-systems-built-from-systems): the
+- [Chapter 5: System of Systems](05-ImplementationPatterns.md#8-system-of-systems-systems-built-from-systems): the
   integration engines that join the systems
-- [Chapter 6: Directory Services and Routing](06-DirectoryServicesAndRouting.md)
+- [Chapter 7: Directory Services and Routing](07-DirectoryServicesAndRouting.md)
 - [Chapter 12: Regional Shared Care Records and the Single Patient Record](12-SharedCareRecordsAndSPR.md)
 - [North West network map](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/TestDirectory.md#network-map)

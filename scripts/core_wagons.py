@@ -1,4 +1,4 @@
-"""Generate the handbook core data model wagon diagrams (chapter 5):
+"""Generate the handbook core data model wagon diagrams (chapter 6):
 images/patient_wagon.svg, encounter_wagon.svg, servicerequest_wagon.svg, diagnosticreport_wagon.svg.
 
 Same layout as the specimen wagon (chapter 1): the wagon and its labels, then where each label

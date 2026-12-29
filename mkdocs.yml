@@ -83,13 +83,13 @@ nav:
   - "Part 1: Foundations":
       - "1. Building a Diagnostic Rail Network": 01-DiagnosticRailNetwork.md
       - "2. Distributed Systems/Organisations Integration Patterns": 02-DistributedIntegrationPatterns.md
+      - "3. Clinical Pathways: Where Processes Come From": 03-ClinicalPathways.md
+      - "4. Process Models": 04-ProcessModels.md
   - "Part 2: Workflow":
-      - "3. Process Models": 03-ProcessModels.md
-      - "4. Health (Diagnostics) Implementation Patterns": 04-ImplementationPatterns.md
-      - "5. Core Data Model": 05-CoreDataModel.md
-      - "6. Which Station Takes Which Train: Directory Services and Routing": 06-DirectoryServicesAndRouting.md
-      - "7. Station Announcements: Event Notifications": 07-EventNotifications.md
-      - "8. Cancer Pathways and a Standards Delivery Chain": 08-CancerPathwaysAndStandards.md
+      - "5. Health (Diagnostics) Implementation Patterns": 05-ImplementationPatterns.md
+      - "6. Core Data Model": 06-CoreDataModel.md
+      - "7. Which Station Takes Which Train: Directory Services and Routing": 07-DirectoryServicesAndRouting.md
+      - "8. Station Announcements: Event Notifications": 08-EventNotifications.md
       - "9. Tracking the Wagons: Specimen Tracking with GS1": 09-TrackingTheWagons.md
       - "10. Journey Alerts: Topic-Based Subscriptions": 10-JourneyAlerts.md
       - Worked examples:
@@ -104,16 +104,17 @@ nav:
       - "13. The Rail Yard: A Genomic Clinical Repository": 13-GenomicClinicalRepository.md
       - "14. EU Reports and the NHS England Single Patient Record": 14-EUReportsAndSPR.md
       - "15. Security Considerations": 15-SecurityConsiderations.md
+      - "16. Cancer Pathways and a Standards Delivery Chain": 16-CancerPathwaysAndStandards.md
       - Worked examples:
           - "Notebook 01: FHIR search basics": notebooks/01-fhir-search-basics.ipynb
           - "Notebook 16: PractitionerRole in five stacks": notebooks/16-practitionerrole-across-languages.ipynb
           - "Notebook 07: RESTful writes to a FHIR repository": notebooks/07-fhir-repository-events-and-aggregates.ipynb
           - "Notebook 06: EU Laboratory Report Document": notebooks/06-eu-laboratory-report-fhir-document.ipynb
   - "Part 4: Data engineering: from messages to data":
-      - "16. Data Engineering on the Railway: Domains, Contracts and APIs": 16-DataEngineering.md
-      - "17. Loading the Wagons: Data Pipelines from Files to FHIR": 17-DataPipelines.md
-      - "18. Labelling the Wagons: From Free Text to Coded Data": 18-StructuredData.md
-      - "19. Monitoring Network Performance: Data Engineering with NDRS, FDP and OMOP": 19-MonitoringNetworkPerformance.md
+      - "17. Data Engineering on the Railway: Domains, Contracts and APIs": 17-DataEngineering.md
+      - "18. Loading the Wagons: Data Pipelines from Files to FHIR": 18-DataPipelines.md
+      - "19. Labelling the Wagons: From Free Text to Coded Data": 19-StructuredData.md
+      - "20. Monitoring Network Performance: Data Engineering with NDRS, FDP and OMOP": 20-MonitoringNetworkPerformance.md
       - Worked examples:
           - "Notebook 03: An order from a CSV": notebooks/03-laboratory-order-from-csv.ipynb
           - "Notebook 05: Test results from a VCF": notebooks/05-test-results-from-vcf.ipynb
@@ -122,13 +123,13 @@ nav:
           - "Notebook 13: SNOMED CT to HPO": notebooks/13-snomed-to-hpo-genomic-clinical-indication.ipynb
           - "Notebook 15: Genomic results to the problem list": notebooks/15-genomic-results-to-epr-problem-list.ipynb
   - "Part 5: EHR standards":
-      - "20. Informatics Models": 20-InformaticsModels.md
-      - "21. The Order Entry Form": 21-OrderEntryForm.md
+      - "21. Informatics Models": 21-InformaticsModels.md
+      - "22. The Order Entry Form": 22-OrderEntryForm.md
       - Worked examples:
           - "Notebook 11: Questionnaire to an O21 order": notebooks/11-order-entry-forms-questionnaire-to-fhir-o21.ipynb
   - "Part 6: Across all four":
-      - "22. Informatics Issues for NHS England": 22-InformaticsIssues.md
-      - "23. Terminology Patterns: Translating Codes and Units": 23-TerminologyPatterns.md
+      - "23. Informatics Issues for NHS England": 23-InformaticsIssues.md
+      - "24. Terminology Patterns: Translating Codes and Units": 24-TerminologyPatterns.md
   - About:
       - Contents: contents.md
       - All notebooks: notebooks/README.md

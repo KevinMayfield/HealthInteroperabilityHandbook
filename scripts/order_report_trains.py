@@ -1,4 +1,4 @@
-"""Generate the chapter 3 train diagrams, in the style of chapter 1:
+"""Generate the chapter 4 train diagrams, in the style of chapter 1:
 
 - images/order_report_trains.svg: an order message train goes out, a report message train comes back
 - images/spell_trains.svg: several orders go out with the same Hospital Provider Spell Number, several reports come back

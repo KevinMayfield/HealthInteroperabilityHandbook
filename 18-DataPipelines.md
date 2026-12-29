@@ -13,7 +13,7 @@ A diagnostic network has the same yard. A lot of diagnostic data doesn't start l
 v2 message or a FHIR resource. It starts as a **file**: a CSV export from a spreadsheet, a VCF
 from a sequencing pipeline, or the spreadsheets NHS England publishes for the National Genomic
 Test Directory. Before any of it can travel on the network, someone has to load it onto the
-wagons described in [Chapter 5: Core Data Model](05-CoreDataModel.md).
+wagons described in [Chapter 6: Core Data Model](06-CoreDataModel.md).
 
 That job sits between the two sides described in the
 [Introduction](00-Introduction.md#types-of-interoperability). Reading, cleaning and mapping
@@ -47,7 +47,7 @@ Data engineers will recognise this as extract, transform and load. The differenc
 target. An analytics pipeline loads into a warehouse table that the same team designed. These
 pipelines load into **profiles and messages that other people designed**, and that other
 systems will read. The profile is the contract, and step 3 is where the contract is checked
-(see [Chapter 5: The data contract](05-CoreDataModel.md#the-data-contract)).
+(see [Chapter 6: The data contract](06-CoreDataModel.md#the-data-contract)).
 
 ## An order from a CSV
 
@@ -75,7 +75,7 @@ everything a transaction needs. Turning one into the other is mechanical: drop t
 
 The data is the same in both. What differs is the exchange pattern: a message to be routed, or
 a set of resources to be stored (see
-[Chapter 4: Three kinds of message](04-ImplementationPatterns.md#three-kinds-of-message-command-event-and-document)
+[Chapter 5: Three kinds of message](05-ImplementationPatterns.md#three-kinds-of-message-command-event-and-document)
 and [Chapter 11: API Implementation Patterns](11-APIImplementationPatterns.md)). A pipeline
 should load into whichever pattern the receiver uses, not choose one for it.
 
@@ -139,8 +139,8 @@ The lessons are the ones a data engineer would apply to any slowly changing refe
 
 Reference data is easy to overlook, because it isn't patient data. But every order carries a
 test code and every report is matched against one, so a pipeline that refreshes it is part of
-the network (see [Chapter 6](06-DirectoryServicesAndRouting.md) and
-[Chapter 23: Terminology Patterns](23-TerminologyPatterns.md)).
+the network (see [Chapter 7](07-DirectoryServicesAndRouting.md) and
+[Chapter 24: Terminology Patterns](24-TerminologyPatterns.md)).
 
 ## Where software and data engineering meet
 
@@ -175,9 +175,9 @@ every code and never invent values (the data engineering ones).
 
 ## Further reading
 
-- [Chapter 5: Core Data Model](05-CoreDataModel.md): the wagons the pipelines load
-- [Chapter 18: Labelling the Wagons](18-StructuredData.md): when the source is free text
-- [Chapter 19: Monitoring Network Performance](19-MonitoringNetworkPerformance.md): where the
+- [Chapter 6: Core Data Model](06-CoreDataModel.md): the wagons the pipelines load
+- [Chapter 19: Labelling the Wagons](19-StructuredData.md): when the source is free text
+- [Chapter 20: Monitoring Network Performance](20-MonitoringNetworkPerformance.md): where the
   data goes after the network
 - [NW Genomics FHIR Implementation Guide](https://nw-gmsa.github.io/en/): the profiles and
   messages the pipelines load into

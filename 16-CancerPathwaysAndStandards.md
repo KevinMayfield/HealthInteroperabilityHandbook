@@ -4,6 +4,12 @@
 This is for information/analysis purposes only and is not a planned piece of work. It is not clinically validated, does not represent actual service behaviour, and is a draft for discussion.
 </div>
 
+Parts 2 and 3 broke the problem into pieces: orders and reports, routing,
+notifications and tracking, then documents, shared care records and national
+services. This chapter, at the end of Part 3, puts those pieces back together
+for one real, complex pathway. The pathway itself, and how a business analyst
+reads one, is introduced in [Chapter 3: Clinical Pathways](03-ClinicalPathways.md).
+
 This chapter opens with [the same bricks, a bigger build](#the-same-bricks-a-bigger-build):
 how the network from the earlier chapters scales to a complex pathway like
 cancer. It then has two parts:
@@ -107,15 +113,15 @@ flowchart LR
 ```
 
 Most of these are the **closed-loop referrals** described in
-[chapter 5](05-CoreDataModel.md#closing-the-loop-identifiers)
-and [chapter 22](22-InformaticsIssues.md#11-the-closed-loop): a request goes
+[chapter 6](06-CoreDataModel.md#closing-the-loop-identifiers)
+and [chapter 23](23-InformaticsIssues.md#11-the-closed-loop): a request goes
 out, it is accepted or rejected, and an outcome comes back to whoever made the
 request. A blood test, a dietetic referral and a falls referral differ in
 their content, not in their shape.
 
 | Loop | Triggered by | Request | Outcome | Same brick as |
 |---|---|---|---|---|
-| Pathology and genomics | Referral, reflex from pathology | Laboratory order (`LAB-1`, `OML_O21`) | Laboratory report (`LAB-3`, `ORU_R01`) | IHE LTW and ILW ([chapter 5](05-CoreDataModel.md)) |
+| Pathology and genomics | Referral, reflex from pathology | Laboratory order (`LAB-1`, `OML_O21`) | Laboratory report (`LAB-3`, `ORU_R01`) | IHE LTW and ILW ([chapter 6](06-CoreDataModel.md)) |
 | Staging imaging | Diagnosis, MDT | Imaging order (`RAD-2`, `OMG_O19`) | Imaging report (`ORU_R01`) | IHE RAD, same order and report pattern |
 | Dietetics | Diagnosis, planned surgery | Referral (`ServiceRequest`, `REF_I12`) | Clinic letter (Transfer of Care, `MDM_T02`) | IHE 360X closed-loop referral |
 | Genetic counselling | Genomic result | Referral | Clinic letter, family letter | IHE 360X closed-loop referral |
@@ -153,9 +159,9 @@ That has two consequences for the network:
 
 - **Connect to each ticket office once.** A Trust shouldn't build a separate
   connection to eRS, EPS and GOMS, each in its own style
-  ([chapter 22, 2.1](22-InformaticsIssues.md#21-one-cancer-pathway-many-national-services)).
+  ([chapter 23, 2.1](23-InformaticsIssues.md#21-one-cancer-pathway-many-national-services)).
   The regional integration engine's
-  [Messaging Gateway](04-ImplementationPatterns.md#4-messaging-gateway-one-way-to-reach-every-external-api)
+  [Messaging Gateway](05-ImplementationPatterns.md#4-messaging-gateway-one-way-to-reach-every-external-api)
   can do it once for everyone, and translate to the same wagons.
 - **Not every journey has a ticket office.** eRS is only available to GPs, so
   a hospital-to-hospital referral, such as genomics to genetic counselling, or
@@ -169,13 +175,13 @@ the principles from the earlier chapters still apply:
 
 | Principle | Earlier chapter | On a cancer pathway |
 |---|---|---|
-| **Agree the gauge**, standard wagons | [3](05-CoreDataModel.md) | Every loop uses the same order and report shape. Only the content changes: TNM staging and synoptic pathology are new cargo in standard wagons |
-| **One engine per region**, connected as a mesh | [6](04-ImplementationPatterns.md) | Loops cross Trusts, community services, GLHs and regions without a new connection for each |
-| **Directory and routing** | [4](06-DirectoryServicesAndRouting.md) | Which dietetic or falls service covers this patient's address, as well as which lab takes which test |
-| **Identify the patient**, NHS Number and MRN | [2](05-CoreDataModel.md#the-patient-wagon) | The same patient, matched in every organisation the pathway touches |
-| **Station announcements** | [5](07-EventNotifications.md) | Pathway events as well as test events: diagnosis communicated, MDT outcome agreed, deterioration flagged. One event model, several carriers |
+| **Agree the gauge**, standard wagons | [3](06-CoreDataModel.md) | Every loop uses the same order and report shape. Only the content changes: TNM staging and synoptic pathology are new cargo in standard wagons |
+| **One engine per region**, connected as a mesh | [6](05-ImplementationPatterns.md) | Loops cross Trusts, community services, GLHs and regions without a new connection for each |
+| **Directory and routing** | [4](07-DirectoryServicesAndRouting.md) | Which dietetic or falls service covers this patient's address, as well as which lab takes which test |
+| **Identify the patient**, NHS Number and MRN | [2](06-CoreDataModel.md#the-patient-wagon) | The same patient, matched in every organisation the pathway touches |
+| **Station announcements** | [5](08-EventNotifications.md) | Pathway events as well as test events: diagnosis communicated, MDT outcome agreed, deterioration flagged. One event model, several carriers |
 | **Depots and yards**: shared care records, NRL, UGR | [7](12-SharedCareRecordsAndSPR.md) | Each loop only shares its report between two parties. The yards are where every loop's reports become visible to the whole care team |
-| **The telegraph** | [8](19-MonitoringNetworkPerformance.md) | Cancer Waiting Times and the Faster Diagnosis Standard measured from the same events, not re-keyed |
+| **The telegraph** | [8](20-MonitoringNetworkPerformance.md) | Cancer Waiting Times and the Faster Diagnosis Standard measured from the same events, not re-keyed |
 | **Tracking the wagons** | [11](09-TrackingTheWagons.md) | Biopsies and blood samples followed from collection to the lab |
 
 The one thing the pathway adds is a way of **linking the loops together**. A
@@ -185,7 +191,7 @@ plan each loop belongs to, so the MDT can see all of them together. In FHIR,
 each request can point to the care plan it fulfils (`basedOn` a `CarePlan`,
 or an `EpisodeOfCare`). HL7 v2 has the spell number and the order group
 number, but nothing that spans a whole cancer pathway. See
-[chapter 22, 1.2: pathway identifiers](22-InformaticsIssues.md#12-pathway-identifiers)
+[chapter 23, 1.2: pathway identifiers](23-InformaticsIssues.md#12-pathway-identifiers)
 and the
 [executive summary on pathway identifiers](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/handbook-archive/OlderDocuments/NHSEnglandChangeRequest-ExecutiveSummary.md).
 
@@ -194,7 +200,7 @@ and the
 Because the bricks are standard, adding a new loop to the pathway is assembly.
 A dietetic referral or a falls referral needs its content agreed (what the
 dietitian or the falls team needs to know, captured as a
-[data requirements model](05-CoreDataModel.md#the-data-contract)),
+[data requirements model](06-CoreDataModel.md#the-data-contract)),
 but it reuses the same order and report shape, the same identifiers, the same
 announcements, the same engine and the same yards. Nothing new has to be
 built underneath it.
@@ -789,7 +795,7 @@ and resource access, should fit the national SPR as well. For the cancer
 pathway, the MDT outcome and the laboratory and imaging reports would be found
 through the NRL as documents, while the coded diagnosis, stage and results
 would come from PDM as data. See
-[Informatics Issues - 2.5 National services are designed service by service](22-InformaticsIssues.md#25-national-services-are-designed-service-by-service),
+[Informatics Issues - 2.5 National services are designed service by service](23-InformaticsIssues.md#25-national-services-are-designed-service-by-service),
 the EU Health Data API
 [EHR System Composition Patterns](https://build.fhir.org/ig/euridice-org/eu-health-data-api/en/ehr-system-composition.html)
 and [Document Sharing Options](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/DocumentSharingXDSXCAMHD.md) for more detail.

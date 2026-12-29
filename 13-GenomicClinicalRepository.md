@@ -20,7 +20,7 @@ repository and not an analytics platform.
 ## Every train leaves a copy in the yard
 
 The Regional Integration Engine (RIE) appears on the network twice, as two
-switches ([Chapter 4](04-ImplementationPatterns.md), and the
+switches ([Chapter 5](05-ImplementationPatterns.md), and the
 [network map](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/TestDirectory.md#network-map)):
 
 - the **Order Switch**, which sends each order to the right laboratory;
@@ -133,7 +133,7 @@ the report travels on as it arrived.
 
 The technical detail, including the identifiers used to match the wagons and
 how the result is carried in HL7 v2 and FHIR, is in
-[Chapter 4: Message enrichment](04-ImplementationPatterns.md#5-message-enrichment-narrative-and-structured-results-in-one-report).
+[Chapter 5: Message enrichment](05-ImplementationPatterns.md#5-message-enrichment-narrative-and-structured-results-in-one-report).
 
 ## Looking in the yard: the REST API
 
@@ -168,7 +168,7 @@ laboratory.
 Because the API follows the EU Health Data API, it is also close to how NHS
 England's Single Patient Record (SPR) is being built: a document API (the
 National Record Locator, NRL) alongside a data API (the Patient Data Manager,
-PDM). See [Chapter 8](08-CancerPathwaysAndStandards.md) for that comparison.
+PDM). See [Chapter 16](16-CancerPathwaysAndStandards.md) for that comparison.
 
 ### More depth than the Patient Data Manager
 
@@ -398,7 +398,7 @@ and the running system are the same document.
 
 The Genomic Clinical Repository is an **operational data repository**. It is
 part of running the railway, not of studying it afterwards
-([Chapter 19: Where operational ends and analytics begins](19-MonitoringNetworkPerformance.md#where-operational-ends-and-analytics-begins)).
+([Chapter 20: Where operational ends and analytics begins](20-MonitoringNetworkPerformance.md#where-operational-ends-and-analytics-begins)).
 
 | | Genomic Clinical Repository (operational) | Analytics platforms (the clearing house) |
 |---|---|---|
@@ -469,8 +469,8 @@ Notebooks that work through this chapter's ideas, shown with their saved outputs
 
 ## Further reading
 
-- [Chapter 4: Message enrichment](04-ImplementationPatterns.md#5-message-enrichment-narrative-and-structured-results-in-one-report), the technical version of the enrichment in this chapter
-- [Chapter 4: The general pattern](04-ImplementationPatterns.md#the-general-pattern), how the repository is populated by a wiretap and assembles the aggregate
+- [Chapter 5: Message enrichment](05-ImplementationPatterns.md#5-message-enrichment-narrative-and-structured-results-in-one-report), the technical version of the enrichment in this chapter
+- [Chapter 5: The general pattern](05-ImplementationPatterns.md#the-general-pattern), how the repository is populated by a wiretap and assembles the aggregate
 - [FHIR Resource Access and FHIR Document Access](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/FHIRResourceAndDocumentAccess.md)
 - [OMICS DSS Result Integration](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/reportable-variants.md) and [BCR-ABL1 Monitoring (Cepheid)](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/BCRABLMonitoring.md)
 - [HL7 Europe / IHE Euridice EU Health Data API](https://build.fhir.org/ig/euridice-org/eu-health-data-api/en/index.html)
