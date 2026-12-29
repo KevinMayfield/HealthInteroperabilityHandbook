@@ -6,6 +6,9 @@ work of NW Genomics. The chapters start with an analogy that anyone can
 follow, then move into the integration engine, the standards and the issues
 behind it.
 
+The [notebooks](notebooks/README.md) are worked examples that build and check the messages, documents
+and resources the chapters describe.
+
 ## Contents
 
 The chapters are grouped into parts by the type of interoperability they cover (see

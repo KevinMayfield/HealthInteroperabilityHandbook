@@ -66,6 +66,7 @@ When a report train passes the Results Switch, the RIE checks the yard for
 wagons that belong to the same order, and couples them on. The train that
 leaves the switch carries both the report and the structured results.
 
+<!-- {% raw %} -->
 ```mermaid
 graph LR
 
@@ -101,6 +102,7 @@ graph LR
     class Yard yard
     class MRD,GR out
 ```
+<!-- {% endraw %} -->
 
 *Structured results arrive first and wait in the yard. When the authorised
 report passes the Results Switch, the matching wagons are coupled on and
