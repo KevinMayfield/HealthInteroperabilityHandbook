@@ -789,7 +789,7 @@ and resource access, should fit the national SPR as well. For the cancer
 pathway, the MDT outcome and the laboratory and imaging reports would be found
 through the NRL as documents, while the coded diagnosis, stage and results
 would come from PDM as data. See
-[Informatics Issues - 2.5 National services are designed service by service](19-InformaticsIssues.html#25-national-services-are-designed-service-by-service),
+[Informatics Issues - 2.5 National services are designed service by service](19-InformaticsIssues.md#25-national-services-are-designed-service-by-service),
 the EU Health Data API
 [EHR System Composition Patterns](https://build.fhir.org/ig/euridice-org/eu-health-data-api/en/ehr-system-composition.html)
 and [Document Sharing Options](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/DocumentSharingXDSXCAMHD.md) for more detail.

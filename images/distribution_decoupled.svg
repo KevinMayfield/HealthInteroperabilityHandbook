@@ -67,7 +67,7 @@
 <text x="835.0" y="505.0" text-anchor="middle" font-size="15" font-weight="bold" fill="#55636e">?</text>
 <circle cx="410" cy="615" r="12" fill="#fff" stroke="#8a96a0" stroke-width="2"/>
 <text x="410" y="620" text-anchor="middle" font-size="15" font-weight="bold" fill="#55636e">?</text>
-<text x="410" y="645" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#55636e">orders and reports?</text>
+<text x="380" y="645" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#55636e">orders and reports?</text>
 <rect x="287.5" y="676.0" width="140" height="38" rx="6" fill="#fff" stroke="#2e8b57" stroke-width="1.5"/>
 <text x="357.5" y="692.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#2e8b57">IHE LTW and ILW</text>
 <text x="357.5" y="707.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#2e8b57">OML_O21, ORU_R01</text>

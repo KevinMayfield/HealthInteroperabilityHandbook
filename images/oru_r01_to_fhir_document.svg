@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" font-family="Helvetica, Arial, sans-serif"><title>An HL7 v2 ORU_R01 report message converted by an integration engine into a FHIR Document, then shared through the Single Patient Record</title><defs>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0072CE"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#009639"/></marker>
+<marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7C2855"/></marker>
+</defs><rect width="1280" height="760" fill="#fff"/>
+<text x="640" y="50" font-size="34" fill="#1F2A33" font-weight="bold" text-anchor="middle">From HL7 v2 message to FHIR Document</text>
+<text x="640" y="82" font-size="20" fill="#51606B" font-weight="normal" text-anchor="middle">How a hospital report could reach the Single Patient Record</text>
+<rect x="30" y="116" width="300" height="548" rx="12" fill="#EDF4FC" stroke="#0072CE" stroke-width="3" />
+<text x="180" y="148" font-size="21" fill="#0072CE" font-weight="bold" text-anchor="middle">HL7 v2 ORU_R01</text>
+<text x="180" y="171" font-size="16" fill="#51606B" font-weight="normal" text-anchor="middle">the report, as a message</text>
+<rect x="410" y="196" width="220" height="440" rx="12" fill="#FFF6EA" stroke="#ED8B00" stroke-width="3" />
+<text x="520" y="232" font-size="21" fill="#1F2A33" font-weight="bold" text-anchor="middle">Integration engine</text>
+<rect x="710" y="116" width="310" height="548" rx="12" fill="#EDF7F0" stroke="#009639" stroke-width="3" />
+<text x="865" y="148" font-size="21" fill="#009639" font-weight="bold" text-anchor="middle">FHIR Document</text>
+<text x="865" y="171" font-size="16" fill="#51606B" font-weight="normal" text-anchor="middle">a Bundle, led by a Composition</text>
+<rect x="46" y="186" width="268" height="56" rx="8" fill="#fff" stroke="#0072CE" stroke-width="1.5" />
+<text x="60" y="210" font-size="17" fill="#1F2A33" font-weight="bold" text-anchor="start">PID</text>
+<text x="60" y="231" font-size="15" fill="#51606B" font-weight="normal" text-anchor="start">patient</text>
+<rect x="726" y="186" width="278" height="56" rx="8" fill="#fff" stroke="#009639" stroke-width="1.5" />
+<text x="740" y="210" font-size="17" fill="#1F2A33" font-weight="bold" text-anchor="start">Patient</text>
+<text x="740" y="231" font-size="15" fill="#51606B" font-weight="normal" text-anchor="start">who the report is about</text>
+<line x1="334" y1="214" x2="406" y2="214" stroke="#0072CE" stroke-width="2.5" marker-end="url(#b)"/>
+<line x1="634" y1="214" x2="706" y2="214" stroke="#009639" stroke-width="2.5" marker-end="url(#g)"/>
+<rect x="46" y="253" width="268" height="56" rx="8" fill="#fff" stroke="#0072CE" stroke-width="1.5" />
+<text x="60" y="277" font-size="17" fill="#1F2A33" font-weight="bold" text-anchor="start">PV1</text>
+<text x="60" y="298" font-size="15" fill="#51606B" font-weight="normal" text-anchor="start">encounter</text>
+<rect x="726" y="253" width="278" height="56" rx="8" fill="#fff" stroke="#009639" stroke-width="1.5" />
+<text x="740" y="277" font-size="17" fill="#1F2A33" font-weight="bold" text-anchor="start">Encounter</text>
+<text x="740" y="298" font-size="15" fill="#51606B" font-weight="normal" text-anchor="start">the visit or stay</text>
+<line x1="334" y1="281" x2="406" y2="281" stroke="#0072CE" stroke-width="2.5" marker-end="url(#b)"/>
+<line x1="634" y1="281" x2="706" y2="281" stroke="#009639" stroke-width="2.5" marker-end="url(#g)"/>
+<rect x="46" y="320" width="268" height="56" rx="8" fill="#fff" stroke="#0072CE" stroke-width="1.5" />
+<text x="60" y="344" font-size="17" fill="#1F2A33" font-weight="bold" text-anchor="start">ORC, OBR</text>
+<text x="60" y="365" font-size="15" fill="#51606B" font-weight="normal" text-anchor="start">order and report</text>
+<rect x="726" y="320" width="278" height="56" rx="8" fill="#fff" stroke="#009639" stroke-width="1.5" />
+<text x="740" y="344" font-size="14.5" fill="#1F2A33" font-weight="bold" text-anchor="start">ServiceRequest, DiagnosticReport</text>
+<text x="740" y="365" font-size="15" fill="#51606B" font-weight="normal" text-anchor="start">what was asked and reported</text>
+<line x1="334" y1="348" x2="406" y2="348" stroke="#0072CE" stroke-width="2.5" marker-end="url(#b)"/>
+<line x1="634" y1="348" x2="706" y2="348" stroke="#009639" stroke-width="2.5" marker-end="url(#g)"/>
+<rect x="46" y="387" width="268" height="56" rx="8" fill="#fff" stroke="#0072CE" stroke-width="1.5" />
+<text x="60" y="411" font-size="17" fill="#1F2A33" font-weight="bold" text-anchor="start">OBX (coded)</text>
+<text x="60" y="432" font-size="15" fill="#51606B" font-weight="normal" text-anchor="start">results</text>
+<rect x="726" y="387" width="278" height="56" rx="8" fill="#fff" stroke="#009639" stroke-width="1.5" />
+<text x="740" y="411" font-size="17" fill="#1F2A33" font-weight="bold" text-anchor="start">Observation</text>
+<text x="740" y="432" font-size="15" fill="#51606B" font-weight="normal" text-anchor="start">coded results</text>
+<line x1="334" y1="415" x2="406" y2="415" stroke="#0072CE" stroke-width="2.5" marker-end="url(#b)"/>
+<line x1="634" y1="415" x2="706" y2="415" stroke="#009639" stroke-width="2.5" marker-end="url(#g)"/>
+<rect x="46" y="454" width="268" height="56" rx="8" fill="#fff" stroke="#0072CE" stroke-width="1.5" />
+<text x="60" y="478" font-size="17" fill="#1F2A33" font-weight="bold" text-anchor="start">OBX (text)</text>
+<text x="60" y="499" font-size="15" fill="#51606B" font-weight="normal" text-anchor="start">report text</text>
+<rect x="726" y="454" width="278" height="56" rx="8" fill="#fff" stroke="#009639" stroke-width="1.5" />
+<text x="740" y="478" font-size="17" fill="#1F2A33" font-weight="bold" text-anchor="start">Section narrative</text>
+<text x="740" y="499" font-size="15" fill="#51606B" font-weight="normal" text-anchor="start">what the clinician reads</text>
+<line x1="334" y1="482" x2="406" y2="482" stroke="#0072CE" stroke-width="2.5" marker-end="url(#b)"/>
+<line x1="634" y1="482" x2="706" y2="482" stroke="#009639" stroke-width="2.5" marker-end="url(#g)"/>
+<rect x="46" y="521" width="268" height="56" rx="8" fill="#fff" stroke="#0072CE" stroke-width="1.5" />
+<text x="60" y="545" font-size="17" fill="#1F2A33" font-weight="bold" text-anchor="start">OBX (PDF)</text>
+<text x="60" y="566" font-size="15" fill="#51606B" font-weight="normal" text-anchor="start">report as a PDF</text>
+<rect x="726" y="521" width="278" height="56" rx="8" fill="#fff" stroke="#009639" stroke-width="1.5" />
+<text x="740" y="545" font-size="17" fill="#1F2A33" font-weight="bold" text-anchor="start">Presented form</text>
+<text x="740" y="566" font-size="15" fill="#51606B" font-weight="normal" text-anchor="start">the PDF, if one is sent</text>
+<line x1="334" y1="549" x2="406" y2="549" stroke="#0072CE" stroke-width="2.5" marker-end="url(#b)"/>
+<line x1="634" y1="549" x2="706" y2="549" stroke="#009639" stroke-width="2.5" marker-end="url(#g)"/>
+<rect x="46" y="588" width="268" height="56" rx="8" fill="#fff" stroke="#0072CE" stroke-width="1.5" />
+<text x="60" y="612" font-size="17" fill="#1F2A33" font-weight="bold" text-anchor="start">SPM</text>
+<text x="60" y="633" font-size="15" fill="#51606B" font-weight="normal" text-anchor="start">specimen</text>
+<rect x="726" y="588" width="278" height="56" rx="8" fill="#fff" stroke="#009639" stroke-width="1.5" />
+<text x="740" y="612" font-size="17" fill="#1F2A33" font-weight="bold" text-anchor="start">Specimen</text>
+<text x="740" y="633" font-size="15" fill="#51606B" font-weight="normal" text-anchor="start">what was tested</text>
+<line x1="334" y1="616" x2="406" y2="616" stroke="#0072CE" stroke-width="2.5" marker-end="url(#b)"/>
+<line x1="634" y1="616" x2="706" y2="616" stroke="#009639" stroke-width="2.5" marker-end="url(#g)"/>
+<rect x="426" y="256" width="188" height="104" rx="8" fill="#fff" stroke="#ED8B00" stroke-width="1.5" />
+<text x="520" y="288" font-size="19" fill="#1F2A33" font-weight="bold" text-anchor="middle">1. Map</text>
+<text x="520" y="316" font-size="16" fill="#51606B" font-weight="normal" text-anchor="middle">segments to</text>
+<text x="520" y="338" font-size="16" fill="#51606B" font-weight="normal" text-anchor="middle">FHIR resources</text>
+<rect x="426" y="378" width="188" height="104" rx="8" fill="#fff" stroke="#ED8B00" stroke-width="1.5" />
+<text x="520" y="410" font-size="19" fill="#1F2A33" font-weight="bold" text-anchor="middle">2. Code</text>
+<text x="520" y="438" font-size="16" fill="#51606B" font-weight="normal" text-anchor="middle">local codes to</text>
+<text x="520" y="460" font-size="16" fill="#51606B" font-weight="normal" text-anchor="middle">SNOMED CT or LOINC</text>
+<rect x="426" y="500" width="188" height="104" rx="8" fill="#fff" stroke="#ED8B00" stroke-width="1.5" />
+<text x="520" y="532" font-size="19" fill="#1F2A33" font-weight="bold" text-anchor="middle">3. Assemble</text>
+<text x="520" y="560" font-size="16" fill="#51606B" font-weight="normal" text-anchor="middle">resources into</text>
+<text x="520" y="582" font-size="16" fill="#51606B" font-weight="normal" text-anchor="middle">one document</text>
+<rect x="1100" y="280" width="160" height="220" rx="12" fill="#F7EDF3" stroke="#7C2855" stroke-width="3" />
+<text x="1180" y="318" font-size="19" fill="#7C2855" font-weight="bold" text-anchor="middle">Single Patient</text>
+<text x="1180" y="341" font-size="19" fill="#7C2855" font-weight="bold" text-anchor="middle">Record</text>
+<text x="1180" y="382" font-size="16" fill="#51606B" font-weight="normal" text-anchor="middle">found through</text>
+<text x="1180" y="403" font-size="16" fill="#51606B" font-weight="normal" text-anchor="middle">the National</text>
+<text x="1180" y="424" font-size="16" fill="#51606B" font-weight="normal" text-anchor="middle">Record Locator,</text>
+<text x="1180" y="445" font-size="16" fill="#51606B" font-weight="normal" text-anchor="middle">read when needed</text>
+<line x1="1024" y1="390" x2="1096" y2="390" stroke="#7C2855" stroke-width="3.5" marker-end="url(#p)"/>
+<text x="1060" y="376" font-size="15" fill="#7C2855" font-weight="bold" text-anchor="middle">share</text>
+<text x="640" y="702" font-size="20" fill="#1F2A33" font-weight="bold" text-anchor="middle">The conversion is the work, and it often falls on NHS trusts</text>
+<text x="640" y="731" font-size="16" fill="#51606B" font-weight="normal" text-anchor="middle">Simplified, author&#x27;s view. Conversion can improve the coding, but can&#x27;t add detail that was never recorded.</text>
+</svg>

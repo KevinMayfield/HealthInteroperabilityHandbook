@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" font-family="Helvetica, Arial, sans-serif"><title>Two routes from hospital systems to a FHIR Document for the Single Patient Record: HL7 v2 messages, or a FHIR API direct from the EPR, with events and shared data contracts</title><defs>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0072CE"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#009639"/></marker>
+<marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7C2855"/></marker>
+</defs><rect width="1280" height="800" fill="#fff"/>
+<text x="640" y="50" font-size="34" fill="#1F2A33" font-weight="bold" text-anchor="middle">Two routes to the same document</text>
+<text x="640" y="82" font-size="20" fill="#51606B" font-weight="normal" text-anchor="middle">Messages or APIs can both feed the Single Patient Record</text>
+<rect x="30" y="104" width="1220" height="60" rx="12" fill="#FFF6EA" stroke="#ED8B00" stroke-width="3" />
+<text x="640" y="130" font-size="19" fill="#1F2A33" font-weight="bold" text-anchor="middle">Shared data contracts</text>
+<text x="640" y="152" font-size="16" fill="#51606B" font-weight="normal" text-anchor="middle">openEHR archetypes: what the data means.  FHIR profiles and HL7 v2 conformance: how it is carried.</text>
+<rect x="30" y="180" width="690" height="200" rx="12" fill="#EDF4FC" stroke="#EDF4FC" stroke-width="1" />
+<text x="50" y="212" font-size="20" fill="#0072CE" font-weight="bold" text-anchor="start">Route 1: HL7 v2 messages</text>
+<text x="50" y="236" font-size="16" fill="#51606B" font-weight="normal" text-anchor="start">the hospital sends, as events happen</text>
+<rect x="30" y="394" width="690" height="78" rx="12" fill="#F7EDF3" stroke="#F7EDF3" stroke-width="1" />
+<text x="50" y="426" font-size="20" fill="#7C2855" font-weight="bold" text-anchor="start">Events</text>
+<text x="50" y="450" font-size="16" fill="#51606B" font-weight="normal" text-anchor="start">say what has happened, so the receiver knows there is something to read</text>
+<rect x="30" y="486" width="690" height="210" rx="12" fill="#EDF7F0" stroke="#EDF7F0" stroke-width="1" />
+<text x="50" y="518" font-size="20" fill="#009639" font-weight="bold" text-anchor="start">Route 2: FHIR API</text>
+<text x="50" y="542" font-size="16" fill="#51606B" font-weight="normal" text-anchor="start">the data is read from the EPR, when needed</text>
+<rect x="50" y="256" width="190" height="106" rx="12" fill="#fff" stroke="#0072CE" stroke-width="3" />
+<text x="145.0" y="302.0" font-size="20" fill="#1F2A33" font-weight="bold" text-anchor="middle">Trust systems</text>
+<text x="145.0" y="328.0" font-size="16" fill="#51606B" font-weight="normal" text-anchor="middle">EPR, LIMS, RIS</text>
+<rect x="470" y="256" width="230" height="106" rx="12" fill="#fff" stroke="#ED8B00" stroke-width="3" />
+<text x="585.0" y="291.0" font-size="20" fill="#1F2A33" font-weight="bold" text-anchor="middle">Integration engine</text>
+<text x="585.0" y="317.0" font-size="16" fill="#51606B" font-weight="normal" text-anchor="middle">map segments to FHIR,</text>
+<text x="585.0" y="338.0" font-size="16" fill="#51606B" font-weight="normal" text-anchor="middle">improve the coding</text>
+<line x1="246" y1="309" x2="464" y2="309" stroke="#0072CE" stroke-width="3.5" marker-end="url(#b)"/>
+<text x="355" y="295" font-size="17" fill="#0072CE" font-weight="bold" text-anchor="middle">ORU_R01</text>
+<rect x="50" y="566" width="190" height="106" rx="12" fill="#fff" stroke="#009639" stroke-width="3" />
+<text x="145.0" y="612.0" font-size="20" fill="#1F2A33" font-weight="bold" text-anchor="middle">EPR</text>
+<text x="145.0" y="638.0" font-size="16" fill="#51606B" font-weight="normal" text-anchor="middle">holds the data</text>
+<rect x="470" y="566" width="230" height="106" rx="12" fill="#fff" stroke="#009639" stroke-width="3" />
+<text x="585.0" y="601.0" font-size="20" fill="#1F2A33" font-weight="bold" text-anchor="middle">FHIR API</text>
+<text x="585.0" y="627.0" font-size="16" fill="#51606B" font-weight="normal" text-anchor="middle">such as the</text>
+<text x="585.0" y="648.0" font-size="16" fill="#51606B" font-weight="normal" text-anchor="middle">EU Health Data API</text>
+<line x1="464" y1="601" x2="246" y2="601" stroke="#009639" stroke-width="3.5" marker-end="url(#g)"/>
+<text x="355" y="588" font-size="17" fill="#009639" font-weight="bold" text-anchor="middle">read</text>
+<line x1="246" y1="638" x2="464" y2="638" stroke="#009639" stroke-width="3.5" marker-end="url(#g)"/>
+<text x="355" y="663" font-size="17" fill="#009639" font-weight="bold" text-anchor="middle">FHIR resources</text>
+<rect x="800" y="368" width="190" height="130" rx="12" fill="#F3F5F7" stroke="#1F2A33" stroke-width="3" />
+<text x="895.0" y="415.0" font-size="20" fill="#1F2A33" font-weight="bold" text-anchor="middle">Assemble</text>
+<text x="895.0" y="441.0" font-size="16" fill="#51606B" font-weight="normal" text-anchor="middle">build the Composition</text>
+<text x="895.0" y="462.0" font-size="16" fill="#51606B" font-weight="normal" text-anchor="middle">and the FHIR Document</text>
+<line x1="724" y1="309" x2="796" y2="396" stroke="#0072CE" stroke-width="3.5" marker-end="url(#b)"/>
+<line x1="724" y1="433" x2="796" y2="433" stroke="#7C2855" stroke-width="3.5" marker-end="url(#p)"/>
+<line x1="724" y1="600" x2="796" y2="472" stroke="#009639" stroke-width="3.5" marker-end="url(#g)"/>
+<rect x="1080" y="368" width="170" height="130" rx="12" fill="#F7EDF3" stroke="#7C2855" stroke-width="3" />
+<text x="1165" y="428" font-size="20" fill="#7C2855" font-weight="bold" text-anchor="middle">Single Patient</text>
+<text x="1165" y="453" font-size="20" fill="#7C2855" font-weight="bold" text-anchor="middle">Record</text>
+<line x1="994" y1="433" x2="1074" y2="433" stroke="#7C2855" stroke-width="3.5" marker-end="url(#p)"/>
+<text x="1034" y="419" font-size="15" fill="#7C2855" font-weight="bold" text-anchor="middle">share</text>
+<text x="640" y="740" font-size="20" fill="#1F2A33" font-weight="bold" text-anchor="middle">Each system keeps its own model. The document is assembled last.</text>
+<text x="640" y="770" font-size="16" fill="#51606B" font-weight="normal" text-anchor="middle">Simplified, author&#x27;s view</text>
+</svg>

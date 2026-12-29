@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Helvetica, Arial, sans-serif"><title>Interoperability in five layers, with the job of each, the standards that fit, and where the Single Patient Record and Federated Data Platform sit</title><rect width="1280" height="720" fill="#fff"/>
+<text x="640" y="56" font-size="36" fill="#1F2A33" font-weight="bold" text-anchor="middle">The right standard in the right place</text>
+<text x="640" y="88" font-size="20" fill="#51606B" font-weight="normal" text-anchor="middle">Interoperability in five layers, each with its own job</text>
+<text x="290" y="130" font-size="17" fill="#51606B" font-weight="bold" text-anchor="start">The job</text>
+<text x="665" y="130" font-size="17" fill="#51606B" font-weight="bold" text-anchor="start">Standards that fit</text>
+<text x="985" y="130" font-size="17" fill="#51606B" font-weight="bold" text-anchor="start">National examples</text>
+<rect x="40" y="144" width="1200" height="90" rx="12" fill="#FFF6EA"/><path d="M52 144H260V234H52a12 12 0 0 1 -12 -12V156a12 12 0 0 1 12 -12z" fill="#ED8B00"/>
+<text x="150" y="196" font-size="21" fill="#fff" font-weight="bold" text-anchor="middle">Analytics</text>
+<text x="290" y="184" font-size="20" fill="#1F2A33" font-weight="bold" text-anchor="start">Performance, planning, research</text>
+<text x="290" y="210" font-size="17" fill="#51606B" font-weight="normal" text-anchor="start">Copies, after the event</text>
+<text x="665" y="196" font-size="18" fill="#1F2A33" font-weight="normal" text-anchor="start">Data pipelines, OMOP</text>
+<rect x="975" y="164" width="248" height="50" rx="10" fill="#fff" stroke="#ED8B00" stroke-width="3"/>
+<text x="1099" y="195" font-size="18" fill="#1F2A33" font-weight="bold" text-anchor="middle">Federated Data Platform</text>
+<rect x="40" y="244" width="1200" height="90" rx="12" fill="#EDF7F0"/><path d="M52 244H260V334H52a12 12 0 0 1 -12 -12V256a12 12 0 0 1 12 -12z" fill="#009639"/>
+<text x="150" y="296" font-size="21" fill="#fff" font-weight="bold" text-anchor="middle">Sharing</text>
+<text x="290" y="284" font-size="20" fill="#1F2A33" font-weight="bold" text-anchor="start">Find and read records</text>
+<text x="290" y="310" font-size="17" fill="#51606B" font-weight="normal" text-anchor="start">Documents and data, when needed</text>
+<text x="665" y="296" font-size="18" fill="#1F2A33" font-weight="normal" text-anchor="start">IHE XDS, IHE MHD, FHIR REST</text>
+<rect x="975" y="264" width="248" height="50" rx="10" fill="#fff" stroke="#009639" stroke-width="3"/>
+<text x="1099" y="295" font-size="18" fill="#1F2A33" font-weight="bold" text-anchor="middle">Single Patient Record</text>
+<rect x="40" y="344" width="1200" height="90" rx="12" fill="#F7EDF3"/><path d="M52 344H260V434H52a12 12 0 0 1 -12 -12V356a12 12 0 0 1 12 -12z" fill="#7C2855"/>
+<text x="150" y="396" font-size="21" fill="#fff" font-weight="bold" text-anchor="middle">Events</text>
+<text x="290" y="384" font-size="20" fill="#1F2A33" font-weight="bold" text-anchor="start">Say what has happened</text>
+<text x="290" y="410" font-size="17" fill="#51606B" font-weight="normal" text-anchor="start">Those who need to know are told</text>
+<text x="665" y="396" font-size="18" fill="#1F2A33" font-weight="normal" text-anchor="start">HL7 v2 ADT, FHIR Subscription</text>
+<text x="1099" y="396" font-size="17" fill="#1F2A33" font-weight="normal" text-anchor="middle">Multicast Notification Service</text>
+<rect x="40" y="444" width="1200" height="90" rx="12" fill="#EDF4FC"/><path d="M52 444H260V534H52a12 12 0 0 1 -12 -12V456a12 12 0 0 1 12 -12z" fill="#0072CE"/>
+<text x="150" y="496" font-size="21" fill="#fff" font-weight="bold" text-anchor="middle">Workflow</text>
+<text x="290" y="484" font-size="20" fill="#1F2A33" font-weight="bold" text-anchor="start">Move the work</text>
+<text x="290" y="510" font-size="17" fill="#51606B" font-weight="normal" text-anchor="start">Orders, acceptances, rejections, reports</text>
+<text x="665" y="496" font-size="18" fill="#1F2A33" font-weight="normal" text-anchor="start">HL7 v2, IHE LTW and ILW</text>
+<text x="1099" y="496" font-size="17" fill="#1F2A33" font-weight="normal" text-anchor="middle">e-RS, EPS</text>
+<rect x="40" y="544" width="1200" height="90" rx="12" fill="#F3F5F7"/><path d="M52 544H260V634H52a12 12 0 0 1 -12 -12V556a12 12 0 0 1 12 -12z" fill="#425563"/>
+<text x="150" y="596" font-size="21" fill="#fff" font-weight="bold" text-anchor="middle">Systems of record</text>
+<text x="290" y="584" font-size="20" fill="#1F2A33" font-weight="bold" text-anchor="start">Capture and hold the data</text>
+<text x="290" y="610" font-size="17" fill="#51606B" font-weight="normal" text-anchor="start">EPR, GP system, LIMS, RIS, PACS</text>
+<text x="665" y="596" font-size="18" fill="#1F2A33" font-weight="normal" text-anchor="start">Own models, such as openEHR</text>
+<text x="640" y="672" font-size="19" fill="#1F2A33" font-weight="bold" text-anchor="middle">Shared across the layers: FHIR profiles and openEHR archetypes, as data contracts</text>
+<text x="640" y="700" font-size="15" fill="#51606B" font-weight="normal" text-anchor="middle">Author&#x27;s view, simplified</text>
+</svg>

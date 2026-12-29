@@ -227,6 +227,9 @@ error: the local code travels on its own, and the lookup table records the row a
 apart from a code nobody has looked at yet. When a standard code is published, the row is updated and nothing else
 changes.
 
+The standard code won't always be SNOMED CT. Some interfaces use LOINC for observations, because an equivalent SNOMED CT
+concept doesn't exist. The lookup table should record which code system each row maps to.
+
 #### The unit: UCUM
 
 Units are coded in [UCUM](https://ucum.org/), the Unified Code for Units of Measure. Here the sender already says the

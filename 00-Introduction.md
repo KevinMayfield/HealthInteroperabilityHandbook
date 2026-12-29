@@ -144,8 +144,9 @@ Single Patient Record sit on one side, and registries such as NDRS on the other:
 ![Operational and analytical at every level: workflows and sharing supported by software engineering, analytics by data engineering, from NHS Trust to national](images/distribution_interop_split.svg)
 
 The two sides are joined only by copies, taken after the event. The
-[Federated Data Platform](16-MonitoringNetworkPerformance.md#where-the-federated-data-platform-blurs-the-line) blurs
-the line, because it supports operational applications as well as analytics. EHR standards sit apart from both,
+[Federated Data Platform](16-MonitoringNetworkPerformance.md#where-the-federated-data-platform-blurs-the-line) can
+appear to blur the line, because its tools help staff plan and coordinate care. But supporting operations isn't the same
+as running them: it works largely from copies, so it sits on the analytical side. EHR standards sit apart from both,
 inside each application. In summary:
 
 | Type | What it is about | Examples | Timing |
@@ -299,6 +300,23 @@ that a specimen was rejected, which organisation should receive a report, or wha
 It also assumes that every system can be moved onto one model. Those are the hard parts, and they are what the rest of
 this handbook is about.
 
+There is a structural reason too. Each Trust and GP practice is responsible for its own records, and buys, runs and
+replaces its own systems. A physical, central single source of truth would have to replace those systems, or hold a copy
+of what they contain. Replacing them would be very hard, and a copy isn't the source of truth: the source is still the
+system the data came from. For this reason the Single Patient Record is more likely to succeed at sharing records than at
+becoming one database.
+
+### What people asking for openEHR are often asking for
+
+Behind many requests for openEHR is a request for better **semantic data**: data whose meaning is recorded consistently
+enough for any system to use. That is highly desirable, and they are right to want it. But asking for it through a new
+record structure puts the standard in the wrong place, because the NHS isn't likely to change the record structure of every
+EHR.
+
+The practical route is probably to improve the **clinical coding** as the data moves, which may mean where HL7 v2 is
+converted to FHIR. A conversion can map a local code to a standard one, but it can't add detail that was never recorded,
+and the maps need clinical assurance and an owner. See [Chapter 20: Terminology Patterns](20-TerminologyPatterns.md).
+
 ## Operational or analytical?
 
 There is a second confusion underneath the golden record: between **operational** and **analytical** data.
@@ -391,6 +409,43 @@ as the EU Laboratory and Imaging Reports in [Chapter 14](14-EUReportsAndSPR.md) 
 workflow, the events and the APIs, not a substitute for them. [Chapter 17: Informatics
 Models](17-InformaticsModels.md) shows where each kind of model belongs.
 
+### The hidden plumbing of the Single Patient Record
+
+Most of the attention goes to what clinicians and patients will see. Much of the work is in the plumbing behind it, and
+there are two common routes to the same FHIR Document:
+
+- **HL7 v2 messages.** Most Trust systems already send reports as `ORU_R01`. An integration engine maps the segments to
+  FHIR, improves the coding and assembles the document
+  (see [Chapter 12](12-SharedCareRecordsAndSPR.md#assembling-the-document-from-the-wagons)). HL7 v2 is likely to remain a
+  major part of the infrastructure, especially in secondary care.
+- **A FHIR API direct from the EPR**, such as the EU Health Data API. The data is read when it is needed, rather than sent,
+  and is then assembled into the same kind of document.
+
+![Two routes to the same document: HL7 v2 messages through an integration engine, or a FHIR API direct from the EPR, with events and shared data contracts](images/spr_two_routes.svg)
+
+Either way, someone has to do the work. For HL7 v2 it has mostly fallen on NHS Trusts, not suppliers
+([Chapter 19](19-InformaticsIssues.md#the-move-from-hl7-v2-to-fhir)). The API route would move more of it to EPR suppliers,
+and the coding would have to be right in the EPR or its API. National plans need to say who does this work, and who pays
+for it.
+
+## Five layers, each with its own job
+
+The types of interoperability and the three patterns fit together as layers. Each has its own job, and its own standards:
+
+| Layer | Its job | Standards that fit | National examples |
+| --- | --- | --- | --- |
+| **Analytics** | Performance, planning and research, from copies, after the event | Data pipelines, OMOP | Federated Data Platform |
+| **Sharing** (APIs) | Finding and reading documents and data when they are needed | IHE XDS, IHE MHD, FHIR REST | Single Patient Record |
+| **Events** (topics) | Saying what has happened, to those who need to know | HL7 v2 `ADT`, FHIR Subscription | Multicast Notification Service (MNS) |
+| **Workflow** (pipes and filters) | Moving the work: orders, acceptances, rejections and reports | HL7 v2, IHE LTW and ILW | e-RS, EPS |
+| **Systems of record** | Capturing and holding the data | Each system's own model, such as openEHR | |
+{:.grid}
+
+![Five layers of interoperability: analytics, sharing, events, workflow and systems of record, with the job of each, the standards that fit and national examples](images/interop_layers.svg)
+
+A good standard in the wrong layer will disappoint, however sound it is. The first question about any standard or platform
+is which layer the problem is in.
+
 ## Bringing it together
 
 None of the three patterns works alone, and openEHR and FHIR profiles aren't left out of the design either. They
@@ -426,7 +481,9 @@ falls into two categories:
 
 - the **Single Patient Record**, which aims to provide data and document sharing across the NHS, and is believed to
   include the National Record Locator (NRL), the Unified Genomic Record (UGR), the Patient Data Manager (PDM) and the
-  National Imaging Registry (NIR); and
+  National Imaging Registry (NIR). These are a **hybrid** of centralised and distributed: the PDM holds data centrally, the
+  NRL holds pointers to documents, many of them kept elsewhere, and the NIR passes a query on to the imaging networks. The
+  usual term for the distributed parts is federated, but that is easily confused with the Federated Data Platform; and
 - **analytics stores**, such as the National Disease Registration Service (NDRS) and the Federated Data Platform (FDP).
 
 Neither covers **clinical workflow**: the orders, acceptances, rejections and reports that move a patient's care from

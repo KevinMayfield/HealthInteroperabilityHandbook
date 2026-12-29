@@ -198,6 +198,12 @@ with a header and a section for each part of the report.
 | The report text | `OBX` (value type `FT`, or `ED` as text/HTML) | The narrative of the Result summary, Results and Interpretation sections |
 | The report PDF, if sent | `OBX` (value type `ED`) | Presented form section |
 
+The same mapping, seen as the work the integration engine does:
+
+![From HL7 v2 message to FHIR Document: the segments of an ORU_R01 are mapped to FHIR resources, coded in SNOMED CT or LOINC and assembled into a FHIR Document, which is shared through the Single Patient Record](images/oru_r01_to_fhir_document.svg)
+
+*HL7 v2 is one route to the document. The other is a FHIR API direct from the EPR: see the [Introduction](00-Introduction.md#the-hidden-plumbing-of-the-single-patient-record).*
+
 Two things are worth noticing:
 
 - **The header comes from the patient administration and workflow wagons;
@@ -327,7 +333,7 @@ message trains, the less work there is at every depot.
 ## References
 
 1. [Chapter 1: Building a genomic (diagnostic) rail network](01-DiagnosticRailNetwork.md) - running lines, locomotives, wagons, and depots and yards
-2. [Chapter 8: Practicalities - what each stage adds](08-CancerPathwaysAndStandards.html#practicalities-what-each-stage-adds) - why HL7 v2 messaging can't solve data sharing, and the SPR's NRL (documents) and PDM (data)
+2. [Chapter 8: Practicalities - what each stage adds](08-CancerPathwaysAndStandards.md#practicalities-what-each-stage-adds) - why HL7 v2 messaging can't solve data sharing, and the SPR's NRL (documents) and PDM (data)
 3. [HL7 International Patient Summary (IPS) Implementation Guide](https://hl7.org/fhir/uv/ips/en/)
 4. [IHE Radiology Interactive Diagnostic Report (IDR)](https://build.fhir.org/ig/IHE/RAD.IDR/branches/PhaseIIUpdates/volume-1.html)
 5. [FHIR Resource Access and FHIR Document Access](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/FHIRResourceAndDocumentAccess.md)
