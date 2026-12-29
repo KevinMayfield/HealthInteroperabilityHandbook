@@ -1,6 +1,6 @@
 # Diagram scripts
 
-Python scripts that generate some of the handbook diagrams in [../images](../images/).
+Python scripts that generate some of the handbook diagrams in [images](https://github.com/KevinMayfield/HealthInteroperabilityHandbook/tree/main/images).
 Each script writes its SVG, and, if `rsvg-convert` (librsvg) is installed, a 1600 px
 wide PNG for LinkedIn and other places that don't accept SVG.
 
