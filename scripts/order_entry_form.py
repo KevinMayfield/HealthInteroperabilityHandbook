@@ -1,4 +1,4 @@
-"""Generate the handbook diagram images/order_entry_form.svg (chapter 20): the order entry form is
+"""Generate the handbook diagram images/order_entry_form.svg (chapter 21): the order entry form is
 pre-populated from the EPR, then extracted into the wagons that travel on the order train.
 
 Follows the extraction described on the NW Genomics IG Genomic Test Order page

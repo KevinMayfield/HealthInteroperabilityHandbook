@@ -184,7 +184,7 @@ tracking, but doesn't adopt it yet; GS1 EPCIS is the logistics equivalent.
 So the tracking events can feed the [station announcements](07-EventNotifications.md#the-same-words-at-every-station):
 the hospital is told that its specimen has arrived, or that it hasn't, without
 anyone picking up the phone. And because each scan carries a time, the same
-events give the timestamps used to [monitor turnaround](18-MonitoringNetworkPerformance.md#the-telegraph-watching-the-network).
+events give the timestamps used to [monitor turnaround](19-MonitoringNetworkPerformance.md#the-telegraph-watching-the-network).
 
 Who is told is a separate question from how the event is recorded.
 [Chapter 10: Journey Alerts](10-JourneyAlerts.md#example-specimen-tracking)

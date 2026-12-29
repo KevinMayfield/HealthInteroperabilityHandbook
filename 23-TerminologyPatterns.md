@@ -4,7 +4,7 @@ Status: draft, December 2026. A first iteration: it starts with the simplest pat
 
 Every railway company described the goods it carried in its own words. That worked on its own line, but a wagon
 travelling across three companies' lines needed a description all three understood, so the clearing house kept one
-classification that every company's descriptions could be matched to ([Chapter 18](18-MonitoringNetworkPerformance.md)).
+classification that every company's descriptions could be matched to ([Chapter 19](19-MonitoringNetworkPerformance.md)).
 
 Diagnostic data has the same problem. Laboratories, analysers and EPRs name the same specimen, test and unit
 differently. A specimen is `FFPET` in one LIMS and `TISSUE-FFPE` in another; a unit is `% (IS)` on one analyser and `%`

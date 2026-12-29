@@ -108,7 +108,7 @@ flowchart LR
 
 Most of these are the **closed-loop referrals** described in
 [chapter 5](05-CoreDataModel.md#closing-the-loop-identifiers)
-and [chapter 21](21-InformaticsIssues.md#11-the-closed-loop): a request goes
+and [chapter 22](22-InformaticsIssues.md#11-the-closed-loop): a request goes
 out, it is accepted or rejected, and an outcome comes back to whoever made the
 request. A blood test, a dietetic referral and a falls referral differ in
 their content, not in their shape.
@@ -153,7 +153,7 @@ That has two consequences for the network:
 
 - **Connect to each ticket office once.** A Trust shouldn't build a separate
   connection to eRS, EPS and GOMS, each in its own style
-  ([chapter 21, 2.1](21-InformaticsIssues.md#21-one-cancer-pathway-many-national-services)).
+  ([chapter 22, 2.1](22-InformaticsIssues.md#21-one-cancer-pathway-many-national-services)).
   The regional integration engine's
   [Messaging Gateway](04-ImplementationPatterns.md#4-messaging-gateway-one-way-to-reach-every-external-api)
   can do it once for everyone, and translate to the same wagons.
@@ -175,7 +175,7 @@ the principles from the earlier chapters still apply:
 | **Identify the patient**, NHS Number and MRN | [2](05-CoreDataModel.md#the-patient-wagon) | The same patient, matched in every organisation the pathway touches |
 | **Station announcements** | [5](07-EventNotifications.md) | Pathway events as well as test events: diagnosis communicated, MDT outcome agreed, deterioration flagged. One event model, several carriers |
 | **Depots and yards**: shared care records, NRL, UGR | [7](12-SharedCareRecordsAndSPR.md) | Each loop only shares its report between two parties. The yards are where every loop's reports become visible to the whole care team |
-| **The telegraph** | [8](18-MonitoringNetworkPerformance.md) | Cancer Waiting Times and the Faster Diagnosis Standard measured from the same events, not re-keyed |
+| **The telegraph** | [8](19-MonitoringNetworkPerformance.md) | Cancer Waiting Times and the Faster Diagnosis Standard measured from the same events, not re-keyed |
 | **Tracking the wagons** | [11](09-TrackingTheWagons.md) | Biopsies and blood samples followed from collection to the lab |
 
 The one thing the pathway adds is a way of **linking the loops together**. A
@@ -185,7 +185,7 @@ plan each loop belongs to, so the MDT can see all of them together. In FHIR,
 each request can point to the care plan it fulfils (`basedOn` a `CarePlan`,
 or an `EpisodeOfCare`). HL7 v2 has the spell number and the order group
 number, but nothing that spans a whole cancer pathway. See
-[chapter 21, 1.2: pathway identifiers](21-InformaticsIssues.md#12-pathway-identifiers)
+[chapter 22, 1.2: pathway identifiers](22-InformaticsIssues.md#12-pathway-identifiers)
 and the
 [executive summary on pathway identifiers](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/handbook-archive/OlderDocuments/NHSEnglandChangeRequest-ExecutiveSummary.md).
 
@@ -789,7 +789,7 @@ and resource access, should fit the national SPR as well. For the cancer
 pathway, the MDT outcome and the laboratory and imaging reports would be found
 through the NRL as documents, while the coded diagnosis, stage and results
 would come from PDM as data. See
-[Informatics Issues - 2.5 National services are designed service by service](21-InformaticsIssues.md#25-national-services-are-designed-service-by-service),
+[Informatics Issues - 2.5 National services are designed service by service](22-InformaticsIssues.md#25-national-services-are-designed-service-by-service),
 the EU Health Data API
 [EHR System Composition Patterns](https://build.fhir.org/ig/euridice-org/eu-health-data-api/en/ehr-system-composition.html)
 and [Document Sharing Options](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/DocumentSharingXDSXCAMHD.md) for more detail.

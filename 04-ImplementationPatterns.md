@@ -203,7 +203,7 @@ In Domain Driven Design terms a Message Translator is an
 a translating layer at the boundary between two systems, which stops one system's model leaking into
 the other's. Each LIMS keeps its own model, the network keeps the canonical model, and only the
 translator knows both. See
-[Chapter 19: a ubiquitous language problem](19-InformaticsModels.md#a-ubiquitous-language-problem).
+[Chapter 20: a ubiquitous language problem](20-InformaticsModels.md#a-ubiquitous-language-problem).
 
 > **Railway analogy:** [Chapter 1: Steam, diesel and electric](01-DiagnosticRailNetwork.md#steam-diesel-and-electric)
 
@@ -282,7 +282,7 @@ yard beside the line. Wagons from earlier trains wait in its sidings.
 **The patient's genomic record is assembled during the pathway.** No single message carries the whole
 test request, so the repository builds it up as each message passes, correlated on the patient,
 order and specimen identifiers (the aggregate of
-[Chapter 19](19-InformaticsModels.md#assembling-the-aggregate-from-many-messages)). Enrichment reads
+[Chapter 20](20-InformaticsModels.md#assembling-the-aggregate-from-many-messages)). Enrichment reads
 from that assembled genomic record: by the time the report arrives, the order, sub-orders, work orders,
 specimens and structured results for the same request are already there. See
 [Chapter 13: The Rail Yard](13-GenomicClinicalRepository.md) for the repository itself.
@@ -1009,7 +1009,7 @@ what goes to it.
 > the order comms software, which created the order and gets the report back from the LIMS. The actual
 > laboratory middleware is the RIE described in this chapter, which sits between the LIMS and every other
 > system. See
-> [Chapter 21, Appendix E](21-InformaticsIssues.md#how-it-works-from-an-nhs-trust-or-regional-diagnostic-service).
+> [Chapter 22, Appendix E](22-InformaticsIssues.md#how-it-works-from-an-nhs-trust-or-regional-diagnostic-service).
 
 Sending the results (the numbered steps):
 

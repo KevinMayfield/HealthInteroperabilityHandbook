@@ -60,9 +60,10 @@ Where software engineering hands over to data engineering: loading files onto th
 
 | Chapter | Title | What it covers |
 |---|---|---|
-| 16 | [Loading the Wagons: Data Pipelines from Files to FHIR](16-DataPipelines.md) | CSVs, VCFs and spreadsheets loaded onto the network's wagons: extract, map, validate against the profile, load. Worked examples: an order from a CSV, test results from a VCF, and the Test Directory CodeSystems |
-| 17 | [Labelling the Wagons: From Free Text to Coded Data](17-StructuredData.md) | Why coded data is where the two sides depend on each other: structuring free-text cytogenetics, SNOMED CT to HPO, and a coded genomic outcome back onto the EPR problem list |
-| 18 | [Monitoring Network Performance: Data Engineering with NDRS, FDP and OMOP](18-MonitoringNetworkPerformance.md) | Monitoring turnaround from copies of the network's traffic, and the downstream registries and data platforms that reuse its data |
+| 16 | [Data Engineering on the Railway: Domains, Contracts and APIs](16-DataEngineering.md) | For data engineers: the earlier parts' messages, events and APIs in ETL terms; Domain Driven Design and data mesh as the same domain approach; FHIR profiles as data contracts; the NHS Data Dictionary as the common root; data and document APIs as the main link |
+| 17 | [Loading the Wagons: Data Pipelines from Files to FHIR](17-DataPipelines.md) | CSVs, VCFs and spreadsheets loaded onto the network's wagons: extract, map, validate against the profile, load. Worked examples: an order from a CSV, test results from a VCF, and the Test Directory CodeSystems |
+| 18 | [Labelling the Wagons: From Free Text to Coded Data](18-StructuredData.md) | Why coded data is where the two sides depend on each other: structuring free-text cytogenetics, SNOMED CT to HPO, and a coded genomic outcome back onto the EPR problem list |
+| 19 | [Monitoring Network Performance: Data Engineering with NDRS, FDP and OMOP](19-MonitoringNetworkPerformance.md) | Monitoring turnaround from copies of the network's traffic, and the downstream registries and data platforms that reuse its data |
 
 ### Part 5: EHR standards: data capture in applications
 
@@ -70,8 +71,8 @@ Where software engineering hands over to data engineering: loading files onto th
 
 | Chapter | Title | What it covers |
 |---|---|---|
-| 19 | [Informatics Models](19-InformaticsModels.md) | Two kinds of model for the same data: informatics models (compositions, archetypes and templates, logical models, and the spreadsheets BAs and project staff use) and implementation models (HL7 v2, FHIR profiles, Questionnaires, APIs), joined by a logical model mapped to each |
-| 20 | [The Order Entry Form](20-OrderEntryForm.md) | Where the order starts: paper request forms that travel with the specimen, electronic forms defined once as FHIR Questionnaires or openEHR templates, pre-population from the EPR (SDC `$populate`), and extraction into the wagons (`$extract`, `OML_O21`) |
+| 20 | [Informatics Models](20-InformaticsModels.md) | Two kinds of model for the same data: informatics models (compositions, archetypes and templates, logical models, and the spreadsheets BAs and project staff use) and implementation models (HL7 v2, FHIR profiles, Questionnaires, APIs), joined by a logical model mapped to each |
+| 21 | [The Order Entry Form](21-OrderEntryForm.md) | Where the order starts: paper request forms that travel with the specimen, electronic forms defined once as FHIR Questionnaires or openEHR templates, pre-population from the EPR (SDC `$populate`), and extraction into the wagons (`$extract`, `OML_O21`) |
 
 ### Part 6: Across all four
 
@@ -79,8 +80,8 @@ Where software engineering hands over to data engineering: loading files onto th
 
 | Chapter | Title | What it covers |
 |---|---|---|
-| 21 | [Informatics Issues for NHS England](21-InformaticsIssues.md) | Issues found along the clinical pathway and across NHS England services, with recommendations, written for discussion with NHS England |
-| 22 | [Terminology Patterns: Translating Codes and Units](22-TerminologyPatterns.md) | Six patterns, simplest first: Lookup Table (local codes to SNOMED CT, LOINC and UCUM); Value Set (which standard codes a field may carry); Concept Map (shared maps, such as standard codes to the MDS); Terminology Service (IHE SVCM `ITI-101`); External Terminology Service (`ITI-99`); and AI-Assisted Mapping for building the maps. Use cases: NPEx and SNOMED CT PaLM, GM Pathology and Snoflake; and where national bodies can reduce technical debt. A specimen type, a tumour cell content Observation and its UCUM unit as examples, simplest pattern first |
+| 22 | [Informatics Issues for NHS England](22-InformaticsIssues.md) | Issues found along the clinical pathway and across NHS England services, with recommendations, written for discussion with NHS England |
+| 23 | [Terminology Patterns: Translating Codes and Units](23-TerminologyPatterns.md) | Six patterns, simplest first: Lookup Table (local codes to SNOMED CT, LOINC and UCUM); Value Set (which standard codes a field may carry); Concept Map (shared maps, such as standard codes to the MDS); Terminology Service (IHE SVCM `ITI-101`); External Terminology Service (`ITI-99`); and AI-Assisted Mapping for building the maps. Use cases: NPEx and SNOMED CT PaLM, GM Pathology and Snoflake; and where national bodies can reduce technical debt. A specimen type, a tumour cell content Observation and its UCUM unit as examples, simplest pattern first |
 
 ## Chapter outlines
 
@@ -229,73 +230,81 @@ Where software engineering hands over to data engineering: loading files onto th
 - [The API gateway](15-SecurityConsiderations.md#the-api-gateway): encryption, rate limiting, identification and authentication
 - [The data platform](15-SecurityConsiderations.md#the-data-platform): authorisation, scopes, audit logging, consent and data security
 
-### 16. [Loading the Wagons: Data Pipelines from Files to FHIR](16-DataPipelines.md)
+### 16. [Data Engineering on the Railway: Domains, Contracts and APIs](16-DataEngineering.md)
 
-- [The same four steps every time](16-DataPipelines.md#the-same-four-steps-every-time)
-- [An order from a CSV](16-DataPipelines.md#an-order-from-a-csv)
-- [Test results from a VCF](16-DataPipelines.md#test-results-from-a-vcf)
-- [Reference data from spreadsheets](16-DataPipelines.md#reference-data-from-spreadsheets)
-- [Where software and data engineering meet](16-DataPipelines.md#where-software-and-data-engineering-meet)
+- [The railway, in data engineering terms](16-DataEngineering.md#the-railway-in-data-engineering-terms)
+- [Domains on both sides](16-DataEngineering.md#domains-on-both-sides)
+- [FHIR profiles as data contracts](16-DataEngineering.md#fhir-profiles-as-data-contracts)
+- [Some good news: a common root](16-DataEngineering.md#some-good-news-a-common-root)
+- [The main link: data and document APIs](16-DataEngineering.md#the-main-link-data-and-document-apis)
 
-### 17. [Labelling the Wagons: From Free Text to Coded Data](17-StructuredData.md)
+### 17. [Loading the Wagons: Data Pipelines from Files to FHIR](17-DataPipelines.md)
 
-- [Free text to coded findings](17-StructuredData.md#free-text-to-coded-findings)
-- [Translating codes between contexts](17-StructuredData.md#translating-codes-between-contexts)
-- [Closing the loop with a coded outcome](17-StructuredData.md#closing-the-loop-with-a-coded-outcome)
-- [Who adds the label](17-StructuredData.md#who-adds-the-label)
+- [The same four steps every time](17-DataPipelines.md#the-same-four-steps-every-time)
+- [An order from a CSV](17-DataPipelines.md#an-order-from-a-csv)
+- [Test results from a VCF](17-DataPipelines.md#test-results-from-a-vcf)
+- [Reference data from spreadsheets](17-DataPipelines.md#reference-data-from-spreadsheets)
+- [Where software and data engineering meet](17-DataPipelines.md#where-software-and-data-engineering-meet)
 
-### 18. [Monitoring Network Performance: Data Engineering with NDRS, FDP and OMOP](18-MonitoringNetworkPerformance.md)
+### 18. [Labelling the Wagons: From Free Text to Coded Data](18-StructuredData.md)
 
-- [The telegraph: watching the network](18-MonitoringNetworkPerformance.md#the-telegraph-watching-the-network)
-- [Where operational ends and analytics begins](18-MonitoringNetworkPerformance.md#where-operational-ends-and-analytics-begins): software engineering and data engineering, live dashboards versus analytics, data contracts, and where FDP blurs the line
-- [Downstream: registries, data platforms and research](18-MonitoringNetworkPerformance.md#downstream-registries-data-platforms-and-research)
-- [Fix it upstream](18-MonitoringNetworkPerformance.md#fix-it-upstream)
-- [Different models for different jobs](18-MonitoringNetworkPerformance.md#different-models-for-different-jobs), including [the wagons at the clearing house](18-MonitoringNetworkPerformance.md#the-wagons-at-the-clearing-house)
+- [Free text to coded findings](18-StructuredData.md#free-text-to-coded-findings)
+- [Translating codes between contexts](18-StructuredData.md#translating-codes-between-contexts)
+- [Closing the loop with a coded outcome](18-StructuredData.md#closing-the-loop-with-a-coded-outcome)
+- [Who adds the label](18-StructuredData.md#who-adds-the-label)
 
-### 19. [Informatics Models](19-InformaticsModels.md)
+### 19. [Monitoring Network Performance: Data Engineering with NDRS, FDP and OMOP](19-MonitoringNetworkPerformance.md)
+
+- [The telegraph: watching the network](19-MonitoringNetworkPerformance.md#the-telegraph-watching-the-network)
+- [Where operational ends and analytics begins](19-MonitoringNetworkPerformance.md#where-operational-ends-and-analytics-begins): software engineering and data engineering, live dashboards versus analytics, data contracts, and where FDP blurs the line
+- [Downstream: registries, data platforms and research](19-MonitoringNetworkPerformance.md#downstream-registries-data-platforms-and-research)
+- [Fix it upstream](19-MonitoringNetworkPerformance.md#fix-it-upstream)
+- [Different models for different jobs](19-MonitoringNetworkPerformance.md#different-models-for-different-jobs), including [the wagons at the clearing house](19-MonitoringNetworkPerformance.md#the-wagons-at-the-clearing-house)
+
+### 20. [Informatics Models](20-InformaticsModels.md)
 
 *Draft outline, being restructured.*
 
-- [1. Why the link is hard](19-InformaticsModels.md#1-why-the-link-is-hard)
-- [2. Health informatics models: archetype, template, composition](19-InformaticsModels.md#2-health-informatics-models-archetype-template-composition)
-- [3. Domain Driven Design: the hidden bridge](19-InformaticsModels.md#3-domain-driven-design-the-hidden-bridge): bounded contexts, data contracts, aggregates, commands and domain events
-- [4. Implementation models](19-InformaticsModels.md#4-implementation-models)
-- [5. From document messaging to Domain Events and Resource APIs](19-InformaticsModels.md#5-from-document-messaging-to-domain-events-and-resource-apis), including [a delivery path](19-InformaticsModels.md#a-delivery-path)
-- [6. Where each model belongs](19-InformaticsModels.md#6-where-each-model-belongs) and [7. Lessons](19-InformaticsModels.md#7-lessons)
+- [1. Why the link is hard](20-InformaticsModels.md#1-why-the-link-is-hard)
+- [2. Health informatics models: archetype, template, composition](20-InformaticsModels.md#2-health-informatics-models-archetype-template-composition)
+- [3. Domain Driven Design: the hidden bridge](20-InformaticsModels.md#3-domain-driven-design-the-hidden-bridge): bounded contexts, data contracts, aggregates, commands and domain events
+- [4. Implementation models](20-InformaticsModels.md#4-implementation-models)
+- [5. From document messaging to Domain Events and Resource APIs](20-InformaticsModels.md#5-from-document-messaging-to-domain-events-and-resource-apis), including [a delivery path](20-InformaticsModels.md#a-delivery-path)
+- [6. Where each model belongs](20-InformaticsModels.md#6-where-each-model-belongs) and [7. Lessons](20-InformaticsModels.md#7-lessons)
 
-### 20. [The Order Entry Form](20-OrderEntryForm.md)
+### 21. [The Order Entry Form](21-OrderEntryForm.md)
 
-- [The form travels with the specimen](20-OrderEntryForm.md#the-form-travels-with-the-specimen)
-- [From paper to electronic forms](20-OrderEntryForm.md#from-paper-to-electronic-forms)
-- [Pre-populating the form](20-OrderEntryForm.md#pre-populating-the-form)
-- [From the form to the wagons](20-OrderEntryForm.md#from-the-form-to-the-wagons)
-- [What the form can't supply](20-OrderEntryForm.md#what-the-form-cant-supply)
+- [The form travels with the specimen](21-OrderEntryForm.md#the-form-travels-with-the-specimen)
+- [From paper to electronic forms](21-OrderEntryForm.md#from-paper-to-electronic-forms)
+- [Pre-populating the form](21-OrderEntryForm.md#pre-populating-the-form)
+- [From the form to the wagons](21-OrderEntryForm.md#from-the-form-to-the-wagons)
+- [What the form can't supply](21-OrderEntryForm.md#what-the-form-cant-supply)
 
-### 21. [Informatics Issues for NHS England](21-InformaticsIssues.md)
+### 22. [Informatics Issues for NHS England](22-InformaticsIssues.md)
 
-- [Summary](21-InformaticsIssues.md#summary)
-- [1. Workflow modelling](21-InformaticsIssues.md#1-workflow-modelling)
-- [2. Interactions and services](21-InformaticsIssues.md#2-interactions-and-services)
-- [3. Towards a solution](21-InformaticsIssues.md#3-towards-a-solution)
-- [4. Further areas](21-InformaticsIssues.md#4-further-areas)
-- [Recommendations](21-InformaticsIssues.md#recommendations)
+- [Summary](22-InformaticsIssues.md#summary)
+- [1. Workflow modelling](22-InformaticsIssues.md#1-workflow-modelling)
+- [2. Interactions and services](22-InformaticsIssues.md#2-interactions-and-services)
+- [3. Towards a solution](22-InformaticsIssues.md#3-towards-a-solution)
+- [4. Further areas](22-InformaticsIssues.md#4-further-areas)
+- [Recommendations](22-InformaticsIssues.md#recommendations)
 
-### 22. [Terminology Patterns: Translating Codes and Units](22-TerminologyPatterns.md)
+### 23. [Terminology Patterns: Translating Codes and Units](23-TerminologyPatterns.md)
 
 - Scope: codes in operational messages, not clinical coding of reports (NHS England returns, FDP); no extracting codes from PDFs
-- [Two kinds of translation](22-TerminologyPatterns.md#two-kinds-of-translation): local to standard at the edge, standard to national with ConceptMaps
-- [Pattern 1: Lookup Table](22-TerminologyPatterns.md#pattern-1-lookup-table): in the Message Translator; [which standard code for FFPE](22-TerminologyPatterns.md#which-standard-code-ffpe-in-the-eu-uk-core-and-nhs-sources) in the EU, UK Core and NHS sources, and [why it needs Translate Code](22-TerminologyPatterns.md#why-ffpe-needs-translate-code); [observation codes and units](22-TerminologyPatterns.md#observation-codes-and-units) (UCUM)
-- [Pattern 2: Value Set](22-TerminologyPatterns.md#pattern-2-value-set): the list of codes each field may carry; enumerated or by rule; checking, and choosing what to map to
-- [Pattern 3: Concept Map](22-TerminologyPatterns.md#pattern-3-concept-map): SNOMED CT to the MDS, one code to two fields, and [exchanging maps without a terminology server](22-TerminologyPatterns.md#exchanging-maps-without-a-terminology-server) (the NW Genomics IG's ConceptMaps)
-- [Pattern 4: Terminology Service](22-TerminologyPatterns.md#pattern-4-terminology-service): the RIE/RDX offering API access to the maps, Translate Code (`ITI-101`)
-- [Pattern 5: External Terminology Service](22-TerminologyPatterns.md#pattern-5-external-terminology-service): terminology federated across the RDX, NHS England and Genomics England Limited; Validate Code (`ITI-99`) and searching codes
-- [Pattern 6: AI-Assisted Mapping](22-TerminologyPatterns.md#pattern-6-ai-assisted-mapping): AI proposes, an External Terminology Service validates, the laboratory signs off; no AI on the live channel
-- [Adding the patterns to existing HL7 v2 interfaces](22-TerminologyPatterns.md#adding-the-patterns-to-existing-hl7-v2-interfaces): an add-on, the standard code as the CWE alternate; sender and receiver unchanged
-- Use case: [NPEx, pathology referrals between laboratories](22-TerminologyPatterns.md#npex-pathology-referrals-between-laboratories-lookup-table): a Lookup Table, local to local, and NHS England's SNOMED CT PaLM as the next step
-- Use case: [GM Pathology, mapping local codes with Snoflake](22-TerminologyPatterns.md#gm-pathology-mapping-local-codes-with-snoflake-ai-assisted-mapping) (AI-Assisted Mapping; to be completed)
-- [Iterating: from Lookup Table to federated terminology](22-TerminologyPatterns.md#iterating-from-lookup-table-to-federated-terminology)
-- [Reducing technical debt: where national bodies help](22-TerminologyPatterns.md#reducing-technical-debt-where-national-bodies-help): NHS England and Genomics England Limited
-- [Lessons](22-TerminologyPatterns.md#lessons)
+- [Two kinds of translation](23-TerminologyPatterns.md#two-kinds-of-translation): local to standard at the edge, standard to national with ConceptMaps
+- [Pattern 1: Lookup Table](23-TerminologyPatterns.md#pattern-1-lookup-table): in the Message Translator; [which standard code for FFPE](23-TerminologyPatterns.md#which-standard-code-ffpe-in-the-eu-uk-core-and-nhs-sources) in the EU, UK Core and NHS sources, and [why it needs Translate Code](23-TerminologyPatterns.md#why-ffpe-needs-translate-code); [observation codes and units](23-TerminologyPatterns.md#observation-codes-and-units) (UCUM)
+- [Pattern 2: Value Set](23-TerminologyPatterns.md#pattern-2-value-set): the list of codes each field may carry; enumerated or by rule; checking, and choosing what to map to
+- [Pattern 3: Concept Map](23-TerminologyPatterns.md#pattern-3-concept-map): SNOMED CT to the MDS, one code to two fields, and [exchanging maps without a terminology server](23-TerminologyPatterns.md#exchanging-maps-without-a-terminology-server) (the NW Genomics IG's ConceptMaps)
+- [Pattern 4: Terminology Service](23-TerminologyPatterns.md#pattern-4-terminology-service): the RIE/RDX offering API access to the maps, Translate Code (`ITI-101`)
+- [Pattern 5: External Terminology Service](23-TerminologyPatterns.md#pattern-5-external-terminology-service): terminology federated across the RDX, NHS England and Genomics England Limited; Validate Code (`ITI-99`) and searching codes
+- [Pattern 6: AI-Assisted Mapping](23-TerminologyPatterns.md#pattern-6-ai-assisted-mapping): AI proposes, an External Terminology Service validates, the laboratory signs off; no AI on the live channel
+- [Adding the patterns to existing HL7 v2 interfaces](23-TerminologyPatterns.md#adding-the-patterns-to-existing-hl7-v2-interfaces): an add-on, the standard code as the CWE alternate; sender and receiver unchanged
+- Use case: [NPEx, pathology referrals between laboratories](23-TerminologyPatterns.md#npex-pathology-referrals-between-laboratories-lookup-table): a Lookup Table, local to local, and NHS England's SNOMED CT PaLM as the next step
+- Use case: [GM Pathology, mapping local codes with Snoflake](23-TerminologyPatterns.md#gm-pathology-mapping-local-codes-with-snoflake-ai-assisted-mapping) (AI-Assisted Mapping; to be completed)
+- [Iterating: from Lookup Table to federated terminology](23-TerminologyPatterns.md#iterating-from-lookup-table-to-federated-terminology)
+- [Reducing technical debt: where national bodies help](23-TerminologyPatterns.md#reducing-technical-debt-where-national-bodies-help): NHS England and Genomics England Limited
+- [Lessons](23-TerminologyPatterns.md#lessons)
 
 ## Older documents
 
