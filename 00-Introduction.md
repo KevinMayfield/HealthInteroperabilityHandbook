@@ -352,6 +352,8 @@ covers the distinction in detail.
 
 ### Why the divide matters
 
+![The great divide, and what it could mean for the Single Patient Record: operational on one side, the patient in front of you, with events and APIs; analytical on the other, patterns across thousands, with data pipelines; an unfinished bridge between them](images/great_divide.png)
+
 Zhamak Dehghani calls this **the great divide of data**. Little has been done to bridge it in the NHS. If data
 engineering leads the Single Patient Record without software engineering, four problems are likely:
 
