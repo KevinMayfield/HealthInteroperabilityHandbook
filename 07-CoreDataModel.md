@@ -180,10 +180,12 @@ one shared data model that every system translates to and from. It does not belo
 EPR or LIMS.
 
 > **Note: this is not the FDP Canonical Data Model.** NHS England also uses the term Canonical Data
-> Model, for the model of its Federated Data Platform (FDP). That is an analytic model, used downstream.
-> The model here is operational, used between organisations, which is why this handbook calls it the
-> **Core Data Model**. How the two hold identifiers and codes is compared in
-> [Annex A](AnnexA-IdentifiersAndCodes.md).
+> Model, for the model of its Federated Data Platform (FDP), and for the information standard DAPB4121.
+> The FDP model is an analytic model, used downstream. The model here is operational, used between
+> organisations, which is why this handbook calls it the **Core Data Model**. Which Canonical Data Model is
+> meant, and where the operational models sit beneath a national standard, is discussed in
+> [Annex B](AnnexB-FDPCanonicalDataModel.md#which-canonical-data-model). How the models hold identifiers and
+> codes is compared in [Annex A](AnnexA-IdentifiersAndCodes.md).
 
 ![Canonical Data Model](images/rie-canonical.svg)
 

@@ -206,7 +206,7 @@ The rest of this part follows data from the railway into data engineering:
   documents through APIs
 - [Chapter 19: Same railway, different words](19-MonitoringNetworkPerformance.md#same-railway-different-words)
 - [Annex A: Identifiers and Codes, the Links Between the Models](AnnexA-IdentifiersAndCodes.md)
-- [NHS FDP Canonical Data Model and the upstream operational models](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/FDPCanonicalDataModel.md)
+- [Annex B: the NHS FDP Canonical Data Model and the upstream operational models](AnnexB-FDPCanonicalDataModel.md)
 - [EU Health Data API](https://build.fhir.org/ig/euridice-org/eu-health-data-api/en/): resource
   access and document exchange
 - [FHIR Bulk Data Access](https://hl7.org/fhir/uv/bulkdata/)

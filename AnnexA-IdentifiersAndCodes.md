@@ -17,8 +17,9 @@ organisations and in the analytic model used **downstream**:
 - the **[NHS FDP Canonical Data Model](https://cdm.solutionexchange.federateddataplatform.nhs.uk/)** (FDP CDM), the analytic model of the NHS Federated Data Platform.
 
 These are "the models" below. It is taken from the research note
-[NHS FDP Canonical Data Model and the upstream operational models](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/FDPCanonicalDataModel.md),
-which also compares the models by FHIR module.
+[NHS FDP Canonical Data Model and the upstream operational models](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/FDPCanonicalDataModel.md);
+the rest of that note, including the comparison by FHIR module, is
+[Annex B](AnnexB-FDPCanonicalDataModel.md).
 
 <details>
 <summary><strong>Glossary</strong></summary>
@@ -247,4 +248,4 @@ analytic model and not in the exchange standards.
 4. [GP Connect Access Record: Structured 1.5.0](https://webarchive.nationalarchives.gov.uk/ukgwa/20240629173818/https://developer.nhs.uk/apis/gpconnect-1-5-0/accessrecord_structured.html) (UK Government Web Archive)
 5. [NHS Data Dictionary](https://www.datadictionary.nhs.uk/)
 6. HSCIC ITK HL7 v2 Interoperability Message Specifications: use of `PV1-19` for the hospital spell
-7. [NHS FDP Canonical Data Model and the upstream operational models](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/FDPCanonicalDataModel.md): the full research note
+7. [Annex B: the NHS FDP Canonical Data Model and the upstream operational models](AnnexB-FDPCanonicalDataModel.md): the rest of the comparison

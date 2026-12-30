@@ -277,7 +277,7 @@ used downstream, however good the operational data is. That is the case for
 loaded, and carry the identifiers through to the clearing house.
 
 The FDP mappings are from
-[NHS FDP Canonical Data Model and the upstream operational models](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/FDPCanonicalDataModel.md).
+[Annex B: the NHS FDP Canonical Data Model and the upstream operational models](AnnexB-FDPCanonicalDataModel.md).
 
 ## Open questions
 
@@ -299,7 +299,7 @@ The FDP mappings are from
 ## Further reading
 
 - [Annex A: Identifiers and Codes, the Links Between the Models](AnnexA-IdentifiersAndCodes.md): the identifiers and codes that join the operational and analytic models
-- [NHS FDP Canonical Data Model and the upstream operational models](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/FDPCanonicalDataModel.md): the full comparison, including OMOP
+- [Annex B: the NHS FDP Canonical Data Model and the upstream operational models](AnnexB-FDPCanonicalDataModel.md): the full comparison, including OMOP
 - [NE&Y Management Information (ctDNA)](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/NEYManagementInformation.md): the monitoring feed to NE&Y
 - [Data Security: upstream of registries and data lakes](https://nw-gmsa.github.io/en/DataSecurity.html#upstream-of-registries-and-data-lakes)
 - [Chapter 4, Part 2: Making it work](04-CancerPathwaysAndStandards.md#making-it-work) (secondary uses: NDRS mapping COSD, Cancer Waiting Times and SACT)

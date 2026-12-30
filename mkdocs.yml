@@ -131,6 +131,7 @@ nav:
       - "23. Terminology Patterns: Translating Codes and Units": 23-TerminologyPatterns.md
   - Annexes:
       - "Annex A: Identifiers and Codes": AnnexA-IdentifiersAndCodes.md
+      - "Annex B: FDP Canonical Data Model": AnnexB-FDPCanonicalDataModel.md
   - About:
       - Contents: contents.md
       - All notebooks: notebooks/README.md
