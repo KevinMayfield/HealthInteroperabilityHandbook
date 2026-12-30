@@ -42,7 +42,7 @@ There are two different jobs, and they need different tools:
 | | Local to standard | Standard to national |
 |---|---|---|
 | **From and to** | A sender's local codes to SNOMED CT, LOINC and UCUM | SNOMED CT and LOINC to a national dataset's codes, such as the NHS England Genomics Master Dataset (MDS) |
-| **Where** | At the edge: as the message enters the network (the RIE, or each RDX node) | Where a dataset asks for it: on the way to a national service or a registry |
+| **Where** | At the edge: as the message enters the network (each ROX node) | Where a dataset asks for it: on the way to a national service or a registry |
 | **Shape** | Small, mostly one to one, and changes when the sender's system changes | Shared by everyone, versioned, and can be one to many |
 | **Owner** | The laboratory that owns the local codes | The dataset's owner, with the standard's release |
 | **Pattern** | A **Lookup Table** is usually enough (Pattern 1), mapping to a **Value Set** (Pattern 2) | A **Concept Map** (Pattern 3), offered by a **Terminology Service** (Pattern 4) and checked against an **External Terminology Service** (Pattern 5) |
@@ -65,7 +65,7 @@ so a receiver can always see what was sent.
 ![Lookup Table: local codes to standard codes](images/rie-terminology-lookup.svg)
 
 The first pattern an integration engine reaches for is a lookup table inside its
-[Message Translator](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageTranslator.html). The RIE
+[Message Translator](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageTranslator.html). The ROX
 already has a Message Translator for each laboratory system, converting its format into the regional standard
 ([Chapter 6](06-ImplementationPatterns.md#2-message-translator-any-format-in-the-regional-standard-out)). Translating
 the format is only half the job: the codes inside the message need translating too, and a lookup table is how the
@@ -92,7 +92,7 @@ system, and the standard code to add.
 
 *Illustrative local codes.*
 
-The RIE already holds tables like this (the `ConceptMaps` lookup table, keyed by local code and code system). The
+The ROX already holds tables like this (the `ConceptMaps` lookup table, keyed by local code and code system). The
 mapped specimen type then carries both codes, the standard one first:
 
 ```
@@ -118,7 +118,7 @@ used, and a table can equally be loaded from a Concept Map someone else has publ
 
 Because the standard code is added and the local one kept, the translator is also acting as a
 [Content Enricher](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DataEnricher.html): the message
-gains data it didn't arrive with, and loses none. The RIE's table today replaces the local code with the mapped one;
+gains data it didn't arrive with, and loses none. The ROX's table today replaces the local code with the mapped one;
 moving to add and keep is phase 1 of the [Terminology use case](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Terminology.md#phases).
 
 ### Which standard code? FFPE in the EU, UK Core and NHS sources
@@ -250,7 +250,7 @@ unit is UCUM (`^UCUM` in the third component of `OBX-6`), so the code is used as
 }
 ```
 
-Where a sender doesn't use UCUM, the RIE (`RIE.FHIR.Units`) adds the UCUM code from a lookup table of known spellings,
+Where a sender doesn't use UCUM, the ROX (`ROX.FHIR.Units`) adds the UCUM code from a lookup table of known spellings,
 for example `% (IS)` to `%`, and lists any unit it doesn't recognise for review. **The value is never converted**, and
 the sender's unit is always kept in `Quantity.unit`. Converting between units (for example `mg/dL` to `mmol/L`) depends
 on the substance and needs a factor the laboratory has signed off; the
@@ -303,8 +303,8 @@ an EU-only receiver.
 
 *Abridged.*
 
-**Like a map, a value set is a file.** It is published in the IG package and can be loaded into the RIE with no
-terminology server. The RIE can then check each code it adds against the list: a code not on the list is delivered,
+**Like a map, a value set is a file.** It is published in the IG package and can be loaded into the ROX with no
+terminology server. The ROX can then check each code it adds against the list: a code not on the list is delivered,
 not rejected, and flagged for the laboratory, as an unmatched code is. **Binding strength** says how strict to be:
 *required* (only these codes), *extensible* (these, unless none fits), or *preferred* (a recommendation; the EU
 specimen type binding is preferred).
@@ -329,7 +329,7 @@ for each, would make every region's lookup tables point at the same codes before
 A lookup table stops being enough when one code becomes more than one, when a match depends on something else in
 the message, or when the map has to say how close each match is. That is what a FHIR
 [ConceptMap](https://hl7.org/fhir/R4/conceptmap.html) is for. At this stage it is still just data: a file, held with
-the RIE's other configuration, published through the NW Genomics IG, and applied by the RIE itself. No terminology
+the ROX's other configuration, published through the NW Genomics IG, and applied by the ROX itself. No terminology
 server is needed yet.
 
 Once the message carries standard codes, a national dataset can be served from them. The MDS asks for the primary
@@ -373,7 +373,7 @@ placeholders, and the map hasn't been agreed.*
 
 A ConceptMap doesn't need a terminology server. It is a file that can be published, downloaded and loaded, so it is
 also how maps are **exchanged** between organisations in the earlier patterns: a ConceptMap from someone else can be
-loaded straight into the RIE's lookup tables. The NW Genomics IG publishes its maps this way, in
+loaded straight into the ROX's lookup tables. The NW Genomics IG publishes its maps this way, in
 [Terminology: Concept Maps](https://nw-gmsa.github.io/en/artifacts.html) on its artifacts page:
 
 | ConceptMap | From | To | Used for |
@@ -410,7 +410,7 @@ The laboratory's lookup tables from Pattern 1 can be published as ConceptMaps to
 
 ![Terminology Service: the maps offered through an API](images/rie-terminology-service.svg)
 
-Once the maps are ConceptMaps, the RIE (and each RDX node) can offer them as a service, not just use them itself. It
+Once the maps are ConceptMaps, each ROX node can offer them as a service, not just use them itself. It
 becomes a Terminology Repository in the IHE
 [Sharing Valuesets, Codes, and Maps (SVCM)](https://profiles.ihe.net/ITI/SVCM/index.html) profile, with FHIR
 operations and API access to its maps:
@@ -446,10 +446,10 @@ GET [base]/ConceptMap/$translate
 }
 ```
 
-This can be built into the RIE/RDX: the maps are already held there, and every node can serve the same ones, so a
-Trust, a laboratory or another region uses the network's maps instead of keeping its own copy. The RIE keeps applying
+This can be built into the ROX: the maps are already held there, and every node can serve the same ones, so a
+Trust, a laboratory or another region uses the network's maps instead of keeping its own copy. The ROX keeps applying
 the maps from its local copy, so a message never waits on an API call. Translate Code and Query Concept Map are
-optional in SVCM, so the RIE/RDX needs the **Translate Option**.
+optional in SVCM, so the ROX needs the **Translate Option**.
 
 The same API is already offered elsewhere. Genomics England Limited's terminology server answers `$translate` on its
 SNOMED CT to HPO map (`ConceptMap/sct-to-hpo`), including in the reverse direction, which is how the IG's HPO map was
@@ -462,17 +462,17 @@ checked. A partner that can call one can call the other.
 > **Solution:** federate: the network's own Terminology Service (Pattern 4) sits alongside services run by the owners
 > or national distributors of the code systems, and each adds what it holds.
 
-![External Terminology Service: terminology federated across the RDX, NHS England and Genomics England Limited](images/rie-terminology-external.svg)
+![External Terminology Service: terminology federated across the ROX, NHS England and Genomics England Limited](images/rie-terminology-external.svg)
 
 Pattern 5 doesn't replace Pattern 4; it puts it alongside others. Terminology becomes **federated**: no single server
 holds everything, and each service adds what it is best placed to hold.
 
-- **The RIE/RDX Terminology Service** keeps what only the region has: the maps from the laboratories' local codes, and
+- **The ROX Terminology Service** keeps what only the region has: the maps from the laboratories' local codes, and
   the regional maps to the MDS and to iGene (Patterns 1 to 4).
 - **NHS England** adds SNOMED CT UK and the national value sets and maps.
 - **Genomics England Limited** adds HPO, LOINC and the SNOMED CT to HPO map.
 
-Partners use whichever service holds what they need, through the same API (`ITI-101`, `ITI-99`). The RDX uses the
+Partners use whichever service holds what they need, through the same API (`ITI-101`, `ITI-99`). The ROX uses the
 others too: to check that the codes in its maps exist, are active and are in the value set, and to search for the right
 code when building a map. And the maps themselves still move between the services as files (Pattern 3), as the HPO to
 SNOMED CT map built with Genomics England Limited's server already does.
@@ -599,7 +599,7 @@ After:   OBX|1|NM|TCC^Tumour cell content^690S0^371510003^Proportion of specimen
 
 *Illustrative local codes. Here `TCC` is the tumour cell content of the whole section (MDS PS-015), which maps to
 SNOMED CT `371510003` (marked TBC in the MDS); for the marked area (PS-026) there is no standard code yet, so `OBX-3`
-would be left as it was ([The code](#the-code)). The coding system name is the one agreed for the interface: the RIE
+would be left as it was ([The code](#the-code)). The coding system name is the one agreed for the interface: the ROX
 uses `SNM3` for SNOMED CT; HL7 Table 0396 gives `SCT`.*
 
 **Which code goes first is set for each receiver.** An existing receiver reads components 1 to 3, as it always has, so
@@ -654,12 +654,12 @@ onboards to NPEx: very likely its local codes against each laboratory it sends w
 |---|---|---|
 | **Maps needed** | One for each pair of laboratories that work together | One for each laboratory |
 | **A new member** | Maps against everyone it works with | Maps its own codes once |
-| **Reuse** | The maps serve that pairing, inside that network | The same standard codes serve NPEx, the RDX, the GP record and the Single Patient Record |
+| **Reuse** | The maps serve that pairing, inside that network | The same standard codes serve NPEx, the ROX, the GP record and the Single Patient Record |
 {:.grid}
 
 The tables work, and NPEx has run on them for years. But they are technical debt: made at onboarding, held inside one
 product, and not reusable. A Trust that onboards to NPEx and also sends results to the Single Patient Record, or work
-through the RDX, maps the same codes again for each.
+through the ROX, maps the same codes again for each.
 
 **Next step: SNOMED CT PaLM.** NHS England's
 [SNOMED CT PaLM Mapping Best Practice](https://digital.nhs.uk/data-and-information/information-standards/governance/latest-activity/standards-and-collections/dapb4101-pathology-and-laboratory-medicine-reporting-information-standard/implementation/mapping-local-lab-test-result-codes-to-snomed-palm/snomed-ct-palm-mapping-best-practice)
@@ -670,9 +670,9 @@ message, and holds each laboratory's maps centrally as FHIR ConceptMaps, with ac
 only change its own. In this chapter's terms that is a [Concept Map](#pattern-3-concept-map) served by a
 [Terminology Service](#pattern-4-terminology-service), run nationally ([Pattern 5](#pattern-5-external-terminology-service)).
 
-The RDX fits either way: a Lookup Table in the RIE can be loaded from the same ConceptMaps the national service holds.
+The ROX fits either way: a Lookup Table in the ROX can be loaded from the same ConceptMaps the national service holds.
 What matters is that each laboratory maps its local codes **to the standard once**, and that the maps are published so
-every network (NPEx, the RDX, GP and Single Patient Record delivery) can use them. The tables a Trust makes when it
+every network (NPEx, the ROX, GP and Single Patient Record delivery) can use them. The tables a Trust makes when it
 onboards to NPEx are a natural place to start.
 
 ### GM Pathology: mapping local codes with Snoflake (AI-Assisted Mapping)
@@ -688,7 +688,7 @@ resulting maps are held and used.*
 
 **What it shows.** AI can clear a mapping backlog that would take a laboratory years by hand. Whether the result can be
 reused depends on the last steps: if the signed-off maps are published as ConceptMaps (Pattern 3), the same work serves
-NPEx, the RDX, GP and Single Patient Record delivery, and other laboratories using the same LIMS codes can start from
+NPEx, the ROX, GP and Single Patient Record delivery, and other laboratories using the same LIMS codes can start from
 it, which is the reuse NHS England's PaLM guidance recommends (using other laboratories' curated maps,
 [Algorithmic mapping](https://digital.nhs.uk/data-and-information/information-standards/governance/latest-activity/standards-and-collections/dapb4101-pathology-and-laboratory-medicine-reporting-information-standard/implementation/mapping-local-lab-test-result-codes-to-snomed-palm/snomed-ct-palm-mapping-best-practice/algorithmic-mapping)).
 
@@ -696,18 +696,18 @@ it, which is the reuse NHS England's PaLM guidance recommends (using other labor
 
 Each step builds on the one before, and none needs the senders to change:
 
-| Step | Pattern | What it adds | In the RIE/RDX |
+| Step | Pattern | What it adds | In the ROX |
 |---|---|---|---|
 | 0 | Carry the code as sent | The code and whose code it is | The message itself: the baseline every step improves on |
-| 1 | Lookup Table | A standard code and a UCUM unit next to the local ones | The RIE's Message Translator, signed off by the laboratory |
-| 2 | Value Set | The list of codes each field may carry; codes checked against it | Published through the IG, loaded into the RIE |
-| 3 | Concept Map | One to many, dependent and graded matches; versions; exchanged as files | Data held in the RIE, published through the IG, applied by the RIE |
-| 4 | Terminology Service | API access to the maps and value sets: `ITI-95`, `ITI-100`, `ITI-101` | Each RIE/RDX node, as an SVCM Terminology Repository |
-| 5 | External Terminology Service | Federation: the RDX alongside NHS England and Genomics England Limited; validating and searching codes (`ITI-99`, `ITI-97`, `ITI-98`); national maps | NHS England or Genomics England, with the RIE/RDX as a Terminology Consumer |
+| 1 | Lookup Table | A standard code and a UCUM unit next to the local ones | The ROX's Message Translator, signed off by the laboratory |
+| 2 | Value Set | The list of codes each field may carry; codes checked against it | Published through the IG, loaded into the ROX |
+| 3 | Concept Map | One to many, dependent and graded matches; versions; exchanged as files | Data held in the ROX, published through the IG, applied by the ROX |
+| 4 | Terminology Service | API access to the maps and value sets: `ITI-95`, `ITI-100`, `ITI-101` | Each ROX node, as an SVCM Terminology Repository |
+| 5 | External Terminology Service | Federation: the ROX alongside NHS England and Genomics England Limited; validating and searching codes (`ITI-99`, `ITI-97`, `ITI-98`); national maps | NHS England or Genomics England, with the ROX as a Terminology Consumer |
 {:.grid}
 
 AI-Assisted Mapping (Pattern 6) isn't a step of its own: it helps fill the maps at any step, and needs Pattern 5 to
-validate what it proposes. Steps 1 to 4 can be built in the RIE/RDX. Step 5 depends on servers outside the network, used for building and
+validate what it proposes. Steps 1 to 4 can be built in the ROX. Step 5 depends on servers outside the network, used for building and
 checking maps rather than on each message.
 
 ## Reducing technical debt: where national bodies help
@@ -719,7 +719,7 @@ Each pattern is also a point where work done once, nationally, saves every regio
 | 1. Lookup Table | Each laboratory maps its own local codes; pathology laboratories also map local to local when onboarding to NPEx | Local codes are local, but **NHS England's** PaLM programme can make the target the same everywhere: laboratories map to SNOMED CT PaLM once, and NPEx onboarding maps are reused rather than repeated |
 | 2. Value Set | Each region chooses its own codes for the same specimen | **NHS England** (with UK Core) publishing short, enumerated national value sets for each coded field, such as specimen type |
 | 3. Concept Map | NW Genomics builds and maintains the test directory and MDS maps itself | **NHS England** publishing the National Genomic Test Directory, the MDS picklists and their maps as FHIR CodeSystems and ConceptMaps, so every region loads the same files |
-| 4. Terminology Service | The RIE/RDX would serve the region's own maps | Regions sharing one set of maps through their RDX nodes, instead of one copy each |
+| 4. Terminology Service | The ROX would serve the region's own maps | Regions sharing one set of maps through their ROX nodes, instead of one copy each |
 | 5. External Terminology Service | Maps are checked against SNOMED CT, LOINC and HPO case by case | **NHS England** and **Genomics England Limited** providing the releases, value set validation and national maps as services the network can rely on for direct care |
 | 6. AI-Assisted Mapping | Each laboratory works through its own backlog of unmapped codes | **NHS England's** Options Paper proposes a central service: LLM clean-up, NHS England algorithms and Snap2SNOMED review, across all 27 pathology networks |
 {:.grid}
@@ -741,7 +741,7 @@ So ownership is split, with each level owning what it is best placed to know:
 | Level | Owns | Doesn't need to decide |
 |---|---|---|
 | **Central** (NHS England, and Genomics England Limited for what it holds) | The standard: which code systems to map to, FHIR ConceptMap as the way maps are published and exchanged, supplier conformance to it, and the national code systems and maps every region needs | How a Trust or laboratory applies a map |
-| **Regional** (a pathology network or Genomic Medicine Service Alliance, through the RIE/RDX) | The shared implementation: the translator, the regional maps, and support for laboratories with small teams | What a laboratory's local codes mean |
+| **Regional** (a pathology network or Genomic Medicine Service Alliance, through the ROX) | The shared implementation: the translator, the regional maps, and support for laboratories with small teams | What a laboratory's local codes mean |
 | **Local** (the laboratory or Trust) | Its local codes, its map to the standard, and the sign-off of that map | How national datasets are coded |
 {:.grid}
 

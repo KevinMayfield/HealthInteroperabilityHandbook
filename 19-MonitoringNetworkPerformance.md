@@ -281,7 +281,7 @@ The FDP mappings are from
 
 ## Open questions
 
-1. Should regional exchanges such as the Regional Integration Engine be a
+1. Should regional exchanges such as the Regional Orchestration Exchange be a
    source for FDP, or should FDP continue to take data only from trust source
    systems?
 2. How do the coding requirements of NDRS and FDP get into the operational

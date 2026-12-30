@@ -72,7 +72,7 @@ used by the router.
 
 ## Routing: the signal box
 
-The Regional Integration Engine already routes every order and report through
+The Regional Orchestration Exchange already routes every order and report through
 a [Content-Based Router](09-DirectoryServicesAndRouting.md#3-content-based-router-one-inbound-channel-many-destinations).
 A directory gives that router its rules. For an order arriving at the North
 West hub, the proposed logic, roughly following mCSD, is:
@@ -110,7 +110,7 @@ Integration Engine. They are numbered as in the
 ### 3. Content-Based Router: one inbound channel, many destinations
 
 The [Content-Based Router](https://www.enterpriseintegrationpatterns.com/patterns/messaging/ContentBasedRouter.html)
-decides where each order or report goes by looking at what the message says. The NW RIE routes on the
+decides where each order or report goes by looking at what the message says. The NW ROX routes on the
 event (an order, report, document or order status update), the receiving facility (`MSH-6`), the test
 code (`OBR-4`) and the requesting organisation (`ORC-21`) and its ICB.
 
@@ -127,7 +127,7 @@ The router is generated from these resources, so people can read the same rules 
 
 **One report, several recipients: the Recipient List.** A report often goes to more than one place: the
 NHS Trust that ordered it, and also, when the content calls for it, a partner GLH, the haemato-oncology
-service, NHS England or the original order placer of a reflex order. The RIE works out that list for each
+service, NHS England or the original order placer of a reflex order. The ROX works out that list for each
 message from its content. In Enterprise Integration Patterns terms this is a
 [Recipient List](https://www.enterpriseintegrationpatterns.com/patterns/messaging/RecipientList.html). A
 [Message Filter](#13-message-filter-only-what-each-recipient-should-receive) then decides whether each
@@ -136,7 +136,7 @@ recipient should receive it, such as a shared care record that takes only cancer
 **Not yet a Dynamic Router.** In a
 [Dynamic Router](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DynamicRouter.html) each
 recipient tells the router which messages it wants, over a control channel, and the router's rules change
-as recipients come and go. The RIE's rules are changed by the integration team instead. FHIR Subscription
+as recipients come and go. The ROX's rules are changed by the integration team instead. FHIR Subscription
 would add the Dynamic Router: a system registers a `Subscription` (for example, order status updates for
 its own ODS code), and that registration is its routing rule. See
 [Publish-Subscribe Channel](08-EventNotifications.md#11-publish-subscribe-channel-every-subscriber-gets-the-event).
@@ -162,24 +162,24 @@ TIE pairs the dispatcher with a
 [Recipient List](https://www.enterpriseintegrationpatterns.com/patterns/messaging/RecipientList.html).
 
 Joined this way, the EPR, the EDMS and the TIE form a small
-[system of systems](06-ImplementationPatterns.md#8-system-of-systems-systems-built-from-systems). The RIE builds on the same idea.
+[system of systems](06-ImplementationPatterns.md#8-system-of-systems-systems-built-from-systems). The ROX builds on the same idea.
 A [Publish-Subscribe Channel](08-EventNotifications.md#11-publish-subscribe-channel-every-subscriber-gets-the-event), such as
 FHIR Subscription, can enhance it: recipients subscribe to what they need, rather than being listed in
 the dispatcher.
 
-The North West RIE uses the same pattern at regional scale. NHS Trusts send laboratory orders
-(`OML_O21`) through their TIEs to one inbound channel on the RIE. The Order Message Dispatcher hands each
+The North West ROX uses the same pattern at regional scale. NHS Trusts send laboratory orders
+(`OML_O21`) through their TIEs to one inbound channel on the ROX. The Order Message Dispatcher hands each
 order to a FHIR performer, which files it in the FHIR Repository, and to a LIMS performer, which places it
 in the laboratory LIMS.
 
-![Message Dispatcher: the NW RIE filing a Trust order in the FHIR Repository and the LIMS](images/rie-dispatcher-nw.svg)
+![Message Dispatcher: the NW ROX filing a Trust order in the FHIR Repository and the LIMS](images/rie-dispatcher-nw.svg)
 
 Reports flow back the same way. The laboratory LIMS sends each report (`ORU_R01`) to one inbound channel
-on the RIE. The Report Message Dispatcher hands it to three performers: one returns it to the requesting
+on the ROX. The Report Message Dispatcher hands it to three performers: one returns it to the requesting
 NHS Trust's TIE, which files it in the EPR and the EDMS; one files it in the FHIR Repository; and one
 publishes it as a document to the regional shared care records.
 
-![Message Dispatcher: the NW RIE filing a LIMS report with the Trust, the FHIR Repository and the shared care records](images/rie-dispatcher-nw-report.svg)
+![Message Dispatcher: the NW ROX filing a LIMS report with the Trust, the FHIR Repository and the shared care records](images/rie-dispatcher-nw-report.svg)
 
 ### 13. Message Filter: only what each recipient should receive
 
@@ -218,23 +218,23 @@ safety and information governance leads, and changed with the same care.
 
 ### 9. Messaging Bridge: joining two integration engines
 
-The Messaging Bridge is how one [system of systems](06-ImplementationPatterns.md#8-system-of-systems-systems-built-from-systems) joins another. The link between two RIEs is a
+The Messaging Bridge is how one [system of systems](06-ImplementationPatterns.md#8-system-of-systems-systems-built-from-systems) joins another. The link between two ROXs is a
 [Messaging Bridge](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessagingBridge.html):
 it connects two separate messaging systems, each with its own channels and routing, so that a
 message on one carries on as a message on the other. Neither engine sees inside the other. Each
 treats the other region as one more destination in its routing rules, and hands it the message in
 the canonical model.
 
-![Messaging Bridge: the NW and NE&Y RIEs](images/rie-bridge.svg)
+![Messaging Bridge: the NW and NE&Y ROXs](images/rie-bridge.svg)
 
-Inside each region, the links to NHS Trusts and to the GLH LIMS are HL7 v2. Each RIE has a
+Inside each region, the links to NHS Trusts and to the GLH LIMS are HL7 v2. Each ROX has a
 [Message Translator](06-ImplementationPatterns.md#2-message-translator-any-format-in-the-regional-standard-out) that converts
 HL7 v2 to and from FHIR, so only the bridge itself carries FHIR. We chose FHIR for the bridge because
 its data model is wider than HL7 v2's, leaving room to grow. At present, though, only data items
 modelled in both HL7 v2 and FHIR are used, so a message converted from HL7 v2, sent over the bridge
 and converted back loses nothing.
 
-The first bridge joins the NW Genomics RIE and the NE&Y RIE at Leeds GLH (see the
+The first bridge joins the NW Genomics ROX and the NE&Y ROX at Leeds GLH (see the
 [Trans-Pennine example](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/TestDirectory.md#trans-pennine-example-messaging-bridge)). Each engine has a channel
 to the bridge and a channel from it, one for each direction:
 
@@ -256,27 +256,27 @@ The bridge doesn't translate formats or change the payload; translation happens 
 region's own Translator, and the canonical model is the same on both sides. That is what keeps it small: two outbound connections, two inbound services and a few routing
 rules, rather than an interface for every Trust and laboratory in the other region.
 
-#### A bigger system: the network of RIEs
+#### A bigger system: the network of ROXs
 
 Joined by a bridge, the North West and North East and Yorkshire systems of systems form a bigger
 system: a [network spanning the North](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/TestDirectory.md#trans-pennine-example-messaging-bridge). As more
-regions add an RIE and a bridge, it grows again.
+regions add a ROX and a bridge, it grows again.
 
-The systems need not all be RIEs. NHS England GOMS is a national system with its own workflow (FHIR
-RESTful `Task`s), used by North Thames GLH and the NHS Trusts that order through it. Each RIE joins
-it in the same way as it joins another RIE: through a bridge, here the RIE's
+The systems need not all be ROXs. NHS England GOMS is a national system with its own workflow (FHIR
+RESTful `Task`s), used by North Thames GLH and the NHS Trusts that order through it. Each ROX joins
+it in the same way as it joins another ROX: through a bridge, here the ROX's
 [Messaging Gateway](06-ImplementationPatterns.md#4-messaging-gateway-one-way-to-reach-every-external-api) to GOMS. To the routing
 rules, GOMS is one more system that can be reached over a bridge.
 
-The usual characteristics of a System of Systems (Maier) apply to the network of RIEs:
+The usual characteristics of a System of Systems (Maier) apply to the network of ROXs:
 
-| Characteristic | In the network of RIEs |
+| Characteristic | In the network of ROXs |
 |---|---|
-| Operational independence | Each RIE delivers orders and reports in its own region, whether or not a bridge is up. |
-| Managerial independence | Each region owns, runs and changes its own RIE: NW Genomics in the North West, Leeds GLH in NE&Y. NHS England runs GOMS. |
-| Geographic distribution | The RIEs sit in different regions and exchange only messages, over the bridges. |
-| Emergent behaviour | Delivery from any partner to any other comes from the bridges and routing rules together. No single RIE, nor GOMS, provides it. |
-| Evolutionary development | The network grows one system at a time: add an RIE (or another system such as GOMS), a bridge and routing rules. Existing interfaces do not change. |
+| Operational independence | Each ROX delivers orders and reports in its own region, whether or not a bridge is up. |
+| Managerial independence | Each region owns, runs and changes its own ROX: NW Genomics in the North West, Leeds GLH in NE&Y. NHS England runs GOMS. |
+| Geographic distribution | The ROXs sit in different regions and exchange only messages, over the bridges. |
+| Emergent behaviour | Delivery from any partner to any other comes from the bridges and routing rules together. No single ROX, nor GOMS, provides it. |
+| Evolutionary development | The network grows one system at a time: add a ROX (or another system such as GOMS), a bridge and routing rules. Existing interfaces do not change. |
 
 Because no engine controls the others, the network depends on what they agree to share: the
 canonical data model (the NW Genomics FHIR IG), the Messaging Bridge, and routing rules that each
@@ -285,7 +285,7 @@ of systems together.
 
 #### An analogy: a computer network
 
-The arrangement works like a computer network. Each RIE is a **router**. NHS Trust systems and
+The arrangement works like a computer network. Each ROX is a **router**. NHS Trust systems and
 laboratory LIMS are the **local devices** on its network. Like a mesh Wi-Fi network, the routers
 link directly to each other, and another region can be added as one more router. Each link is a
 Messaging Bridge, including the link to a national system such as NHS England GOMS.
@@ -294,16 +294,16 @@ Messaging Bridge, including the link to a national system such as NHS England GO
 |---|---|
 | Local devices | NHS Trust systems (EPR, TIE) and laboratory LIMS |
 | Local network | A region, for example the North West or NE&Y |
-| Router | An RIE instance |
-| Routing table | The RIE's routing rules (Content-Based Router) |
-| Routers telling each other which networks they reach (a routing protocol) | RIEs sharing their Endpoint sets by [gossip](#15-gossip-every-engine-learns-every-route) |
-| Router to router link | RIE to RIE: a [Messaging Bridge](#9-messaging-bridge-joining-two-integration-engines) |
-| Link to another network | NHS England GOMS, joined by a Messaging Bridge (the RIE's Messaging Gateway) |
+| Router | A ROX instance |
+| Routing table | The ROX's routing rules (Content-Based Router) |
+| Routers telling each other which networks they reach (a routing protocol) | ROXs sharing their Endpoint sets by [gossip](#15-gossip-every-engine-learns-every-route) |
+| Router to router link | ROX to ROX: a [Messaging Bridge](#9-messaging-bridge-joining-two-integration-engines) |
+| Link to another network | NHS England GOMS, joined by a Messaging Bridge (the ROX's Messaging Gateway) |
 | Common protocol | The canonical data model (NW Genomics FHIR IG) |
 
 A device on a local network does not need to know where every other device is. It sends traffic
 to its router, which delivers locally and sends everything else to the router that serves it. In the
-same way, a Trust or LIMS connects once to its RIE. The RIE delivers within the region and forwards
+same way, a Trust or LIMS connects once to its ROX. The ROX delivers within the region and forwards
 everything else over the bridge. Devices are not affected when a link is added or changed. Only the
 routing table changes.
 
@@ -319,14 +319,14 @@ For a worked example, see the [Trans-Pennine Messaging Bridge](https://github.co
 which joins the North West and NE&Y network maps.
 
 We believe these patterns are very similar to those used by the National Pathology Exchange
-(NPEx, Labgnostic). The RIE could provide the same capability for genomics, with the added
+(NPEx, Labgnostic). The ROX could provide the same capability for genomics, with the added
 advantage that the code is NHS owned. Organisations that prefer a supported commercial product
 may see this differently.
 
-> **Note: beyond genomics.** The RIE has also been tested with pathology messages from Digital
+> **Note: beyond genomics.** The ROX has also been tested with pathology messages from Digital
 > Health and Care Wales (DHCW) and NHS England. The core patterns (translate, route, aggregate,
 > and connect through a gateway to a canonical model) are very similar for pathology and
-> radiology, so we believe the RIE could potentially be used for both. If the RIE were a
+> radiology, so we believe the ROX could potentially be used for both. If the ROX were a
 > commercial product, NPEx would be a potential competitor.
 
 > **Railway analogy:** [Chapter 1: What's already on our network](01-DiagnosticRailNetwork.md#whats-already-on-our-network) · [Chapter 1: The Transpennine Link (HS3)](01-DiagnosticRailNetwork.md#the-transpennine-link-hs3)
@@ -353,13 +353,13 @@ organisation maintains its own entries, once, and every engine reads them.
 
 ```mermaid
 sequenceDiagram
-    participant RIE as Regional Integration Engine
+    participant ROX as Regional Orchestration Exchange
     participant DIR as Care Services Directory<br/>(IHE mCSD)
     participant LAB as Laboratory
 
-    RIE ->> DIR: Which Endpoint takes genomic orders<br/>for this laboratory? (ITI-90)
-    DIR -->> RIE: Endpoint: address, protocol,<br/>messages accepted
-    RIE ->> LAB: Order (OML_O21), to that Endpoint
+    ROX ->> DIR: Which Endpoint takes genomic orders<br/>for this laboratory? (ITI-90)
+    DIR -->> ROX: Endpoint: address, protocol,<br/>messages accepted
+    ROX ->> LAB: Order (OML_O21), to that Endpoint
 ```
 
 There is no such directory for diagnostics today. NHS England's directory covers some organisations and
@@ -373,7 +373,7 @@ same FHIR `Endpoint` resources, so a central mCSD directory could later feed it 
 [Dynamic Discovery](#14-dynamic-discovery-find-each-destination-when-it-is-needed) works best with a
 central directory to ask. Gossip is how the engines discover each other's `Endpoint`s without one.
 
-In a network of RIEs, each engine knows the destinations it delivers to: its NHS Trusts, its laboratory
+In a network of ROXs, each engine knows the destinations it delivers to: its NHS Trusts, its laboratory
 LIMS, the regional shared care records, and its bridges to other regions. Each region changes these in its
 own engine, on its own servers, and there is no central register of them. Yet every engine, and every
 network map, needs to know what the others reach, and whether it's running.
@@ -383,9 +383,9 @@ register. It comes from distributed systems, where it keeps the servers of datab
 [Amazon's Dynamo](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf) and
 [Apache Cassandra](https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html) in step:
 
-- **One author for each entry.** Each RIE is the only author of its own region's destinations, held as
+- **One author for each entry.** Each ROX is the only author of its own region's destinations, held as
   FHIR `Endpoint`s, which it publishes as one **Endpoint set** with a version number that only goes up.
-- **Digests, then data.** Every few minutes each RIE asks each of its peers (the RIEs it has a Messaging
+- **Digests, then data.** Every few minutes each ROX asks each of its peers (the ROXs it has a Messaging
   Bridge to) for a digest: which sets it holds, and the version of each. It then fetches only the sets that
   are newer than its own copies.
 - **Passed on.** A peer serves every set it holds, not only its own. So a change spreads from engine to
@@ -396,8 +396,8 @@ register. It comes from distributed systems, where it keeps the servers of datab
 
 ```mermaid
 sequenceDiagram
-    participant NEY as NE&Y RIE
-    participant NW as North West RIE
+    participant NEY as NE&Y ROX
+    participant NW as North West ROX
     participant NHSE as NHS England directory<br/>(North Thames, GOMS)
 
     NW ->> NHSE: Which Endpoints do North Thames's<br/>organisations have? (mCSD ITI-90)
@@ -413,17 +413,17 @@ sequenceDiagram
 It is by **pull**: an engine only reads its peers, and never writes into another engine. Each read is plain
 FHIR on the bridge that already carries orders and reports: the system operation `$gossip`, and an
 [IHE mCSD](https://profiles.ihe.net/ITI/mCSD/volume-1.html) `Endpoint` search (ITI-90). A national service
-that doesn't run an RIE, such as NHS England's directory for London North Thames GLH, only has to answer
-the search: one RIE reads it, makes and signs that region's set, and gossip passes it on. See the NW Genomics
+that doesn't run a ROX, such as NHS England's directory for London North Thames GLH, only has to answer
+the search: one ROX reads it, makes and signs that region's set, and gossip passes it on. See the NW Genomics
 FHIR IG's [Endpoint Gossip](https://nw-gmsa.github.io/en/EndpointGossip.html) page.
 
 Three everyday questions show it working:
 
 | Question | What happens |
 |---|---|
-| Which line serves this station? London North Thames GLH has no RIE: its Trusts order through NHS England's Genomic Order Management Service (GOMS). We think Great Ormond Street Hospital (GOSH) is one of them, but today that's only in our own hand-written copy of North Thames's details | One RIE reads North Thames's Endpoints from NHS England (its directory, Care Directory Services, or GOMS serving `$gossip`), makes North Thames's set and signs it, and gossip passes it to every RIE. Every engine then knows for certain which organisations North Thames serves, and learns within a round when that changes |
-| A new station is served: a Trust in NE&Y starts receiving reports | NE&Y's RIE adds it to its set, which goes up a version. Within a round or two, the North West RIE holds the new set and its network map shows the Trust, reached over the bridge |
-| A train no longer stops: a LIMS is taken offline for an upgrade | Its RIE suspends the connection; its next set says so, and every engine's map shows the LIMS as suspended, with its queue, rather than anyone finding out when results fail to arrive |
+| Which line serves this station? London North Thames GLH has no ROX: its Trusts order through NHS England's Genomic Order Management Service (GOMS). We think Great Ormond Street Hospital (GOSH) is one of them, but today that's only in our own hand-written copy of North Thames's details | One ROX reads North Thames's Endpoints from NHS England (its directory, Care Directory Services, or GOMS serving `$gossip`), makes North Thames's set and signs it, and gossip passes it to every ROX. Every engine then knows for certain which organisations North Thames serves, and learns within a round when that changes |
+| A new station is served: a Trust in NE&Y starts receiving reports | NE&Y's ROX adds it to its set, which goes up a version. Within a round or two, the North West ROX holds the new set and its network map shows the Trust, reached over the bridge |
+| A train no longer stops: a LIMS is taken offline for an upgrade | Its ROX suspends the connection; its next set says so, and every engine's map shows the LIMS as suspended, with its queue, rather than anyone finding out when results fail to arrive |
 
 Gossip changes what each engine **knows**, not where it **sends**. Each engine's
 [Content-Based Router](#3-content-based-router-one-inbound-channel-many-destinations) still routes from
@@ -431,7 +431,7 @@ reviewed rules: a set received from another region never redirects patient messa
 see the others as they are now, and is the first step towards routing rules that each engine keeps in step
 with its partners.
 
-> **Railway analogy:** [Chapter 1: A new station, or a train that no longer stops](01-DiagnosticRailNetwork.md#a-new-station-or-a-train-that-no-longer-stops) · **Design:** [Test Directory, Annex A: sharing Endpoints between RIEs (gossip)](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/TestDirectory-AnnexA-EndpointGossip.md)
+> **Railway analogy:** [Chapter 1: A new station, or a train that no longer stops](01-DiagnosticRailNetwork.md#a-new-station-or-a-train-that-no-longer-stops) · **Design:** [Test Directory, Annex A: sharing Endpoints between ROXs (gossip)](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/TestDirectory-AnnexA-EndpointGossip.md)
 
 ## When the route changes
 
@@ -474,15 +474,15 @@ who did.
 
 > **Railway analogy:** [Chapter 1: Station announcements](01-DiagnosticRailNetwork.md#station-announcements)
 
-### Today: the RIE decides who hears what
+### Today: the ROX decides who hears what
 
-Today the Regional Integration Engine (RIE) doesn't raise events from the
+Today the Regional Orchestration Exchange (ROX) doesn't raise events from the
 FHIR Repository. It distributes the **messages** that pass through it: each
 message is stored on the way, and then routed in one of two ways, using the
 patterns from [Chapter 9](09-DirectoryServicesAndRouting.md#3-content-based-router-one-inbound-channel-many-destinations).
 
 **Orders and order status: a Content-Based Router.** Each order or order
-status update goes to **one** destination, which the RIE picks from what the
+status update goes to **one** destination, which the ROX picks from what the
 message says: the receiving laboratory, the test, and the requesting
 organisation and its ICB.
 
@@ -496,10 +496,10 @@ the patient's ICBs.
 
 ![As is: reports and documents, a Recipient List](images/alerts-recipient-list.svg)
 
-This works, but **the rules belong to the RIE**. Each destination is a
+This works, but **the rules belong to the ROX**. Each destination is a
 production setting or a network `Endpoint`, changed by the integration team.
 A receiver can't ask for the events it wants, so every new notification is
-new RIE code and settings. And there is demand for more: a copy of orders
+new ROX code and settings. And there is demand for more: a copy of orders
 and reports for another region's management information (see the
 [example below](#example-regional-management-information)) is the kind of
 feed now being asked for.
@@ -512,7 +512,7 @@ that kind of event, and the channel delivers **a copy to every subscriber**.
 Each subscriber gets its copy once, and doesn't take it away from anyone
 else. The publisher doesn't know, or need to know, who is listening, so a
 new receiver is a new subscription, not a change to the publisher or to the
-RIE.
+ROX.
 
 FHIR calls the channel a **topic**, and the request to be told a
 **subscription**:
@@ -529,9 +529,9 @@ FHIR calls the channel a **topic**, and the request to be told a
   arrived". The subscriber follows it up by reading the details, which it
   can only do if it is allowed to.
 
-#### The RIE as a Dynamic Router
+#### The ROX as a Dynamic Router
 
-In the RIE, the subscriptions become the routing rules. A router whose
+In the ROX, the subscriptions become the routing rules. A router whose
 rules are set by the receivers, through a control channel, is a
 [Dynamic Router](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DynamicRouter.html).
 Events now come from changes in the FHIR Repository, whichever LIMS made
@@ -541,8 +541,8 @@ them, and each subscription names one of four output channels:
 
 | Channel | What is sent | Supports | Example receivers |
 |---|---|---|---|
-| **V2/FHIR Message (Event)** | A `MessageHeader` and the resource that changed, as a FHIR Message or its HL7 v2 equivalent | `T01`, `O51` and `ADT` events | Today only a few Trusts (order complete, `ADT`); the RIE Content-Based Router |
-| **V2/FHIR Message (Document)** | A full message carrying a document, or a command asking the receiver to act | Traditional document messaging: `O21`, `T02`, `R01` | Order Fillers, Trust EPRs, shared care records; NHS England GOMS (future); the RIE Content-Based Router |
+| **V2/FHIR Message (Event)** | A `MessageHeader` and the resource that changed, as a FHIR Message or its HL7 v2 equivalent | `T01`, `O51` and `ADT` events | Today only a few Trusts (order complete, `ADT`); the ROX Content-Based Router |
+| **V2/FHIR Message (Document)** | A full message carrying a document, or a command asking the receiver to act | Traditional document messaging: `O21`, `T02`, `R01` | Order Fillers, Trust EPRs, shared care records; NHS England GOMS (future); the ROX Content-Based Router |
 | **Email** | A notification to a person or team mailbox | Alerts that need a person to act | Clinicians, laboratory teams |
 | **REST Hook** | A FHIR Subscription notification (`id-only`); the subscriber reads the resource back | Any topic | Regional management information, any FHIR subscriber; NHS England MNS (future) |
 {:.grid}
@@ -555,7 +555,7 @@ Content-Based Router, so today's routes keep working while receivers move
 to subscriptions.
 
 A receiver that supports FHIR Subscription creates its own subscription.
-For one that doesn't, such as an HL7 v2 interface, the RIE holds the
+For one that doesn't, such as an HL7 v2 interface, the ROX holds the
 subscription on its behalf. To the topic, it is one more subscriber.
 
 ### Example: specimen tracking
@@ -584,7 +584,7 @@ A topic is a list of the updates the network will send, as a shop lists the
 delivery updates it sends. Each update is a change in the FHIR Repository,
 and each matches an event code a laboratory system already knows. Of the
 two example topics, Specimen Tracking uses the IHE SET codes `S41` to `S44`;
-Order Status uses the order status update `OSU_O51`, which the RIE already
+Order Status uses the order status update `OSU_O51`, which the ROX already
 sends today for an order complete.
 
 ![The two example topics and the updates in each](images/alerts-topics.svg)
@@ -607,7 +607,7 @@ online. The subscription says:
 
 The network checks that the subscriber is allowed to ask for that, confirms
 with a handshake, and the subscription becomes one of the Dynamic Router's
-rules. No RIE code changes: the subscription *is* the routing rule.
+rules. No ROX code changes: the subscription *is* the routing rule.
 
 ![A subscriber creates a subscription](images/alerts-subscribe.svg)
 
@@ -635,14 +635,14 @@ orders and reports for patients in its region that were tested elsewhere,
 so that it can see test volumes and turnaround times across its region. It needs to know *that* a test was ordered and reported, and when,
 not the clinical result.
 
-Today this feed is built into the RIE. The rules for which patients and
+Today this feed is built into the ROX. The rules for which patients and
 tests the GLH receives, and what is removed before the copy is sent, are in
-RIE code, in three places. As a subscription, the same feed becomes a
+ROX code, in three places. As a subscription, the same feed becomes a
 request that the GLH makes and the network approves, in the same three steps.
 
 **Step 1: the topics the GLH needs.** The GLH wants to know when a test is ordered
 and when it is reported: the Order Placed and Report Issued topics, made
-from the order (`O21`) and report (`R01`) messages the RIE already receives.
+from the order (`O21`) and report (`R01`) messages the ROX already receives.
 
 ![The topics regional management information uses](images/alerts-mi-topics.svg)
 
@@ -660,7 +660,7 @@ the details it is allowed to see, but not the results or the report itself.
 
 ![A report is issued: the neighbouring GLH gets its own copy](images/alerts-mi-notified.svg)
 
-The next feed like this one is a new subscription, once agreed, not new RIE
+The next feed like this one is a new subscription, once agreed, not new ROX
 code.
 
 ### What needs agreeing
@@ -670,7 +670,7 @@ code.
   applied when the subscriber reads the data, so access control has to be
   able to say "order and report details, but not results" (see
   [Chapter 15](15-SecurityConsiderations.md#access-control-and-authorisation)).
-  Until it can, the RIE can keep removing content and send the permitted
+  Until it can, the ROX can keep removing content and send the permitted
   details in the notification itself.
 - **Not missing alerts.** A subscriber that was offline must be able to
   catch up: each notification carries an event number, so a gap shows; a
@@ -683,7 +683,7 @@ code.
   [LIMS Synchronisation](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/LIMSSynchronisation.md) use case proposes how
   they could.
 - **Who provides the subscriptions.** Whether the FHIR Repository can
-  support topic-based subscriptions itself, or the RIE has to provide them.
+  support topic-based subscriptions itself, or the ROX has to provide them.
 - **How it fits with MNS.** NHS England's
   [Multicast Notification Service](08-EventNotifications.md#the-national-public-address-system-mns)
   is the national equivalent. The network could publish to MNS as one more
@@ -696,7 +696,7 @@ code.
 2. Should the directory be shared across regions, so that a hub in one region
    can route to a lab in another without a bilateral agreement? Gossip
    ([pattern 15](#15-gossip-every-engine-learns-every-route))
-   now shares each region's `Endpoint`s between the RIEs; routing from them is
+   now shares each region's `Endpoint`s between the ROXs; routing from them is
    not yet proposed.
 3. Could a national directory of genomic services (which GLH offers which test)
    be published alongside the National Genomic Test Directory?
@@ -704,7 +704,7 @@ code.
 ## Further reading
 
 - [Test Directory and routing notes](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/TestDirectory.md): the current routing rules and the mCSD proposal
-- [Test Directory, Annex A](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/TestDirectory-AnnexA-EndpointGossip.md): sharing `Endpoint`s between RIEs by gossip
+- [Test Directory, Annex A](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/TestDirectory-AnnexA-EndpointGossip.md): sharing `Endpoint`s between ROXs by gossip
 - [IHE Mobile Care Services Discovery (mCSD)](https://profiles.ihe.net/ITI/mCSD/volume-1.html)
 - [Enterprise Integration Patterns](https://www.enterpriseintegrationpatterns.com/): [Publish-Subscribe Channel](https://www.enterpriseintegrationpatterns.com/patterns/messaging/PublishSubscribeChannel.html), [Dynamic Router](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DynamicRouter.html), [Durable Subscriber](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DurableSubscription.html)
 - HL7 FHIR [SubscriptionTopic (R4B)](https://hl7.org/fhir/R4B/subscriptiontopic.html) and the [Subscriptions R5 Backport IG](https://build.fhir.org/ig/HL7/fhir-subscription-backport-ig/)

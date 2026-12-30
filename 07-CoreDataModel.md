@@ -127,7 +127,7 @@ especially if it was based on a standard. We did not ask any system to
 change its interface where it already had a workable one:
 
 - **NHS Trusts** mostly send their own local flavour of `ORM_O01`. The Trust Integration Engine converts it to the NW standard `OML_O21`.
-- **Our LIMS** each keep their own HL7 v2 flavour. Our Regional Integration Engine (RIE) converts between that and the NW standard.
+- **Our LIMS** each keep their own HL7 v2 flavour. Our Regional Orchestration Exchange (ROX) converts between that and the NW standard.
 - **Analysers and analytic services** use whatever they support: ASTM from the Cepheid analyser, FHIR from the Omics DSS analytic service, FHIR plus CSV to a sub-contracted LIMS.
 - **Paper orders** from North East and Yorkshire Trusts are keyed into a LIMS. A daily CSV export is converted into a FHIR message.
 
@@ -172,7 +172,7 @@ flowchart LR
 ### The integration pattern: why the other patterns stay simple
 
 In integration terms, the core data model is pattern 6 of the
-[Regional Integration Engine's patterns](06-ImplementationPatterns.md#how-it-works-fifteen-proven-patterns).
+[Regional Orchestration Exchange's patterns](06-ImplementationPatterns.md#how-it-works-fifteen-proven-patterns).
 
 Enterprise Integration Patterns calls it a
 [Canonical Data Model](https://www.enterpriseintegrationpatterns.com/patterns/messaging/CanonicalDataModel.html):
@@ -187,7 +187,7 @@ EPR or LIMS.
 
 ![Canonical Data Model](images/rie-canonical.svg)
 
-The RIE's canonical model is the [NW Genomics FHIR Implementation Guide](https://nw-gmsa.github.io/).
+The ROX's canonical model is the [NW Genomics FHIR Implementation Guide](https://nw-gmsa.github.io/).
 It defines each requirement once, as a FHIR profile, and applies it to HL7 v2, FHIR and IHE XDS.
 It conforms to:
 
@@ -198,7 +198,7 @@ It conforms to:
 - NHS Data Dictionary
 - HL7 UK Core
 
-Local LIMS are converted to the canonical model by translators in the RIE. NHS Trust systems are
+Local LIMS are converted to the canonical model by translators in the ROX. NHS Trust systems are
 converted by their existing TIEs, which their own teams already maintain. With N laboratories and
 M Trusts, this needs **N + M** translations rather than **N × M** point-to-point interfaces.
 
@@ -341,7 +341,7 @@ In our experience, no.
 
 *From [Is the NHS Number enough to identify a patient?](https://www.linkedin.com/posts/kevin-mayfield-26639716_interoperability-nhs-healthtech-share-7530565321875738624-psIG/) (LinkedIn).*
 
-The Regional Integration Engine matches every incoming patient against PDS
+The Regional Orchestration Exchange matches every incoming patient against PDS
 and against the records it already holds. Matching is score-based: stable
 fields such as date of birth count for more than fields that change, such as
 address. An MRN counts for a lot, but only when it comes with the issuing
@@ -892,7 +892,7 @@ Notebooks that work through this chapter's ideas, shown with their saved outputs
 
 - [Chapter 5: Process Models](05-ProcessModels.md): the closed loops these wagons travel in
 - [Chapter 22, 1.1 to 1.7](22-InformaticsIssues.md#11-the-closed-loop): each pathway identifier in detail
-- [Patient Demographics: matching and identifier issues](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/PatientDemographics.md): the RIE's matching logic, code review findings and proposed changes
+- [Patient Demographics: matching and identifier issues](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/PatientDemographics.md): the ROX's matching logic, code review findings and proposed changes
 - [NW Genomics HL7 v2 guide](https://nw-gmsa.github.io/en/hl7v2.html): ODS-qualified identifiers
 
 ## References

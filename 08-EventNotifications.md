@@ -175,7 +175,7 @@ the **business events** in a diagnostic workflow:
 | Corrected report | `ORU_R01`, `OBR-25` = `C` | `DiagnosticReport` amended |
 | Order complete | `OSU_O51`, `ORC-1` = `SC`, `ORC-5` = `CM` | `Task` completed |
 
-The order status rows are the mapping the North West RIE uses. The point is to
+The order status rows are the mapping the North West ROX uses. The point is to
 agree the event set once, as part of the canonical model, rather than each
 receiver working it out for itself.
 
@@ -223,7 +223,7 @@ equivalent.
 | | `A31` Update person information | `ADT^A31` | `Patient` updated | Trust PAS or EPR; laboratory LIMS | PDS events, published by PDS for the national record: PDS change, change of GP, death notification |
 | **Order** | `O21` Laboratory order: new | `OML^O21`, `ORC-1` = `NW` (IHE LTW LAB-1) | `ServiceRequest` active, `Task` requested | Order Placer: Trust EPR or order comms | `genomic-order-event-1`, `resourceType='ServiceRequest'`, `serviceRequestStatus='active'` |
 | | `O21` Laboratory order: cancelled | `OML^O21`, `ORC-1` = `CA` | `ServiceRequest` revoked, `Task` cancelled | Order Placer | `resourceType='ServiceRequest'`, `serviceRequestStatus='revoked'` |
-| | `O51` Order status update: accepted, rejected, cancelled, status changed or complete | `OSU^O51`: `ORC-1` = `OK` (accepted), `UA` (rejected), `CR` (cancelled), or `SC` (status changed) with `ORC-5` = `A` (some results), `HD` (on hold), `IP` (in progress) or `CM` (complete) | `Task.status` accepted, rejected, cancelled, in-progress, on-hold or completed; `Task.businessStatus` | Order Filler: laboratory LIMS. For iGene the RIE, from an `ORU_R01` with no results (see below) | `resourceType='Task'`, `taskStatus='accepted'` / `'rejected'`, with `taskCode` for the workflow step and `taskBusinessStatus` |
+| | `O51` Order status update: accepted, rejected, cancelled, status changed or complete | `OSU^O51`: `ORC-1` = `OK` (accepted), `UA` (rejected), `CR` (cancelled), or `SC` (status changed) with `ORC-5` = `A` (some results), `HD` (on hold), `IP` (in progress) or `CM` (complete) | `Task.status` accepted, rejected, cancelled, in-progress, on-hold or completed; `Task.businessStatus` | Order Filler: laboratory LIMS. For iGene the ROX, from an `ORU_R01` with no results (see below) | `resourceType='Task'`, `taskStatus='accepted'` / `'rejected'`, with `taskCode` for the workflow step and `taskBusinessStatus` |
 | **Specimen** | `S38` Containers prepared for specimen collection; `S39` Specimen collection successful; `S40` Specimen collection unsuccessful | IHE SET LAB-40 | `Specimen` created | Specimen Event Informer at the point of collection: ward, clinic or phlebotomy labelling system | `resourceType='Specimen'`, `specimenStatus` (approximate; no equivalent for an unsuccessful collection) |
 | | `S41` Specimen departed; `S42` Specimen arrived | IHE SET LAB-40 | `Task.businessStatus` (no `Specimen` status for location) | Specimen Event Informer at each handover: hospital dispatch, courier, hub and laboratory reception | Arrival only: `resourceType='Task'`, `taskBusinessStatus='sample-received'`. None for departure: `specimenStatus` doesn't record where a specimen is |
 | | `S43` Specimen accepted; `S44` Specimen rejected | IHE SET LAB-40 | `Specimen` available or unsatisfactory | Laboratory reception (LIMS) | `specimenStatus='available'` / `'unsatisfactory'` |
@@ -242,13 +242,13 @@ Points to note:
   network doesn't use it at present: the laboratory sends `OSU^O51` with
   `ORC-1` = `OK` (accepted) or `UA` (rejected), and the same message carries
   later status changes in `ORC-5`. One message type covers every order status
-  event. The RIE stores each one on the order's `Task` (one per order, found by
+  event. The ROX stores each one on the order's `Task` (one per order, found by
   the Placer Order Number, `ORC-2`), and sends the `OSU^O51` on only to the
   ordering facility (`ORC-21`), and only if that facility is set up to receive
   it.
 - **iGene's order complete is an `ORU_R01` without results.** iGene doesn't
   populate `ORC-1` or `ORC-5`. After the report it sends a further `ORU_R01`
-  with no `OBX` segments, and the RIE converts it to the `O51` order complete
+  with no `OBX` segments, and the ROX converts it to the `O51` order complete
   (`ORC-1` = `SC`, `ORC-5` = `CM`).
 
 - **MNS has one event type for all genomic order changes.** `genomic-order-event-1`
@@ -386,13 +386,13 @@ in the group has been reported, cancelled or added. Where the laboratory
 doesn't, the regional integration engine can, because it sees every report in
 the group pass through.
 
-This group-level announcement is a proposal. Today the North West RIE tracks
+This group-level announcement is a proposal. Today the North West ROX tracks
 completion for each order, by its Placer Order Number (`ORC-2`), not for the
 group (`ORC-4`).
 
 ## Event patterns
 
-Two integration patterns carry events in the Regional Integration Engine. They are numbered as in the
+Two integration patterns carry events in the Regional Orchestration Exchange. They are numbered as in the
 [pattern list in Chapter 6](06-ImplementationPatterns.md#how-it-works-fifteen-proven-patterns).
 
 ### 10. Event Message: notify, don't send the document
@@ -447,7 +447,7 @@ happened.
   ([Subscribe-Notify](https://www.enterpriseintegrationpatterns.com/patterns/conversation/SubscribeNotify.html)). It doesn't have to keep asking
   ([Polling](https://www.enterpriseintegrationpatterns.com/patterns/conversation/Polling.html)), which is what NHS England GOMS needs today (Task polling,
   see the [Messaging Gateway](06-ImplementationPatterns.md#4-messaging-gateway-one-way-to-reach-every-external-api)).
-- **The RIE's part.** The RIE routes events with the same
+- **The ROX's part.** The ROX routes events with the same
   [Content-Based Router](09-DirectoryServicesAndRouting.md#3-content-based-router-one-inbound-channel-many-destinations), and a
   [Message Dispatcher](09-DirectoryServicesAndRouting.md#7-message-dispatcher-one-message-many-systems) can tell several parties at once.
   Once parties subscribe to the events they want (FHIR Subscription), the routing becomes a Dynamic
@@ -470,11 +470,11 @@ publisher sends the event once and doesn't need to know who the subscribers are.
 [FHIR Subscription](https://hl7.org/fhir/uv/subscriptions-backport/) is an example. A subscriber
 registers its interest with a FHIR server, as a topic or as search criteria, and is notified when a
 matching resource changes. It can enhance the
-[Message Dispatcher](09-DirectoryServicesAndRouting.md#7-message-dispatcher-one-message-many-systems): instead of the RIE holding a fixed
+[Message Dispatcher](09-DirectoryServicesAndRouting.md#7-message-dispatcher-one-message-many-systems): instead of the ROX holding a fixed
 list of recipients, each system subscribes to the events it needs, and adding a recipient is a new
 subscription, not a change to the dispatcher.
 
-Adding FHIR Subscription changes the RIE's routing as well as its delivery. Each subscription is a rule
+Adding FHIR Subscription changes the ROX's routing as well as its delivery. Each subscription is a rule
 set by the receiver, which makes the [Content-Based Router](09-DirectoryServicesAndRouting.md#3-content-based-router-one-inbound-channel-many-destinations) a
 [Dynamic Router](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DynamicRouter.html).
 Strictly, a subscription with filter criteria (for example only orders for its own ODS code) is a
@@ -495,7 +495,7 @@ through an AWS SQS queue or a MESH mailbox.
 The genomic order event is in private beta: only onboarded partners can
 subscribe.
 
-It solves a real problem: today the Regional Integration Engine has to poll
+It solves a real problem: today the Regional Orchestration Exchange has to poll
 GOMS for changes, and MNS would replace that polling. But it isn't enough on
 its own:
 
@@ -525,7 +525,7 @@ notification says only that something has changed, and where. The event itself i
 as Order Completed or Order Created, which the receiver retrieves from GOMS. The `Task` holds the links
 to the data the event is about: the report in the Single Patient Record (UGR), or the order in GOMS.
 
-The [integration adaptor](06-ImplementationPatterns.md#integration-adaptor-a-micro-rie) can work this way for
+The [integration adaptor](06-ImplementationPatterns.md#integration-adaptor-a-micro-rox) can work this way for
 reports:
 
 1. It receives a notification from MNS that an order is completed.
@@ -535,15 +535,15 @@ reports:
 
 NW Genomics will follow a similar pattern for orders:
 
-1. The RIE receives a notification from MNS that an order has been created.
+1. The ROX receives a notification from MNS that an order has been created.
 2. It retrieves the event, the FHIR `Task` (Order Created).
 3. It follows the `Task`'s link and pulls the order from GOMS.
 4. It converts the order to HL7 v2 and sends it to the LIMS.
 
-This replaces polling: today the RIE has to keep asking GOMS for new `Task`s (see
+This replaces polling: today the ROX has to keep asking GOMS for new `Task`s (see
 [GOMS](06-ImplementationPatterns.md#goms-national-order-entry)). MNS's Genomic Order Event, in private beta, is published by GOMS
 and carries only a reference to the changed resource, so every notification is followed by a pull. See
-[MNS Genomic Order Event](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/MNSGenomicOrderEvent.md) for a review, and for why the RIE is likely to need
+[MNS Genomic Order Event](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/MNSGenomicOrderEvent.md) for a review, and for why the ROX is likely to need
 more general event notification as well.
 
 The same approach works with NHS England's other FHIR APIs. MNS also publishes patient events from the
@@ -554,7 +554,7 @@ event metadata, it is `MessageHeader` + `Patient`, the same shape as an IHE PAM 
 
 ## One event model, several carriers
 
-The Regional Integration Engine should treat events the way it treats orders
+The Regional Orchestration Exchange should treat events the way it treats orders
 and reports: **one canonical set of workflow events, carried in whatever form
 each partner supports**. MNS CloudEvents, FHIR Subscription notifications,
 FHIR event messages and HL7 v2 are all carriers for the same announcement.
@@ -640,7 +640,7 @@ them.
 [Option H](https://hl7.org/fhir/workflow-management.html#optionh). For the
 Trust this is **no change from messaging**: it sends its `O21`, as HL7 v2 or
 as a FHIR Message, to the central service, and receives the report back as
-`ORU_R01`. The central service, our Regional Integration Engine and FHIR
+`ORU_R01`. The central service, our Regional Orchestration Exchange and FHIR
 repository, acts as the **workflow broker**. It records the order as a
 `ServiceRequest`, creates the `Task` for the laboratory that should fulfil
 it, and if that laboratory rejects it, creates a new `Task` for another. It
@@ -658,17 +658,17 @@ flowchart LR
     OP["Order Placer<br/>(Trust EPR)"]
     subgraph LAB["NW Genomics (regional hub)"]
         direction TB
-        RIE["Regional Integration Engine<br/>(workflow broker)"]
+        ROX["Regional Orchestration Exchange<br/>(workflow broker)"]
         FR[("FHIR repository<br/>ServiceRequest, Task,<br/>DiagnosticReport")]
         F1["Order Filler<br/>(LIMS)"]
     end
     F2["Order Filler<br/>(sub-contracted laboratory)"]
 
-    OP -- "LAB-1 O21<br/>(HL7 v2 or FHIR Message)" --> RIE
-    RIE -- "LAB-3 ORU_R01" --> OP
-    RIE -. "creates ServiceRequest,<br/>creates and updates Task" .-> FR
-    RIE -- "Task" --> F1
-    RIE -- "Task (if rejected<br/>or sub-contracted)" --> F2
+    OP -- "LAB-1 O21<br/>(HL7 v2 or FHIR Message)" --> ROX
+    ROX -- "LAB-3 ORU_R01" --> OP
+    ROX -. "creates ServiceRequest,<br/>creates and updates Task" .-> FR
+    ROX -- "Task" --> F1
+    ROX -- "Task (if rejected<br/>or sub-contracted)" --> F2
 ```
 
 ### Option 2: the request stays with the Order Placer
@@ -700,7 +700,7 @@ flowchart LR
         PFR["FHIR API<br/>ServiceRequest"]
     end
     subgraph LAB["NW Genomics (regional hub)"]
-        RIE["Regional Integration Engine"]
+        ROX["Regional Orchestration Exchange"]
         FR[("FHIR repository<br/>Task, DiagnosticReport")]
         LIMS["Order Filler<br/>(LIMS)"]
     end
@@ -708,10 +708,10 @@ flowchart LR
     SYS --- PFR
     SYS -- "POST Task" --> FR
     SYS -. "follow Task,<br/>read DiagnosticReport" .-> FR
-    FR -- "new Task" --> RIE
-    RIE -- "GET ServiceRequest" --> PFR
-    RIE -- "accept, update,<br/>complete Task" --> FR
-    RIE <--> LIMS
+    FR -- "new Task" --> ROX
+    ROX -- "GET ServiceRequest" --> PFR
+    ROX -- "accept, update,<br/>complete Task" --> FR
+    ROX <--> LIMS
 ```
 
 Option 2 is the direction of travel, but it must remain **compatible with
@@ -738,7 +738,7 @@ guarantees that.
 
 Inside the service nothing changes. In both options there is a `Task` for
 each order; the only differences are where the `ServiceRequest` lives and who
-creates and maintains the `Task`. The Regional Integration Engine translates
+creates and maintains the `Task`. The Regional Orchestration Exchange translates
 between the styles, the LIMS keeps its own interface, and the FHIR repository
 is populated in the same way. Each Order Placer can choose the option that
 suits it, and change later, without the rest of the ecosystem having to

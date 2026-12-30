@@ -2,17 +2,17 @@
 
 *Executive summary*
 
-**One engine for regional diagnostics. Connect each system once, then reach every partner.**
+**One exchange for regional diagnostics. Connect each system once, then reach every partner.**
 
-The NW Genomics Regional Integration Engine (RIE) connects laboratories, NHS Trusts, other
+The NW Genomics Regional Orchestration Exchange (ROX) connects laboratories, NHS Trusts, other
 Genomic Laboratory Hubs (GLHs), NHS England national services and shared care records. Each
-system connects to the RIE once, in its own format. The RIE then delivers orders and reports to
+system connects to the ROX once, in its own format. The ROX then delivers orders and reports to
 every partner in the format that partner needs.
 
-The RIE is built on **InterSystems Health Connect**, the integration engine that many NHS Trusts
+The ROX is built on **InterSystems Health Connect**, the integration engine that many NHS Trusts
 already run. It is in live use at NW Genomics, and the code is NHS owned.
 
-![RIE overview](images/rie-overview.svg)
+![ROX overview](images/rie-overview.svg)
 
 ## Why it matters
 
@@ -24,10 +24,10 @@ already run. It is in live use at NW Genomics, and the code is NHS owned.
 - **Narrative and structured results together.** Reports can carry the laboratory narrative and
   structured results, such as variants and analyser results, so they can be used for decision
   support, the Single Patient Record (UGR) and research.
-- **Standards based.** The RIE uses one data model that conforms to NHS, EU and international
+- **Standards based.** The ROX uses one data model that conforms to NHS, EU and international
   standards. It is not a local interface specification.
 - **Built on NHS skills and platforms.** Health Connect skills already exist in NHS Trust
-  integration teams, and the RIE can run as one more production on an existing Trust
+  integration teams, and the ROX can run as one more production on an existing Trust
   integration engine (TIE).
 - **NHS owned.** NW Genomics owns the source code, which is held in a private GitHub repository.
   It could potentially be shared with other Genomic Medicine Service Alliances (GMSAs) and Trusts
@@ -35,9 +35,32 @@ already run. It is in live use at NW Genomics, and the code is NHS owned.
 
 > **Railway analogy:** [Chapter 1: Genomic testing is already a rail network](01-DiagnosticRailNetwork.md#genomic-testing-is-already-a-rail-network)
 
+## The ROX is an intermediary
+
+The ROX is itself a pattern. Enterprise Integration Patterns sorts conversations between more than two
+parties into kinds, and the ROX is an
+[**intermediary**](https://www.enterpriseintegrationpatterns.com/patterns/conversation/MultiIntro.html): it
+sits in the message stream, so the orders, reports and events between NHS Trusts, laboratories, other
+regions and national services pass through it. That sets it apart from a **connector**, such as a
+directory, which helps the parties find each other and then steps aside
+([Chapter 9: Dynamic Discovery](09-DirectoryServicesAndRouting.md#14-dynamic-discovery-find-each-destination-when-it-is-needed)).
+
+The pattern names four reasons to put an intermediary in the stream, and the ROX has all four:
+
+| Reason | In the ROX |
+|---|---|
+| **Communication restrictions** | Not every system can reach every other: a LIMS inside a laboratory network, or a national service that only some systems are onboarded to. The ROX connects to each, and connects them to each other |
+| **Control** | Audit and policy on every exchange: the [Wire Tap](#12-wire-tap-an-audit-record-of-every-exchange) records each one, and the [Message Filter](09-DirectoryServicesAndRouting.md#13-message-filter-only-what-each-recipient-should-receive) sends each recipient only what it should receive |
+| **Convenience** | Each system connects once, to the ROX, and needs to know only the ROX, not every partner it exchanges with |
+| **Value added** | Translation to the [Core Data Model](07-CoreDataModel.md#the-integration-pattern-why-the-other-patterns-stay-simple), [enrichment](#5-message-enrichment-narrative-and-structured-results-in-one-report) of reports with structured results, and routing |
+{:.grid}
+
+The name says what it does: it **orchestrates** the regional workflow, orders out and reports back, and it is
+the **exchange** that every party in the region connects to.
+
 ## How it works: fifteen proven patterns
 
-The RIE is built from established
+The ROX is built from established
 [Enterprise Integration Patterns](https://www.enterpriseintegrationpatterns.com/), the common
 language integration architects use worldwide. The diagrams follow the same notation. Grey boxes
 are systems, pipes are message channels, yellow boxes are patterns, and the small token on each
@@ -82,14 +105,14 @@ Across the use cases one pattern emerged:
 ```mermaid
 flowchart LR
     S["Source<br/>(Trust EPR, LIMS,<br/>analytic pipeline)"]
-    RIE["Regional Integration Engine"]
+    ROX["Regional Orchestration Exchange"]
     D["Destination<br/>(LIMS, Trust EPR)"]
     FR[("FHIR repository<br/>aggregate")]
     C["Consumers<br/>(shared care records,<br/>national services)"]
 
-    S -- "canonical model<br/>NW standard HL7 v2" --> RIE
-    RIE -- "canonical model<br/>NW standard HL7 v2" --> D
-    RIE -. "copy (Message Dispatcher)" .-> FR
+    S -- "canonical model<br/>NW standard HL7 v2" --> ROX
+    ROX -- "canonical model<br/>NW standard HL7 v2" --> D
+    ROX -. "copy (Message Dispatcher)" .-> FR
     FR -- "FHIR RESTful" --> C
 ```
 
@@ -117,9 +140,9 @@ is an example. Each organisation has a mailbox; MESH stores each message and for
 recipient's mailbox, and the recipient collects it when it is ready.
 
 A channel on its own only carries messages from one system to another. Most of the patterns that follow
-need an integration engine on the channel: a Trust integration engine (TIE), or the RIE. A Regional
+need an integration engine on the channel: a Trust integration engine (TIE), or the ROX. A Regional
 Integration Engine is often implemented using the same middleware solutions used to deliver a TIE. The
-NW Genomics RIE, for example, runs on InterSystems Health Connect, which many NHS Trusts already use as
+NW Genomics ROX, for example, runs on InterSystems Health Connect, which many NHS Trusts already use as
 their TIE.
 
 ### 2. Message Translator: any format in, the regional standard out
@@ -151,24 +174,24 @@ translator knows both. See
 ### 4. Messaging Gateway: one way to reach every external API
 
 The [Messaging Gateway](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessagingGateway.html)
-hides the details of each external system's API. Inside the RIE, everything is a FHIR Message.
+hides the details of each external system's API. Inside the ROX, everything is a FHIR Message.
 The gateway does the rest.
 
 ![Messaging Gateway](images/rie-gateway.svg)
 
 - **NHS England GOMS**: FHIR RESTful transactions and `Task` polling, secured with OAuth2. This is
-  how the RIE will connect to the Genomic Order Management Service.
+  how the ROX will connect to the Genomic Order Management Service.
 - **FHIR repositories**: FHIR RESTful, for example the optional regional FHIR repository.
 - **IHE XDS**: XML SOAP (ITI-41), or the FHIR based IHE MHD equivalent (ITI-105), for shared care
   records.
 
-Because the gateway is separate, the RIE can switch a partner from direct FHIR Messaging to GOMS
-by changing a setting. The rest of the RIE does not change.
+Because the gateway is separate, the ROX can switch a partner from direct FHIR Messaging to GOMS
+by changing a setting. The rest of the ROX does not change.
 
 ### 5. Message enrichment: narrative and structured results in one report
 
 The [Content Enricher](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DataEnricher.html)
-adds data the sender didn't include, looked up from somewhere else. In the RIE, that somewhere
+adds data the sender didn't include, looked up from somewhere else. In the ROX, that somewhere
 else is the FHIR Repository, and the data is structured results stored earlier on the same
 order. Because the result arrives separately and is joined to the report later, this is also an
 [Aggregator](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Aggregator.html):
@@ -176,7 +199,7 @@ two messages about the same order become one report.
 
 ![Content Enricher](images/rie-enricher.svg)
 
-**Every message that passes a switch leaves a copy in the yard.** The RIE appears on the network
+**Every message that passes a switch leaves a copy in the yard.** The ROX appears on the network
 twice, as the Order Switch and the Results Switch (see the
 [network map](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/TestDirectory.md#network-map)). Each switch's
 [Message Dispatcher](09-DirectoryServicesAndRouting.md#7-message-dispatcher-one-message-many-systems) writes a copy of every message passing
@@ -192,7 +215,7 @@ from that assembled genomic record: by the time the report arrives, the order, s
 specimens and structured results for the same request are already there. See
 [Chapter 13: A Genomic Clinical Repository](13-GenomicClinicalRepository.md) for the repository itself.
 
-**When a report passes the Results Switch, the RIE picks up wagons from the yard.** It looks in
+**When a report passes the Results Switch, the ROX picks up wagons from the yard.** It looks in
 the FHIR Repository for structured results that belong to the same order, matching on the
 patient, order (placer and filler order numbers) and specimen identifiers, and couples them to
 the report before it is routed on. Two examples:
@@ -212,7 +235,7 @@ graph LR
 
     PrimaryLIMS["Primary LIMS<br/>(report authorised by a<br/>Genomic Clinical Scientist)"]
 
-    subgraph RIE[RIE]
+    subgraph ROX[ROX]
         ResultsSwitch["Results Switch"]
         Enricher["Message enrichment<br/>match on patient,<br/>order and specimen ids"]
     end
@@ -236,14 +259,14 @@ graph LR
 ```
 
 *Results from Cepheid and Omics DSS pass the Results Switch first and a copy is kept in the FHIR
-Repository. When the Primary LIMS's authorised report passes the same switch, the RIE adds those stored
+Repository. When the Primary LIMS's authorised report passes the same switch, the ROX adds those stored
 results to it.*
 
 ```mermaid
 sequenceDiagram
 
 participant Analyser as Cepheid / Omics DSS
-participant RS as Results Switch (RIE)
+participant RS as Results Switch (ROX)
 participant Repo as FHIR Repository
 participant PrimaryLIMS as Primary LIMS
 participant Recipient as Order Placer / Single Patient Record (UGR)
@@ -281,9 +304,9 @@ Single Patient Record (UGR) needs ([Chapter 12](12-SharedCareRecordsAndSPR.md#ma
 cannot produce this kind of report on their own, and none of them have to: the analyser and the
 LIMS each send what they already have.
 
-**The same pattern can enrich an order.** The data doesn't have to come from the RIE's own FHIR
+**The same pattern can enrich an order.** The data doesn't have to come from the ROX's own FHIR
 Repository. For a reflex order from pathology to genomics, the pathology laboratory sends an
-`OML_O21` with only a reference to its report, and the RIE looks the report up from a **data
+`OML_O21` with only a reference to its report, and the ROX looks the report up from a **data
 repository** (the laboratory's EU Health Data API, for example Epic or Magentus FHIR) or a
 **document repository** (the EU Health Document API: GMCR, or the regional IHE XDS / MHD
 systems). It adds the report to the order as prior results before passing it on: to the
@@ -315,15 +338,15 @@ on the left.
 - **A Trust integration engine (TIE).** A TIE takes a laboratory report and files it in the EPR and in
   the electronic document management system (EDMS), each a system in its own right. Joined by the TIE's
   Message Dispatcher, they form a small system of systems: the NHS Trust.
-- **The Order Switch.** The Trust's TIE sends each order (`OML_O21`) to the RIE's Order Message
+- **The Order Switch.** The Trust's TIE sends each order (`OML_O21`) to the ROX's Order Message
   Dispatcher, which places it in the laboratory LIMS and files a copy in the FHIR Repository. A
   [Content-Based Router](09-DirectoryServicesAndRouting.md#3-content-based-router-one-inbound-channel-many-destinations) picks the LIMS that does the
   test (the Primary LIMS or a Secondary LIMS). On the network map this is the **Order Switch**.
-- **The Results Switch.** The LIMS sends each report (`ORU_R01`) to the RIE's Report Message Dispatcher,
+- **The Results Switch.** The LIMS sends each report (`ORU_R01`) to the ROX's Report Message Dispatcher,
   which returns it to the Trust's TIE, files it in the FHIR Repository and publishes it to the shared care
   records. On the network map this is the **Results Switch**.
 
-Each of these is a system of its own, and the Trust is a system of systems itself. The RIE, connecting
+Each of these is a system of its own, and the Trust is a system of systems itself. The ROX, connecting
 them through its two dispatchers, is a system of systems too: the
 [North West Diagnostic Network](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/TestDirectory.md#network-map). The network map draws the whole
 network this way, with more Order Placers, more laboratories and more shared care records.
@@ -338,8 +361,8 @@ messages on a channel without changing them. It is a simple
 [Recipient List](https://www.enterpriseintegrationpatterns.com/patterns/messaging/RecipientList.html) on the
 channel: each message carries on along the main channel, and a copy goes to a second channel.
 
-The RIE uses a Wire Tap to populate the **Audit Record Repository**. Every message exchange and every API
-query that passes the RIE is tapped. The copy goes to an audit creator, which records the exchange as a
+The ROX uses a Wire Tap to populate the **Audit Record Repository**. Every message exchange and every API
+query that passes the ROX is tapped. The copy goes to an audit creator, which records the exchange as a
 FHIR `AuditEvent`, following [IHE Basic Audit Log Patterns (BALP)](https://profiles.ihe.net/ITI/BALP/volume-1.html),
 and sends it to the Audit Record Repository with IHE Record Audit Event [ITI-20]. The original exchange
 carries on to its destination unchanged.
@@ -349,7 +372,7 @@ carries on to its destination unchanged.
 | What is tapped | Where | What the audit record says |
 |---|---|---|
 | Message exchanges: orders, reports, status updates and events (HL7 v2 and FHIR Messages) | The Order Switch and Results Switch, the [Messaging Bridge](09-DirectoryServicesAndRouting.md#9-messaging-bridge-joining-two-integration-engines) and the [Messaging Gateway](#4-messaging-gateway-one-way-to-reach-every-external-api) (for example to NHS England GOMS) | Who sent it, who received it, when, the message type (for example `OML_O21`, `ORU_R01`) and the patient it concerns |
-| API queries: FHIR RESTful reads and searches | The RIE's FHIR server and the regional FHIR APIs in front of the FHIR Repository ([Chapter 13](13-GenomicClinicalRepository.md)) | Which client (and user, where known) asked, when, what was asked for, and the patient it concerns |
+| API queries: FHIR RESTful reads and searches | The ROX's FHIR server and the regional FHIR APIs in front of the FHIR Repository ([Chapter 13](13-GenomicClinicalRepository.md)) | Which client (and user, where known) asked, when, what was asked for, and the patient it concerns |
 
 Audit consumers, such as information governance, search the repository with IHE Retrieve ATNA Audit
 Event [ITI-81] (`GET /AuditEvent`). They can answer the questions that matter for accountability: who sent
@@ -362,10 +385,10 @@ The clinical content itself reaches the
 [Message Dispatcher](09-DirectoryServicesAndRouting.md#7-message-dispatcher-one-message-many-systems). The Wire Tap records only that the
 exchange happened.
 
-**Beyond the RIE.** At present only the RIE taps its exchanges this way. The same approach could extend to
+**Beyond the ROX.** At present only the ROX taps its exchanges this way. The same approach could extend to
 the other systems in the [system of systems](#8-system-of-systems-systems-built-from-systems):
 
-- **NHS Trust TIEs** could tap the orders and reports they exchange with the RIE, and with their own EPR and
+- **NHS Trust TIEs** could tap the orders and reports they exchange with the ROX, and with their own EPR and
   EDMS.
 - **Regional shared care records** built on IHE XDS already audit their transactions with
   [IHE ATNA](https://profiles.ihe.net/ITI/TF/Volume1/ch-9.html), which records each one with the same
@@ -373,7 +396,7 @@ the other systems in the [system of systems](#8-system-of-systems-systems-built-
 
 If each system records to the same Audit Record Repository, or to repositories that can be searched
 together, one patient's order or report could be followed from end to end: from the Trust, through the
-RIE, to the laboratory and the shared care record.
+ROX, to the laboratory and the shared care record.
 
 ## Use cases
 
@@ -387,7 +410,7 @@ patients, Leeds GLH is the RGL and NW Genomics is the SGL.
 ![dWGS use case](images/rie-uc-dwgs.svg)
 
 1. Leeds GLH sends the digital manifest, a CSV file defined by the NHS England RGL to SGL SOP v1.0, to the
-   NW RIE.
+   NW ROX.
 2. A [Message Translator](#2-message-translator-any-format-in-the-regional-standard-out) converts each
    row into the canonical order, a FHIR Message `O21`.
 3. A [Content-Based Router](09-DirectoryServicesAndRouting.md#3-content-based-router-one-inbound-channel-many-destinations) sends it to the SGL as a
@@ -399,11 +422,11 @@ patients, Leeds GLH is the RGL and NW Genomics is the SGL.
 Leeds doesn't need an interface to the NW Genomics LIMS, and that LIMS doesn't need to read the national manifest. See
 [dWGS](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/dWGS.md) for the field mapping and the proposed design.
 
-Ideally, the first Translator would run in the NE&Y region, in the NE&Y RIE at Leeds GLH. This could
-also be a micro RIE, like the [integration adaptor](#integration-adaptor-a-micro-rie). The sub-order would
+Ideally, the first Translator would run in the NE&Y region, in the NE&Y ROX at Leeds GLH. This could
+also be a micro ROX, like the [integration adaptor](#integration-adaptor-a-micro-rox). The sub-order would
 then cross the [Messaging Bridge](09-DirectoryServicesAndRouting.md#9-messaging-bridge-joining-two-integration-engines) as a FHIR Message,
 the canonical model, and each region would translate only its own formats. The diagram above shows the
-NW RIE doing both translations; the one below shows the first translation in the NE&Y region.
+NW ROX doing both translations; the one below shows the first translation in the NE&Y region.
 
 ![dWGS with the first Translator in the NE&Y region](images/rie-uc-dwgs-ney.svg)
 
@@ -418,19 +441,19 @@ GLH's sub-order reaching the NW Genomics LIMS, which there acts as the Secondary
 
 The NHS England Genomic Order Management Service (GOMS) is a national order entry service. NHS Trusts
 whose EPR can't place orders (they have no order comms) can choose to enter their orders in GOMS
-instead. The RIE picks up the North West's orders from there. This is planned; there is no integration
+instead. The ROX picks up the North West's orders from there. This is planned; there is no integration
 with GOMS yet.
 
 ![GOMS use case](images/rie-uc-goms.svg)
 
 1. Trusts with order comms send each order (`LAB-1`) from the EPR, through their TIE, to the Order
    Switch.
-2. For orders entered in GOMS, the RIE's
+2. For orders entered in GOMS, the ROX's
    [Messaging Gateway](#4-messaging-gateway-one-way-to-reach-every-external-api) polls GOMS for new
    `Task`s (`GET /Task`), retrieves each order and converts it to HL7 v2. From then on it is handled like
    any other order.
 3. The Order Switch sends every order to the Primary LIMS.
-4. The Primary LIMS sends its sub-orders back through the RIE. The Router sends each one to a Secondary LIMS, to
+4. The Primary LIMS sends its sub-orders back through the ROX. The Router sends each one to a Secondary LIMS, to
    another region over a Messaging Bridge or, in future, through GOMS to another GLH.
 
 To the Primary LIMS, an order from GOMS looks the same as one from a Trust EPR, so adding GOMS needs no change to
@@ -442,11 +465,11 @@ for the proband only. See [GOMS](https://github.com/nw-gmsa/nw-gmsa-use-cases/bl
 ### Single Patient Record (UGR)
 
 Logically, the NHS England Single Patient Record (UGR), the Unified Genomic Record, is another shared
-care record system. The RIE
+care record system. The ROX
 sends it reports in the same way it sends them to the regional
 [shared care records](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/RegionalSharedCareRecords.md). This is planned; there is no integration with the Single Patient Record (UGR) yet. Both phases start the same way:
 
-1. The NW Genomics LIMS (the Primary LIMS and the Secondary LIMS) send each final report (`ORU_R01`) to the RIE.
+1. The NW Genomics LIMS (the Primary LIMS and the Secondary LIMS) send each final report (`ORU_R01`) to the ROX.
    Its [Message Dispatcher](09-DirectoryServicesAndRouting.md#7-message-dispatcher-one-message-many-systems) sends the report to the
    regional shared care records, as a document (a `DocumentReference` with the PDF, the content of an
    IHE ITI-105), and to the Single Patient Record (UGR) route.
@@ -474,7 +497,7 @@ sends it reports in the same way it sends them to the regional
 5. The Single Patient Record (UGR) persists it in the Patient Data Manager (PDM).
 
 Because the report is the one the regional shared care records already get, the Single Patient Record (UGR) adds a filter, an
-enricher and a gateway to the RIE, not a new feed from each LIMS. Widening either phase to more report
+enricher and a gateway to the ROX, not a new feed from each LIMS. Widening either phase to more report
 types means changing the filter. See [ctDNA UGR](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/ctDNAUGR.md) and [UGR Delivery](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/UGRDelivery.md).
 
 > **Railway analogy:** [Chapter 1: Depots and yards: where the UGR fits](01-DiagnosticRailNetwork.md#depots-and-yards-where-the-ugr-fits)
@@ -500,14 +523,14 @@ what goes to it.
 > [Messaging Gateway](#4-messaging-gateway-one-way-to-reach-every-external-api): the component that
 > reaches an external API. In practice, for an NHS Trust or a regional diagnostic service, it is usually
 > the order comms software, which created the order and gets the report back from the LIMS. The actual
-> laboratory middleware is the RIE described in this chapter, which sits between the LIMS and every other
+> laboratory middleware is the ROX described in this chapter, which sits between the LIMS and every other
 > system. See
 > [Chapter 22, Appendix E](22-InformaticsIssues.md#how-it-works-from-an-nhs-trust-or-regional-diagnostic-service).
 
 Sending the results (the numbered steps):
 
 1. The LIMS sends its results (`ORU_R01`) to the
-   [integration adaptor](#integration-adaptor-a-micro-rie). A Message Filter passes on only discrete results
+   [integration adaptor](#integration-adaptor-a-micro-rox). A Message Filter passes on only discrete results
    for tests requested by general practice. The Messaging Gateway converts them to a FHIR document
    `Bundle`, one patient and one `DiagnosticReport` each, following the NHS England Pathology FHIR
    Implementation Guide on UK Core, and sends it to the Pathology API.
@@ -525,12 +548,12 @@ The acknowledgement comes back (the lettered steps):
   PDM.
 
 PDM is also where the [Single Patient Record (UGR)](#single-patient-record-ugr) keeps its phase 2 FHIR
-Documents, so the same national store serves both. For the RIE it is one more filter and gateway: the
+Documents, so the same national store serves both. For the ROX it is one more filter and gateway: the
 LIMS sends its results once, as it already does, and the gateway adds the NHS England interaction.
 
-### Integration adaptor: a micro RIE
+### Integration adaptor: a micro ROX
 
-The integration adaptor is a micro version of the RIE for NHS Trusts. It does two jobs the Trust's own
+The integration adaptor is a micro version of the ROX for NHS Trusts. It does two jobs the Trust's own
 systems can't: it translates the Trust's HL7 v2 to and from FHIR, and it handles the
 [MNS](08-EventNotifications.md#mns-push-the-notification-pull-the-data) pattern, taking the notification and pulling the event
 and the data. The Trust's EPR, EDMS and TIE carry on with HL7 v2.
@@ -557,22 +580,22 @@ on Apache Camel in a Docker container.
 
 ## Summary
 
-| Need | How the RIE meets it |
+| Need | How the ROX meets it |
 |---|---|
 | Connect many LIMS, analysers and partner GLHs | Message Translator per system, to one canonical model |
 | Deliver to the right Trust, LIMS or GLH | Content-Based Router driven by rules held as FHIR `Endpoint`s and `ValueSet`s, not new interfaces; a Recipient List where one report goes to several places |
 | Use NHS England GOMS, FHIR repositories, IHE XDS | Messaging Gateway, so the choice is configuration |
-| Deliver outside the region | Forward to a partner RIE over a Messaging Bridge, using routing rules |
+| Deliver outside the region | Forward to a partner ROX over a Messaging Bridge, using routing rules |
 | Reports with narrative and structured results | Message enrichment: stored results from the FHIR Repository added to the attested report as it passes the Results Switch |
 | Standards compliance (NHS, EU, international) | One shared model (the Canonical Data Model pattern), which this handbook calls the [Core Data Model](07-CoreDataModel.md): the NW Genomics FHIR IG |
 | Placer and Filler kept in step without copying documents | Event Messages (Order Created, Accepted, Rejected, Completed), once orders and reports are held in a shared record |
 | Accountability: who sent, received or viewed which patient's data | Wire Tap on every message exchange and API query, recorded as IHE BALP `AuditEvent`s in the Audit Record Repository |
 | Each recipient gets only what it should (information governance, clinical safety) | Message Filter, for example only cancer reports for patients in the GMCR catchment |
 | Find each destination's Endpoint when it is needed | Dynamic Discovery, ideally against a central IHE mCSD Care Services Directory |
-| Every engine knows what the others reach, with no central register | Gossip: each RIE publishes its own signed Endpoint set, and every RIE pulls and passes on newer sets |
+| Every engine knows what the others reach, with no central register | Gossip: each ROX publishes its own signed Endpoint set, and every ROX pulls and passes on newer sets |
 | Low cost of adoption for Trusts | Runs on Health Connect, on site or in the cloud |
 
-The RIE gives North West Genomics, and potentially other GMSAs and NHS Trusts, one NHS owned,
+The ROX gives North West Genomics, and potentially other GMSAs and NHS Trusts, one NHS owned,
 standards based route for genomic orders and reports. It already works with today's HL7 v2
 systems, and it is ready for NHS England's national genomic services.
 
@@ -587,7 +610,7 @@ Notebooks that work through this chapter's ideas, shown with their saved outputs
 ## Further reading
 
 - [Chapter 11: API Implementation Patterns](11-APIImplementationPatterns.md): REST API, API Gateway and API Composition
-- [Regional Integration Engine (RIE)](https://nw-gmsa.github.io/en/overview.html)
+- [Regional Orchestration Exchange (ROX)](https://nw-gmsa.github.io/en/overview.html)
 - [Genomic Order Management Service](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/GenomicOrderManagementService.md)
 - [dWGS](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/dWGS.md) and [BCR-ABL1 Monitoring (Cepheid)](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/BCRABLMonitoring.md)
 - [Regional Shared Care Records](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/RegionalSharedCareRecords.md)

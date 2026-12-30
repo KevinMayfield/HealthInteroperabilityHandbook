@@ -155,19 +155,19 @@ flowchart LR
     end
     subgraph reg["Region: NW Genomics"]
         direction TB
-        RIE(["RIE<br/>(regional integration engine)"])
+        ROX(["ROX<br/>(regional integration engine)"])
         LIMSG["Genomic LIMS"]
         REPO[("HIE: operational<br/>data platform")]
-        RIE <--> LIMSG
-        RIE --> REPO
+        ROX <--> LIMSG
+        ROX --> REPO
     end
-    GM <-- "orders, reports" --> RIE
-    LSC <-- "orders, reports" --> RIE
-    CM <-- "orders, reports" --> RIE
-    RIE -- "reports" --> SCRS[("ICS shared care records")]
+    GM <-- "orders, reports" --> ROX
+    LSC <-- "orders, reports" --> ROX
+    CM <-- "orders, reports" --> ROX
+    ROX -- "reports" --> SCRS[("ICS shared care records")]
 ```
 
-- **The RIE** joins every Trust in the region to the genomics laboratory, and the region to the other regions
+- **The ROX** joins every Trust in the region to the genomics laboratory, and the region to the other regions
   ([Chapter 6](06-ImplementationPatterns.md)).
 - The **Genomic LIMS** does the testing, and the **operational data platform** keeps a copy of every order and
   report ([Chapter 13](13-GenomicClinicalRepository.md)).

@@ -121,7 +121,7 @@ one organisation owns the exchange, so each pair agrees its own, if it is agreed
 APIs, which standards, which identifiers close the loop, and how each finds the other. Each new partner means another
 bilateral agreement. Inside a Trust, the integration team defines these exchanges. Between organisations, they can be
 defined in the same way: NW Genomics added IHE LTW and Inter-Laboratory Workflow (ILW), carried as HL7 v2 `OML_O21`
-and `ORU_R01` through its Regional Integration Engine, on top of the existing sharing:
+and `ORU_R01` through its Regional Orchestration Exchange, on top of the existing sharing:
 
 ![Between organisations: a Health Information Exchange defines document and data sharing, but orders and reports are often not defined, except where, as NW Genomics did, IHE LTW and ILW are added](images/distribution_decoupled.svg)
 
@@ -137,7 +137,7 @@ largely **software engineering**. The **analytical** side takes copies of the sa
 data warehouse for reporting and into national datasets. That is **data engineering**.
 
 The same split repeats at each level. An ICS runs shared care records and shared pathology and imaging networks on the
-operational side, and population health management on the analytical side. A region runs the genomics RIE and
+operational side, and population health management on the analytical side. A region runs the genomics ROX and
 Genomic LIMS, alongside Secure Data Environments for research. Nationally, services such as e-RS, EPS, GOMS and the
 Single Patient Record sit on one side, and registries such as NDRS on the other:
 

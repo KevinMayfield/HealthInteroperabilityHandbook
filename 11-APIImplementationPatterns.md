@@ -33,11 +33,11 @@ each system by messaging ([Chapter 6](06-ImplementationPatterns.md)). The REST A
 - **What we mean.** EPRs and LIMS adopting the
   [HL7 Europe Health Data API](https://hl7.eu/fhir/health-data-api/1.0.0-ballot/en/) and the European
   Health Data Space (EHDS) data model. Any consumer, such as another EPR, a shared care record, decision
-  support or the RIE's [Content Enricher](06-ImplementationPatterns.md#5-message-enrichment-narrative-and-structured-results-in-one-report),
+  support or the ROX's [Content Enricher](06-ImplementationPatterns.md#5-message-enrichment-narrative-and-structured-results-in-one-report),
   then reads the data in the same way, whoever the supplier is.
 - **The alternative.** Adopting the [US Core](https://hl7.org/fhir/us/core/) APIs and their data model,
   instead of the EU standards. Some EPR suppliers already provide APIs of this kind.
-- **Where NW Genomics is.** The NW LIMS don't have a FHIR API. The RIE populates a FHIR Repository from
+- **Where NW Genomics is.** The NW LIMS don't have a FHIR API. The ROX populates a FHIR Repository from
   their messages, and the FHIR Repository provides the API for them. It follows the EU Health Data and
   Document API. Our FHIR resources, and our HL7 v2 segments, use EU Core and the EU Laboratory Report as
   the basis of our [Core Data Model](07-CoreDataModel.md#the-integration-pattern-why-the-other-patterns-stay-simple).
@@ -77,7 +77,7 @@ API that serves it:
 
 It is the API counterpart of the
 [Messaging Gateway](06-ImplementationPatterns.md#4-messaging-gateway-one-way-to-reach-every-external-api): the Messaging Gateway is
-how the RIE reaches other systems' APIs, and the API Gateway is how other systems reach ours. Examples in
+how the ROX reaches other systems' APIs, and the API Gateway is how other systems reach ours. Examples in
 this guide are the gateway in front of the [National Imaging Registry](#radiology-national-imaging-registry),
 and the NE&Y API Gateway, a FHIR facade that restricts access to the Genomic Archive and Communication
 System (GACS). See [Chapter 15: the API gateway](15-SecurityConsiderations.md#the-api-gateway).
@@ -113,7 +113,7 @@ and the results come back as one list.
 
 This is the [REST API](#1-rest-api-share-persisted-data-as-resources) pattern applied to imaging. At
 present NIR's client interactions are XML based, and we use their REST equivalents. So an
-[integration adaptor](06-ImplementationPatterns.md#integration-adaptor-a-micro-rie) sits in front of NIR. Its API Gateway, like a
+[integration adaptor](06-ImplementationPatterns.md#integration-adaptor-a-micro-rox) sits in front of NIR. Its API Gateway, like a
 [Messaging Gateway](06-ImplementationPatterns.md#4-messaging-gateway-one-way-to-reach-every-external-api), gives clients the EU Health Document and Data APIs over REST. Clients use the same API as for any other
 document or data source, and don't need to know how the gateway reaches NIR. Behind the gateway, it calls
 NIR's IHE interactions: Cross Gateway Query [ITI-38], Cross Gateway Retrieve [ITI-39] and Cross Gateway
@@ -133,7 +133,7 @@ using IHE document sharing on both sides:
 - **Radiology reports and images** come from NIR, through the IHE interactions it already supports:
   Cross Gateway Query [ITI-38] and Cross Gateway Retrieve [ITI-39] for reports, and Cross Gateway
   Retrieve Imaging Document Set [RAD-75] for images.
-- **Genomic reports** come from the RIE, through its IHE MHD API, the EU Health Document API: Find
+- **Genomic reports** come from the ROX, through its IHE MHD API, the EU Health Document API: Find
   Document References [ITI-67] and Retrieve Document [ITI-68]. The reports are held in the FHIR
   Repository (see [REST API](#1-rest-api-share-persisted-data-as-resources)).
   A [Wire Tap](06-ImplementationPatterns.md#12-wire-tap-an-audit-record-of-every-exchange) records each access as an IHE BALP
@@ -147,7 +147,7 @@ interface: it finds and retrieves documents in the same way, whichever service h
 
 ## Summary
 
-| Need | How the RIE meets it |
+| Need | How the ROX meets it |
 |---|---|
 | Share stored orders, reports and results with any system | REST API: the HL7 Europe Health Data API and the EHDS model (or US Core); for the NW LIMS, provided by the FHIR Repository |
 | One secure front door for many APIs | API Gateway: authentication, rate limiting, role-based access (Message Filter) and audit (Wire Tap) |

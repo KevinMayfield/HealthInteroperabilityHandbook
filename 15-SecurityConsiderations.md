@@ -128,7 +128,7 @@ Every request is recorded as a FHIR `AuditEvent`, following
 Audit creators record events in an audit repository (ITI-20), and audit
 consumers retrieve them (ITI-81).
 
-In the Regional Integration Engine, a
+In the Regional Orchestration Exchange, a
 [Wire Tap](06-ImplementationPatterns.md#12-wire-tap-an-audit-record-of-every-exchange)
 copies every message exchange and API query to an audit creator, which
 records it in the audit repository. NHS Trust TIEs could do the same, and

@@ -736,7 +736,7 @@ flowchart LR
         LIMS["NW Genomics LIMS<br/>primary and secondary,<br/>genomic and non-genomic<br/>(aligned to canonical v2.5.1)"]
     end
 
-    subgraph RIE["NW Genomics integration"]
+    subgraph ROX["NW Genomics integration"]
         CAN["Canonical model<br/>HL7 v2.5.1 + FHIR<br/>(one data model)"]
         TX["Transformation modules<br/>v2 to and from FHIR"]
         ADT["FHIR interaction adapter<br/>Message to Transaction"]
@@ -1730,7 +1730,7 @@ flowchart LR
         EPR2 -- "HL7 v2" --> TIE2
     end
 
-    RIE["NW Genomics<br/>integration"]
+    ROX["NW Genomics<br/>integration"]
 
     subgraph NEY["North East and Yorkshire Genomics<br/>(no TIE)"]
         DE["NE&Y Data Engineering"]
@@ -1747,21 +1747,21 @@ flowchart LR
         LSCR["Lancashire and South Cumbria<br/>Shared Care Record (future)"]
     end
 
-    CAM -- "FHIR Message O21<br/>(canonical)" --> RIE
-    TIE2 -- "canonical NW HL7 v2" --> RIE
-    TIE3 -- "canonical NW HL7 v2" --> RIE
-    RIE -- "HL7 v2 ORU_R01" --> TIE1
+    CAM -- "FHIR Message O21<br/>(canonical)" --> ROX
+    TIE2 -- "canonical NW HL7 v2" --> ROX
+    TIE3 -- "canonical NW HL7 v2" --> ROX
+    ROX -- "HL7 v2 ORU_R01" --> TIE1
     TIE1 -- "ORU_R01" --> EPR1
-    RIE -- "HL7 v2 ORU_R01" --> TIE2
+    ROX -- "HL7 v2 ORU_R01" --> TIE2
     TIE2 -- "ORU_R01" --> EPR2
-    RIE -- "HL7 v2 ORU_R01" --> TIE3
+    ROX -- "HL7 v2 ORU_R01" --> TIE3
     TIE3 -- "ORU_R01" --> EPR3
-    RIE -- "copies of FHIR Messages O21 and R01<br/>clinical data (e.g. PDF) removed<br/>via AWS SQS" --> DE
-    LEEDS -. "dWGS LAB-35 sub-order<br/>CSV manifest (in progress)" .-> RIE
-    CM -. "lab orders<br/>OML_O21 or FHIR" .-> RIE
-    LSCP -. "lab orders<br/>OML_O21 or FHIR" .-> RIE
-    RIE -- "cancer reports<br/>HL7 v2 MDM_T02" --> GMCR
-    RIE -. "IHE XDS / XCA" .-> LSCR
+    ROX -- "copies of FHIR Messages O21 and R01<br/>clinical data (e.g. PDF) removed<br/>via AWS SQS" --> DE
+    LEEDS -. "dWGS LAB-35 sub-order<br/>CSV manifest (in progress)" .-> ROX
+    CM -. "lab orders<br/>OML_O21 or FHIR" .-> ROX
+    LSCP -. "lab orders<br/>OML_O21 or FHIR" .-> ROX
+    ROX -- "cancer reports<br/>HL7 v2 MDM_T02" --> GMCR
+    ROX -. "IHE XDS / XCA" .-> LSCR
 
     classDef future fill:#FAEEDA,stroke:#854F0B,color:#633806,stroke-dasharray:4 3
     class LEEDS,CM,LSCP,LSCR future
@@ -1788,7 +1788,7 @@ Inside NW Genomics, the LIMS and analysis systems also connect through NW Genomi
 ```mermaid
 flowchart LR
     IGENE["iGene<br/>(master LIMS)"]
-    RIE["NW Genomics<br/>integration"]
+    ROX["NW Genomics<br/>integration"]
     REPO[("FHIR Repository")]
     STAR["StarLIMS"]
     OMICS["Omics DSS"]
@@ -1803,23 +1803,23 @@ flowchart LR
         P2["Phase 2<br/>FHIR Document"]
     end
 
-    IGENE <-- "LAB-1 / LAB-3<br/>ORM_O01 / ORU_R01<br/>(Trust orders and reports)" --> RIE
-    IGENE -- "CSV work orders<br/>LAB-35 (StarLIMS), LAB-4 (Omics DSS)" --> RIE
-    RIE -- "converted to FHIR" --> REPO
+    IGENE <-- "LAB-1 / LAB-3<br/>ORM_O01 / ORU_R01<br/>(Trust orders and reports)" --> ROX
+    IGENE -- "CSV work orders<br/>LAB-35 (StarLIMS), LAB-4 (Omics DSS)" --> ROX
+    ROX -- "converted to FHIR" --> REPO
     STAR -- "LAB-35<br/>picks up orders" --> REPO
     STAR -- "LAB-3<br/>stores reports" --> REPO
-    REPO -- "LAB-3<br/>StarLIMS reports" --> RIE
+    REPO -- "LAB-3<br/>StarLIMS reports" --> ROX
     OMICS -- "LAB-4<br/>picks up orders" --> REPO
     OMICS -- "LAB-36<br/>stores reportable variants" --> REPO
-    REPO -- "LAB-36<br/>reportable variants" --> RIE
-    RIE -- "LAB-36<br/>reportable variants, CSV" --> IGENE
-    RIE -- "LAB-1<br/>pathology orders, ORM_O01" --> HISTO
-    HISTO -- "LAB-3<br/>pathology reports, ORU_R01" --> RIE
-    SHIRE -- "LAB-36<br/>Cytogenetic Genomic Report" --> RIE
-    RIE -- "LAB-36" --> HODS
-    RIE -. "ctDNA reports" .-> P1
-    REPO -. "reportable variants<br/>to enhance the report" .-> RIE
-    RIE -. "enhanced ctDNA reports" .-> P2
+    REPO -- "LAB-36<br/>reportable variants" --> ROX
+    ROX -- "LAB-36<br/>reportable variants, CSV" --> IGENE
+    ROX -- "LAB-1<br/>pathology orders, ORM_O01" --> HISTO
+    HISTO -- "LAB-3<br/>pathology reports, ORU_R01" --> ROX
+    SHIRE -- "LAB-36<br/>Cytogenetic Genomic Report" --> ROX
+    ROX -- "LAB-36" --> HODS
+    ROX -. "ctDNA reports" .-> P1
+    REPO -. "reportable variants<br/>to enhance the report" .-> ROX
+    ROX -. "enhanced ctDNA reports" .-> P2
 
     classDef future fill:#FAEEDA,stroke:#854F0B,color:#633806,stroke-dasharray:4 3
     class P1,P2 future

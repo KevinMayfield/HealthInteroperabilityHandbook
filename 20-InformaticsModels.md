@@ -65,9 +65,9 @@ one. The same three words, template, archetype and composition, mean something d
   all published languages. Changes travel as domain events. Compositions become **CQRS** read models,
   kept in a repository and queried through an **Open Host Service**, such as a FHIR API. The translation
   at each boundary is an **Anti-Corruption Layer**, which stops one system's model leaking into
-  another's: in this handbook, the RIE's
+  another's: in this handbook, the ROX's
   [Message Translator](06-ImplementationPatterns.md#2-message-translator-any-format-in-the-regional-standard-out)
-  and the [integration adaptor](06-ImplementationPatterns.md#integration-adaptor-a-micro-rie).
+  and the [integration adaptor](06-ImplementationPatterns.md#integration-adaptor-a-micro-rox).
 - **HL7 v2.** The template is the message, such as `OML_O21`, and an archetype is a segment, such as
   `PID`, `SPM` or `OBX`. HL7 v2 has no composition; the nearest is a document message, such as
   `ORU_R01`, carrying the report.

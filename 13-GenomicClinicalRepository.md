@@ -19,7 +19,7 @@ repository and not an analytics platform.
 
 ## Every train leaves a copy in the yard
 
-The Regional Integration Engine (RIE) appears on the network twice, as two
+The Regional Orchestration Exchange (ROX) appears on the network twice, as two
 switches ([Chapter 6](06-ImplementationPatterns.md), and the
 [network map](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/TestDirectory.md#network-map)):
 
@@ -62,7 +62,7 @@ opposite: they produce structured results, but no report. Both have already
 left their wagons in the yard as the pathway went on, so the yard can bring
 the two together.
 
-When a report train passes the Results Switch, the RIE checks the yard for
+When a report train passes the Results Switch, the ROX checks the yard for
 wagons that belong to the same order, and couples them on. The train that
 leaves the switch carries both the report and the structured results.
 
@@ -137,7 +137,7 @@ how the result is carried in HL7 v2 and FHIR, is in
 
 ## Looking in the yard: the REST API
 
-The yard is not only used by the RIE. Authorised systems can look inside it
+The yard is not only used by the ROX. Authorised systems can look inside it
 through a **FHIR REST API**, which follows the
 [HL7 Europe / IHE Euridice EU Health Data API](https://build.fhir.org/ig/euridice-org/eu-health-data-api/en/index.html).
 The Health Data API offers the same data in two ways:
@@ -229,10 +229,10 @@ look at the wagons.**
 
 ### Trains into the yard
 
-![Trains into the yard: message trains, in FHIR or HL7 v2, arrive at the Regional Integration Engine FHIR Server, which sends each train on to the laboratory or hospital as before and unloads a copy of its wagons into the Regional Genomic Data Repository, where they are sorted by patient, order and specimen; the FHIR Server and the repository each have an inventory, a CapabilityStatement](images/trains_into_the_yard.svg)
+![Trains into the yard: message trains, in FHIR or HL7 v2, arrive at the Regional Orchestration Exchange FHIR Server, which sends each train on to the laboratory or hospital as before and unloads a copy of its wagons into the Regional Genomic Data Repository, where they are sorted by patient, order and specimen; the FHIR Server and the repository each have an inventory, a CapabilityStatement](images/trains_into_the_yard.svg)
 
 - **Trains come in through one way in.** Orders, results and reports arrive
-  as message trains, in FHIR or HL7 v2, at the **Regional Integration Engine
+  as message trains, in FHIR or HL7 v2, at the **Regional Orchestration Exchange
   FHIR Server**. It does two things with each train: it sends the train on to
   the laboratory or hospital it was going to, exactly as before, and it
   **unloads a copy of every wagon into the yard**.
@@ -242,10 +242,10 @@ look at the wagons.**
 
 ### Queries on the wagons
 
-![Queries on the wagons: Data Engineering and the RIE query the Regional Genomic Data Repository directly (work waiting, results for an order); the Regional Genomic Document API is drawn from the repository, and clinical systems, shared care records and portals find and fetch documents through it (ITI-67, ITI-68), signposted by the National Record Locator; in future the Regional Genomic Data API, also drawn from the repository, lets systems outside the network query the wagons themselves; each has an inventory, a CapabilityStatement](images/queries_on_the_wagons.svg)
+![Queries on the wagons: Data Engineering and the ROX query the Regional Genomic Data Repository directly (work waiting, results for an order); the Regional Genomic Document API is drawn from the repository, and clinical systems, shared care records and portals find and fetch documents through it (ITI-67, ITI-68), signposted by the National Record Locator; in future the Regional Genomic Data API, also drawn from the repository, lets systems outside the network query the wagons themselves; each has an inventory, a CapabilityStatement](images/queries_on_the_wagons.svg)
 
 - **Inside, the yard is queried directly.** The yard is internal: only the
-  RIE and Data Engineering work in it directly, picking up work that is
+  ROX and Data Engineering work in it directly, picking up work that is
   waiting and the results for an order.
 - **Everyone else queries a yard built for them.** Clinical systems, shared
   care records and portals don't walk into the main yard. They query the
@@ -292,22 +292,22 @@ yard, the OpenAPI definition says how to drive the API that reaches it.
 
 The first step covers the FHIR systems on the network: the yard itself, for
 internal use; the facades other systems use, one for documents now and one for
-resources in future; and the RIE's own FHIR Server. The CapabilityStatements are held in the RIE-SourceCode repository
+resources in future; and the ROX's own FHIR Server. The CapabilityStatements are held in the RIE-SourceCode repository
 (`network/`), alongside the network GraphDefinition and Endpoints, and copies
 are published in the [NW Genomics IG](https://nw-gmsa.github.io/en/artifacts.html):
 
 | CapabilityStatement | Describes | Builds on |
 |---|---|---|
-| **Regional Genomic Data Repository, internal** (`CapabilityStatement-RegionalGenomicDataRepository.json`) | The yard itself, an internal system: the resources the switches copy into it (patients, orders, specimens, tasks, results, reports, documents), the profiles each conforms to, and the searches the network relies on, such as the "work waiting" query. It is used by the RIE and Data Engineering; other systems reach it through facades | None: for the network's own use |
+| **Regional Genomic Data Repository, internal** (`CapabilityStatement-RegionalGenomicDataRepository.json`) | The yard itself, an internal system: the resources the switches copy into it (patients, orders, specimens, tasks, results, reports, documents), the profiles each conforms to, and the searches the network relies on, such as the "work waiting" query. It is used by the ROX and Data Engineering; other systems reach it through facades | None: for the network's own use |
 | **Regional Genomic Data API, external (future)** (`CapabilityStatement-HealthDataAPI.json`) | A future read only FHIR facade to the repository for resources, so that systems outside the network can query the wagons: patients, results, variants, reports and encounters as the EU Health Data API expects, plus the regional depth (orders still in progress, specimens). Authorised with IHE IUA (SMART Backend Services), audited with IHE BALP, with the audit trail searchable with ITI-81 (`GET /AuditEvent`). A statement of requirements (`kind` = `requirements`), as it is not built yet | [HL7 Europe Health Data API](https://hl7.eu/fhir/health-data-api/1.0.0-ballot/en/) Resource Access Provider (`EEHRxF-ResourceAccessProvider`) |
 | **Regional Genomic Document API** (`CapabilityStatement-RegionalGenomicDocumentAPI.json`) | A FHIR facade to the repository for documents, as an IHE MHD Document Responder: Find Document References [ITI-67] (`DocumentReference` search) and Retrieve Document [ITI-68] (the `Binary` the `DocumentReference` points to, the report PDF or a FHIR Document). The same `DocumentReference`s are published to the National Record Locator, so a pointer found in NRL is retrieved here. To meet the EU Health Data API it also offers patient search (IHE PDQm ITI-78). Access is authorised with IHE IUA (SMART Backend Services) and audited with IHE BALP, and the audit trail can be searched with IHE ATNA Retrieve ATNA Audit Event [ITI-81] (`GET /AuditEvent`) | IHE MHD Document Responder, and [HL7 Europe Health Data API](https://hl7.eu/fhir/health-data-api/1.0.0-ballot/en/) Document Access Provider (`EEHRxF-DocumentAccessProvider`) |
-| **Regional Integration Engine FHIR Server** (`CapabilityStatement-RegionalIntegrationEngine.json`) | The RIE's own FHIR interface, an external interface for incoming data: the FHIR Messages it accepts and sends through `$process-message` (laboratory orders, unsolicited observations, acknowledgements), which also unmarshals each incoming message into the repository, `$validate`, the message queue, and audit events (IHE ATNA Retrieve ATNA Audit Event [ITI-81]) | NW Genomics IG `RegionalIntegrationEngine` |
+| **Regional Orchestration Exchange FHIR Server** (`CapabilityStatement-RegionalIntegrationEngine.json`) | The ROX's own FHIR interface, an external interface for incoming data: the FHIR Messages it accepts and sends through `$process-message` (laboratory orders, unsolicited observations, acknowledgements), which also unmarshals each incoming message into the repository, `$validate`, the message queue, and audit events (IHE ATNA Retrieve ATNA Audit Event [ITI-81]) | NW Genomics IG `RegionalIntegrationEngine` |
 
 The repository is internal. External interfaces stand in front of it: one for
 data coming in, and facades for queries going out (one now, one in future):
 
-- **Incoming data: the Regional Integration Engine FHIR Server.** Trains arrive
-  as FHIR Messages at `$process-message`, the FHIR equivalent of the RIE's HL7
+- **Incoming data: the Regional Orchestration Exchange FHIR Server.** Trains arrive
+  as FHIR Messages at `$process-message`, the FHIR equivalent of the ROX's HL7
   v2 messaging. As well as switching each message on, `$process-message`
   **unmarshals** it into the repository: the wagons are taken off the train
   (the resources out of the message `Bundle`) and stored individually, matched
@@ -323,7 +323,7 @@ data coming in, and facades for queries going out (one now, one in future):
   network query the wagons themselves: results, variants, reports and orders
   still in progress.
 
-Inside, only the RIE and Data Engineering (picking up work and storing
+Inside, only the ROX and Data Engineering (picking up work and storing
 results) use the repository itself.
 
 ```mermaid
@@ -334,9 +334,9 @@ graph LR
         FM["Order Placers and laboratories<br/>(FHIR Messages)"]
     end
 
-    subgraph RIE[Regional Integration Engine]
+    subgraph ROX[Regional Orchestration Exchange]
         V2In["HL7 v2 messaging<br/>(converted to FHIR Messages)"]
-        FHIRServer["Regional Integration Engine<br/>FHIR Server<br/><i>$process-message</i>"]
+        FHIRServer["Regional Orchestration Exchange<br/>FHIR Server<br/><i>$process-message</i>"]
     end
 
     subgraph Internal[Internal]
@@ -362,7 +362,7 @@ graph LR
     Labs <--> |"FHIR REST"| Repo
     DocAPI --> |"facade"| Repo
     Cons --> |"ITI-67 find<br/>ITI-68 retrieve"| DocAPI
-    Repo -.-> |"DocumentReference pointers<br/>(published by the RIE)"| NRL
+    Repo -.-> |"DocumentReference pointers<br/>(published by the ROX)"| NRL
     NRL -.-> |"pointer leads to"| DocAPI
     DataAPI -.-> |"facade (future)"| Repo
     Outside -.-> |"resource queries<br/>(future)"| DataAPI
@@ -389,8 +389,8 @@ Health Data API's) in `instantiates`; the internal statement follows none. The R
 server, so its own `metadata` endpoint lists everything it can do; the
 statement here lists what the network uses and expects to find.
 
-The Regional Integration Engine FHIR Server's `metadata` endpoint still returns a CapabilityStatement
-written in code (`RIE.FHIR.Process.CapabilityStatement`). The plan is for it to
+The Regional Orchestration Exchange FHIR Server's `metadata` endpoint still returns a CapabilityStatement
+written in code (`ROX.FHIR.Process.CapabilityStatement`). The plan is for it to
 return the resource from RIE-SourceCode instead, so the published inventory
 and the running system are the same document.
 
@@ -406,7 +406,7 @@ part of running the railway, not of studying it afterwards
 | **Purpose** | Care of one patient, and the work on one order, now | Population questions: planning, registries, research |
 | **When** | While the test is in progress, and when the report is issued | Afterwards, from copies |
 | **Typical question** | "What are this patient's variants?", "What orders are waiting at a laboratory?" | "How many patients with this variant had this outcome?" |
-| **Who uses it** | Clinicians, laboratories, the RIE, other clinical systems | Analysts, planners, researchers |
+| **Who uses it** | Clinicians, laboratories, the ROX, other clinical systems | Analysts, planners, researchers |
 | **Data model** | The clinical model the network uses (FHIR, the NW Genomics IG) | Models built for analysis, such as the OMOP Common Data Model |
 | **Updates** | Read and written along the workflow; corrections replace earlier versions | Loaded in batches; history kept for analysis |
 
@@ -426,7 +426,7 @@ care.
 | Wagon labels used to sort the sidings | Patient, order and specimen identifiers |
 | Picking up waiting wagons onto a passing train | Message enrichment: adding stored results to the attested report |
 | The yard master's ledger, open to authorised staff | The REST API, following the EU Health Data API |
-| The way in, where each train's wagons are unloaded into the yard | The Regional Integration Engine FHIR Server: `$process-message` unmarshals each message into the repository |
+| The way in, where each train's wagons are unloaded into the yard | The Regional Orchestration Exchange FHIR Server: `$process-message` unmarshals each message into the repository |
 | Querying the wagons in a yard | FHIR search on the Regional Genomic Data Repository (internal), and IHE MHD ITI-67 / ITI-68 on the Regional Genomic Document API (external) |
 | The yard's inventory: what kinds of wagon are in the sidings, and what each may carry | The CapabilityStatement: the resources held and the profiles they conform to (the API itself is described in OpenAPI) |
 | A train runs only between the stations on its route; the yard can be visited by anyone with a pass | Messaging reaches the clinicians on the pathway; the repository can be viewed by any practitioner with a legitimate reason |
@@ -447,7 +447,7 @@ care.
 - **Its inventory is a CapabilityStatement.** It describes the content of the
   wagons (the resources and their profiles), not the trains. The Regional
   Genomic Data Repository, the Regional Genomic Document API (its IHE MHD
-  facade) and the Regional Integration Engine FHIR Server each have one in
+  facade) and the Regional Orchestration Exchange FHIR Server each have one in
   RIE-SourceCode; the API detail is better described in OpenAPI.
 - **It is open to anyone caring for the patient.** Messaging exchanges data
   between the clinicians on the pathway. Any practitioner with a legitimate
