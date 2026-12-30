@@ -201,16 +201,16 @@ standard it works alongside, but no published mapping to any of them was found.
 
 | OMOP CDM table | NHS FDP CDM objects | Upstream (FHIR) equivalent |
 |---|---|---|
-| `person` | `Patient` (+ history objects) | `Patient` |
-| `visit_occurrence` | `Admission`, `Uec Attendance`, `Outpatient Activity` | `Encounter` |
-| `visit_detail` | `Consultant Episode`, `Ward Stay`, `Bed Stay`, `Critical Care Period` | `Encounter` (`partOf`) |
-| `condition_occurrence` | `Patient Diagnosis`, `Comorbidity` | `Condition` |
-| `procedure_occurrence` | `Procedure` | `Procedure` |
-| `measurement` | `Test Result`, `Observation` | `Observation`, `DiagnosticReport` |
-| `observation` | `Finding`, `Social And Personal Circumstance`, `Scored Assessment` | `Observation` |
+| `person` | [`Patient`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/Patient) (+ history objects) | `Patient` |
+| `visit_occurrence` | [`Admission`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/Admission), [`Uec Attendance`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/UecAttendance), [`Outpatient Activity`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/OutpatientActivity) | `Encounter` |
+| `visit_detail` | [`Consultant Episode`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/ConsultantEpisode), [`Ward Stay`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/WardStay), [`Bed Stay`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/BedStay), [`Critical Care Period`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/CriticalCarePeriod) | `Encounter` (`partOf`) |
+| `condition_occurrence` | [`Patient Diagnosis`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/PatientDiagnosis), [`Comorbidity`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/Comorbidity) | `Condition` |
+| `procedure_occurrence` | [`Procedure`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/Procedure) | `Procedure` |
+| `measurement` | [`Test Result`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/TestResult), [`Observation`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/Observation) | `Observation`, `DiagnosticReport` |
+| `observation` | [`Finding`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/Finding), [`Social And Personal Circumstance`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/SocialAndPersonalCircumstance), [`Scored Assessment`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/ScoredAssessment) | `Observation` |
 | `drug_exposure` | - | `MedicationRequest`, `MedicationStatement`, `MedicationAdministration` |
-| `episode` | `Cancer Pathway`, `Patient Pathway` | `EpisodeOfCare` |
-| `care_site`, `provider` | `Site`, `Location`, `Care Professional` | `Location`, `Organization`, `Practitioner` |
+| `episode` | [`Cancer Pathway`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/CancerPathway), [`Patient Pathway`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/PatientPathway) | `EpisodeOfCare` |
+| `care_site`, `provider` | [`Site`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/Site), [`Location`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/Location), [`Care Professional`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/CareProfessional) | `Location`, `Organization`, `Practitioner` |
 {:.grid}
 
 The difference is in vocabularies. OMOP maps every source code to one **standard concept**
@@ -237,8 +237,8 @@ agreement. In data mesh terms the contract is discoverable, addressable and self
 ([data contracts](17-DataEngineeringPatterns.md#data-contracts-fhir-profiles)).
 
 The two IGs are also close to each other: both are FHIR R4 on **UK Core**, both treat the **NHS Number** as
-the primary patient identifier, and the NW Genomics `Hospital Spell` and `Visit` profiles are aligned with
-Interweave's Encounter guidance. Interweave covers the general shared care record; NW Genomics covers ordering
+the primary patient identifier, and the NW Genomics [`Hospital Spell`](https://nw-gmsa.github.io/en/StructureDefinition-HospitalSpell.html) and [`Visit`](https://nw-gmsa.github.io/en/StructureDefinition-Visit.html) profiles are aligned with
+Interweave's [Encounter](https://fhir.interweavedigital.com/R4/StructureDefinition-Interweave-Encounter.html) guidance. Interweave covers the general shared care record; NW Genomics covers ordering
 and reporting. Together they are a common FHIR model across much of the North, grounded in what source systems
 actually send, and a regional reference point for how the NHS CDM should map to UK Core.
 
@@ -251,15 +251,15 @@ patient's GP record as coded FHIR STU3 (CareConnect profiles), returned as a bun
 
 | GP Connect clinical area | FHIR STU3 resources | FHIR R4 module | NHS FDP CDM objects |
 |---|---|---|---|
-| Allergies | `AllergyIntolerance` | Clinical | `Patient Allergy` |
+| Allergies | `AllergyIntolerance` | Clinical | [`Patient Allergy`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/PatientAllergy) |
 | Medications and medical devices | `Medication`, `MedicationStatement`, `MedicationRequest` | Medications | - |
 | Immunisations | `Immunization` | Medications | - |
-| Problems | `Condition` (problem header) | Clinical | `Patient Diagnosis`, `Comorbidity` |
+| Problems | `Condition` (problem header) | Clinical | [`Patient Diagnosis`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/PatientDiagnosis), [`Comorbidity`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/Comorbidity) |
 | Consultations | `Encounter`, `List` (consultation structure) | Administration | - (no primary care encounter objects) |
-| Uncategorised data | `Observation` (including blood pressure) | Diagnostics | `Observation`, `Finding` |
-| Investigations | `DiagnosticReport`, `Specimen`, `Observation` (test group, test result, filing comments), `ProcedureRequest` | Diagnostics | `Test Result` |
-| Referrals | `ReferralRequest` | Workflow | `Referral` |
-| Documents | `DocumentReference` (Access Document) | Foundation | `Clinic Letter`, `Clinical Note` |
+| Uncategorised data | `Observation` (including blood pressure) | Diagnostics | [`Observation`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/Observation), [`Finding`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/Finding) |
+| Investigations | `DiagnosticReport`, `Specimen`, `Observation` (test group, test result, filing comments), `ProcedureRequest` | Diagnostics | [`Test Result`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/TestResult) |
+| Referrals | `ReferralRequest` | Workflow | [`Referral`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/Referral) |
+| Documents | `DocumentReference` (Access Document) | Foundation | [`Clinic Letter`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/ClinicLetter), [`Clinical Note`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/ClinicalNote) |
 | Diary entries | `ProcedureRequest` | Workflow | - |
 {:.grid}
 
@@ -307,11 +307,11 @@ Taken together, GP Connect, Interweave and the NW Genomics IG cover the main car
 
 | Concept | GP Connect | Interweave | NW Genomics |
 |---|---|---|---|
-| Patient | `Patient` (CareConnect) | `InterweavePatient` | `Patient` |
-| Encounter | `Encounter` (consultation) | `InterweaveEncounter` | `Hospital Spell`, `Visit` |
-| Condition | `Condition` (problem header) | `InterweaveCondition` | `Condition` |
-| Referral / order | `ReferralRequest`, `ProcedureRequest` | `InterweaveServiceRequest` | `ServiceRequest` (+ `Task`) |
-| Results | `DiagnosticReport`, `Specimen`, `Observation` | `InterweaveDiagnosticReport`, `InterweaveObservation` | `DiagnosticReport`, `Specimen`, `Observation` |
+| Patient | `Patient` (CareConnect) | [`InterweavePatient`](https://fhir.interweavedigital.com/R4/StructureDefinition-Interweave-Patient.html) | [`Patient`](https://nw-gmsa.github.io/en/StructureDefinition-Patient.html) |
+| Encounter | `Encounter` (consultation) | [`InterweaveEncounter`](https://fhir.interweavedigital.com/R4/StructureDefinition-Interweave-Encounter.html) | [`Hospital Spell`](https://nw-gmsa.github.io/en/StructureDefinition-HospitalSpell.html), [`Visit`](https://nw-gmsa.github.io/en/StructureDefinition-Visit.html) |
+| Condition | `Condition` (problem header) | [`InterweaveCondition`](https://fhir.interweavedigital.com/R4/StructureDefinition-Interweave-Condition.html) | [`Condition`](https://nw-gmsa.github.io/en/StructureDefinition-Condition.html) |
+| Referral / order | `ReferralRequest`, `ProcedureRequest` | [`InterweaveServiceRequest`](https://fhir.interweavedigital.com/R4/StructureDefinition-Interweave-ServiceRequest.html) | [`ServiceRequest`](https://nw-gmsa.github.io/en/StructureDefinition-ServiceRequest.html) (+ [`Task`](https://nw-gmsa.github.io/en/StructureDefinition-Task.html)) |
+| Results | `DiagnosticReport`, `Specimen`, `Observation` | [`InterweaveDiagnosticReport`](https://fhir.interweavedigital.com/R4/StructureDefinition-Interweave-DiagnosticReport.html), [`InterweaveObservation`](https://fhir.interweavedigital.com/R4/StructureDefinition-Interweave-Observation.html) | [`DiagnosticReport`](https://nw-gmsa.github.io/en/StructureDefinition-DiagnosticReport.html), [`Specimen`](https://nw-gmsa.github.io/en/StructureDefinition-Specimen.html), [`Observation`](https://nw-gmsa.github.io/en/StructureDefinition-Observation.html) |
 {:.grid}
 
 The same pathology result is seen by the laboratory (NW Genomics), the shared care record
@@ -407,9 +407,9 @@ Notes on the tables:
 | [Administration](#administration) | Patient, practitioner and organisation; spell and visit encounters | Broad: patient, encounters, episodes of care, flags, directory | **Strongest area**: patient history, spells, ward and bed stays, UEC, critical care, staff and estate | 43 |
 | [Clinical](#clinical) | Condition, Procedure, FamilyMemberHistory | Condition, Procedure, AllergyIntolerance, CarePlan | Diagnoses, allergies, procedures, maternity, cancer treatment, care plans, MDTs, social circumstances | 19 |
 | [Diagnostics](#diagnostics) | **Strongest area**: orders, specimens, reports, laboratory and genomic observations | Reports and observations, vital signs, NEWS2 | Flat test results, histology, radiology, endoscopy, vital signs, findings | 6 |
-| [Workflow](#workflow) | `ServiceRequest` and `Task` order hierarchy (IHE LTW / ILW) | `ServiceRequest`, `Appointment`, `Schedule`, `Slot` | Referrals, waiting lists, theatre and clinic scheduling, booking and transfer requests | 38 |
-| [Medications](https://hl7.org/fhir/R4/medications-module.html) | - | `MedicationRequest`, `MedicationAdministration` | **None** | 0 |
-| [Foundation - documents](#foundation---documents) | `DocumentReference`, `Composition` (genomic report), `QuestionnaireResponse` | `DocumentReference`, `QuestionnaireResponse` | Letters, clinical notes, fit notes | 4 |
+| [Workflow](#workflow) | [`ServiceRequest`](https://nw-gmsa.github.io/en/StructureDefinition-ServiceRequest.html) and [`Task`](https://nw-gmsa.github.io/en/StructureDefinition-Task.html) order hierarchy (IHE LTW / ILW) | [`ServiceRequest`](https://fhir.interweavedigital.com/R4/StructureDefinition-Interweave-ServiceRequest.html), [`Appointment`](https://fhir.interweavedigital.com/R4/StructureDefinition-Interweave-Appointment.html), [`Schedule`](https://fhir.interweavedigital.com/R4/StructureDefinition-Interweave-Schedule.html), [`Slot`](https://fhir.interweavedigital.com/R4/StructureDefinition-Interweave-Slot.html) | Referrals, waiting lists, theatre and clinic scheduling, booking and transfer requests | 38 |
+| [Medications](https://hl7.org/fhir/R4/medications-module.html) | - | [`MedicationRequest`](https://fhir.interweavedigital.com/R4/StructureDefinition-Interweave-MedicationRequest.html), [`MedicationAdministration`](https://fhir.interweavedigital.com/R4/StructureDefinition-Interweave-MedicationAdministration.html) | **None** | 0 |
+| [Foundation - documents](#foundation---documents) | [`DocumentReference`](https://nw-gmsa.github.io/en/StructureDefinition-DocumentReference.html), [`Composition`](https://nw-gmsa.github.io/en/StructureDefinition-Composition-GenomicReport.html) (genomic report), [`QuestionnaireResponse`](https://nw-gmsa.github.io/en/StructureDefinition-QuestionnaireResponse.html) | [`DocumentReference`](https://fhir.interweavedigital.com/R4/StructureDefinition-Interweave-DocumentReference.html), [`QuestionnaireResponse`](https://fhir.interweavedigital.com/R4/StructureDefinition-Interweave-QuestionnaireResponse.html) | Letters, clinical notes, fit notes | 4 |
 | [Platform objects](#fdp-platform-objects) | - | - | Permissions, settings, change logs, refresh times | 8 |
 | **Total** | | | | **118** |
 {:.grid}
@@ -425,9 +425,9 @@ them, covering Administration and Clinical as a shared care record would.
 
 | FHIR resource | NW Genomics | Interweave | NHS FDP CDM objects | Notes |
 |---|---|---|---|---|
-| `Patient` | `Patient` | `InterweavePatient` | `Patient`, `Patient Identifier History`, `Patient Name History`, `Patient Address History`, `Patient Contact Method History` | **Closest match across all three.** All carry NHS Number and verification status, date of birth, ethnic category and phenotypic sex. FHIR keeps history inside the resource (`identifier.period`, `name.period`); FDP splits it into history objects |
-| `Patient.generalPractitioner` | `Patient.generalPractitioner` | **Discouraged** (managed nationally) | `Gp Practice Registration` | |
-| `RelatedPerson` | `RelatedPerson` | `RelatedPerson` | `Patient Relationship History` | |
+| `Patient` | [`Patient`](https://nw-gmsa.github.io/en/StructureDefinition-Patient.html) | [`InterweavePatient`](https://fhir.interweavedigital.com/R4/StructureDefinition-Interweave-Patient.html) | [`Patient`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/Patient), [`Patient Identifier History`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/PatientIdentifierHistory), [`Patient Name History`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/PatientNameHistory), [`Patient Address History`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/PatientAddressHistory), [`Patient Contact Method History`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/PatientContactMethodHistory) | **Closest match across all three.** All carry NHS Number and verification status, date of birth, ethnic category and phenotypic sex. FHIR keeps history inside the resource (`identifier.period`, `name.period`); FDP splits it into history objects |
+| `Patient.generalPractitioner` | `Patient.generalPractitioner` | **Discouraged** (managed nationally) | [`Gp Practice Registration`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/GpPracticeRegistration) | |
+| `RelatedPerson` | [`RelatedPerson`](https://nw-gmsa.github.io/en/StructureDefinition-RelatedPerson.html) | [`RelatedPerson`](https://fhir.interweavedigital.com/R4/StructureDefinition-Interweave-RelatedPerson.html) | [`Patient Relationship History`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/PatientRelationshipHistory) | |
 {:.grid}
 
 #### Encounters and episodes of care
@@ -437,56 +437,56 @@ most. See [Encounters, spells and episodes](#encounters-spells-and-episodes) bel
 
 | FHIR resource | NW Genomics | Interweave | NHS FDP CDM objects | Notes |
 |---|---|---|---|---|
-| `Encounter` - inpatient spell | `Hospital Spell` | `InterweaveEncounter` (class IMP) | `Admission` | NHS DD Hospital Provider Spell |
-| `Encounter` - part of a spell | `Visit` (`partOf` Hospital Spell) | `InterweaveEncounter` (`partOf`, one level only) | `Consultant Episode`, `Ward Stay`, `Bed Stay`, `Home Leave`, `Critical Care Period`, `Critical Care Daily Summary` | `Critical Care Daily Summary` also carries clinical scores |
-| `Encounter.location` history | - | `Encounter.location` | `Bed History`, `Uec Location History` | |
-| `Encounter` - emergency | `Visit` | `InterweaveEncounter` (class EMER) | `Uec Attendance` | NHS DD Emergency Care Attendance |
-| `Encounter` - outpatient / ambulatory | `Visit` | `InterweaveEncounter` (class AMB) | `Outpatient Activity`, `Ward Attendance` | |
-| `Encounter` - virtual ward | - | - | `Virtual Ward Stay` | |
-| `EpisodeOfCare` | - (base reference from `Hospital Spell`) | `InterweaveEpisodeOfCare` | `Patient Pathway`, `Cancer Pathway` | FDP `Patient Pathway` starts when a referral is accepted and links to RTT periods |
-| `Flag` | - | `InterweaveFlag` | `Patient Alert`, `Safeguarding Vulnerability Factor`, `Alert Dismissal Reason`, `Alert User Groups` | |
-| `Account` / Financial | - | - | `Overseas Visitor Charging Category Period` | FHIR Financial module (`Account`, `Coverage`) |
+| `Encounter` - inpatient spell | [`Hospital Spell`](https://nw-gmsa.github.io/en/StructureDefinition-HospitalSpell.html) | [`InterweaveEncounter`](https://fhir.interweavedigital.com/R4/StructureDefinition-Interweave-Encounter.html) (class IMP) | [`Admission`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/Admission) | NHS DD Hospital Provider Spell |
+| `Encounter` - part of a spell | [`Visit`](https://nw-gmsa.github.io/en/StructureDefinition-Visit.html) (`partOf` Hospital Spell) | [`InterweaveEncounter`](https://fhir.interweavedigital.com/R4/StructureDefinition-Interweave-Encounter.html) (`partOf`, one level only) | [`Consultant Episode`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/ConsultantEpisode), [`Ward Stay`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/WardStay), [`Bed Stay`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/BedStay), [`Home Leave`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/HomeLeave), [`Critical Care Period`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/CriticalCarePeriod), [`Critical Care Daily Summary`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/CriticalCareDailySummary) | `Critical Care Daily Summary` also carries clinical scores |
+| `Encounter.location` history | - | `Encounter.location` | [`Bed History`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/BedHistory), [`Uec Location History`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/UecLocationHistories) | |
+| `Encounter` - emergency | [`Visit`](https://nw-gmsa.github.io/en/StructureDefinition-Visit.html) | [`InterweaveEncounter`](https://fhir.interweavedigital.com/R4/StructureDefinition-Interweave-Encounter.html) (class EMER) | [`Uec Attendance`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/UecAttendance) | NHS DD Emergency Care Attendance |
+| `Encounter` - outpatient / ambulatory | [`Visit`](https://nw-gmsa.github.io/en/StructureDefinition-Visit.html) | [`InterweaveEncounter`](https://fhir.interweavedigital.com/R4/StructureDefinition-Interweave-Encounter.html) (class AMB) | [`Outpatient Activity`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/OutpatientActivity), [`Ward Attendance`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/WardAttendance) | |
+| `Encounter` - virtual ward | - | - | [`Virtual Ward Stay`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/VirtualWardStay) | |
+| `EpisodeOfCare` | - (base reference from [`Hospital Spell`](https://nw-gmsa.github.io/en/StructureDefinition-HospitalSpell.html)) | [`InterweaveEpisodeOfCare`](https://fhir.interweavedigital.com/R4/StructureDefinition-Interweave-EpisodeOfCare.html) | [`Patient Pathway`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/PatientPathway), [`Cancer Pathway`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/CancerPathway) | FDP `Patient Pathway` starts when a referral is accepted and links to RTT periods |
+| `Flag` | - | [`InterweaveFlag`](https://fhir.interweavedigital.com/R4/StructureDefinition-Interweave-Flag.html) | [`Patient Alert`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/PatientAlert), [`Safeguarding Vulnerability Factor`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/SafeguardingVulnerabilityFactor), [`Alert Dismissal Reason`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/ShoAlertDismissalReason), [`Alert User Groups`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/CcsAlertUserGroups) | |
+| `Account` / Financial | - | - | [`Overseas Visitor Charging Category Period`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/OverseasVisitorChargingCategoryPeriod) | FHIR Financial module (`Account`, `Coverage`) |
 {:.grid}
 
 #### Service provider directory
 
 | FHIR resource | NW Genomics | Interweave | NHS FDP CDM objects | Notes |
 |---|---|---|---|---|
-| `Practitioner` | `Practitioner` | `Practitioner` | `Care Professional`, `Employee` | |
-| `PractitionerRole` | `PractitionerRole` | `PractitionerRole` | `Assigned Care Professional`, `Team Member`, `Team Membership` | `Assigned Care Professional` links a professional to a patient's care, closer to `CareTeam.participant` or `Encounter.participant` |
-| `Organization` | `Organization` | `Organization` | `Team`, `Site` | Most FDP objects also carry `Source Org Codes` instead of an organisation reference |
-| `HealthcareService` | - | `HealthcareService` | `Care Service`, `Ers Service`, `Virtual Ward`, `Clinic Type` | `Ers Service` is a service from the NHS e-Referral Service directory |
-| `Location` | - | `Location` | `Location`, `Ward`, `Room`, `Bed` | |
-| Terminology (`CodeSystem`) | - | - | `Specialty` | In FHIR this is a coded value (e.g. `PractitionerRole.specialty`), not a resource |
+| `Practitioner` | [`Practitioner`](https://nw-gmsa.github.io/en/StructureDefinition-Practitioner.html) | [`Practitioner`](https://fhir.interweavedigital.com/R4/StructureDefinition-Interweave-Practitioner.html) | [`Care Professional`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/CareProfessional), [`Employee`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/Employee) | |
+| `PractitionerRole` | [`PractitionerRole`](https://nw-gmsa.github.io/en/StructureDefinition-PractitionerRole.html) | [`PractitionerRole`](https://fhir.interweavedigital.com/R4/StructureDefinition-Interweave-PractitionerRole.html) | [`Assigned Care Professional`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/AssignedCareProfessional), [`Team Member`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/CdmTeamMember), [`Team Membership`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/CdmTeamMembership) | `Assigned Care Professional` links a professional to a patient's care, closer to `CareTeam.participant` or `Encounter.participant` |
+| `Organization` | [`Organization`](https://nw-gmsa.github.io/en/StructureDefinition-Organization.html) | [`Organization`](https://fhir.interweavedigital.com/R4/StructureDefinition-Interweave-Organization.html) | [`Team`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/CdmTeam), [`Site`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/Site) | Most FDP objects also carry `Source Org Codes` instead of an organisation reference |
+| `HealthcareService` | - | [`HealthcareService`](https://fhir.interweavedigital.com/R4/StructureDefinition-Interweave-HealthcareService.html) | [`Care Service`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/CareService), [`Ers Service`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/ErsService), [`Virtual Ward`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/VirtualWard), [`Clinic Type`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/ClinicType) | `Ers Service` is a service from the NHS e-Referral Service directory |
+| `Location` | - | [`Location`](https://fhir.interweavedigital.com/R4/StructureDefinition-Interweave-Location.html) | [`Location`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/Location), [`Ward`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/Ward), [`Room`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/Room), [`Bed`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/Bed) | |
+| Terminology (`CodeSystem`) | - | - | [`Specialty`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/Specialty) | In FHIR this is a coded value (e.g. `PractitionerRole.specialty`), not a resource |
 {:.grid}
 
 ### Clinical
 
 | FHIR resource | NW Genomics | Interweave | NHS FDP CDM objects | Notes |
 |---|---|---|---|---|
-| `AllergyIntolerance` | - | `InterweaveAllergyIntolerance` | `Patient Allergy` | |
-| `Condition` | `Condition` | `InterweaveCondition` | `Patient Diagnosis`, `Comorbidity`, `Disability`, `Injury`, `Special Educational Need` | UK profiles often record disability and special needs as `Condition` or `Observation`; there is no single rule |
-| `Condition` / `EpisodeOfCare` - pregnancy | - | `Observation` (pregnancy EDD) | `Pregnancy`, `Labour`, `Birth` | FHIR has no maternity-specific resources; these are usually `EpisodeOfCare`, `Encounter`, `Procedure` and `Observation` |
-| `Procedure` | `Procedure` | `InterweaveProcedure` | `Procedure`, `Procedure Status`, `Procedure Type`, `Cancer Treatment` | `Procedure Type` is a coded list (terminology) |
-| `FamilyMemberHistory` | `FamilyMemberHistory` | - | - | Genomics-specific in NW Genomics |
-| `CarePlan` | - | `InterweaveCarePlan` | `Community Care Plan`, `Child Protection Plan` | |
-| `CareTeam` | - | - | `Mdt Meeting` | An MDT meeting is also an `Encounter` in some designs |
-| `RiskAssessment` / scored `Observation` | - | `Observation` (NEWS2 score) | `Scored Assessment` | NHS DD Assessment Tool. Could also be `QuestionnaireResponse` |
-| `Observation` (social history) | - | - | `Social And Personal Circumstance` | FHIR puts social history `Observation`s in Diagnostics; listed here as it is clinical context |
-| No core resource | - | - | `Mental Health Act Legal Status` | In UK FHIR usually an extension or `EpisodeOfCare` / `Consent` |
+| `AllergyIntolerance` | - | [`InterweaveAllergyIntolerance`](https://fhir.interweavedigital.com/R4/StructureDefinition-Interweave-AllergyIntolerance.html) | [`Patient Allergy`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/PatientAllergy) | |
+| `Condition` | [`Condition`](https://nw-gmsa.github.io/en/StructureDefinition-Condition.html) | [`InterweaveCondition`](https://fhir.interweavedigital.com/R4/StructureDefinition-Interweave-Condition.html) | [`Patient Diagnosis`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/PatientDiagnosis), [`Comorbidity`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/Comorbidity), [`Disability`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/Disability), [`Injury`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/Injury), [`Special Educational Need`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/SpecialEducationalNeed) | UK profiles often record disability and special needs as `Condition` or `Observation`; there is no single rule |
+| `Condition` / `EpisodeOfCare` - pregnancy | - | [`Observation`](https://fhir.interweavedigital.com/R4/StructureDefinition-Interweave-Observation.html) (pregnancy EDD) | [`Pregnancy`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/Pregnancy), [`Labour`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/Labour), [`Birth`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/Birth) | FHIR has no maternity-specific resources; these are usually `EpisodeOfCare`, `Encounter`, `Procedure` and `Observation` |
+| `Procedure` | [`Procedure`](https://nw-gmsa.github.io/en/StructureDefinition-Procedure.html) | [`InterweaveProcedure`](https://fhir.interweavedigital.com/R4/StructureDefinition-Interweave-Procedure.html) | [`Procedure`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/Procedure), [`Procedure Status`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/ProcedureStatus), [`Procedure Type`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/ProcedureType), [`Cancer Treatment`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/CancerTreatment) | `Procedure Type` is a coded list (terminology) |
+| `FamilyMemberHistory` | [`FamilyMemberHistory`](https://nw-gmsa.github.io/en/StructureDefinition-FamilyMemberHistory.html) | - | - | Genomics-specific in NW Genomics |
+| `CarePlan` | - | [`InterweaveCarePlan`](https://fhir.interweavedigital.com/R4/StructureDefinition-Interweave-CarePlan.html) | [`Community Care Plan`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/CommunityCarePlan), [`Child Protection Plan`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/ChildProtectionPlan) | |
+| `CareTeam` | - | - | [`Mdt Meeting`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/mdtMeeting) | An MDT meeting is also an `Encounter` in some designs |
+| `RiskAssessment` / scored `Observation` | - | [`Observation`](https://fhir.interweavedigital.com/R4/StructureDefinition-Interweave-Observation.html) (NEWS2 score) | [`Scored Assessment`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/ScoredAssessment) | NHS DD Assessment Tool. Could also be `QuestionnaireResponse` |
+| `Observation` (social history) | - | - | [`Social And Personal Circumstance`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/SocialAndPersonalCircumstance) | FHIR puts social history `Observation`s in Diagnostics; listed here as it is clinical context |
+| No core resource | - | - | [`Mental Health Act Legal Status`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/MentalHealthActLegalStatus) | In UK FHIR usually an extension or `EpisodeOfCare` / `Consent` |
 {:.grid}
 
 ### Diagnostics
 
 | FHIR resource | NW Genomics | Interweave | NHS FDP CDM objects | Notes |
 |---|---|---|---|---|
-| `ServiceRequest` (diagnostic order) | `ServiceRequest` (genomic test order) | `InterweaveServiceRequest` | - | **No order object in FDP.** Order status, ordering specialty and laboratory number are properties on `Test Result` |
-| `DiagnosticReport` + `Observation` | `DiagnosticReport`, `Laboratory Analyte Result` | `InterweaveDiagnosticReport`, `InterweaveObservation` | `Test Result` | FDP `Test Result` is one flat row per result (name, value, unit, normal range, status) |
-| `DiagnosticReport` - specialist | `DiagnosticReport` | `InterweaveDiagnosticReport` | `Histology`, `Endoscopy`, `Radiology Exam` | One FDP object per discipline. `Radiology Exam` is also close to `ImagingStudy` |
-| `Observation` - vital signs | - | Vital signs profiles (BP, heart rate, SpO2, temperature, NEWS2, ACVPU) | `Observation` | FDP `Observation` is vital signs only and explicitly excludes investigations |
-| `Observation` - clinical finding | - | `InterweaveObservation` | `Finding` | FDP: "clinically observed states ... not direct measurements", e.g. frailty, mobility |
+| `ServiceRequest` (diagnostic order) | [`ServiceRequest`](https://nw-gmsa.github.io/en/StructureDefinition-ServiceRequest.html) (genomic test order) | [`InterweaveServiceRequest`](https://fhir.interweavedigital.com/R4/StructureDefinition-Interweave-ServiceRequest.html) | - | **No order object in FDP.** Order status, ordering specialty and laboratory number are properties on `Test Result` |
+| `DiagnosticReport` + `Observation` | [`DiagnosticReport`](https://nw-gmsa.github.io/en/StructureDefinition-DiagnosticReport.html), [`Laboratory Analyte Result`](https://nw-gmsa.github.io/en/StructureDefinition-LaboratoryAnalyteResult.html) | [`InterweaveDiagnosticReport`](https://fhir.interweavedigital.com/R4/StructureDefinition-Interweave-DiagnosticReport.html), [`InterweaveObservation`](https://fhir.interweavedigital.com/R4/StructureDefinition-Interweave-Observation.html) | [`Test Result`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/TestResult) | FDP `Test Result` is one flat row per result (name, value, unit, normal range, status) |
+| `DiagnosticReport` - specialist | [`DiagnosticReport`](https://nw-gmsa.github.io/en/StructureDefinition-DiagnosticReport.html) | [`InterweaveDiagnosticReport`](https://fhir.interweavedigital.com/R4/StructureDefinition-Interweave-DiagnosticReport.html) | [`Histology`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/Histology), [`Endoscopy`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/Endoscopy), [`Radiology Exam`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/RadiologyExam) | One FDP object per discipline. `Radiology Exam` is also close to `ImagingStudy` |
+| `Observation` - vital signs | - | Vital signs profiles (BP, heart rate, SpO2, temperature, NEWS2, ACVPU) | [`Observation`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/Observation) | FDP `Observation` is vital signs only and explicitly excludes investigations |
+| `Observation` - clinical finding | - | [`InterweaveObservation`](https://fhir.interweavedigital.com/R4/StructureDefinition-Interweave-Observation.html) | [`Finding`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/Finding) | FDP: "clinically observed states ... not direct measurements", e.g. frailty, mobility |
 | `Observation` - genomic | Variant, Genotype, Haplotype, Molecular Consequence, Diagnostic / Therapeutic Implication | - | - | **Gap in FDP** |
-| `Specimen` | `Specimen` | - | - | **Gap in FDP** |
+| `Specimen` | [`Specimen`](https://nw-gmsa.github.io/en/StructureDefinition-Specimen.html) | - | - | **Gap in FDP** |
 | `MolecularSequence`, `ImagingStudy`, `BodyStructure` | - | - | - | |
 {:.grid}
 
@@ -496,9 +496,9 @@ most. See [Encounters, spells and episodes](#encounters-spells-and-episodes) bel
 
 | FHIR resource | NW Genomics | Interweave | NHS FDP CDM objects | Notes |
 |---|---|---|---|---|
-| `ServiceRequest` (referral) | `ServiceRequest` (Genetic Clinical Referral) | `InterweaveServiceRequest`, `EpisodeOfCare.referralRequest` | `Referral`, `Uec Referral` | FDP `Referral` is scoped to outpatient referrals |
-| `ServiceRequest` / `Task` (transfer of care) | `ServiceRequest` + `Task` (LAB-35 / LAB-36 sub-orders) | - | `Inter-Provider Transfer`, `Transfer Of Care Request` | Both describe care moving between providers or services. NW Genomics treats each boundary as a new order (see [Order hierarchy](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/OrderHierarchyServiceRequestAndTask.md)) |
-| `Task` | `Task`, `WorkOrder` | - | `Booking Request`, `Booking Request Comment` | `Booking Request` asks for an inpatient encounter to be booked, moved or cancelled in a theatre session |
+| `ServiceRequest` (referral) | [`ServiceRequest`](https://nw-gmsa.github.io/en/StructureDefinition-ServiceRequest.html) (Genetic Clinical Referral) | [`InterweaveServiceRequest`](https://fhir.interweavedigital.com/R4/StructureDefinition-Interweave-ServiceRequest.html), `EpisodeOfCare.referralRequest` | [`Referral`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/Referral), [`Uec Referral`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/UecReferral) | FDP `Referral` is scoped to outpatient referrals |
+| `ServiceRequest` / `Task` (transfer of care) | [`ServiceRequest`](https://nw-gmsa.github.io/en/StructureDefinition-ServiceRequest.html) + [`Task`](https://nw-gmsa.github.io/en/StructureDefinition-Task.html) (LAB-35 / LAB-36 sub-orders) | - | [`Inter-Provider Transfer`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/InterProviderTransfer), [`Transfer Of Care Request`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/TransferOfCareRequest) | Both describe care moving between providers or services. NW Genomics treats each boundary as a new order (see [Order hierarchy](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/OrderHierarchyServiceRequestAndTask.md)) |
+| `Task` | [`Task`](https://nw-gmsa.github.io/en/StructureDefinition-Task.html), [`WorkOrder`](https://nw-gmsa.github.io/en/StructureDefinition-WorkOrder.html) | - | [`Booking Request`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/BookingRequest), [`Booking Request Comment`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/BookingRequestComment) | `Booking Request` asks for an inpatient encounter to be booked, moved or cancelled in a theatre session |
 {:.grid}
 
 #### Waiting lists
@@ -510,27 +510,27 @@ Administration.
 
 | FHIR resource | NW Genomics | Interweave | NHS FDP CDM objects | Notes |
 |---|---|---|---|---|
-| `ServiceRequest` + planned `Encounter` | - | `EpisodeOfCare` (`waitlist`) | `Encounter`, `Eal Entry`, `Admission Offer` | FDP `Encounter` = elective admission list entry. `Eal Entry` holds the same content plus RTT metadata |
-| `List` / `Group` | - | - | `Waitlist`, `Waitlist Entry`, `Diagnostics Waitlist Entry`, `Waiting List - Helper`, `Waiting List Metric` | Every FDP `Encounter` and `Outpatient Activity` must have a `Waitlist Entry` |
-| `Flag` / `Task` (validation) | - | - | `Waiting List Alert V2`, `Waiting List Alert Comment`, `Encounter Confirmed Waiter`, `Confirmed Waiter Validation Outcome`, `Close Encounter Reason`, `Close Encounter Evidence Source`, `Encounter Priority Change Option` | Waiting list validation workflow |
-| `Annotation` (notes on a resource) | - | - | `Encounter Scheduling Comment`, `Pathway Comment`, `Cancer Pathway Note`, `Cancer Tracking Comment` | In FHIR these are usually `note` elements, not separate resources |
+| `ServiceRequest` + planned `Encounter` | - | [`EpisodeOfCare`](https://fhir.interweavedigital.com/R4/StructureDefinition-Interweave-EpisodeOfCare.html) (`waitlist`) | [`Encounter`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/Encounter), [`Eal Entry`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/EalEntry), [`Admission Offer`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/AdmissionOffer) | FDP `Encounter` = elective admission list entry. `Eal Entry` holds the same content plus RTT metadata |
+| `List` / `Group` | - | - | [`Waitlist`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/Waitlist), [`Waitlist Entry`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/WaitlistEntry), [`Diagnostics Waitlist Entry`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/DiagnosticsWaitlistEntry), [`Waiting List - Helper`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/ShoUnbookedPatient), [`Waiting List Metric`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/ShoWaitlistMetric) | Every FDP `Encounter` and `Outpatient Activity` must have a `Waitlist Entry` |
+| `Flag` / `Task` (validation) | - | - | [`Waiting List Alert V2`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/_inpatientWaitingListAlertV2), [`Waiting List Alert Comment`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/ShoWaitlistAlertComment), [`Encounter Confirmed Waiter`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/ShoEncounterConfirmedWaiter), [`Confirmed Waiter Validation Outcome`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/ShoConfirmedWaiterValidationOutcome), [`Close Encounter Reason`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/ShoCloseEncounterReason), [`Close Encounter Evidence Source`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/ShoCloseEncounterEvidenceSource), [`Encounter Priority Change Option`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/EncounterPriorityChangeOption) | Waiting list validation workflow |
+| `Annotation` (notes on a resource) | - | - | [`Encounter Scheduling Comment`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/ShoEncounterSchedulingComment), [`Pathway Comment`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/CdmPathwayComment), [`Cancer Pathway Note`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/CancerPathwayNote), [`Cancer Tracking Comment`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/CancerTrackingComment) | In FHIR these are usually `note` elements, not separate resources |
 {:.grid}
 
 #### Scheduling
 
 | FHIR resource | NW Genomics | Interweave | NHS FDP CDM objects | Notes |
 |---|---|---|---|---|
-| `Appointment` | - | `InterweaveAppointment` | `Appointment`, `Theatre Booking`, `Room Booking` | |
-| `Schedule` | - | `InterweaveSchedule` | `Clinic Session`, `Theatre Session`, `Staff Unavailability` | |
-| `Slot` | - | `InterweaveSlot` | `Clinic Slot` | |
-| `Task` (session management) | - | - | `Theatre Session Action`, `Theatre Session Action Type`, `Theatre Session Comment`, `Theatre Action Comment`, `Reviewed Theatre Sessions`, `Reviewed Theatre Session Bookings` | Theatre list management in FDP products |
+| `Appointment` | - | [`InterweaveAppointment`](https://fhir.interweavedigital.com/R4/StructureDefinition-Interweave-Appointment.html) | [`Appointment`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/Appointment), [`Theatre Booking`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/TheatreBooking), [`Room Booking`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/RoomBooking) | |
+| `Schedule` | - | [`InterweaveSchedule`](https://fhir.interweavedigital.com/R4/StructureDefinition-Interweave-Schedule.html) | [`Clinic Session`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/ClinicSession), [`Theatre Session`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/TheatreSession), [`Staff Unavailability`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/StaffUnavailability) | |
+| `Slot` | - | [`InterweaveSlot`](https://fhir.interweavedigital.com/R4/StructureDefinition-Interweave-Slot.html) | [`Clinic Slot`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/ClinicSlot) | |
+| `Task` (session management) | - | - | [`Theatre Session Action`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/ShoTheatreAction), [`Theatre Session Action Type`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/ShoTheatreActionType), [`Theatre Session Comment`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/TheatreSessionComment), [`Theatre Action Comment`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/ShoTheatreActionComment), [`Reviewed Theatre Sessions`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/CcsReviewedTheatreSessions), [`Reviewed Theatre Session Bookings`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/CcsReviewedTheatreSessionBookings) | Theatre list management in FDP products |
 {:.grid}
 
 ### Foundation - documents
 
 | FHIR resource | NW Genomics | Interweave | NHS FDP CDM objects | Notes |
 |---|---|---|---|---|
-| `DocumentReference` / `Composition` | `DocumentReference`, `Composition` (genomic report) | `DocumentReference` | `Clinic Letter`, `Clinical Note`, `Mdt Note`, `Emed3 Fit Note` | `Emed3 Fit Note` is the electronic fit note; there is no FHIR core resource for it |
+| `DocumentReference` / `Composition` | [`DocumentReference`](https://nw-gmsa.github.io/en/StructureDefinition-DocumentReference.html), [`Composition`](https://nw-gmsa.github.io/en/StructureDefinition-Composition-GenomicReport.html) (genomic report) | [`DocumentReference`](https://fhir.interweavedigital.com/R4/StructureDefinition-Interweave-DocumentReference.html) | [`Clinic Letter`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/ClinicLetter), [`Clinical Note`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/ClinicalNote), [`Mdt Note`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/MdtNote), [`Emed3 Fit Note`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/EMed3FitNote) | `Emed3 Fit Note` is the electronic fit note; there is no FHIR core resource for it |
 {:.grid}
 
 ### FDP platform objects
@@ -541,10 +541,10 @@ the clinical model.
 
 | NHS FDP CDM objects | Purpose |
 |---|---|
-| `Module Permissioning`, `Object Permissioning` | Access control within FDP |
-| `Trust Setting`, `User Preference` | Application configuration |
-| `Change Log Request`, `Validated Changelog`, `Validated Change Log Comment` | User edits and their validation |
-| `Dataset Refresh Time` | When source data was last loaded |
+| [`Module Permissioning`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/CdmModulePermissioning), [`Object Permissioning`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/CdmObjectPermissioning) | Access control within FDP |
+| [`Trust Setting`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/TrustSetting), [`User Preference`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/UserPreference) | Application configuration |
+| [`Change Log Request`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/ChangeLogRequest), [`Validated Changelog`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/ValidatedChangelog), [`Validated Change Log Comment`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/ValidatedChangeLogComment) | User edits and their validation |
+| [`Dataset Refresh Time`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/DatasetRefreshTime) | When source data was last loaded |
 {:.grid}
 
 ## Encounters, spells and episodes
@@ -609,7 +609,7 @@ The links in the FDP half are simplified: the exact relationships are in the
 
 | Area | FHIR IGs | NHS FDP CDM |
 |---|---|---|
-| Shape | Normalised: results reference orders, orders reference patients and encounters | Denormalised: e.g. `Test Result` carries order status, ordering specialty and laboratory number on one row |
+| Shape | Normalised: results reference orders, orders reference patients and encounters | Denormalised: e.g. [`Test Result`](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/object/TestResult) carries order status, ordering specialty and laboratory number on one row |
 | History | Held inside the resource (`identifier.period`, `name.period`) or as versions | Separate `... History` objects |
 | Organisation | `Organization` references, ODS-prefixed local identifiers (Interweave) | `Source Org Codes`, `Source Org Names`, `Source System Names` properties on each object, and `Allowed Org Group Ids` for access control |
 | Coding | `CodeableConcept` with system and code (SNOMED CT, NHS DD value sets) | Separate `... Code`, `... Description` and `... Local Code` properties |

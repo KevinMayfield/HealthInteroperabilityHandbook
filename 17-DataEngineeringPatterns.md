@@ -50,9 +50,19 @@ reconstructing them ([Chapter 7](07-CoreDataModel.md); for the naming, see
 and HL7 v2 and the IHE profiles built on it still do: they are about events and workflow between systems, with
 event support, `ADT` and order and result messages, at their core
 ([Chapter 8](08-EventNotifications.md)). Many FHIR Implementation Guides, though, lean towards data engineering:
-they define data to be queried, extracted and reused, such as FHIR Bulk Data Access (`$export`) for population
-extracts, and guides written for data access, registries and research. They model resources well, but events and
-workflow less so. So "FHIR" on a project doesn't say which plane it serves: check whether a guide defines
+they define data to be queried, extracted and reused. They model resources well, but events and workflow less so.
+For example:
+
+| Guide | What it is for |
+|---|---|
+| [FHIR Bulk Data Access](https://hl7.org/fhir/uv/bulkdata/) | Population-level extracts (`$export`) from a FHIR server: in effect, a standard data pipeline |
+| [US Core](https://hl7.org/fhir/us/core/) | The data a US system must make available through its APIs, for access and reuse |
+| [mCODE (minimal Common Oncology Data Elements)](https://hl7.org/fhir/us/mcode/) | A core set of cancer data elements, for analysis, registries and research |
+| [Data Exchange for Quality Measures (DEQM)](https://hl7.org/fhir/us/davinci-deqm/) | Reporting the data behind quality measures |
+| [Vulcan Real World Data](https://hl7.org/fhir/uv/vulcan-rwd/) | Using data from EHRs as real-world data for clinical research |
+| [FHIR to OMOP](https://build.fhir.org/ig/HL7/fhir-omop-ig/en/) | Mapping FHIR resources into the OMOP Common Data Model: the analytical plane itself |
+{:.grid}
+ So "FHIR" on a project doesn't say which plane it serves: check whether a guide defines
 messages and events between systems, or data for someone to read later. The contract can cross the divide, but
 the operational side still needs the events.
 
