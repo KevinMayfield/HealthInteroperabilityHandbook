@@ -36,10 +36,10 @@ different reader. The [introduction](00-Introduction.md#where-to-start-by-role) 
 |---|---|---|
 | 6 | [Health (Diagnostics) Implementation Patterns](06-ImplementationPatterns.md) | One engine for regional diagnostics: connect each system once, then reach every partner. The messaging patterns for workflow |
 | 7 | [Core Data Model](07-CoreDataModel.md) | What each message carries: the Patient (`PID`), Encounter (`PV1`), Service Request (`ORC`, `OBR`) and Diagnostic Report (`OBR`, `OBX`) wagons in HL7 v2 and FHIR, the data contract, the canonical model, and back- and forward porting |
-| 8 | [Which Station Takes Which Train: Directory Services and Routing](08-DirectoryServicesAndRouting.md) | A directory of which lab accepts which test, and routing that uses it to send each order to the right lab automatically |
-| 9 | [Station Announcements: Event Notifications](09-EventNotifications.md) | Agreed workflow events (accepted, received, cancelled, final), MNS, and one event model carried several ways |
-| 10 | [Tracking the Wagons: Specimen Tracking with GS1](10-TrackingTheWagons.md) | Following physical specimens from hospital to hub to lab with GS1 barcodes, location numbers and EPCIS tracking events |
-| 11 | [Journey Alerts: Topic-Based Subscriptions](11-JourneyAlerts.md) | Follows on from Chapter 9: who hears each announcement, and how they ask to. How the RIE distributes messages today (Content-Based Router, Recipient List), publish-subscribe and the RIE as a Dynamic Router, and topic-based subscriptions in three steps, with specimen tracking and regional management information as examples |
+| 8 | [Directory Services and Routing: Which Station Takes Which Train](08-DirectoryServicesAndRouting.md) | A directory of which lab accepts which test, and routing that uses it to send each order to the right lab automatically |
+| 9 | [Event Notifications: Station Announcements](09-EventNotifications.md) | Agreed workflow events (accepted, received, cancelled, final), MNS, and one event model carried several ways |
+| 10 | [Specimen Tracking with GS1: Tracking the Wagons](10-TrackingTheWagons.md) | Following physical specimens from hospital to hub to lab with GS1 barcodes, location numbers and EPCIS tracking events |
+| 11 | [Topic-Based Subscriptions: Journey Alerts](11-JourneyAlerts.md) | Follows on from Chapter 9: who hears each announcement, and how they ask to. How the RIE distributes messages today (Content-Based Router, Recipient List), publish-subscribe and the RIE as a Dynamic Router, and topic-based subscriptions in three steps, with specimen tracking and regional management information as examples |
 
 ### Part 3: Data and document sharing
 
@@ -48,8 +48,8 @@ different reader. The [introduction](00-Introduction.md#where-to-start-by-role) 
 | Chapter | Title | What it covers |
 |---|---|---|
 | 12 | [API Implementation Patterns](12-APIImplementationPatterns.md) | Sharing persisted data and documents through APIs: the REST API (EU Health Data API, IHE MHD), the API Gateway and API Composition, with the National Imaging Registry and radiology consumer use cases |
-| 13 | [Reports at the Depot: Regional Shared Care Records and the Single Patient Record](13-SharedCareRecordsAndSPR.md) | Sending diagnostic reports to regional shared care records and the NHS Single Patient Record, including the Unified Genomic Record: message trains marshalled into document trains (PDF, HTML, structured), and the Composition wagon |
-| 14 | [The Rail Yard: A Genomic Clinical Repository](14-GenomicClinicalRepository.md) | The FHIR Repository every order and report is copied into, message enrichment of attested reports with stored results, REST access following the EU Health Data API, how it goes deeper than the SPR's Patient Data Manager, and why it is operational, not analytical |
+| 13 | [Regional Shared Care Records and the Single Patient Record: Reports at the Depot](13-SharedCareRecordsAndSPR.md) | Sending diagnostic reports to regional shared care records and the NHS Single Patient Record, including the Unified Genomic Record: message trains marshalled into document trains (PDF, HTML, structured), and the Composition wagon |
+| 14 | [A Genomic Clinical Repository: The Rail Yard](14-GenomicClinicalRepository.md) | The FHIR Repository every order and report is copied into, message enrichment of attested reports with stored results, REST access following the EU Health Data API, how it goes deeper than the SPR's Patient Data Manager, and why it is operational, not analytical |
 | 15 | [EU Reports and the NHS England Single Patient Record](15-EUReportsAndSPR.md) | An executive view of imaging (NIR), pathology (NHS Pathology) and genomic (UGR) reports sent to the SPR as FHIR Documents following the HL7 Europe Imaging and Laboratory Report standards. Part 1 covers the report as narrative: the sections of each Composition, and the narrative in HL7 v2 coded by section. Part 2 adds structured data: archetypes on each section, and pathology discrete results. The same patterns are then shown in the EU Hospital Discharge Report and the International Patient Summary |
 | 16 | [Security Considerations](16-SecurityConsiderations.md) | Encryption, authentication, OAuth2 authorisation (IHE IUA), scopes, audit logging (IHE BALP) and consent |
 
@@ -61,9 +61,9 @@ Where software engineering hands over to data engineering: loading files onto th
 
 | Chapter | Title | What it covers |
 |---|---|---|
-| 17 | [Data Engineering on the Railway: Domains, Contracts and APIs](17-DataEngineering.md) | For data engineers: the earlier parts' messages, events and APIs in ETL terms; Domain Driven Design and data mesh as the same domain approach; FHIR profiles as data contracts; the NHS Data Dictionary as the common root; data and document APIs as the main link |
-| 18 | [Loading the Wagons: Data Pipelines from Files to FHIR](18-DataPipelines.md) | CSVs, VCFs and spreadsheets loaded onto the network's wagons: extract, map, validate against the profile, load. Worked examples: an order from a CSV, test results from a VCF, and the Test Directory CodeSystems |
-| 19 | [Labelling the Wagons: From Free Text to Coded Data](19-StructuredData.md) | Why coded data is where the two sides depend on each other: structuring free-text cytogenetics, SNOMED CT to HPO, and a coded genomic outcome back onto the EPR problem list |
+| 17 | [Data Engineering: Domains, Contracts and APIs on the Railway](17-DataEngineering.md) | For data engineers: the earlier parts' messages, events and APIs in ETL terms; Domain Driven Design and data mesh as the same domain approach; FHIR profiles as data contracts; the NHS Data Dictionary as the common root; data and document APIs as the main link |
+| 18 | [Data Pipelines from Files to FHIR: Loading the Wagons](18-DataPipelines.md) | CSVs, VCFs and spreadsheets loaded onto the network's wagons: extract, map, validate against the profile, load. Worked examples: an order from a CSV, test results from a VCF, and the Test Directory CodeSystems |
+| 19 | [From Free Text to Coded Data: Labelling the Wagons](19-StructuredData.md) | Why coded data is where the two sides depend on each other: structuring free-text cytogenetics, SNOMED CT to HPO, and a coded genomic outcome back onto the EPR problem list |
 | 20 | [Monitoring Network Performance: Data Engineering with NDRS, FDP and OMOP](20-MonitoringNetworkPerformance.md) | Monitoring turnaround from copies of the network's traffic, and the downstream registries and data platforms that reuse its data |
 
 ### Part 5: EHR standards: data capture in applications
@@ -83,6 +83,14 @@ Where software engineering hands over to data engineering: loading files onto th
 |---|---|---|
 | 23 | [Informatics Issues for NHS England](23-InformaticsIssues.md) | Issues found along the clinical pathway and across NHS England services, with recommendations, written for discussion with NHS England |
 | 24 | [Terminology Patterns: Translating Codes and Units](24-TerminologyPatterns.md) | Six patterns, simplest first: Lookup Table (local codes to SNOMED CT, LOINC and UCUM); Value Set (which standard codes a field may carry); Concept Map (shared maps, such as standard codes to the MDS); Terminology Service (IHE SVCM `ITI-101`); External Terminology Service (`ITI-99`); and AI-Assisted Mapping for building the maps. Use cases: NPEx and SNOMED CT PaLM, GM Pathology and Snoflake; and where national bodies can reduce technical debt. A specimen type, a tumour cell content Observation and its UCUM unit as examples, simplest pattern first |
+
+### Annexes
+
+*Reference material.*
+
+| Annex | Title | What it covers |
+|---|---|---|
+| A | [Identifiers and Codes, the Links Between the Models](AnnexA-IdentifiersAndCodes.md) | How HL7 v2, the NW Genomics and Interweave FHIR IGs, GP Connect and the NHS FDP Canonical Data Model hold the key identifiers (NHS Number, MRN, spell, placer and filler, accession, UBRN, PPID, ODS) and national code systems: the join keys between operational and analytic models |
 
 ## Chapter outlines
 
@@ -168,14 +176,14 @@ Where software engineering hands over to data engineering: loading files onto th
 - [Different groups, different languages](07-CoreDataModel.md#different-groups-different-languages) and [from a local standard to a shared one](07-CoreDataModel.md#from-a-local-standard-to-a-shared-one)
 - [Summary](07-CoreDataModel.md#summary) and [lessons](07-CoreDataModel.md#lessons)
 
-### 8. [Which Station Takes Which Train: Directory Services and Routing](08-DirectoryServicesAndRouting.md)
+### 8. [Directory Services and Routing: Which Station Takes Which Train](08-DirectoryServicesAndRouting.md)
 
 - [Why a directory is needed](08-DirectoryServicesAndRouting.md#why-a-directory-is-needed)
 - [What the directory records](08-DirectoryServicesAndRouting.md#what-the-directory-records)
 - [Routing: the signal box](08-DirectoryServicesAndRouting.md#routing-the-signal-box)
 - [When the route changes](08-DirectoryServicesAndRouting.md#when-the-route-changes)
 
-### 9. [Station Announcements: Event Notifications](09-EventNotifications.md)
+### 9. [Event Notifications: Station Announcements](09-EventNotifications.md)
 
 - [The same words at every station](09-EventNotifications.md#the-same-words-at-every-station)
 - [Signals: when events are emitted](09-EventNotifications.md#signals-when-events-are-emitted)
@@ -186,7 +194,7 @@ Where software engineering hands over to data engineering: loading files onto th
 - [One event model, several carriers](09-EventNotifications.md#one-event-model-several-carriers)
 - [Future: FHIR Workflow alongside IHE LTW](09-EventNotifications.md#future-fhir-workflow-alongside-ihe-ltw), including [forward porting the process into FHIR](09-EventNotifications.md#forward-porting-the-process-into-fhir)
 
-### 10. [Tracking the Wagons: Specimen Tracking with GS1](10-TrackingTheWagons.md)
+### 10. [Specimen Tracking with GS1: Tracking the Wagons](10-TrackingTheWagons.md)
 
 - [Two different jobs](10-TrackingTheWagons.md#two-different-jobs)
 - [Use what logistics already uses](10-TrackingTheWagons.md#use-what-logistics-already-uses)
@@ -195,7 +203,7 @@ Where software engineering hands over to data engineering: loading files onto th
 - [One specimen, many forms](10-TrackingTheWagons.md#one-specimen-many-forms)
 - [From scan to announcement](10-TrackingTheWagons.md#from-scan-to-announcement)
 
-### 11. [Journey Alerts: Topic-Based Subscriptions](11-JourneyAlerts.md)
+### 11. [Topic-Based Subscriptions: Journey Alerts](11-JourneyAlerts.md)
 
 *Draft, follows on from Chapter 9.*
 
@@ -211,14 +219,14 @@ Where software engineering hands over to data engineering: loading files onto th
 - [Use cases](12-APIImplementationPatterns.md#use-cases): the National Imaging Registry, and a radiology consumer
 - [Summary](12-APIImplementationPatterns.md#summary)
 
-### 13. [Reports at the Depot: Regional Shared Care Records and the Single Patient Record](13-SharedCareRecordsAndSPR.md)
+### 13. [Regional Shared Care Records and the Single Patient Record: Reports at the Depot](13-SharedCareRecordsAndSPR.md)
 
 - [From running line to depot](13-SharedCareRecordsAndSPR.md#from-running-line-to-depot), including [marshalling the document train](13-SharedCareRecordsAndSPR.md#marshalling-the-document-train) and [the Composition wagon](13-SharedCareRecordsAndSPR.md#the-composition-wagon), [assembling the document from the wagons](13-SharedCareRecordsAndSPR.md#assembling-the-document-from-the-wagons)
 - [Diagnostic Reports for Single Patient Record](13-SharedCareRecordsAndSPR.md#diagnostic-reports-for-single-patient-record)
 - [The three questions, in railway terms](13-SharedCareRecordsAndSPR.md#the-three-questions-in-railway-terms)
 - [The analogy at a glance](13-SharedCareRecordsAndSPR.md#the-analogy-at-a-glance)
 
-### 14. [The Rail Yard: A Genomic Clinical Repository](14-GenomicClinicalRepository.md)
+### 14. [A Genomic Clinical Repository: The Rail Yard](14-GenomicClinicalRepository.md)
 
 - [Every train leaves a copy in the yard](14-GenomicClinicalRepository.md#every-train-leaves-a-copy-in-the-yard)
 - [Picking up wagons: message enrichment](14-GenomicClinicalRepository.md#picking-up-wagons-message-enrichment), including [the report is still the attested report](14-GenomicClinicalRepository.md#the-report-is-still-the-attested-report)
@@ -239,7 +247,7 @@ Where software engineering hands over to data engineering: loading files onto th
 - [The API gateway](16-SecurityConsiderations.md#the-api-gateway): encryption, rate limiting, identification and authentication
 - [The data platform](16-SecurityConsiderations.md#the-data-platform): authorisation, scopes, audit logging, consent and data security
 
-### 17. [Data Engineering on the Railway: Domains, Contracts and APIs](17-DataEngineering.md)
+### 17. [Data Engineering: Domains, Contracts and APIs on the Railway](17-DataEngineering.md)
 
 - [The railway, in data engineering terms](17-DataEngineering.md#the-railway-in-data-engineering-terms)
 - [Domains on both sides](17-DataEngineering.md#domains-on-both-sides)
@@ -247,7 +255,7 @@ Where software engineering hands over to data engineering: loading files onto th
 - [Some good news: a common root](17-DataEngineering.md#some-good-news-a-common-root)
 - [The main link: data and document APIs](17-DataEngineering.md#the-main-link-data-and-document-apis)
 
-### 18. [Loading the Wagons: Data Pipelines from Files to FHIR](18-DataPipelines.md)
+### 18. [Data Pipelines from Files to FHIR: Loading the Wagons](18-DataPipelines.md)
 
 - [The same four steps every time](18-DataPipelines.md#the-same-four-steps-every-time)
 - [An order from a CSV](18-DataPipelines.md#an-order-from-a-csv)
@@ -255,7 +263,7 @@ Where software engineering hands over to data engineering: loading files onto th
 - [Reference data from spreadsheets](18-DataPipelines.md#reference-data-from-spreadsheets)
 - [Where software and data engineering meet](18-DataPipelines.md#where-software-and-data-engineering-meet)
 
-### 19. [Labelling the Wagons: From Free Text to Coded Data](19-StructuredData.md)
+### 19. [From Free Text to Coded Data: Labelling the Wagons](19-StructuredData.md)
 
 - [Free text to coded findings](19-StructuredData.md#free-text-to-coded-findings)
 - [Translating codes between contexts](19-StructuredData.md#translating-codes-between-contexts)

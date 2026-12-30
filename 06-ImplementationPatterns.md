@@ -103,7 +103,7 @@ Three points are often confused.
 receiver, as with an MLLP connection or a MESH mailbox. Or it can be published to a topic, where whoever has
 subscribed receives it, as with MNS or FHIR Subscriptions
 ([Publish-Subscribe Channel](#11-publish-subscribe-channel-every-subscriber-gets-the-event), and
-[Chapter 11: Journey Alerts](11-JourneyAlerts.md)). The kind of message, command, event or document, does not
+[Chapter 11: Topic-Based Subscriptions](11-JourneyAlerts.md)). The kind of message, command, event or document, does not
 depend on the kind of channel.
 
 **REST doesn't replace messaging.** A REST API shares what a system has persisted: a consumer reads or searches
@@ -285,7 +285,7 @@ order and specimen identifiers (the aggregate of
 [Chapter 21](21-InformaticsModels.md#assembling-the-aggregate-from-many-messages)). Enrichment reads
 from that assembled genomic record: by the time the report arrives, the order, sub-orders, work orders,
 specimens and structured results for the same request are already there. See
-[Chapter 14: The Rail Yard](14-GenomicClinicalRepository.md) for the repository itself.
+[Chapter 14: A Genomic Clinical Repository](14-GenomicClinicalRepository.md) for the repository itself.
 
 **When a report passes the Results Switch, the RIE picks up wagons from the yard.** It looks in
 the FHIR Repository for structured results that belong to the same order, matching on the
@@ -390,7 +390,7 @@ order on as it arrived. See [Pathology to Genomics Reflex, option
 ![Content Enricher: order enriched with the pathology report](images/rie-enricher-order.svg)
 
 For a less technical version, see
-[Chapter 14: The Rail Yard](14-GenomicClinicalRepository.md#picking-up-wagons-message-enrichment).
+[Chapter 14: A Genomic Clinical Repository](14-GenomicClinicalRepository.md#picking-up-wagons-message-enrichment).
 
 > **Railway analogy:** [Chapter 1: Depots and yards: where the UGR fits](01-DiagnosticRailNetwork.md#depots-and-yards-where-the-ugr-fits)
 

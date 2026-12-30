@@ -1,4 +1,4 @@
-# Loading the Wagons: Data Pipelines from Files to FHIR
+# Data Pipelines from Files to FHIR: Loading the Wagons
 
 <div class="alert alert-danger" role="alert">
 Draft chapter. This is for information and analysis purposes only and is not in active development.
@@ -176,7 +176,7 @@ every code and never invent values (the data engineering ones).
 ## Further reading
 
 - [Chapter 7: Core Data Model](07-CoreDataModel.md): the wagons the pipelines load
-- [Chapter 19: Labelling the Wagons](19-StructuredData.md): when the source is free text
+- [Chapter 19: From Free Text to Coded Data](19-StructuredData.md): when the source is free text
 - [Chapter 20: Monitoring Network Performance](20-MonitoringNetworkPerformance.md): where the
   data goes after the network
 - [NW Genomics FHIR Implementation Guide](https://nw-gmsa.github.io/en/): the profiles and

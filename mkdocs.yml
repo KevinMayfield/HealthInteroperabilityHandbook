@@ -89,10 +89,10 @@ nav:
   - "Part 2: Workflow":
       - "6. Health (Diagnostics) Implementation Patterns": 06-ImplementationPatterns.md
       - "7. Core Data Model": 07-CoreDataModel.md
-      - "8. Which Station Takes Which Train: Directory Services and Routing": 08-DirectoryServicesAndRouting.md
-      - "9. Station Announcements: Event Notifications": 09-EventNotifications.md
-      - "10. Tracking the Wagons: Specimen Tracking with GS1": 10-TrackingTheWagons.md
-      - "11. Journey Alerts: Topic-Based Subscriptions": 11-JourneyAlerts.md
+      - "8. Directory Services and Routing: Which Station Takes Which Train": 08-DirectoryServicesAndRouting.md
+      - "9. Event Notifications: Station Announcements": 09-EventNotifications.md
+      - "10. Specimen Tracking with GS1: Tracking the Wagons": 10-TrackingTheWagons.md
+      - "11. Topic-Based Subscriptions: Journey Alerts": 11-JourneyAlerts.md
       - Worked examples:
           - "Notebook 02: Work orders with Task": notebooks/02-work-orders-worked-example.ipynb
           - "Notebook 04: HL7 v2 ORU_R01 to a FHIR Message": notebooks/04-laboratory-report-fhir-from-hl7v2.ipynb
@@ -101,8 +101,8 @@ nav:
           - "Notebook 10: H&I: HL7 v2 NW standard": notebooks/10-histocompatibility-immunogenetics-hl7v2-nw-standard.ipynb
   - "Part 3: Data and document sharing":
       - "12. API Implementation Patterns": 12-APIImplementationPatterns.md
-      - "13. Reports at the Depot: Regional Shared Care Records and the Single Patient Record": 13-SharedCareRecordsAndSPR.md
-      - "14. The Rail Yard: A Genomic Clinical Repository": 14-GenomicClinicalRepository.md
+      - "13. Regional Shared Care Records and the Single Patient Record: Reports at the Depot": 13-SharedCareRecordsAndSPR.md
+      - "14. A Genomic Clinical Repository: The Rail Yard": 14-GenomicClinicalRepository.md
       - "15. EU Reports and the NHS England Single Patient Record": 15-EUReportsAndSPR.md
       - "16. Security Considerations": 16-SecurityConsiderations.md
       - Worked examples:
@@ -111,9 +111,9 @@ nav:
           - "Notebook 07: RESTful writes to a FHIR repository": notebooks/07-fhir-repository-events-and-aggregates.ipynb
           - "Notebook 06: EU Laboratory Report Document": notebooks/06-eu-laboratory-report-fhir-document.ipynb
   - "Part 4: Data engineering: from messages to data":
-      - "17. Data Engineering on the Railway: Domains, Contracts and APIs": 17-DataEngineering.md
-      - "18. Loading the Wagons: Data Pipelines from Files to FHIR": 18-DataPipelines.md
-      - "19. Labelling the Wagons: From Free Text to Coded Data": 19-StructuredData.md
+      - "17. Data Engineering: Domains, Contracts and APIs on the Railway": 17-DataEngineering.md
+      - "18. Data Pipelines from Files to FHIR: Loading the Wagons": 18-DataPipelines.md
+      - "19. From Free Text to Coded Data: Labelling the Wagons": 19-StructuredData.md
       - "20. Monitoring Network Performance: Data Engineering with NDRS, FDP and OMOP": 20-MonitoringNetworkPerformance.md
       - Worked examples:
           - "Notebook 03: An order from a CSV": notebooks/03-laboratory-order-from-csv.ipynb
@@ -130,6 +130,8 @@ nav:
   - "Part 6: Across all four":
       - "23. Informatics Issues for NHS England": 23-InformaticsIssues.md
       - "24. Terminology Patterns: Translating Codes and Units": 24-TerminologyPatterns.md
+  - Annexes:
+      - "Annex A: Identifiers and Codes": AnnexA-IdentifiersAndCodes.md
   - About:
       - Contents: contents.md
       - All notebooks: notebooks/README.md

@@ -1,4 +1,4 @@
-# Station Announcements: Event Notifications
+# Event Notifications: Station Announcements
 
 <div class="alert alert-danger" role="alert">
 Draft chapter. This is for information and analysis purposes only and is not in active development.
@@ -292,7 +292,7 @@ In practice:
    systems, and FHIR Messaging where a partner prefers FHIR.
 3. **Offer FHIR Subscription** so hospitals can follow the progress of their
    orders through `Task` updates (see
-   [Chapter 11: Journey Alerts](11-JourneyAlerts.md)).
+   [Chapter 11: Topic-Based Subscriptions](11-JourneyAlerts.md)).
 4. **Use CloudEvents attributes as a common envelope** where it helps, without
    replacing the carriers.
 

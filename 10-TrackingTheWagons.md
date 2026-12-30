@@ -1,4 +1,4 @@
-# Tracking the Wagons: Specimen Tracking with GS1
+# Specimen Tracking with GS1: Tracking the Wagons
 
 <div class="alert alert-danger" role="alert">
 Draft chapter. This is for information and analysis purposes only and is not in active development.
@@ -187,7 +187,7 @@ anyone picking up the phone. And because each scan carries a time, the same
 events give the timestamps used to [monitor turnaround](20-MonitoringNetworkPerformance.md#the-telegraph-watching-the-network).
 
 Who is told is a separate question from how the event is recorded.
-[Chapter 11: Journey Alerts](11-JourneyAlerts.md#example-specimen-tracking)
+[Chapter 11: Topic-Based Subscriptions](11-JourneyAlerts.md#example-specimen-tracking)
 proposes a Specimen Tracking topic: a hospital, a laboratory or a
 dashboard subscribes once, and is sent each specimen event on the channel it
 chose, such as an email, in the way an online shop sends delivery updates.
@@ -222,4 +222,4 @@ chose, such as an email, in the way an online shop sends delivery updates.
 - GS1 Application Identifiers: [SSCC (00)](https://ref.gs1.org/ai/00), [GLN (414)](https://ref.gs1.org/ai/414), [GIAI (8004)](https://ref.gs1.org/ai/8004), [GSRN provider (8017)](https://ref.gs1.org/ai/8017), [GSRN recipient (8018)](https://ref.gs1.org/ai/8018), [SRIN (8019)](https://ref.gs1.org/ai/8019)
 - GS1 UK: [patient and staff identification](https://www.gs1uk.org/industries/healthcare/people) (GSRN wristbands linked to the NHS Number)
 - [Pathology to Genomics Reflex](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/PathologyToGenomicsReflex.md): specimen identifiers for blocks and sections sent for genomic testing
-- [Chapter 11: Journey Alerts](11-JourneyAlerts.md): topic-based subscriptions, with specimen tracking as the example
+- [Chapter 11: Topic-Based Subscriptions](11-JourneyAlerts.md): topic-based subscriptions, with specimen tracking as the example

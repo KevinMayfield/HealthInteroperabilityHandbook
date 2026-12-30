@@ -1,4 +1,4 @@
-# Reports at the Depot: Regional Shared Care Records and the Single Patient Record
+# Regional Shared Care Records and the Single Patient Record: Reports at the Depot
 
 *From messages to documents: sending diagnostic reports to regional shared care records and the NHS Single Patient Record, including the Unified Genomic Record (UGR)*
 

@@ -298,6 +298,7 @@ The FDP mappings are from
 
 ## Further reading
 
+- [Annex A: Identifiers and Codes, the Links Between the Models](AnnexA-IdentifiersAndCodes.md): the identifiers and codes that join the operational and analytic models
 - [NHS FDP Canonical Data Model and the upstream operational models](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/FDPCanonicalDataModel.md): the full comparison, including OMOP
 - [NE&Y Management Information (ctDNA)](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/NEYManagementInformation.md): the monitoring feed to NE&Y
 - [Data Security: upstream of registries and data lakes](https://nw-gmsa.github.io/en/DataSecurity.html#upstream-of-registries-and-data-lakes)

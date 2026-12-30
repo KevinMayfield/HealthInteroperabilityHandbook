@@ -9,10 +9,12 @@ set -e
 cd "$(dirname "$0")"
 rm -rf .site-src
 mkdir -p .site-src
-cp [0-9][0-9]-*.md bpmn-viewer.html .site-src/
+cp [0-9][0-9]-*.md Annex*.md bpmn-viewer.html .site-src/
 cp README.md .site-src/contents.md
 cp -R images notebooks scripts site-assets .site-src/
 rm -rf .site-src/scripts/__pycache__
+# {:.grid} is a kramdown table class for the FHIR IG (Jekyll); MkDocs would show it as text
+find .site-src -name "*.md" -exec perl -ni -e 'print unless /^\{:\.grid\}\s*$/' {} +
 # links to README.md point at contents.md on the site
 find .site-src -name "*.md" -exec perl -pi -e 's/\]\(((?:\.\.\/)?)README\.md/](${1}contents.md/g' {} +
 if [ "$1" = "serve" ]; then

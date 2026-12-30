@@ -1,4 +1,4 @@
-# Which Station Takes Which Train: Directory Services and Routing
+# Directory Services and Routing: Which Station Takes Which Train
 
 <div class="alert alert-danger" role="alert">
 Draft chapter. The routing rules described here are being worked out and are subject to change.

@@ -180,9 +180,9 @@ cancer pathway and a standards delivery chain) and [Chapter 5](05-ProcessModels.
 | If you are | You are mostly interested in | Start with |
 | --- | --- | --- |
 | An integration engineer, or a LIMS or EPR supplier | **Workflow**: orders, reports and closed loops | [Chapter 5: Process Models](05-ProcessModels.md), [Chapter 6: Implementation Patterns](06-ImplementationPatterns.md), [Chapter 7: Core Data Model](07-CoreDataModel.md) |
-| A laboratory or service manager | **Workflow**: where each order and specimen is | [Chapter 5: Process Models](05-ProcessModels.md), [Chapter 9: Event Notifications](09-EventNotifications.md), [Chapter 10: Tracking the Wagons](10-TrackingTheWagons.md) |
+| A laboratory or service manager | **Workflow**: where each order and specimen is | [Chapter 5: Process Models](05-ProcessModels.md), [Chapter 9: Event Notifications](09-EventNotifications.md), [Chapter 10: Specimen Tracking](10-TrackingTheWagons.md) |
 | In a shared care record or HIE team, or an ICS or national architect | **Data and document sharing** | [Chapter 12: API Implementation Patterns](12-APIImplementationPatterns.md), [Chapter 13: Shared Care Records and the SPR](13-SharedCareRecordsAndSPR.md), [Chapter 14: A Genomic Clinical Repository](14-GenomicClinicalRepository.md), [Chapter 15: EU Reports and the SPR](15-EUReportsAndSPR.md), [Chapter 16: Security Considerations](16-SecurityConsiderations.md) |
-| A data engineer, analyst, or in performance, commissioning or research | **Data engineering and analytics** | [Chapter 17: Data Engineering on the Railway](17-DataEngineering.md), then [Chapter 20: Monitoring Network Performance](20-MonitoringNetworkPerformance.md) |
+| A data engineer, analyst, or in performance, commissioning or research | **Data engineering and analytics** | [Chapter 17: Data Engineering](17-DataEngineering.md), then [Chapter 20: Monitoring Network Performance](20-MonitoringNetworkPerformance.md) |
 | A business analyst | **Clinical pathways and process**: from NICE and GIRFT to the process each system supports | [Chapter 3: Clinical Pathways](03-ClinicalPathways.md), [Chapter 4: Cancer Pathways and a Standards Delivery Chain](04-CancerPathwaysAndStandards.md), [Chapter 5: Process Models](05-ProcessModels.md), then [Chapter 21: Informatics Models](21-InformaticsModels.md) |
 | A clinical informatician or application developer | **EHR standards**: data capture in applications | [Chapter 21: Informatics Models](21-InformaticsModels.md), [Chapter 22: The Order Entry Form](22-OrderEntryForm.md) |
 | An architect, or at NHS England | **All four**, and how they fit together | [Chapter 6: Implementation Patterns](06-ImplementationPatterns.md), [Chapter 16: Security Considerations](16-SecurityConsiderations.md), [Chapter 23: Informatics Issues for NHS England](23-InformaticsIssues.md), [Chapter 24: Terminology Patterns](24-TerminologyPatterns.md) |
@@ -387,7 +387,7 @@ EHR B -> topics -> EHR 1 / 2 / 3
 
 NHS England's Multicast Notification Service (MNS) and FHIR topic-based subscriptions are examples. See
 [Chapter 9: Event Notifications](09-EventNotifications.md) and
-[Chapter 11: Journey Alerts](11-JourneyAlerts.md).
+[Chapter 11: Topic-Based Subscriptions](11-JourneyAlerts.md).
 
 ## Sharing data and documents through APIs
 

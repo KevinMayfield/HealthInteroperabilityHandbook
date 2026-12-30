@@ -1,4 +1,4 @@
-# Labelling the Wagons: From Free Text to Coded Data
+# From Free Text to Coded Data: Labelling the Wagons
 
 <div class="alert alert-danger" role="alert">
 Draft chapter. This is for information and analysis purposes only and is not in active development.
@@ -136,7 +136,7 @@ That is why coded data is a shared problem, not a data engineering one:
 
 ## Further reading
 
-- [Chapter 18: Loading the Wagons](18-DataPipelines.md): pipelines from files to FHIR
+- [Chapter 18: Data Pipelines](18-DataPipelines.md): pipelines from files to FHIR
 - [Chapter 24: Terminology Patterns](24-TerminologyPatterns.md): translating codes and units
 - [Chapter 21: Informatics Models](21-InformaticsModels.md): archetypes, templates and data
   contracts

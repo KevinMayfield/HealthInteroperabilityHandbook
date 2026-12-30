@@ -1,4 +1,4 @@
-# Journey Alerts: Topic-Based Subscriptions
+# Topic-Based Subscriptions: Journey Alerts
 
 <div class="alert alert-danger" role="alert">
 Draft chapter. This is for information and analysis purposes only and is not in active development.
@@ -10,7 +10,7 @@ catching, and it texts you if it is delayed, changes platform or is
 cancelled. You chose the train, you chose how to be told, and the railway
 sends the same alert to everyone who asked about that train.
 
-[Chapter 9: Station Announcements](09-EventNotifications.md) set out the
+[Chapter 9: Event Notifications](09-EventNotifications.md) set out the
 events the diagnostic network should announce, and the words to use for
 them. This chapter is about who hears each announcement, and how they ask
 to.
@@ -122,7 +122,7 @@ to the online shopping updates everyone knows:
 | Order processed | Specimen accepted, and DNA extracted |
 {:.grid}
 
-[Chapter 10: Tracking the Wagons](10-TrackingTheWagons.md) describes where
+[Chapter 10: Specimen Tracking](10-TrackingTheWagons.md) describes where
 these events come from: a barcode scan at each handover, recorded as an IHE
 Specimen Event Tracking (SET) event. Telling people about them takes three
 steps.
@@ -243,4 +243,4 @@ code.
 - [Enterprise Integration Patterns](https://www.enterpriseintegrationpatterns.com/): [Publish-Subscribe Channel](https://www.enterpriseintegrationpatterns.com/patterns/messaging/PublishSubscribeChannel.html), [Dynamic Router](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DynamicRouter.html), [Durable Subscriber](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DurableSubscription.html)
 - HL7 FHIR [SubscriptionTopic (R4B)](https://hl7.org/fhir/R4B/subscriptiontopic.html) and the [Subscriptions R5 Backport IG](https://build.fhir.org/ig/HL7/fhir-subscription-backport-ig/)
 - [LIMS Synchronisation](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/LIMSSynchronisation.md): a use case for getting LIMS changes into the FHIR Repository, and raising events from it
-- [Chapter 9: Station Announcements](09-EventNotifications.md) and [Chapter 10: Tracking the Wagons](10-TrackingTheWagons.md)
+- [Chapter 9: Event Notifications](09-EventNotifications.md) and [Chapter 10: Specimen Tracking](10-TrackingTheWagons.md)

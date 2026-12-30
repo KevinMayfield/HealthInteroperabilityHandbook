@@ -1,4 +1,4 @@
-# Data Engineering on the Railway: Domains, Contracts and APIs
+# Data Engineering: Domains, Contracts and APIs on the Railway
 
 <div class="alert alert-danger" role="alert">
 Draft chapter. This is for information and analysis purposes only and is not in active development.
@@ -132,8 +132,8 @@ are wrongly merged.
 The gaps are specific, and they are where the two sides drifted apart. The FDP model has no
 hospital spell identifier and no order numbers for tests, and its test codes are weak: one
 field allows either SNOMED CT or ICD-10, and there is no genomic test coding. The full
-comparison is in the research note
-[NHS FDP Canonical Data Model and the upstream operational models](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/FDPCanonicalDataModel.md#identifiers-and-codes-the-links-between-the-models).
+comparison is in
+[Annex A: Identifiers and Codes](AnnexA-IdentifiersAndCodes.md).
 
 ## The main link: data and document APIs
 
@@ -171,10 +171,10 @@ an API built for direct care doesn't automatically permit secondary use.
 
 The rest of this part follows data from the railway into data engineering:
 
-- [Chapter 18: Loading the Wagons](18-DataPipelines.md) is the reverse journey: pipelines that
+- [Chapter 18: Data Pipelines](18-DataPipelines.md) is the reverse journey: pipelines that
   load files, such as CSVs, VCFs and spreadsheets, onto the network's wagons, validated against
   the profiles.
-- [Chapter 19: Labelling the Wagons](19-StructuredData.md) covers coded data: why analytics
+- [Chapter 19: From Free Text to Coded Data](19-StructuredData.md) covers coded data: why analytics
   depends on codes that only operational systems can add.
 - [Chapter 20: Monitoring Network Performance](20-MonitoringNetworkPerformance.md) is where the
   data goes afterwards: the telegraph that watches the network, and the registries and
@@ -205,6 +205,7 @@ The rest of this part follows data from the railway into data engineering:
 - [Chapter 12: API Implementation Patterns](12-APIImplementationPatterns.md): sharing data and
   documents through APIs
 - [Chapter 20: Same railway, different words](20-MonitoringNetworkPerformance.md#same-railway-different-words)
+- [Annex A: Identifiers and Codes, the Links Between the Models](AnnexA-IdentifiersAndCodes.md)
 - [NHS FDP Canonical Data Model and the upstream operational models](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/FDPCanonicalDataModel.md)
 - [EU Health Data API](https://build.fhir.org/ig/euridice-org/eu-health-data-api/en/): resource
   access and document exchange

@@ -9,7 +9,7 @@
 
 ## One pattern, three reports
 
-[Chapter 13: Reports at the Depot](13-SharedCareRecordsAndSPR.md) described reports leaving the
+[Chapter 13: Shared Care Records and the SPR](13-SharedCareRecordsAndSPR.md) described reports leaving the
 running line and being delivered to the depots: regional shared care records
 and the SPR. It asked how each report should arrive: as a PDF, as a readable
 HTML document, or as a readable document with structured data.
@@ -540,7 +540,7 @@ same archetypes.
   summaries follow the same pattern, and can include the diagnostic reports.
 - **Narrative first, structure in steps.** A report can start as readable,
   coded sections and add structured entries as systems allow, as described in
-  [Chapter 13: Reports at the Depot](13-SharedCareRecordsAndSPR.md#the-three-questions-in-railway-terms).
+  [Chapter 13: Shared Care Records and the SPR](13-SharedCareRecordsAndSPR.md#the-three-questions-in-railway-terms).
   The Composition doesn't change; more of its sections carry data.
 - **The narrative needs to arrive in sections.** Today's HL7 v2 reports carry
   the narrative as one PDF or as lines of text. Sending the same text with each
@@ -574,8 +574,8 @@ Notebooks that work through this chapter's ideas, shown with their saved outputs
 ## Further reading
 
 - [Chapter 21: Compositions, the record as documents](21-InformaticsModels.md#compositions-the-record-as-documents)
-- [Chapter 13: Reports at the Depot](13-SharedCareRecordsAndSPR.md), including [the Composition wagon](13-SharedCareRecordsAndSPR.md#the-composition-wagon)
-- [Chapter 14: The Rail Yard](14-GenomicClinicalRepository.md)
+- [Chapter 13: Shared Care Records and the SPR](13-SharedCareRecordsAndSPR.md), including [the Composition wagon](13-SharedCareRecordsAndSPR.md#the-composition-wagon)
+- [Chapter 14: A Genomic Clinical Repository](14-GenomicClinicalRepository.md)
 - [UGR Delivery](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/UGRDelivery.md)
 - [HL7 Europe Imaging Report](https://hl7.eu/fhir/imaging/1.0.0-ballot/en/index.html) (1.0.0 ballot)
 - [HL7 Europe Laboratory Report](https://build.fhir.org/ig/hl7-eu/laboratory/) (continuous build)

@@ -1,4 +1,4 @@
-# The Rail Yard: A Genomic Clinical Repository
+# A Genomic Clinical Repository: The Rail Yard
 
 Beside every busy junction on a Victorian railway there was a yard. Trains
 passing through left wagons in its sidings, and later trains picked them up
