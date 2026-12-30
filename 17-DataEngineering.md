@@ -30,7 +30,7 @@ the same railway described in the terms you already use:
 | What you know | What the earlier parts call it | Where to read about it |
 |---|---|---|
 | Source system | A system of record: the EPR, the laboratory system (LIMS), the radiology system | [Chapter 2](02-DistributedIntegrationPatterns.md) |
-| Change data capture, a change feed | **Event messages**: HL7 v2 `ADT` (admitted, discharged), `ORU_R01` (a result), FHIR Event Messages and subscriptions | [Chapter 9](09-EventNotifications.md), [Chapter 11](11-JourneyAlerts.md) |
+| Change data capture, a change feed | **Event messages**: HL7 v2 `ADT` (admitted, discharged), `ORU_R01` (a result), FHIR Event Messages and subscriptions | [Chapter 8](08-EventNotifications.md), [Chapter 11](11-JourneyAlerts.md) |
 | A row, a record | A **message** (one order, one result) or a **resource** (one `Patient`, one `Observation`) | [Chapter 6](06-ImplementationPatterns.md) |
 | Table schema | A **profile**: a FHIR profile or an HL7 v2 conformance profile | [Chapter 7](07-CoreDataModel.md) |
 | Primary and foreign keys | **Identifiers** (NHS Number, hospital number, spell number, order numbers) and **references** between resources | [Chapter 7: Closing the loop](07-CoreDataModel.md#closing-the-loop-identifiers) |
@@ -158,7 +158,7 @@ Sourcing from these APIs has real advantages over extracts:
   contract fixes your feed too.
 - **Events tell you when to read.** Event messages and subscriptions say that something has
   changed. The API gives you the current state. Together they work like change data capture
-  (see [Chapter 9](09-EventNotifications.md)).
+  (see [Chapter 8](08-EventNotifications.md)).
 - **Identifiers and codes come with the data.** They are part of the contract, not
   reconstructed afterwards.
 

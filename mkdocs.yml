@@ -89,8 +89,8 @@ nav:
   - "Part 2: Workflow":
       - "6. Health (Diagnostics) Implementation Patterns": 06-ImplementationPatterns.md
       - "7. Core Data Model": 07-CoreDataModel.md
-      - "8. Directory Services and Routing: Which Station Takes Which Train": 08-DirectoryServicesAndRouting.md
-      - "9. Event Notifications: Station Announcements": 09-EventNotifications.md
+      - "8. Events and Message Patterns: Station Announcements": 08-EventNotifications.md
+      - "9. Directory Services and Routing: Which Station Takes Which Train": 09-DirectoryServicesAndRouting.md
       - "10. Specimen Tracking with GS1: Tracking the Wagons": 10-TrackingTheWagons.md
       - "11. Topic-Based Subscriptions: Journey Alerts": 11-JourneyAlerts.md
       - Worked examples:

@@ -141,7 +141,7 @@ A directory doesn't just answer questions. It can do the routing too. A signal b
 
 That also makes changes easier. When a test moves to another lab, or a lab can't take work for a while, the directory is updated once, and new orders follow the new route without every hospital changing its systems.
 
-> **In this handbook:** [Chapter 8: directory services and routing](08-DirectoryServicesAndRouting.md) · [Chapter 6: the Content-Based Router](06-ImplementationPatterns.md#3-content-based-router-one-inbound-channel-many-destinations)
+> **In this handbook:** [Chapter 9: directory services and routing](09-DirectoryServicesAndRouting.md) · [Chapter 9: the Content-Based Router](09-DirectoryServicesAndRouting.md#3-content-based-router-one-inbound-channel-many-destinations)
 
 ### A new station, or a train that no longer stops
 
@@ -177,7 +177,7 @@ Three rules keep the gossip trustworthy:
 
 A notice changes what everyone knows, not where the trains go. Each company still sets its own signals: routing rules are still reviewed and agreed. Gossip makes sure every hub is reading the same timetable.
 
-> **In this handbook:** [Chapter 6, pattern 17: Gossip](06-ImplementationPatterns.md#14-gossip-every-engine-learns-every-route) · [Chapter 8: when the route changes](08-DirectoryServicesAndRouting.md#when-the-route-changes) · [Test Directory, Annex A: sharing Endpoints between RIEs (gossip)](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/TestDirectory-AnnexA-EndpointGossip.md)
+> **In this handbook:** [Chapter 9, pattern 17: Gossip](09-DirectoryServicesAndRouting.md#14-gossip-every-engine-learns-every-route) · [Chapter 9: when the route changes](09-DirectoryServicesAndRouting.md#when-the-route-changes) · [Test Directory, Annex A: sharing Endpoints between RIEs (gossip)](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/TestDirectory-AnnexA-EndpointGossip.md)
 
 ### Tracking the wagons
 
@@ -220,7 +220,7 @@ That's something a network can work on. Once the stations share a common set of 
 
 *An illustrative diversion: an order from Alder Hey for the Manchester lab can't be fulfilled, so it's rerouted to Leeds. Each step is announced to Alder Hey and the hub as it happens.*
 
-> **In this handbook:** [Chapter 9: event notifications](09-EventNotifications.md) · [Chapter 23, 1.1: the closed loop](23-InformaticsIssues.md#11-the-closed-loop) · [Chapter 4: the North West children's cancer example](04-CancerPathwaysAndStandards.md#nhs-north-west-children-cancer-example)
+> **In this handbook:** [Chapter 8: event notifications](08-EventNotifications.md) · [Chapter 23, 1.1: the closed loop](23-InformaticsIssues.md#11-the-closed-loop) · [Chapter 4: the North West children's cancer example](04-CancerPathwaysAndStandards.md#nhs-north-west-children-cancer-example)
 
 ### What's already on our network
 
@@ -230,7 +230,7 @@ We aren't starting from nothing. Some of the network is already in place.
 
 **The national ticket office.** NHS England's Genomic Order Management Service is an online system for ordering genomic tests, rather like booking a through ticket. It isn't connected to our network yet, but we've already shown that its orders can be converted into our HL7 v2 messages and passed to a lab. When it connects, the track should fit.
 
-> **In this handbook:** [Chapter 20: monitoring network performance](20-MonitoringNetworkPerformance.md) · [Chapter 6: the Messaging Bridge between regional engines](06-ImplementationPatterns.md#9-messaging-bridge-joining-two-integration-engines) · [Chapter 6: GOMS, national order entry](06-ImplementationPatterns.md#goms-national-order-entry)
+> **In this handbook:** [Chapter 20: monitoring network performance](20-MonitoringNetworkPerformance.md) · [Chapter 9: the Messaging Bridge between regional engines](09-DirectoryServicesAndRouting.md#9-messaging-bridge-joining-two-integration-engines) · [Chapter 6: GOMS, national order entry](06-ImplementationPatterns.md#goms-national-order-entry)
 
 ### Private owners, public rules
 
@@ -276,7 +276,7 @@ Nothing changes gauge on the way. Both hubs run the same agreed standard, so the
 
 Adding the next region, or a link to NHS England's national service, is the same job again: one more line between junctions, and a change to each hub's routing table.
 
-> **In this handbook:** [Chapter 6: the Messaging Bridge pattern](06-ImplementationPatterns.md#9-messaging-bridge-joining-two-integration-engines)
+> **In this handbook:** [Chapter 9: the Messaging Bridge pattern](09-DirectoryServicesAndRouting.md#9-messaging-bridge-joining-two-integration-engines)
 
 ### The Channel Tunnel
 
@@ -457,7 +457,7 @@ The table can go at the end of the article if wanted; LinkedIn articles don't su
 - Share the article with the short post in [GenomicRailNetwork-LinkedInPost.md](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/proposals/GenomicRailNetwork-LinkedInPost.md).
 - Avoid referencing HS2 East/West legs: HS2 Phase 2 was cancelled in October 2023.
 - Possible extra image: Illustrated London News engraving of the break of gauge at Gloucester (1846). The Science Museum Group shares a version under CC BY-NC-SA 4.0; credit as required.
-- Directory services section is based on [TestDirectory.md](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/TestDirectory.md): routing follows the operational pathway, some test codes go only to StarLIMS for Cheshire and Mersey, and the proposal is to route roughly following IHE mCSD, with the routing CSV converted to FHIR `HealthcareService`. Automatic routing is the Content-Based Router pattern in [chapter 6](06-ImplementationPatterns.md#3-content-based-router-one-inbound-channel-many-destinations). The directory diagram is illustrative: R210 is used as the example test, and the lab assignments are examples, not the actual routing.
+- Directory services section is based on [TestDirectory.md](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/TestDirectory.md): routing follows the operational pathway, some test codes go only to StarLIMS for Cheshire and Mersey, and the proposal is to route roughly following IHE mCSD, with the routing CSV converted to FHIR `HealthcareService`. Automatic routing is the Content-Based Router pattern in [chapter 9](09-DirectoryServicesAndRouting.md#3-content-based-router-one-inbound-channel-many-destinations). The directory diagram is illustrative: R210 is used as the example test, and the lab assignments are examples, not the actual routing.
 - "A new station, or a train that no longer stops" is based on [TestDirectory-AnnexA-EndpointGossip.md](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/TestDirectory-AnnexA-EndpointGossip.md) (built on the development RIEs, December 2026, not yet agreed with NE&Y Genomics or NHS England). The numbered notices passed on where lines meet are an illustration of a gossip protocol, not a claim about how the railway companies exchanged notices; verify before publishing: Bradshaw's monthly guide from December 1841, and the companies' printed working and weekly notices to staff. GOSH as one of North Thames's organisations comes from the network directory (`network/` in RIE-SourceCode: 69A70's onboarded Trusts RP4, RPY, RYJ) and isn't confirmed by NHS England. On the development RIE the GOMS production stands in for NHS England's directory. The NE&Y hospital and the lab upgrade are examples.
 - GOMS section is based on [GenomicOrderManagementService.md](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/GenomicOrderManagementService.md): no live integration yet; worked example converts GOMS FHIR Transaction Bundles to HL7 v2 `OML_O21`/`ORM_O01` for an internal LIMS.
 - EHDS/UK point is based on [04-CancerPathwaysAndStandards.md](04-CancerPathwaysAndStandards.md#part-2-a-standards-delivery-chain-for-cancer-care).

@@ -250,9 +250,9 @@ the principles of Parts 2 and 3 still apply:
 |---|---|---|
 | **Agree the gauge**, standard wagons | [7](07-CoreDataModel.md) | Every loop uses the same order and report shape. Only the content changes: TNM staging and synoptic pathology are new cargo in standard wagons |
 | **One engine per region**, connected as a mesh | [6](06-ImplementationPatterns.md) | Loops cross Trusts, community services, GLHs and regions without a new connection for each |
-| **Directory and routing** | [8](08-DirectoryServicesAndRouting.md) | Which dietetic or falls service covers this patient's address, as well as which lab takes which test |
+| **Directory and routing** | [8](09-DirectoryServicesAndRouting.md) | Which dietetic or falls service covers this patient's address, as well as which lab takes which test |
 | **Identify the patient**, NHS Number and MRN | [7](07-CoreDataModel.md#the-patient-wagon) | The same patient, matched in every organisation the pathway touches |
-| **Station announcements** | [9](09-EventNotifications.md) | Pathway events as well as test events: diagnosis communicated, MDT outcome agreed, deterioration flagged. One event model, several carriers |
+| **Station announcements** | [9](08-EventNotifications.md) | Pathway events as well as test events: diagnosis communicated, MDT outcome agreed, deterioration flagged. One event model, several carriers |
 | **Depots and yards**: shared care records, NRL, UGR | [13](13-SharedCareRecordsAndSPR.md) | Each loop only shares its report between two parties. The yards are where every loop's reports become visible to the whole care team |
 | **The telegraph** | [20](20-MonitoringNetworkPerformance.md) | Cancer Waiting Times and the Faster Diagnosis Standard measured from the same events, not re-keyed |
 | **Tracking the wagons** | [10](10-TrackingTheWagons.md) | Biopsies and blood samples followed from collection to the lab |

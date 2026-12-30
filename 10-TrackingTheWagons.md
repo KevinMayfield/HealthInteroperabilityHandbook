@@ -28,7 +28,7 @@ have to arrive, and they have to be matched up at the other end.
 | | The order (the timetable) | The specimen (the wagon) |
 |---|---|---|
 | **What moves** | A message: HL7 v2 or FHIR | A tube, a block, slides or a DNA extract, in a box |
-| **How it's tracked** | Message acknowledgements and [event notifications](09-EventNotifications.md) | A barcode scan at each handover |
+| **How it's tracked** | Message acknowledgements and [event notifications](08-EventNotifications.md) | A barcode scan at each handover |
 | **Standard** | HL7 v2, FHIR, IHE LTW | GS1 identifiers and EPCIS events |
 | **What links them** | The specimen identifier, carried in the order | The same identifier, on the barcode |
 
@@ -177,11 +177,11 @@ moment the order can move from "requested" to "specimen received":
 The specimen events themselves are standardised by **IHE Specimen Event
 Tracking (SET)**, transaction LAB-40, using HL7 Table 0003 events such as
 `S41` departed, `S42` arrived and `S43` accepted (see the
-[events table](09-EventNotifications.md#existing-events-and-who-triggers-them)).
+[events table](08-EventNotifications.md#existing-events-and-who-triggers-them)).
 The IG describes SET as the natural specification for automating specimen
 tracking, but doesn't adopt it yet; GS1 EPCIS is the logistics equivalent.
 
-So the tracking events can feed the [station announcements](09-EventNotifications.md#the-same-words-at-every-station):
+So the tracking events can feed the [station announcements](08-EventNotifications.md#the-same-words-at-every-station):
 the hospital is told that its specimen has arrived, or that it hasn't, without
 anyone picking up the phone. And because each scan carries a time, the same
 events give the timestamps used to [monitor turnaround](20-MonitoringNetworkPerformance.md#the-telegraph-watching-the-network).
@@ -208,7 +208,7 @@ chose, such as an email, in the way an online shop sends delivery updates.
    hub, or in a shared EPCIS repository? And should they be carried as IHE SET
    (HL7 v2), GS1 EPCIS, or both?
 5. Should GLNs for laboratories and hub locations be held in the
-   [directory](08-DirectoryServicesAndRouting.md), alongside the tests each
+   [directory](09-DirectoryServicesAndRouting.md), alongside the tests each
    laboratory accepts? GLN is not yet in the IG.
 
 ## Further reading

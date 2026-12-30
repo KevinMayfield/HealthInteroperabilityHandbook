@@ -180,7 +180,7 @@ cancer pathway and a standards delivery chain) and [Chapter 5](05-ProcessModels.
 | If you are | You are mostly interested in | Start with |
 | --- | --- | --- |
 | An integration engineer, or a LIMS or EPR supplier | **Workflow**: orders, reports and closed loops | [Chapter 5: Process Models](05-ProcessModels.md), [Chapter 6: Implementation Patterns](06-ImplementationPatterns.md), [Chapter 7: Core Data Model](07-CoreDataModel.md) |
-| A laboratory or service manager | **Workflow**: where each order and specimen is | [Chapter 5: Process Models](05-ProcessModels.md), [Chapter 9: Event Notifications](09-EventNotifications.md), [Chapter 10: Specimen Tracking](10-TrackingTheWagons.md) |
+| A laboratory or service manager | **Workflow**: where each order and specimen is | [Chapter 5: Process Models](05-ProcessModels.md), [Chapter 8: Events and Message Patterns](08-EventNotifications.md), [Chapter 10: Specimen Tracking](10-TrackingTheWagons.md) |
 | In a shared care record or HIE team, or an ICS or national architect | **Data and document sharing** | [Chapter 12: API Implementation Patterns](12-APIImplementationPatterns.md), [Chapter 13: Shared Care Records and the SPR](13-SharedCareRecordsAndSPR.md), [Chapter 14: A Genomic Clinical Repository](14-GenomicClinicalRepository.md), [Chapter 15: EU Reports and the SPR](15-EUReportsAndSPR.md), [Chapter 16: Security Considerations](16-SecurityConsiderations.md) |
 | A data engineer, analyst, or in performance, commissioning or research | **Data engineering and analytics** | [Chapter 17: Data Engineering](17-DataEngineering.md), then [Chapter 20: Monitoring Network Performance](20-MonitoringNetworkPerformance.md) |
 | A business analyst | **Clinical pathways and process**: from NICE and GIRFT to the process each system supports | [Chapter 3: Clinical Pathways](03-ClinicalPathways.md), [Chapter 4: Cancer Pathways and a Standards Delivery Chain](04-CancerPathwaysAndStandards.md), [Chapter 5: Process Models](05-ProcessModels.md), then [Chapter 21: Informatics Models](21-InformaticsModels.md) |
@@ -367,7 +367,7 @@ IHE then published several profiles for closed-loop orders and referrals built o
 FHIR is often presented as replacing messaging with RESTful APIs. FHIR is strong on APIs, but it is less well defined
 in this area. It has some improvements, such as FHIR Subscription, but it isn't yet strong at supporting pipes and
 filters, so FHIR has no ready-made equivalent. The chapters on
-[implementation patterns](06-ImplementationPatterns.md) and [event notifications](09-EventNotifications.md) show how the
+[implementation patterns](06-ImplementationPatterns.md) and [event notifications](08-EventNotifications.md) show how the
 NW Genomics integration engine fills that gap with the
 [Enterprise Integration Patterns](https://www.enterpriseintegrationpatterns.com/).
 
@@ -386,7 +386,7 @@ EHR B -> topics -> EHR 1 / 2 / 3
 ```
 
 NHS England's Multicast Notification Service (MNS) and FHIR topic-based subscriptions are examples. See
-[Chapter 9: Event Notifications](09-EventNotifications.md) and
+[Chapter 8: Events and Message Patterns](08-EventNotifications.md) and
 [Chapter 11: Topic-Based Subscriptions](11-JourneyAlerts.md).
 
 ## Sharing data and documents through APIs
@@ -548,7 +548,7 @@ There are, however, four high-level issues.
    placed.
 4. **Evangelism around FHIR and REST.** Social care asked for discharge event notifications, using HL7 v2 `ADT`.
    In the author's experience, NHS England rejected this because it wasn't FHIR and it was messaging. Yet the
-   architectural pattern, an [Event Message](06-ImplementationPatterns.md#10-event-message-notify-dont-send-the-document),
+   architectural pattern, an [Event Message](08-EventNotifications.md#10-event-message-notify-dont-send-the-document),
    was probably correct. HL7 v2 `ADT` is well supported by NHS Trusts, and converting it to FHIR and REST is relatively
    easy. The question should have been which pattern, not which technology.
 
@@ -559,7 +559,7 @@ There are, however, four high-level issues.
    - **NHS England** is more focused on **document event messages**: the event points to a document, which the
      receiver then retrieves.
 
-   Both are valid, and they suit different jobs ([Chapter 9: three kinds of announcement](09-EventNotifications.md#three-kinds-of-announcement)).
+   Both are valid, and they suit different jobs ([Chapter 8: three kinds of announcement](08-EventNotifications.md#three-kinds-of-announcement)).
    But a discharge notification to social care is the first kind, and treating every event as a pointer to a document
    turns a simple, well-supported exchange into a new national project.
 

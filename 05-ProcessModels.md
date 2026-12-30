@@ -85,7 +85,7 @@ The wagon names are the FHIR resource names, but the wagons are the same
 whichever locomotive pulls them: HL7 v2 `OML_O21` and `ORU_R01`, or FHIR.
 Between the two trains, the laboratory also announces that it has accepted
 or rejected the order, quoting the same number: see
-[Chapter 9: event notifications](09-EventNotifications.md).
+[Chapter 8: event notifications](08-EventNotifications.md).
 
 The NW Genomics Implementation Guide describes this loop, IHE LTW LAB-1 and LAB-3, as a FHIR
 workflow definition:
@@ -128,7 +128,7 @@ report (`R01`), whose payload is the point. **Signals** mark the points where th
 collected (`S39`), dispatched (`S41`), arrived (`S42`), accepted (`S43`) or rejected (`S44`). A signal
 carries little beyond the fact that it happened, and anyone interested, such as a Specimen Event Tracker,
 can wait for it; see
-[Chapter 9: signals, when events are emitted](09-EventNotifications.md#signals-when-events-are-emitted).
+[Chapter 8: signals, when events are emitted](08-EventNotifications.md#signals-when-events-are-emitted).
 The PlanDefinitions and BPMN diagrams in this chapter show both: a BPMN message event is an envelope, and a
 signal event a triangle, filled where it is sent and hollow where it is waited for.
 
@@ -148,7 +148,7 @@ status, as `O51` with the FHIR `Task` status:
   The BPMN diagrams in this chapter have one report per order, so the completion signal is drawn on the
   report step.
 
-See [Chapter 9: Order acceptance uses O51](09-EventNotifications.md#existing-events-and-who-triggers-them).
+See [Chapter 8: Order acceptance uses O51](08-EventNotifications.md#existing-events-and-who-triggers-them).
 
 **Messages persist, at both ends.** A message is a document, and both ends keep its content in their own
 local repository. For the laboratory order (LAB-1, or LAB-35 between laboratories), the Order Placer
@@ -288,7 +288,7 @@ from the specimen and its paperwork. Today this is generally a manual process.
 Informer** at each step sends a specimen event (`LAB-40`) to a **Specimen Event Tracker**: collected
 (`S39`), departed (`S41`), arrived (`S42`), accepted (`S43`) or rejected (`S44`), and on through
 processing, storage and disposal. See
-[Chapter 9: existing events, and who triggers them](09-EventNotifications.md#existing-events-and-who-triggers-them)
+[Chapter 8: existing events, and who triggers them](08-EventNotifications.md#existing-events-and-who-triggers-them)
 for the full set of specimen events, and
 [Chapter 10: tracking the wagons](10-TrackingTheWagons.md) for the GS1 barcodes that identify the specimen
 and its package at each step.
@@ -324,7 +324,7 @@ The group number lets the hospital:
 - **know when the request is complete**: all the tests in the group have
   reported, or the remaining ones are outstanding. The laboratory can announce
   this with a single event for the group: see
-  [Chapter 9: the request is complete](09-EventNotifications.md#example-the-request-is-complete);
+  [Chapter 8: the request is complete](08-EventNotifications.md#example-the-request-is-complete);
 - **handle the request as one** when it is cancelled or the sample is
   rejected.
 
@@ -416,7 +416,7 @@ Both are recorded centrally, on the hospital PAS or EPR, and every other system 
 needs to hear when they change. Unlike an order or a report, these changes are **signals**: a patient
 registered or updated, a patient admitted, transferred or discharged. Each system that receives one keeps
 its own copy in its local repository. See
-[Chapter 9: existing events, and who triggers them](09-EventNotifications.md#existing-events-and-who-triggers-them).
+[Chapter 8: existing events, and who triggers them](08-EventNotifications.md#existing-events-and-who-triggers-them).
 
 ### Patient demographics: IHE PIX
 
@@ -564,7 +564,7 @@ analysis:
 - **The PTC should be a recipient in its own right.** As an Order Result Tracker it would receive the
   report directly, rather than by forwarding.
 - **The phone calls are missing events.** "Results sent" and "results received" are exactly the workflow
-  events in [Chapter 9: event notifications](09-EventNotifications.md). A prescription change is an
+  events in [Chapter 8: event notifications](08-EventNotifications.md). A prescription change is an
   event too, outside the laboratory workflow.
 - **The PTC has no copy of its own.** The data stores show who keeps the order and the report: the
   Community Nurse or POSCU and the laboratory each keep both. But the report reaches the PTC by email, so

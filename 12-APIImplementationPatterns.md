@@ -12,7 +12,7 @@ This chapter describes the patterns for that: the REST API itself, the API Gatew
 Composition across several systems. They use the same notation as Chapter 6: grey boxes are systems, yellow boxes
 are patterns. Where a pattern relies on one of Chapter 6's, such as the
 [Wire Tap](06-ImplementationPatterns.md#12-wire-tap-an-audit-record-of-every-exchange) or the
-[Message Filter](06-ImplementationPatterns.md#13-message-filter-only-what-each-recipient-should-receive), it links
+[Message Filter](09-DirectoryServicesAndRouting.md#13-message-filter-only-what-each-recipient-should-receive), it links
 to it.
 
 ## How it works: three API patterns
@@ -57,7 +57,7 @@ API. The consumer works in two steps:
 So one API covers both structured data and documents, and the consumer doesn't need a different
 interface for each kind of report.
 
-[Event Messages](06-ImplementationPatterns.md#10-event-message-notify-dont-send-the-document) build on this pattern: an event says
+[Event Messages](08-EventNotifications.md#10-event-message-notify-dont-send-the-document) build on this pattern: an event says
 what has changed, and the REST API is where the receiver reads it. The [GOMS](06-ImplementationPatterns.md#goms-national-order-entry)
 and [Single Patient Record (UGR)](06-ImplementationPatterns.md#single-patient-record-ugr) use cases share their orders and reports in the same way.
 
@@ -70,7 +70,7 @@ API that serves it:
 - **Authentication:** who is calling, for example OAuth2, IHE IUA or signed JWT.
 - **Rate limiting:** how often each client may call.
 - **Access restrictions:** what the caller may see, often with a
-  [Message Filter](06-ImplementationPatterns.md#13-message-filter-only-what-each-recipient-should-receive) applying role-based access.
+  [Message Filter](09-DirectoryServicesAndRouting.md#13-message-filter-only-what-each-recipient-should-receive) applying role-based access.
 - **Audit:** a [Wire Tap](06-ImplementationPatterns.md#12-wire-tap-an-audit-record-of-every-exchange) recording each request.
 
 ![API Gateway: one front door for the APIs behind it](images/rie-api-gateway.svg)

@@ -325,7 +325,7 @@ from an order entry template, see [Chapter 22: from the form to the wagons](22-O
 
 *To write: a domain event is something that has happened, such as Order Created or Report Final,
 published for other systems to react to. See
-[Chapter 6: Event Message](06-ImplementationPatterns.md#10-event-message-notify-dont-send-the-document).*
+[Chapter 8: Event Message](08-EventNotifications.md#10-event-message-notify-dont-send-the-document).*
 
 ### Mapping the three views
 
@@ -348,7 +348,7 @@ The [terminology diagram](#a-ubiquitous-language-problem) gives the full set of 
 | The canonical data model, built on EU Core and the EU Laboratory Report | One definition per data item, applied to HL7 v2 and FHIR | [Chapter 7](07-CoreDataModel.md#a-canonical-data-model-built-use-case-by-use-case), [Chapter 6, pattern 6](06-ImplementationPatterns.md#6-canonical-data-model-the-reason-the-other-patterns-stay-simple) |
 | FHIR profiles and HL7 v2 conformance profiles | The data contract between systems | [Chapter 7: the data contract](07-CoreDataModel.md#the-data-contract) |
 | FHIR Questionnaires | The order entry form, `$populate` and `$extract` | [Chapter 22](22-OrderEntryForm.md) |
-| Messages, events and APIs (IHE LTW, FHIR Messaging, the EU Health Data API) | How the data moves | [Chapter 5](05-ProcessModels.md), [Chapter 9](09-EventNotifications.md), [Chapter 6](06-ImplementationPatterns.md) |
+| Messages, events and APIs (IHE LTW, FHIR Messaging, the EU Health Data API) | How the data moves | [Chapter 5](05-ProcessModels.md), [Chapter 8](08-EventNotifications.md), [Chapter 6](06-ImplementationPatterns.md) |
 
 ## 5. From document messaging to Domain Events and Resource APIs
 
@@ -357,7 +357,7 @@ For practical and historic reasons we often use document messaging instead (`OML
 With FHIR RESTful, resource based APIs, the messaging can become event based and the data retrieved
 through the resource API: Domain Event = Resource. See
 [Chapter 12: REST API](12-APIImplementationPatterns.md#1-rest-api-share-persisted-data-as-resources) and
-[Event Message](06-ImplementationPatterns.md#10-event-message-notify-dont-send-the-document).*
+[Event Message](08-EventNotifications.md#10-event-message-notify-dont-send-the-document).*
 
 The three models below reflect an evolving architecture. In practical terms it moved from HL7 v2
 messaging, to HL7 v2 plus IHE XDS document sharing, to FHIR Workflow events, IHE MHD and FHIR Query
@@ -391,7 +391,7 @@ before and none needing the Trusts to change first:
 1. **Align the model with the EU Laboratory Report, plus workflow.** From the early stages the canonical model followed HL7 Europe Core and the EU Laboratory Report for its semantics (see [Chapter 7](07-CoreDataModel.md#a-canonical-data-model-built-use-case-by-use-case)). What we added was the workflow modelling those models leave out: the IHE LTW loops and the identifiers that close them ([above](05-ProcessModels.md#several-closed-related-loops)). That model was carried in HL7 v2, because that is what the Trusts and laboratories already used.
 2. **Populate a FHIR repository, and gain the EU Health Data API.** Wiretapping the HL7 v2 flows into an off-the-shelf FHIR repository assembled the aggregate ([the general pattern](06-ImplementationPatterns.md#the-general-pattern)), and its FHIR RESTful API brought us into line with the Euridice EU Health Data API without changing any endpoint. The EU Laboratory Report then becomes an output of that aggregate.
 3. **Use the API to move to FHIR Workflow, and eventually replace HL7 v2.** Once orders and reports are available through the API, FHIR Workflow can be introduced alongside HL7 v2, one Trust or one interaction at a time, using the options in
-[Chapter 9: FHIR Workflow alongside IHE LTW](09-EventNotifications.md#future-fhir-workflow-alongside-ihe-ltw). As more Order Placers and Order Fillers move over, HL7 v2 can be retired interaction by interaction rather than in a single switch-over.
+[Chapter 8: FHIR Workflow alongside IHE LTW](08-EventNotifications.md#future-fhir-workflow-alongside-ihe-ltw). As more Order Placers and Order Fillers move over, HL7 v2 can be retired interaction by interaction rather than in a single switch-over.
 
 ```mermaid
 flowchart LR

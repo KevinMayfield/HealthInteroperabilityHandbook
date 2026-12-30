@@ -270,7 +270,7 @@ loops as a v2 one.
 
 The same was done for the process model: the IHE LTW actors, transactions,
 order types and order status. See
-[Chapter 9: forward porting the process into FHIR](09-EventNotifications.md#forward-porting-the-process-into-fhir).
+[Chapter 8: forward porting the process into FHIR](08-EventNotifications.md#forward-porting-the-process-into-fhir).
 
 > **Railway analogy:** [Chapter 1: Steam, diesel and electric](01-DiagnosticRailNetwork.md#steam-diesel-and-electric)
 
@@ -480,7 +480,7 @@ of the organisation that issued it.
 The **test code** says what is being asked for. It is what the laboratory
 uses to decide whether it can do the work, and what the hub uses to decide
 where to send it: see
-[Chapter 8: directory services and routing](08-DirectoryServicesAndRouting.md).
+[Chapter 9: directory services and routing](09-DirectoryServicesAndRouting.md).
 The report carries the same code, so the requester can see that the answer
 matches the question.
 

@@ -29,7 +29,7 @@ python3 scripts/event_signals.py
 | `document_train_marshalling.py` | Marshalling the document train | Chapter 13 |
 | `composition_wagon.py` | The Composition wagon | Chapter 13 |
 | `order_report_trains.py` | The order goes out, the report comes back; One spell, many orders; Unsolicited results; Tests ordered together; Reflex orders; Sub-contracted orders | Chapter 5 |
-| `event_signals.py` | Where events are emitted | Chapter 9 |
+| `event_signals.py` | Where events are emitted | Chapter 8 |
 | `clearing_house_wagons.py` | The wagons at the clearing house | Chapter 20 |
 | `operational_vs_analytics.py` | Two views of the same railway | Chapter 20 |
 | `document_from_wagons.py` | Assembling the document from the wagons | Chapter 13 |

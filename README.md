@@ -34,12 +34,12 @@ different reader. The [introduction](00-Introduction.md#where-to-start-by-role) 
 
 | Chapter | Title | What it covers |
 |---|---|---|
-| 6 | [Health (Diagnostics) Implementation Patterns](06-ImplementationPatterns.md) | One engine for regional diagnostics: connect each system once, then reach every partner. The messaging patterns for workflow |
+| 6 | [Health (Diagnostics) Implementation Patterns](06-ImplementationPatterns.md) | One engine for regional diagnostics: connect each system once, then reach every partner. The engine's integration patterns (channel, translator, gateway, enrichment, canonical model, system of systems, wire tap) and its use cases, with a list of all fourteen patterns |
 | 7 | [Core Data Model](07-CoreDataModel.md) | What each message carries: the Patient (`PID`), Encounter (`PV1`), Service Request (`ORC`, `OBR`) and Diagnostic Report (`OBR`, `OBX`) wagons in HL7 v2 and FHIR, the data contract, the canonical model, and back- and forward porting |
-| 8 | [Directory Services and Routing: Which Station Takes Which Train](08-DirectoryServicesAndRouting.md) | A directory of which lab accepts which test, and routing that uses it to send each order to the right lab automatically |
-| 9 | [Event Notifications: Station Announcements](09-EventNotifications.md) | Agreed workflow events (accepted, received, cancelled, final), MNS, and one event model carried several ways |
+| 8 | [Events and Message Patterns: Station Announcements](08-EventNotifications.md) | Three kinds of message (command, event, document); refactoring document messages into events and FHIR REST APIs; what NHS England is doing, and whether regions could go first; agreed workflow events (accepted, received, cancelled, final); the Event Message and Publish-Subscribe patterns; MNS; one event model carried several ways |
+| 9 | [Directory Services and Routing: Which Station Takes Which Train](09-DirectoryServicesAndRouting.md) | A directory of which lab accepts which test, and routing that uses it to send each order to the right lab automatically: the Content-Based Router, Message Dispatcher, Message Filter, Messaging Bridge and Gossip patterns |
 | 10 | [Specimen Tracking with GS1: Tracking the Wagons](10-TrackingTheWagons.md) | Following physical specimens from hospital to hub to lab with GS1 barcodes, location numbers and EPCIS tracking events |
-| 11 | [Topic-Based Subscriptions: Journey Alerts](11-JourneyAlerts.md) | Follows on from Chapter 9: who hears each announcement, and how they ask to. How the RIE distributes messages today (Content-Based Router, Recipient List), publish-subscribe and the RIE as a Dynamic Router, and topic-based subscriptions in three steps, with specimen tracking and regional management information as examples |
+| 11 | [Topic-Based Subscriptions: Journey Alerts](11-JourneyAlerts.md) | Follows on from Chapter 8: who hears each announcement, and how they ask to. How the RIE distributes messages today (Content-Based Router, Recipient List), publish-subscribe and the RIE as a Dynamic Router, and topic-based subscriptions in three steps, with specimen tracking and regional management information as examples |
 
 ### Part 3: Data and document sharing
 
@@ -159,8 +159,8 @@ Where software engineering hands over to data engineering: loading files onto th
 ### 6. [Health (Diagnostics) Implementation Patterns](06-ImplementationPatterns.md)
 
 - [Why it matters](06-ImplementationPatterns.md#why-it-matters)
-- [Three kinds of message: command, event and document](06-ImplementationPatterns.md#three-kinds-of-message-command-event-and-document), [refactoring from document messages to events and FHIR REST APIs](06-ImplementationPatterns.md#refactoring-from-document-messages-to-events-and-fhir-rest-apis), with HL7 FHIR Clinical Order Workflows, and [what replaces what](06-ImplementationPatterns.md#messaging-rest-and-fhir-what-replaces-what) between messaging, REST and FHIR
-- [How it works: fourteen proven patterns](06-ImplementationPatterns.md#how-it-works-fourteen-proven-patterns), including [message enrichment](06-ImplementationPatterns.md#5-message-enrichment-narrative-and-structured-results-in-one-report) of attested reports with stored Cepheid results and Omics DSS variants, and [gossip](06-ImplementationPatterns.md#14-gossip-every-engine-learns-every-route) between RIEs
+- [How it works: fourteen proven patterns](06-ImplementationPatterns.md#how-it-works-fourteen-proven-patterns), with the list of all fourteen and where each is described, and [the general pattern](06-ImplementationPatterns.md#the-general-pattern)
+- [Message enrichment](06-ImplementationPatterns.md#5-message-enrichment-narrative-and-structured-results-in-one-report) of attested reports with stored Cepheid results and Omics DSS variants, [System of Systems](06-ImplementationPatterns.md#8-system-of-systems-systems-built-from-systems) and [Wire Tap](06-ImplementationPatterns.md#12-wire-tap-an-audit-record-of-every-exchange)
 - [Use cases](06-ImplementationPatterns.md#use-cases)
 - [Summary](06-ImplementationPatterns.md#summary)
 
@@ -176,23 +176,27 @@ Where software engineering hands over to data engineering: loading files onto th
 - [Different groups, different languages](07-CoreDataModel.md#different-groups-different-languages) and [from a local standard to a shared one](07-CoreDataModel.md#from-a-local-standard-to-a-shared-one)
 - [Summary](07-CoreDataModel.md#summary) and [lessons](07-CoreDataModel.md#lessons)
 
-### 8. [Directory Services and Routing: Which Station Takes Which Train](08-DirectoryServicesAndRouting.md)
+### 8. [Events and Message Patterns: Station Announcements](08-EventNotifications.md)
 
-- [Why a directory is needed](08-DirectoryServicesAndRouting.md#why-a-directory-is-needed)
-- [What the directory records](08-DirectoryServicesAndRouting.md#what-the-directory-records)
-- [Routing: the signal box](08-DirectoryServicesAndRouting.md#routing-the-signal-box)
-- [When the route changes](08-DirectoryServicesAndRouting.md#when-the-route-changes)
+- [Three kinds of message: command, event and document](08-EventNotifications.md#three-kinds-of-message-command-event-and-document), [refactoring from document messages to events and FHIR REST APIs](08-EventNotifications.md#refactoring-from-document-messages-to-events-and-fhir-rest-apis), with HL7 FHIR Clinical Order Workflows, and [what replaces what](08-EventNotifications.md#messaging-rest-and-fhir-what-replaces-what) between messaging, REST and FHIR
+- [What NHS England is doing](08-EventNotifications.md#what-nhs-england-is-doing), [could regions go first?](08-EventNotifications.md#could-regions-go-first) and [does event messaging replace HL7 v2?](08-EventNotifications.md#so-does-event-messaging-replace-hl7-v2)
+- [The same words at every station](08-EventNotifications.md#the-same-words-at-every-station)
+- [Signals: when events are emitted](08-EventNotifications.md#signals-when-events-are-emitted)
+- [Existing events, and who triggers them](08-EventNotifications.md#existing-events-and-who-triggers-them): patient, order, specimen (IHE SET), report and document events, with MNS equivalents
+- [Three kinds of announcement](08-EventNotifications.md#three-kinds-of-announcement)
+- [Example: the request is complete](08-EventNotifications.md#example-the-request-is-complete): a `Task` event for a Placer Group Number
+- [Event patterns](08-EventNotifications.md#event-patterns): [Event Message](08-EventNotifications.md#10-event-message-notify-dont-send-the-document) and [Publish-Subscribe Channel](08-EventNotifications.md#11-publish-subscribe-channel-every-subscriber-gets-the-event)
+- [The national public address system: MNS](08-EventNotifications.md#the-national-public-address-system-mns), with [push the notification, pull the data](08-EventNotifications.md#mns-push-the-notification-pull-the-data)
+- [One event model, several carriers](08-EventNotifications.md#one-event-model-several-carriers)
+- [Future: FHIR Workflow alongside IHE LTW](08-EventNotifications.md#future-fhir-workflow-alongside-ihe-ltw), including [forward porting the process into FHIR](08-EventNotifications.md#forward-porting-the-process-into-fhir)
 
-### 9. [Event Notifications: Station Announcements](09-EventNotifications.md)
+### 9. [Directory Services and Routing: Which Station Takes Which Train](09-DirectoryServicesAndRouting.md)
 
-- [The same words at every station](09-EventNotifications.md#the-same-words-at-every-station)
-- [Signals: when events are emitted](09-EventNotifications.md#signals-when-events-are-emitted)
-- [Existing events, and who triggers them](09-EventNotifications.md#existing-events-and-who-triggers-them): patient, order, specimen (IHE SET), report and document events, with MNS equivalents
-- [Three kinds of announcement](09-EventNotifications.md#three-kinds-of-announcement)
-- [Example: the request is complete](09-EventNotifications.md#example-the-request-is-complete): a `Task` event for a Placer Group Number
-- [The national public address system: MNS](09-EventNotifications.md#the-national-public-address-system-mns)
-- [One event model, several carriers](09-EventNotifications.md#one-event-model-several-carriers)
-- [Future: FHIR Workflow alongside IHE LTW](09-EventNotifications.md#future-fhir-workflow-alongside-ihe-ltw), including [forward porting the process into FHIR](09-EventNotifications.md#forward-porting-the-process-into-fhir)
+- [Why a directory is needed](09-DirectoryServicesAndRouting.md#why-a-directory-is-needed)
+- [What the directory records](09-DirectoryServicesAndRouting.md#what-the-directory-records)
+- [Routing: the signal box](09-DirectoryServicesAndRouting.md#routing-the-signal-box)
+- [Routing patterns](09-DirectoryServicesAndRouting.md#routing-patterns): [Content-Based Router](09-DirectoryServicesAndRouting.md#3-content-based-router-one-inbound-channel-many-destinations), [Message Dispatcher](09-DirectoryServicesAndRouting.md#7-message-dispatcher-one-message-many-systems), [Message Filter](09-DirectoryServicesAndRouting.md#13-message-filter-only-what-each-recipient-should-receive), [Messaging Bridge](09-DirectoryServicesAndRouting.md#9-messaging-bridge-joining-two-integration-engines) and [Gossip](09-DirectoryServicesAndRouting.md#14-gossip-every-engine-learns-every-route)
+- [When the route changes](09-DirectoryServicesAndRouting.md#when-the-route-changes)
 
 ### 10. [Specimen Tracking with GS1: Tracking the Wagons](10-TrackingTheWagons.md)
 
@@ -205,7 +209,7 @@ Where software engineering hands over to data engineering: loading files onto th
 
 ### 11. [Topic-Based Subscriptions: Journey Alerts](11-JourneyAlerts.md)
 
-*Draft, follows on from Chapter 9.*
+*Draft, follows on from Chapter 8.*
 
 - [Today: the RIE decides who hears what](11-JourneyAlerts.md#today-the-rie-decides-who-hears-what)
 - [Publish-subscribe: the receiver asks](11-JourneyAlerts.md#publish-subscribe-the-receiver-asks), including [the RIE as a Dynamic Router](11-JourneyAlerts.md#the-rie-as-a-dynamic-router)

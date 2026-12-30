@@ -105,7 +105,7 @@ The two sides answer different questions, so they need different views.
   question. A signal box has a track diagram showing every train on its
   section, updated as each one passes a signal. A live operational dashboard
   of the patient journey works the same way: it is fed by the
-  [events](09-EventNotifications.md#signals-when-events-are-emitted) on the
+  [events](08-EventNotifications.md#signals-when-events-are-emitted) on the
   running line and by the clinical repositories, which are kept up to date as
   care happens. For that, we would use **regional shared care records** and
   the NHS England **Single Patient Record**, not the Federated Data Platform.

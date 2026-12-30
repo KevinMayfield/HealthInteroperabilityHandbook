@@ -75,7 +75,7 @@ everything a transaction needs. Turning one into the other is mechanical: drop t
 
 The data is the same in both. What differs is the exchange pattern: a message to be routed, or
 a set of resources to be stored (see
-[Chapter 6: Three kinds of message](06-ImplementationPatterns.md#three-kinds-of-message-command-event-and-document)
+[Chapter 8: Three kinds of message](08-EventNotifications.md#three-kinds-of-message-command-event-and-document)
 and [Chapter 12: API Implementation Patterns](12-APIImplementationPatterns.md)). A pipeline
 should load into whichever pattern the receiver uses, not choose one for it.
 
@@ -139,7 +139,7 @@ The lessons are the ones a data engineer would apply to any slowly changing refe
 
 Reference data is easy to overlook, because it isn't patient data. But every order carries a
 test code and every report is matched against one, so a pipeline that refreshes it is part of
-the network (see [Chapter 8](08-DirectoryServicesAndRouting.md) and
+the network (see [Chapter 9](09-DirectoryServicesAndRouting.md) and
 [Chapter 24: Terminology Patterns](24-TerminologyPatterns.md)).
 
 ## Where software and data engineering meet
