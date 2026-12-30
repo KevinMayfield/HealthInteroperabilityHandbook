@@ -161,7 +161,7 @@ inside each application. In summary:
   sharing makes each organisation's records, documents and data available to the others.
 - **Data engineering** works on what has already happened. It reuses the same data, but copies it out of the
   operational systems for analysis, so it has different needs: completeness and consistency over time, rather than
-  the next step in a patient's care. See [Operational or analytical?](#operational-or-analytical)
+  the next step in a patient's care. See [The great divide](#the-great-divide-operational-or-analytical)
   and [Chapter 21](21-MonitoringNetworkPerformance.md#where-operational-ends-and-analytics-begins).
 - **EHR standards** sit more naturally with applications than with interoperability. Templates and compositions
   usually define data capture: the forms, the record structure and what is stored. They can inform what an exchange
@@ -320,7 +320,9 @@ The practical route is probably to improve the **clinical coding** as the data m
 converted to FHIR. A conversion can map a local code to a standard one, but it can't add detail that was never recorded,
 and the maps need clinical assurance and an owner. See [Chapter 20: Terminology Patterns](20-TerminologyPatterns.md).
 
-## Operational or analytical?
+<a id="operational-or-analytical"></a>
+
+## The great divide: operational or analytical?
 
 There is a second confusion underneath the golden record: between **operational** and **analytical** data.
 
@@ -335,6 +337,8 @@ There is a second confusion underneath the golden record: between **operational*
 Software engineering leans towards the operational side, and data engineering towards the analytical side. Both are
 needed, but they solve different problems, and the tools of one are often offered as the answer to the other.
 
+The Single Patient Record is operational in purpose, but it is likely to be approached from data engineering.
+
 The Single Source of Truth EHR tends not to be an EHR at all. Fed by CSV extracts and ETL, a day or more behind, and with no workflow,
 it isn't an operational record that a clinician can act on: it is an **analytic data platform**. That is a useful thing
 to have, but it is not the record that runs the service.
@@ -345,6 +349,20 @@ patient's specimen now?" or "has this report reached the requester?". Those ques
 the messages, events and APIs of this handbook, and the clinical repositories they feed.
 [Chapter 21: Where operational ends and analytics begins](21-MonitoringNetworkPerformance.md#where-operational-ends-and-analytics-begins)
 covers the distinction in detail.
+
+### Why the divide matters
+
+Zhamak Dehghani calls this **the great divide of data**. Little has been done to bridge it in the NHS. If data
+engineering leads the Single Patient Record without software engineering, four problems are likely:
+
+- **War and Peace.** Everything is collected, when a GP often needs a clear summary.
+- **Rebuilding what exists.** Events and APIs are already well established on the operational side, but may not be
+  visible from the analytical side.
+- **Push back on pipelines.** Suppliers that already offer APIs are asked for data pipelines as well.
+- **Very small teams.** The work falls on Trust integration teams, which can be one or two people.
+
+Data mesh is potentially a way to bridge the divide: those who create the data own it, and share it through an agreed
+data contract. See [Chapter 17: The great divide of data](17-DataEngineeringPatterns.md#the-great-divide-of-data).
 
 ## Pipes and filters, plus queues
 
