@@ -253,7 +253,7 @@ communities.
 
 ## Further reading
 
-- [Chapter 6: System of Systems](06-ImplementationPatterns.md#8-system-of-systems-systems-built-from-systems): the
+- [Chapter 6: System of Systems](09-DirectoryServicesAndRouting.md#8-system-of-systems-systems-built-from-systems): the
   integration engines that join the systems
 - [Chapter 9: Directory Services, Routing and Subscriptions](09-DirectoryServicesAndRouting.md)
 - [Chapter 12: Regional Shared Care Records and the Single Patient Record](12-SharedCareRecordsAndSPR.md)

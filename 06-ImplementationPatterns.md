@@ -85,7 +85,7 @@ and documents through APIs, REST API, API Gateway and API Composition, are in
 | 5 | [Message enrichment](#5-message-enrichment-narrative-and-structured-results-in-one-report) | Narrative and structured results in one report | This chapter |
 | 6 | [Canonical Data Model](07-CoreDataModel.md#the-integration-pattern-why-the-other-patterns-stay-simple): in this handbook, the **Core Data Model** | One model, so the other patterns stay simple | Chapter 7 |
 | 7 | [Message Dispatcher](09-DirectoryServicesAndRouting.md#7-message-dispatcher-one-message-many-systems) | One message, many systems | Chapter 9 |
-| 8 | [System of Systems](#8-system-of-systems-systems-built-from-systems) | Systems built from systems | This chapter |
+| 8 | [System of Systems](09-DirectoryServicesAndRouting.md#8-system-of-systems-systems-built-from-systems) | Systems built from systems | Chapter 9 |
 | 9 | [Messaging Bridge](09-DirectoryServicesAndRouting.md#9-messaging-bridge-joining-two-integration-engines) | Joining two integration engines | Chapter 9 |
 | 10 | [Event Message](08-EventNotifications.md#10-event-message-notify-dont-send-the-document) | Notify, don't send the document | Chapter 8 |
 | 11 | [Publish-Subscribe Channel](08-EventNotifications.md#11-publish-subscribe-channel-every-subscriber-gets-the-event) | Every subscriber gets the event | Chapter 8 |
@@ -125,6 +125,24 @@ Account Number (Hospital Spell) and Placer Order Number to file a report
 against the right spell and order. Where a report arrives without them, the
 integration engine looks them up in the repository and adds them (see
 [Content Enricher](#5-message-enrichment-narrative-and-structured-results-in-one-report)).
+
+### Inside the ROX: the Order Switch and the Results Switch
+
+The ROX appears on the network twice, once for each direction of the closed loop. These are features of the
+ROX itself, built from the patterns below:
+
+- **The Order Switch.** Each Trust's TIE sends its orders (`OML_O21`) to the ROX's Order Message Dispatcher,
+  which places each one in the laboratory LIMS and files a copy in the FHIR Repository. A
+  [Content-Based Router](09-DirectoryServicesAndRouting.md#3-content-based-router-one-inbound-channel-many-destinations)
+  picks the LIMS that does the test: the Primary LIMS or a Secondary LIMS.
+- **The Results Switch.** Each LIMS sends its reports (`ORU_R01`) to the ROX's Report Message Dispatcher,
+  which returns each one to the Trust's TIE, files it in the FHIR Repository and publishes it to the shared
+  care records. Reports passing it can be
+  [enriched](#5-message-enrichment-narrative-and-structured-results-in-one-report) with stored results.
+
+How the switches join the Trusts, laboratories and shared care records into one network is the
+[System of Systems](09-DirectoryServicesAndRouting.md#8-system-of-systems-systems-built-from-systems)
+pattern in Chapter 9.
 
 ### 1. Message Channel: the pipe between two systems
 
@@ -322,38 +340,6 @@ For a less technical version, see
 
 > **Railway analogy:** [Chapter 1: Depots and yards: where the UGR fits](01-DiagnosticRailNetwork.md#depots-and-yards-where-the-ugr-fits)
 
-### 8. System of Systems: systems built from systems
-
-A [System of Systems](https://en.wikipedia.org/wiki/System_of_systems) is a set of systems that each
-work on their own, often owned and run by different organisations, joined so that together they
-deliver something none of them can deliver alone. Integration engines build systems this way.
-
-![System of Systems: systems built from systems](images/rie-system-of-systems.svg)
-
-The diagram joins the three
-[Message Dispatcher](09-DirectoryServicesAndRouting.md#7-message-dispatcher-one-message-many-systems) diagrams. It uses the same layout as the
-[North West network map](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/TestDirectory.md#network-map): orders go out on the right and reports come back
-on the left.
-
-- **A Trust integration engine (TIE).** A TIE takes a laboratory report and files it in the EPR and in
-  the electronic document management system (EDMS), each a system in its own right. Joined by the TIE's
-  Message Dispatcher, they form a small system of systems: the NHS Trust.
-- **The Order Switch.** The Trust's TIE sends each order (`OML_O21`) to the ROX's Order Message
-  Dispatcher, which places it in the laboratory LIMS and files a copy in the FHIR Repository. A
-  [Content-Based Router](09-DirectoryServicesAndRouting.md#3-content-based-router-one-inbound-channel-many-destinations) picks the LIMS that does the
-  test (the Primary LIMS or a Secondary LIMS). On the network map this is the **Order Switch**.
-- **The Results Switch.** The LIMS sends each report (`ORU_R01`) to the ROX's Report Message Dispatcher,
-  which returns it to the Trust's TIE, files it in the FHIR Repository and publishes it to the shared care
-  records. On the network map this is the **Results Switch**.
-
-Each of these is a system of its own, and the Trust is a system of systems itself. The ROX, connecting
-them through its two dispatchers, is a system of systems too: the
-[North West Diagnostic Network](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/TestDirectory.md#network-map). The network map draws the whole
-network this way, with more Order Placers, more laboratories and more shared care records.
-
-The [Messaging Bridge](09-DirectoryServicesAndRouting.md#9-messaging-bridge-joining-two-integration-engines) takes this a scale further,
-joining one system of systems to another.
-
 ### 12. Wire Tap: an audit record of every exchange
 
 A [Wire Tap](https://www.enterpriseintegrationpatterns.com/patterns/messaging/WireTap.html) inspects the
@@ -386,7 +372,7 @@ The clinical content itself reaches the
 exchange happened.
 
 **Beyond the ROX.** At present only the ROX taps its exchanges this way. The same approach could extend to
-the other systems in the [system of systems](#8-system-of-systems-systems-built-from-systems):
+the other systems in the [system of systems](09-DirectoryServicesAndRouting.md#8-system-of-systems-systems-built-from-systems):
 
 - **NHS Trust TIEs** could tap the orders and reports they exchange with the ROX, and with their own EPR and
   EDMS.
@@ -423,7 +409,7 @@ Leeds doesn't need an interface to the NW Genomics LIMS, and that LIMS doesn't n
 [dWGS](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/dWGS.md) for the field mapping and the proposed design.
 
 Ideally, the first Translator would run in the NE&Y region, in the NE&Y ROX at Leeds GLH. This could
-also be a micro ROX, like the [integration adaptor](#integration-adaptor-a-micro-rox). The sub-order would
+also be a micro ROX, like the [integration adaptor](09-DirectoryServicesAndRouting.md#integration-adaptor-a-micro-rox). The sub-order would
 then cross the [Messaging Bridge](09-DirectoryServicesAndRouting.md#9-messaging-bridge-joining-two-integration-engines) as a FHIR Message,
 the canonical model, and each region would translate only its own formats. The diagram above shows the
 NW ROX doing both translations; the one below shows the first translation in the NE&Y region.
@@ -530,7 +516,7 @@ what goes to it.
 Sending the results (the numbered steps):
 
 1. The LIMS sends its results (`ORU_R01`) to the
-   [integration adaptor](#integration-adaptor-a-micro-rox). A Message Filter passes on only discrete results
+   [integration adaptor](09-DirectoryServicesAndRouting.md#integration-adaptor-a-micro-rox). A Message Filter passes on only discrete results
    for tests requested by general practice. The Messaging Gateway converts them to a FHIR document
    `Bundle`, one patient and one `DiagnosticReport` each, following the NHS England Pathology FHIR
    Implementation Guide on UK Core, and sends it to the Pathology API.
@@ -550,33 +536,6 @@ The acknowledgement comes back (the lettered steps):
 PDM is also where the [Single Patient Record (UGR)](#single-patient-record-ugr) keeps its phase 2 FHIR
 Documents, so the same national store serves both. For the ROX it is one more filter and gateway: the
 LIMS sends its results once, as it already does, and the gateway adds the NHS England interaction.
-
-### Integration adaptor: a micro ROX
-
-The integration adaptor is a micro version of the ROX for NHS Trusts. It does two jobs the Trust's own
-systems can't: it translates the Trust's HL7 v2 to and from FHIR, and it handles the
-[MNS](08-EventNotifications.md#mns-push-the-notification-pull-the-data) pattern, taking the notification and pulling the event
-and the data. The Trust's EPR, EDMS and TIE carry on with HL7 v2.
-
-In Domain Driven Design terms the adaptor is the Trust's
-[Anti-Corruption Layer](#2-message-translator-any-format-in-the-regional-standard-out): the Trust's
-systems keep their own model, and the adaptor alone translates between it and the network's.
-
-![Integration adaptor use case](images/rie-uc-trust.svg)
-
-1. The Trust's TIE converts its local HL7 v2 to and from NW standard HL7 v2. The Trust team does this
-   with skills it already has.
-2. The adaptor converts NW standard HL7 v2 to and from FHIR. It sends orders as FHIR Messages to NW
-   Genomics, or to GOMS.
-3. For reports, it takes the MNS notification, retrieves the `Task` from GOMS and pulls the report from
-   the Single Patient Record (UGR), then converts it to HL7 v2 for the TIE (see [MNS](08-EventNotifications.md#mns-push-the-notification-pull-the-data)).
-
-The adaptor can sit in the NHS Trust or in the region, serving several Trusts. In a Trust that already
-runs Health Connect, it is one more production on the existing TIE. Trusts without Health Connect could
-run it on
-[InterSystems Health Connect Cloud](https://docs.intersystems.com/services/csp/docbook/DocBook.UI.Page.cls?KEY=HCC_intro),
-or use a regional adaptor. Alder Hey and Liverpool Women's already use an adaptor for translation, built
-on Apache Camel in a Docker container.
 
 ## Summary
 

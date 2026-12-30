@@ -34,10 +34,10 @@ different reader. The [introduction](00-Introduction.md#where-to-start-by-role) 
 
 | Chapter | Title | What it covers |
 |---|---|---|
-| 6 | [Health (Diagnostics) Implementation Patterns](06-ImplementationPatterns.md) | One exchange for regional diagnostics, the Regional Orchestration Exchange (ROX): connect each system once, then reach every partner. The engine's integration patterns (channel, translator, gateway, enrichment, system of systems, wire tap) and its use cases, with a list of all fifteen patterns |
+| 6 | [Health (Diagnostics) Implementation Patterns](06-ImplementationPatterns.md) | One exchange for regional diagnostics, the Regional Orchestration Exchange (ROX): connect each system once, then reach every partner. The ROX as an intermediary, its Order Switch and Results Switch, its own patterns (channel, translator, gateway, enrichment, wire tap) and its use cases, with a list of all fifteen patterns |
 | 7 | [Core Data Model](07-CoreDataModel.md) | What each message carries: the Patient (`PID`), Encounter (`PV1`), Service Request (`ORC`, `OBR`) and Diagnostic Report (`OBR`, `OBX`) wagons in HL7 v2 and FHIR, the data contract, the canonical model, and back- and forward porting |
 | 8 | [Events and Message Patterns: Station Announcements](08-EventNotifications.md) | Three kinds of message (command, event, document); refactoring document messages into events and FHIR REST APIs; what NHS England is doing, and whether regions could go first; agreed workflow events (accepted, received, cancelled, final); the Event Message and Publish-Subscribe patterns; MNS; one event model carried several ways |
-| 9 | [Directory Services, Routing and Subscriptions: Which Station Takes Which Train](09-DirectoryServicesAndRouting.md) | A directory of which lab accepts which test, and routing that uses it to send each order to the right lab automatically: the Content-Based Router, Message Dispatcher, Message Filter, Messaging Bridge, Dynamic Discovery and Gossip patterns. Then topic-based subscriptions, where the receiver chooses what it hears (journey alerts), with specimen tracking and regional management information examples |
+| 9 | [Directory Services, Routing and Subscriptions: Which Station Takes Which Train](09-DirectoryServicesAndRouting.md) | A directory of which lab accepts which test, and routing that uses it to send each order to the right lab automatically: the Content-Based Router, Message Dispatcher, Message Filter, System of Systems, Messaging Bridge, Dynamic Discovery and Gossip patterns, and the integration adaptor (a micro ROX in a Trust). Then topic-based subscriptions, where the receiver chooses what it hears (journey alerts), with specimen tracking and regional management information examples |
 | 10 | [Specimen Tracking with GS1: Tracking the Wagons](10-TrackingTheWagons.md) | Following physical specimens from hospital to hub to lab with GS1 barcodes, location numbers and EPCIS tracking events |
 
 ### Part 3: Data and document sharing
@@ -159,8 +159,8 @@ Where software engineering hands over to data engineering: loading files onto th
 
 - [Why it matters](06-ImplementationPatterns.md#why-it-matters)
 - [The ROX is an intermediary](06-ImplementationPatterns.md#the-rox-is-an-intermediary)
-- [How it works: fifteen proven patterns](06-ImplementationPatterns.md#how-it-works-fifteen-proven-patterns), with the list of all fifteen and where each is described, and [the general pattern](06-ImplementationPatterns.md#the-general-pattern)
-- [Message enrichment](06-ImplementationPatterns.md#5-message-enrichment-narrative-and-structured-results-in-one-report) of attested reports with stored Cepheid results and Omics DSS variants, [System of Systems](06-ImplementationPatterns.md#8-system-of-systems-systems-built-from-systems) and [Wire Tap](06-ImplementationPatterns.md#12-wire-tap-an-audit-record-of-every-exchange)
+- [How it works: fifteen proven patterns](06-ImplementationPatterns.md#how-it-works-fifteen-proven-patterns), with the list of all fifteen and where each is described, [the general pattern](06-ImplementationPatterns.md#the-general-pattern) and [the Order Switch and the Results Switch](06-ImplementationPatterns.md#inside-the-rox-the-order-switch-and-the-results-switch)
+- [Message enrichment](06-ImplementationPatterns.md#5-message-enrichment-narrative-and-structured-results-in-one-report) of attested reports with stored Cepheid results and Omics DSS variants and [Wire Tap](06-ImplementationPatterns.md#12-wire-tap-an-audit-record-of-every-exchange)
 - [Use cases](06-ImplementationPatterns.md#use-cases)
 - [Summary](06-ImplementationPatterns.md#summary)
 
@@ -183,10 +183,11 @@ Where software engineering hands over to data engineering: loading files onto th
 - [The same words at every station](08-EventNotifications.md#the-same-words-at-every-station)
 - [Signals: when events are emitted](08-EventNotifications.md#signals-when-events-are-emitted)
 - [Existing events, and who triggers them](08-EventNotifications.md#existing-events-and-who-triggers-them): patient, order, specimen (IHE SET), report and document events, with MNS equivalents
-- [Three kinds of announcement](08-EventNotifications.md#three-kinds-of-announcement)
+- [Three kinds of announcement: anemic event, event message and full payload](08-EventNotifications.md#three-kinds-of-announcement-anemic-event-event-message-and-full-payload)
 - [Example: the request is complete](08-EventNotifications.md#example-the-request-is-complete): a `Task` event for a Placer Group Number
 - [Event patterns](08-EventNotifications.md#event-patterns): [Event Message](08-EventNotifications.md#10-event-message-notify-dont-send-the-document) and [Publish-Subscribe Channel](08-EventNotifications.md#11-publish-subscribe-channel-every-subscriber-gets-the-event)
 - [The national public address system: MNS](08-EventNotifications.md#the-national-public-address-system-mns), with [push the notification, pull the data](08-EventNotifications.md#mns-push-the-notification-pull-the-data)
+- [Use case: from an MNS anemic event to an HL7 v2 ADT Event Message](08-EventNotifications.md#use-case-from-an-mns-anemic-event-to-an-hl7-v2-adt-event-message)
 - [One event model, several carriers](08-EventNotifications.md#one-event-model-several-carriers)
 - [Future: FHIR Workflow alongside IHE LTW](08-EventNotifications.md#future-fhir-workflow-alongside-ihe-ltw), including [forward porting the process into FHIR](08-EventNotifications.md#forward-porting-the-process-into-fhir)
 
@@ -195,7 +196,8 @@ Where software engineering hands over to data engineering: loading files onto th
 - [Why a directory is needed](09-DirectoryServicesAndRouting.md#why-a-directory-is-needed)
 - [What the directory records](09-DirectoryServicesAndRouting.md#what-the-directory-records)
 - [Routing: the signal box](09-DirectoryServicesAndRouting.md#routing-the-signal-box)
-- [Routing patterns](09-DirectoryServicesAndRouting.md#routing-patterns): [Content-Based Router](09-DirectoryServicesAndRouting.md#3-content-based-router-one-inbound-channel-many-destinations), [Message Dispatcher](09-DirectoryServicesAndRouting.md#7-message-dispatcher-one-message-many-systems), [Message Filter](09-DirectoryServicesAndRouting.md#13-message-filter-only-what-each-recipient-should-receive), [Messaging Bridge](09-DirectoryServicesAndRouting.md#9-messaging-bridge-joining-two-integration-engines), [Dynamic Discovery](09-DirectoryServicesAndRouting.md#14-dynamic-discovery-find-each-destination-when-it-is-needed) and [Gossip](09-DirectoryServicesAndRouting.md#15-gossip-every-engine-learns-every-route)
+- [Routing patterns](09-DirectoryServicesAndRouting.md#routing-patterns): [Content-Based Router](09-DirectoryServicesAndRouting.md#3-content-based-router-one-inbound-channel-many-destinations), [Message Dispatcher](09-DirectoryServicesAndRouting.md#7-message-dispatcher-one-message-many-systems), [Message Filter](09-DirectoryServicesAndRouting.md#13-message-filter-only-what-each-recipient-should-receive), [System of Systems](09-DirectoryServicesAndRouting.md#8-system-of-systems-systems-built-from-systems), [Messaging Bridge](09-DirectoryServicesAndRouting.md#9-messaging-bridge-joining-two-integration-engines), [Dynamic Discovery](09-DirectoryServicesAndRouting.md#14-dynamic-discovery-find-each-destination-when-it-is-needed) and [Gossip](09-DirectoryServicesAndRouting.md#15-gossip-every-engine-learns-every-route)
+- [Integration adaptor: a micro ROX](09-DirectoryServicesAndRouting.md#integration-adaptor-a-micro-rox)
 - [When the route changes](09-DirectoryServicesAndRouting.md#when-the-route-changes)
 - [Subscriptions: the receiver decides](09-DirectoryServicesAndRouting.md#subscriptions-the-receiver-decides): [publish-subscribe](09-DirectoryServicesAndRouting.md#publish-subscribe-the-receiver-asks), [the ROX as a Dynamic Router](09-DirectoryServicesAndRouting.md#the-rox-as-a-dynamic-router), examples for [specimen tracking](09-DirectoryServicesAndRouting.md#example-specimen-tracking) and [regional management information](09-DirectoryServicesAndRouting.md#example-regional-management-information), and [what needs agreeing](09-DirectoryServicesAndRouting.md#what-needs-agreeing)
 

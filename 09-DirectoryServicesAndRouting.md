@@ -162,7 +162,7 @@ TIE pairs the dispatcher with a
 [Recipient List](https://www.enterpriseintegrationpatterns.com/patterns/messaging/RecipientList.html).
 
 Joined this way, the EPR, the EDMS and the TIE form a small
-[system of systems](06-ImplementationPatterns.md#8-system-of-systems-systems-built-from-systems). The ROX builds on the same idea.
+[system of systems](09-DirectoryServicesAndRouting.md#8-system-of-systems-systems-built-from-systems). The ROX builds on the same idea.
 A [Publish-Subscribe Channel](08-EventNotifications.md#11-publish-subscribe-channel-every-subscriber-gets-the-event), such as
 FHIR Subscription, can enhance it: recipients subscribe to what they need, rather than being listed in
 the dispatcher.
@@ -216,9 +216,41 @@ access token. See [Chapter 15: access control and authorisation](15-SecurityCons
 Because filter rules decide who sees a patient's results, they should be agreed with the clinical
 safety and information governance leads, and changed with the same care.
 
+### 8. System of Systems: systems built from systems
+
+A [System of Systems](https://en.wikipedia.org/wiki/System_of_systems) is a set of systems that each
+work on their own, often owned and run by different organisations, joined so that together they
+deliver something none of them can deliver alone. Integration engines build systems this way.
+
+![System of Systems: systems built from systems](images/rie-system-of-systems.svg)
+
+The diagram joins the three
+[Message Dispatcher](09-DirectoryServicesAndRouting.md#7-message-dispatcher-one-message-many-systems) diagrams. It uses the same layout as the
+[North West network map](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/TestDirectory.md#network-map): orders go out on the right and reports come back
+on the left.
+
+- **A Trust integration engine (TIE).** A TIE takes a laboratory report and files it in the EPR and in
+  the electronic document management system (EDMS), each a system in its own right. Joined by the TIE's
+  Message Dispatcher, they form a small system of systems: the NHS Trust.
+- **The [Order Switch](06-ImplementationPatterns.md#inside-the-rox-the-order-switch-and-the-results-switch).** The Trust's TIE sends each order (`OML_O21`) to the ROX's Order Message
+  Dispatcher, which places it in the laboratory LIMS and files a copy in the FHIR Repository. A
+  [Content-Based Router](09-DirectoryServicesAndRouting.md#3-content-based-router-one-inbound-channel-many-destinations) picks the LIMS that does the
+  test (the Primary LIMS or a Secondary LIMS). On the network map this is the **Order Switch**.
+- **The Results Switch.** The LIMS sends each report (`ORU_R01`) to the ROX's Report Message Dispatcher,
+  which returns it to the Trust's TIE, files it in the FHIR Repository and publishes it to the shared care
+  records. On the network map this is the **Results Switch**.
+
+Each of these is a system of its own, and the Trust is a system of systems itself. The ROX, connecting
+them through its two dispatchers, is a system of systems too: the
+[North West Diagnostic Network](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/TestDirectory.md#network-map). The network map draws the whole
+network this way, with more Order Placers, more laboratories and more shared care records.
+
+The [Messaging Bridge](09-DirectoryServicesAndRouting.md#9-messaging-bridge-joining-two-integration-engines) takes this a scale further,
+joining one system of systems to another.
+
 ### 9. Messaging Bridge: joining two integration engines
 
-The Messaging Bridge is how one [system of systems](06-ImplementationPatterns.md#8-system-of-systems-systems-built-from-systems) joins another. The link between two ROXs is a
+The Messaging Bridge is how one [system of systems](09-DirectoryServicesAndRouting.md#8-system-of-systems-systems-built-from-systems) joins another. The link between two ROXs is a
 [Messaging Bridge](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessagingBridge.html):
 it connects two separate messaging systems, each with its own channels and routing, so that a
 message on one carries on as a message on the other. Neither engine sees inside the other. Each
@@ -432,6 +464,36 @@ see the others as they are now, and is the first step towards routing rules that
 with its partners.
 
 > **Railway analogy:** [Chapter 1: A new station, or a train that no longer stops](01-DiagnosticRailNetwork.md#a-new-station-or-a-train-that-no-longer-stops) · **Design:** [Test Directory, Annex A: sharing Endpoints between ROXs (gossip)](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/TestDirectory-AnnexA-EndpointGossip.md)
+
+## Integration adaptor: a micro ROX
+
+A use case that brings an NHS Trust into the system of systems: a small ROX of its own, connected to the
+regional one.
+
+The integration adaptor is a micro version of the ROX for NHS Trusts. It does two jobs the Trust's own
+systems can't: it translates the Trust's HL7 v2 to and from FHIR, and it handles the
+[MNS](08-EventNotifications.md#mns-push-the-notification-pull-the-data) pattern, taking the notification and pulling the event
+and the data. The Trust's EPR, EDMS and TIE carry on with HL7 v2.
+
+In Domain Driven Design terms the adaptor is the Trust's
+[Anti-Corruption Layer](06-ImplementationPatterns.md#2-message-translator-any-format-in-the-regional-standard-out): the Trust's
+systems keep their own model, and the adaptor alone translates between it and the network's.
+
+![Integration adaptor use case](images/rie-uc-trust.svg)
+
+1. The Trust's TIE converts its local HL7 v2 to and from NW standard HL7 v2. The Trust team does this
+   with skills it already has.
+2. The adaptor converts NW standard HL7 v2 to and from FHIR. It sends orders as FHIR Messages to NW
+   Genomics, or to GOMS.
+3. For reports, it takes the MNS notification, retrieves the `Task` from GOMS and pulls the report from
+   the Single Patient Record (UGR), then converts it to HL7 v2 for the TIE (see [MNS](08-EventNotifications.md#mns-push-the-notification-pull-the-data)).
+
+The adaptor can sit in the NHS Trust or in the region, serving several Trusts. In a Trust that already
+runs Health Connect, it is one more production on the existing TIE. Trusts without Health Connect could
+run it on
+[InterSystems Health Connect Cloud](https://docs.intersystems.com/services/csp/docbook/DocBook.UI.Page.cls?KEY=HCC_intro),
+or use a regional adaptor. Alder Hey and Liverpool Women's already use an adaptor for translation, built
+on Apache Camel in a Docker container.
 
 ## When the route changes
 

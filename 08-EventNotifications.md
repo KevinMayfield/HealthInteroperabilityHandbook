@@ -41,7 +41,7 @@ and the report is issued.
 In practice one HL7 v2 message often does more than one job. The new order (`OML_O21`) is a command in intent,
 "do this test", but it carries the whole order, so it travels as a document. The final report (`ORU_R01`) is a
 document, and its arrival is also the event "the report has been issued". That is why HL7 v2 is described as
-full payload messaging: [the message is the event](08-EventNotifications.md#three-kinds-of-announcement).
+full payload messaging: [the message is the event](08-EventNotifications.md#three-kinds-of-announcement-anemic-event-event-message-and-full-payload).
 
 ### Refactoring: from document messages to events and FHIR REST APIs
 
@@ -290,21 +290,34 @@ Points to note:
   document trains of [Chapter 12](12-SharedCareRecordsAndSPR.md), but we found no
   MNS event for documents.
 
-## Three kinds of announcement
+## Three kinds of announcement: anemic event, event message and full payload
 
-Events can be delivered in three styles. The event is the same in each; what
-changes is how much it carries. (These are styles of event, not the
-[three kinds of message](#three-kinds-of-message-command-event-and-document) above.)
+An announcement can be delivered in three styles. What changes is how much it carries. The first two are both
+[Event Messages](#three-kinds-of-message-command-event-and-document), "this has happened"; the third is not
+really an event at all, but a [Command or Document Message](#three-kinds-of-message-command-event-and-document)
+whose arrival is treated as the event.
 
-| | 1. Notification only | 2. Event notification | 3. Full payload |
+| | 1. Notification only (anemic event) | 2. Event notification (event message) | 3. Full payload (command or document message) |
 |---|---|---|---|
 | **Railway** | "Something has happened on platform 1" | "The 10:15 from Leeds has arrived" | The train itself pulls in |
-| **Carries** | A reference, no clinical data | A single resource, mainly a `Task`, or a `DocumentReference` | A complete FHIR Message or FHIR Document |
+| **Kind of message** | Event Message | Event Message | Mainly Document Message; also Command Message |
+| **Carries** | A reference, no clinical data | Event metadata plus the resource it is about, mainly a `Task`, an `Encounter` or a `DocumentReference` | A complete FHIR Message or FHIR Document |
 | **Receiver then** | Calls back to read what it needs | Acts on the resource; reads more only if it needs to | Acts directly; no call back |
-| **HL7 v2 equivalent** | `MDM_T01` | Status updates, for example `OSU_O51` | `OML_O21`, `ORU_R01`, `MDM_T02` |
+| **Prerequisite** | A REST API to read the data from | None; a REST API if the receiver needs more | None |
+| **HL7 v2 equivalent** | `MDM_T01` | `ADT^A01`, `ADT^A03`, status updates such as `OSU_O51` | `OML_O21`, `ORU_R01`, `MDM_T02` |
+{:.grid}
 
-Full payload is what HL7 v2 has always done: the message is the event.
-It's also what chapter 12 calls a [message train](12-SharedCareRecordsAndSPR.md#messages-move-depots-keep).
+- **Notification only** is also known as an **anemic event**: it does not carry enough data for the receiver
+  to decide anything. The receiver must call back, so a REST API holding the data is a prerequisite, and every
+  event costs a further read.
+- **Event notification** is the **Event Message** proper: event metadata plus the resource the event is about,
+  such as `MSH` with `PID` and `PV1` in HL7 v2, or a `MessageHeader` with an `Encounter` in FHIR. The receiver
+  has enough to act. This is the event message network found across the NHS today, in HL7 v2 ADT.
+- **Full payload** is what HL7 v2 has always done for orders and reports: the message is the event. These are
+  Command and Document Messages, particularly Document Messages. It's also what chapter 12 calls a
+  [message train](12-SharedCareRecordsAndSPR.md#messages-move-depots-keep).
+
+The [Multicast Notification Service (MNS)](#the-national-public-address-system-mns) publishes anemic events.
 
 ## Example: the request is complete
 
@@ -495,6 +508,15 @@ through an AWS SQS queue or a MESH mailbox.
 The genomic order event is in private beta: only onboarded partners can
 subscribe.
 
+MNS events are [anemic events](#three-kinds-of-announcement-anemic-event-event-message-and-full-payload):
+notification only. In content an MNS event is quite similar to an HL7 v2 `MDM_T01` (a document has been
+created, and where to find it), and it is aimed at replacing **Document Messages**: rather than receive the
+report, the receiver is told it exists and fetches it. It probably does not replace the **Event Message**
+networks found at other levels of the NHS, such as HL7 v2 ADT, where the event carries the patient and
+encounter the receiver needs. MNS is believed to prefer anemic events for information governance reasons:
+a notification with no clinical data can go to every subscriber, and each read is then made, and controlled,
+by the API.
+
 It solves a real problem: today the Regional Orchestration Exchange has to poll
 GOMS for changes, and MNS would replace that polling. But it isn't enough on
 its own:
@@ -525,7 +547,7 @@ notification says only that something has changed, and where. The event itself i
 as Order Completed or Order Created, which the receiver retrieves from GOMS. The `Task` holds the links
 to the data the event is about: the report in the Single Patient Record (UGR), or the order in GOMS.
 
-The [integration adaptor](06-ImplementationPatterns.md#integration-adaptor-a-micro-rox) can work this way for
+The [integration adaptor](09-DirectoryServicesAndRouting.md#integration-adaptor-a-micro-rox) can work this way for
 reports:
 
 1. It receives a notification from MNS that an order is completed.
@@ -551,6 +573,53 @@ Personal Demographics Service (PDS), for example a change of GP or a death. The 
 `Patient` from the PDS FHIR API: the Domain Event is the `Patient`. Sent on to another system with the
 event metadata, it is `MessageHeader` + `Patient`, the same shape as an IHE PAM patient event (see
 [Event Message](#10-event-message-notify-dont-send-the-document)).
+
+### Use case: from an MNS anemic event to an HL7 v2 ADT Event Message
+
+Most systems in a Trust or a laboratory will never call the PDS FHIR API. They already receive patient changes
+as HL7 v2 ADT from the Trust's TIE. The ROX can join the two: it takes the
+[anemic event](#three-kinds-of-announcement-anemic-event-event-message-and-full-payload) from MNS, reads the
+patient from PDS, and sends on an **Event Message** that the receiver can act on without calling back.
+
+Take a death notification for a patient with an open genomic order:
+
+1. **MNS notifies.** The ROX subscribes to PDS death notifications and changes of GP. The notification carries
+   the event type and the patient's NHS Number, and no clinical or demographic data.
+2. **The ROX filters.** A [Message Filter](09-DirectoryServicesAndRouting.md#13-message-filter-only-what-each-recipient-should-receive)
+   drops notifications for patients the region has no open order or recent report for. Only patients the region
+   already has a relationship with go further.
+3. **The ROX reads PDS.** It retrieves the `Patient` from the PDS FHIR API by NHS Number: the date of death, the
+   registered GP practice and the current demographics.
+4. **The ROX builds the Event Message.** This is a
+   [Content Enricher](06-ImplementationPatterns.md#5-message-enrichment-narrative-and-structured-results-in-one-report):
+   the anemic event plus the `Patient` becomes event metadata plus the resource. In FHIR that is a
+   `MessageHeader` + `Patient`, the shape of an IHE PAM patient event. The
+   [Message Translator](06-ImplementationPatterns.md#2-message-translator-any-format-in-the-regional-standard-out)
+   turns it into `ADT^A31` (update person information): `MSH`, `EVN`, then `PID` with the date of death
+   (`PID-29`) and death indicator (`PID-30`), and `PD1` with the registered GP practice.
+5. **The ROX routes the Event Message.** The LIMS that holds the patient's open order receives the `ADT^A31`,
+   as it does from a Trust's PAS today. Pending work can be reviewed, and reports are not sent to a GP practice
+   the patient has left.
+
+```mermaid
+sequenceDiagram
+    participant PDS as PDS
+    participant MNS as MNS
+    participant ROX as ROX
+    participant LIMS as Laboratory LIMS
+    PDS->>MNS: death notification (NHS Number)
+    MNS->>ROX: anemic event: event type, NHS Number
+    ROX->>ROX: Message Filter: does the region know this patient?
+    ROX->>PDS: GET Patient (NHS Number)
+    PDS-->>ROX: Patient: date of death, GP practice
+    ROX->>ROX: Content Enricher, then Message Translator
+    ROX->>LIMS: ADT^A31 (MSH, EVN, PID, PD1)
+```
+
+**The anemic event stops at the ROX.** One read from PDS serves every receiver, and none of them needs access to
+the PDS FHIR API or to MNS. The receivers keep the Event Message network they already have, HL7 v2 ADT, and the
+national record joins it. The same flow sends a FHIR Event Message (`MessageHeader` + `Patient`) to a receiver
+that takes FHIR. Change of GP works the same way, with `PD1` carrying the new practice.
 
 ## One event model, several carriers
 

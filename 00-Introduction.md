@@ -25,7 +25,7 @@ What we have is **distributed systems of distributed systems**. Each level is ma
 organisation of its own systems, and each is joined to the others by a small number of recurring patterns, such as
 messaging, shared records and APIs. Those patterns are what this handbook describes. The term system of systems is still
 useful for the characteristics above, and the handbook uses it in that sense. The integration engines that join systems are described in [Chapter 6: System of
-Systems](06-ImplementationPatterns.md#8-system-of-systems-systems-built-from-systems).
+Systems](09-DirectoryServicesAndRouting.md#8-system-of-systems-systems-built-from-systems).
 
 The numbers in the diagram are indicative, for England in 2026: one national level; 7 NHS England regions, matched in
 genomics by 7 Genomic Laboratory Hubs; 36 ICSs, about five a region, since the April 2026 mergers (42 before); and at the
@@ -559,7 +559,7 @@ There are, however, four high-level issues.
    - **NHS England** is more focused on **document event messages**: the event points to a document, which the
      receiver then retrieves.
 
-   Both are valid, and they suit different jobs ([Chapter 8: three kinds of announcement](08-EventNotifications.md#three-kinds-of-announcement)).
+   Both are valid, and they suit different jobs ([Chapter 8: three kinds of announcement](08-EventNotifications.md#three-kinds-of-announcement-anemic-event-event-message-and-full-payload)).
    But a discharge notification to social care is the first kind, and treating every event as a pointer to a document
    turns a simple, well-supported exchange into a new national project.
 

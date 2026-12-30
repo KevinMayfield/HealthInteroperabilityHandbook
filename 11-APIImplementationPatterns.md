@@ -113,7 +113,7 @@ and the results come back as one list.
 
 This is the [REST API](#1-rest-api-share-persisted-data-as-resources) pattern applied to imaging. At
 present NIR's client interactions are XML based, and we use their REST equivalents. So an
-[integration adaptor](06-ImplementationPatterns.md#integration-adaptor-a-micro-rox) sits in front of NIR. Its API Gateway, like a
+[integration adaptor](09-DirectoryServicesAndRouting.md#integration-adaptor-a-micro-rox) sits in front of NIR. Its API Gateway, like a
 [Messaging Gateway](06-ImplementationPatterns.md#4-messaging-gateway-one-way-to-reach-every-external-api), gives clients the EU Health Document and Data APIs over REST. Clients use the same API as for any other
 document or data source, and don't need to know how the gateway reaches NIR. Behind the gateway, it calls
 NIR's IHE interactions: Cross Gateway Query [ITI-38], Cross Gateway Retrieve [ITI-39] and Cross Gateway
