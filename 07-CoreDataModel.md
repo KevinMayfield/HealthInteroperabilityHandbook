@@ -170,10 +170,12 @@ flowchart LR
 - **The NHS HL7 v2 modelling was added on top**, so the v2 and FHIR definitions describe the same data.
 
 In the layers NHS England uses for its [DAPB4121](https://digital.nhs.uk/data-and-information/information-standards/governance/latest-activity/standards-and-collections/dapb4121-canonical-data-model-cdm#layers-of-cdm)
-model, the Core Data Model is the **logical** model, and the FHIR R4 profiles and HL7 v2.5.1 segments are two
-**physical** models of it. That is why swapping UK Core for HL7 Europe Core didn't change what was agreed: only the
-physical model changed. The EU works the same way: the EHDS logical models, with
-[HL7 Europe Base and Core](https://hl7.eu/fhir/base/2.0.1/index.html) as their physical model in FHIR (see
+model, the NW Genomics FHIR IG is a **physical** model: FHIR profiles built on
+[HL7 Europe Base and Core](https://hl7.eu/fhir/base/2.0.1/index.html), which is itself the physical model for the
+EHDS logical models. The **logical** layer is mostly reused: the EHDS logical models for clinical content, and the
+NHS Data Dictionary for identifiers and code sets. NW adds logical models only for genomic orders, referrals and
+reports, where the domain goes further than EHDS. That is why swapping UK Core for HL7 Europe Core didn't change
+what was agreed with the Trusts: only the physical base changed (see
 [Chapter 17: Layered models](17-DataEngineeringPatterns.md#layered-models-conceptual-logical-and-physical)).
 
 ### The integration pattern: why the other patterns stay simple

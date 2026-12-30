@@ -4,7 +4,7 @@
   systems as Command, Event and Document Messages (and APIs); data pipelines carry copies across to the
   analytical plane; FHIR profiles are the data contract, a Core Data Model across both planes.
 - images/data_model_layers.svg: conceptual, logical and physical models for NHS England (DAPB4121), the EU
-  (EHDS) and NW Genomics, with openEHR straddling the logical and physical layers.
+  (EHDS) and NW Genomics (reusing the EHDS logical models), with openEHR straddling the logical and physical layers.
 - images/data_mesh_domains.svg: the four data mesh principles on the railway. Each domain owns its
   systems and publishes data products to a contract, on a shared self-serve platform, under federated
   computational governance.
@@ -196,7 +196,7 @@ def layers():
         (0, 2): ("The five wagons", ["patient, encounter, order,", "specimen, report"]),
         (1, 0): ("NHS logical model", ["the Canonical Data Model:", "FDP and NHS logical models merged"]),
         (1, 1): ("EHDS logical models", ["one per priority category"]),
-        (1, 2): ("NW Core Data Model", ["data items agreed with the Trusts,", "first as FHIR Questionnaires"]),
+        (1, 2): ("Reused, not reinvented", ["EHDS logical models, NHS Data", "Dictionary; NW adds genomic ones"]),
     }
     for (r, c), (t, sub) in cells.items():
         x = cols[c][2]; y = LAY[r][3] + 12; h = LAY[r][4] - 24
@@ -206,8 +206,8 @@ def layers():
     py = 362
     s.box(230, py, 220, 76, "Data products", ["FDP CDM objects"], ANA)
     s.box(470, py, 220, 76, "HL7 Europe Base and Core", ["and domain guides, such as the", "Laboratory Report (FHIR)"], OPS)
-    s.box(710, py, 105, 76, "FHIR R4", ["profiles"], OPS)
-    s.box(825, py, 105, 76, "HL7 v2.5.1", ["segments"], OPS)
+    s.box(710, py, 125, 76, "NW Genomics", ["FHIR IG, on HL7", "Europe Base and Core"], OPS)
+    s.box(845, py, 85, 76, "HL7 v2.5.1", ["segments"], OPS)
     s.box(470, 452, 220, 92, "Operational plane", ["messages and APIs between systems:", "FHIR profiles, HL7 v2 segments"], OPS, fill="#f3f8fd", dash=True)
     s.box(230, 452, 220, 92, "Analytical plane", ["data products, warehouses,", "OMOP tables"], ANA, fill="#f8f2f5", dash=True)
     s.box(710, 452, 220, 92, "Both planes", ["the same profiles can be the target", "of an analytical pipeline"], GOV, fill="#f1f8f4", dash=True)
@@ -217,13 +217,16 @@ def layers():
         s.arrow(x, 178, x, 222, MUTED, 2)
         if c < 2:
             s.arrow(x, 318, x, 362, MUTED, 2)
-    s.arrow(820, 318, 762, 362, MUTED, 2); s.arrow(820, 318, 877, 362, MUTED, 2)
+    s.arrow(820, 318, 772, 362, MUTED, 2); s.arrow(820, 318, 887, 362, MUTED, 2)
+    # reuse across columns: EHDS logical -> NW logical; EU physical -> NW physical
+    s.arrow(690, 270, 710, 270, GOV, 2.5)
+    s.arrow(690, 400, 710, 400, OPS, 2.5)
     # openEHR straddle note
     s.a(f'<rect x="30" y="580" width="940" height="56" rx="10" fill="#fff" stroke="{EVT}" stroke-width="2" stroke-dasharray="6 4"/>')
     s.text(46, 602, "openEHR", 13, EVT, "start", True)
     s.text(120, 602, "can be the logical model for clinical content (archetypes and templates), but straddles the logical and physical layers:", 11, INK, "start")
     s.text(120, 620, "in an openEHR system the template is also the physical model. Identifiers, workflow and events come from HL7 v2, IHE and the NHS Data Dictionary.", 11, INK, "start")
-    s.text(500, 668, "Moving from UK Core to HL7 Europe Core changed only the physical model: the logical model agreed with the Trusts stayed the same.", 12, INK, bold=True)
+    s.text(500, 668, "A region reuses the logical model and contributes the physical model and the contract: the NW IG builds on HL7 Europe Base and Core.", 12, INK, bold=True)
     s.text(500, 688, "Source: NHS England DAPB4121 Canonical Data Model, layers of CDM; HL7 Europe Base and Core FHIR IG 2.0.1", 10, MUTED)
     return s.svg()
 

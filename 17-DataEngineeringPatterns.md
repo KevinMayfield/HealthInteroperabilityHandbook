@@ -252,17 +252,17 @@ layers its models, and the layering is a good pattern in its own right:
 {:.grid}
 
 The value is in keeping the logical layer separate. One logical model can have several physical models, one per
-technology or per plane, and they stay consistent because they share the same definitions. The same pattern
-appears three times in this handbook:
+technology or per plane, and they stay consistent because they share the same definitions. The pattern appears
+in this handbook at three levels:
 
 | | Conceptual | Logical | Physical |
 |---|---|---|---|
 | **NHS England (DAPB4121)** | NHS conceptual data model | NHS logical model (the Canonical Data Model), which merges the FDP and NHS logical models | Data products, such as the FDP CDM objects |
 | **EU (EHDS)** | The EHDS priority categories: patient summary, laboratory results, imaging, discharge reports, ePrescriptions | The EHDS logical models for each category | [HL7 Europe Base and Core](https://hl7.eu/fhir/base/2.0.1/index.html) and the domain guides built on it, such as the [HL7 Europe Laboratory Report](https://hl7.eu/fhir/laboratory/) |
-| **NW Genomics** ([Chapter 7](07-CoreDataModel.md)) | The five wagons: patient, encounter, service request, specimen, diagnostic report | The [Core Data Model](07-CoreDataModel.md#a-core-data-model-built-use-case-by-use-case): the data items agreed with the Trusts, first as FHIR Questionnaires ([The data contract](07-CoreDataModel.md#the-data-contract)) | FHIR R4 profiles and HL7 v2.5.1 segments, from one definition |
+| **NW Genomics** ([Chapter 7](07-CoreDataModel.md)) | The five wagons: patient, encounter, service request, specimen, diagnostic report | **Mostly reused**: the EHDS logical models, and the NHS Data Dictionary for identifiers and code sets. NW adds only genomic domain logical models (Genomic Test Order, Genetic Clinical Referral, Genomic Test Report, Primary Sample) | The [NW Genomics FHIR IG](https://nw-gmsa.github.io/en/), built on HL7 Europe Base and Core, and the matching HL7 v2.5.1 definitions |
 {:.grid}
 
-![Layered models: conceptual, logical and physical for NHS England (DAPB4121), the EU (EHDS, with HL7 Europe Base and Core as its physical model) and NW Genomics (the Core Data Model, with FHIR R4 profiles and HL7 v2.5.1 segments); physical models in the operational and analytical planes; openEHR straddling the logical and physical layers](images/data_model_layers.svg)
+![Layered models: conceptual, logical and physical for NHS England (DAPB4121), the EU (EHDS, with HL7 Europe Base and Core as its physical model) and NW Genomics (reusing the EHDS logical models and the NHS Data Dictionary, with the NW Genomics FHIR IG on HL7 Europe Base and Core, and HL7 v2.5.1, as its physical models); physical models in the operational and analytical planes; openEHR straddling the logical and physical layers](images/data_model_layers.svg)
 
 **openEHR can be the logical model,** for clinical content. Archetypes define clinical concepts independently of any
 one system, and templates constrain them to a use case, which is logical-layer work; FHIR profiles and HL7 v2
@@ -274,13 +274,20 @@ individual system ([openEHR: an influence on the contract](#openehr-an-influence
 And it is strongest on clinical content: the identifiers, workflow and events that exchange between domains needs
 come from HL7 v2, IHE and the NHS Data Dictionary, and have to be added to the logical model alongside it.
 
-This is also how the layers join the two planes of
-[the great divide](#the-great-divide-of-data): an operational FHIR profile and an analytical data product are two
-physical models of one logical model. It is why the NW Core Data Model could move from UK Core to HL7 Europe Core
-without changing what was agreed with the Trusts: the logical layer stayed the same, and only the physical model
-changed ([Chapter 7](07-CoreDataModel.md#a-core-data-model-built-use-case-by-use-case)). And it shows where the
+**A region doesn't need its own logical model.** The NW Genomics FHIR IG is a physical model: FHIR profiles built on
+HL7 Europe Base and Core, which is itself the physical model for EHDS. Its logical layer is mostly reused: the
+EHDS logical models for clinical content, and the NHS Data Dictionary for identifiers and code sets. NW adds logical
+models only where the domain goes further than EHDS, for genomic orders, referrals and reports. What a region
+really contributes is the physical model and the agreement with its Trusts: the data contract
+([pattern 2](#2-data-as-a-product-published-to-a-contract)). That is also why the NW model could move from UK
+Core to HL7 Europe Core without changing what was agreed with the Trusts: the data items stayed the same, and only
+the physical base changed ([Chapter 7](07-CoreDataModel.md#a-core-data-model-built-use-case-by-use-case)).
+
+This is also how the layers join the two planes of [the great divide](#the-great-divide-of-data): an operational
+FHIR profile and an analytical data product are two physical models of one logical model. And it shows where the
 national question in [Annex B](AnnexB-FDPCanonicalDataModel.md#which-canonical-data-model) sits: at the logical
-layer, which both the operational and the analytical models should share.
+layer, which both the operational and the analytical models should share, and which regions should reuse rather
+than reinvent.
 
 ## Summary
 
@@ -294,7 +301,8 @@ layer, which both the operational and the analytical models should share.
 - **Federated Computational Governance**: national, regional and local rules, enforced by validation at every
   boundary.
 - **Layered models**: conceptual, logical and physical, as in DAPB4121 and EHDS. One logical model, several
-  physical models, one per technology or plane.
+  physical models, one per technology or plane. A region reuses the logical model and contributes the physical
+  model and the contract.
 
 ## Further reading
 
