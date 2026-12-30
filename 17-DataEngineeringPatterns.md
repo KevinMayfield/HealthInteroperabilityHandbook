@@ -262,16 +262,7 @@ appears three times in this handbook:
 | **NW Genomics** ([Chapter 7](07-CoreDataModel.md)) | The five wagons: patient, encounter, service request, specimen, diagnostic report | The [Core Data Model](07-CoreDataModel.md#a-core-data-model-built-use-case-by-use-case): the data items agreed with the Trusts, first as FHIR Questionnaires ([The data contract](07-CoreDataModel.md#the-data-contract)) | FHIR R4 profiles and HL7 v2.5.1 segments, from one definition |
 {:.grid}
 
-```mermaid
-flowchart TB
-    C["Conceptual<br/>patient, encounter, order, specimen, report"]
-    L["Logical<br/>data items, definitions, identifiers, code sets<br/>(NHS DAPB4121 logical model, EHDS logical models, NW Core Data Model)"]
-    P1["Physical: operational plane<br/>FHIR R4 profiles (HL7 Europe Base and Core)<br/>HL7 v2.5.1 segments"]
-    P2["Physical: analytical plane<br/>data products, FDP CDM objects, OMOP tables"]
-    C --> L
-    L --> P1
-    L --> P2
-```
+![Layered models: conceptual, logical and physical for NHS England (DAPB4121), the EU (EHDS, with HL7 Europe Base and Core as its physical model) and NW Genomics (the Core Data Model, with FHIR R4 profiles and HL7 v2.5.1 segments); physical models in the operational and analytical planes; openEHR straddling the logical and physical layers](images/data_model_layers.svg)
 
 **openEHR can be the logical model,** for clinical content. Archetypes define clinical concepts independently of any
 one system, and templates constrain them to a use case, which is logical-layer work; FHIR profiles and HL7 v2

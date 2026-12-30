@@ -3,6 +3,8 @@
 - images/data_planes_divide.svg: the great divide of data. The operational plane moves data between
   systems as Command, Event and Document Messages (and APIs); data pipelines carry copies across to the
   analytical plane; FHIR profiles are the data contract, a Core Data Model across both planes.
+- images/data_model_layers.svg: conceptual, logical and physical models for NHS England (DAPB4121), the EU
+  (EHDS) and NW Genomics, with openEHR straddling the logical and physical layers.
 - images/data_mesh_domains.svg: the four data mesh principles on the railway. Each domain owns its
   systems and publishes data products to a contract, on a shared self-serve platform, under federated
   computational governance.
@@ -172,6 +174,60 @@ def domains():
     return s.svg()
 
 
+def layers():
+    s = Svg(1000, 700, "Layered models: conceptual, logical and physical, for NHS England (DAPB4121), the EU (EHDS) and NW Genomics; one logical model, physical models in both planes")
+    s.text(500, 34, "Layered models: one logical model, several physical models", 22, INK, bold=True)
+    s.text(500, 57, "After the layers of NHS England\u2019s DAPB4121. Keep the logical layer separate, and each technology or plane gets its own physical model.", 12, MUTED)
+    LAY = [("Conceptual", "the things and how they relate", "#4a535c", 100, 90),
+           ("Logical", "data items, definitions, identifiers, codes", GOV, 210, 120),
+           ("Physical", "the model in a technology", OPS, 350, 210)]
+    cols = [("NHS England", "DAPB4121", 230),
+            ("EU", "EHDS", 470),
+            ("NW Genomics", "Chapter 7", 710)]
+    # layer bands
+    for name, sub, colour, y, h in LAY:
+        s.a(f'<rect x="30" y="{y}" width="940" height="{h}" rx="10" fill="{colour}" fill-opacity="0.06" stroke="{colour}" stroke-width="2"/>')
+        s.text(46, y + 24, name, 15, colour, "start", True)
+        s.text(46, y + 42, sub, 10, MUTED, "start")
+    for name, sub, x in cols:
+        s.text(x + 110, 88, f"{name} ({sub})", 13, INK, bold=True)
+    cells = {
+        (0, 0): ("NHS conceptual model", []), (0, 1): ("EHDS priority categories", ["patient summary, laboratory,", "imaging, discharge, ePrescription"]),
+        (0, 2): ("The five wagons", ["patient, encounter, order,", "specimen, report"]),
+        (1, 0): ("NHS logical model", ["the Canonical Data Model:", "FDP and NHS logical models merged"]),
+        (1, 1): ("EHDS logical models", ["one per priority category"]),
+        (1, 2): ("NW Core Data Model", ["data items agreed with the Trusts,", "first as FHIR Questionnaires"]),
+    }
+    for (r, c), (t, sub) in cells.items():
+        x = cols[c][2]; y = LAY[r][3] + 12; h = LAY[r][4] - 24
+        colour = LAY[r][2]
+        s.box(x, y, 220, h, t, sub, colour)
+    # physical: split into operational and analytical planes
+    py = 362
+    s.box(230, py, 220, 76, "Data products", ["FDP CDM objects"], ANA)
+    s.box(470, py, 220, 76, "HL7 Europe Base and Core", ["and domain guides, such as the", "Laboratory Report (FHIR)"], OPS)
+    s.box(710, py, 105, 76, "FHIR R4", ["profiles"], OPS)
+    s.box(825, py, 105, 76, "HL7 v2.5.1", ["segments"], OPS)
+    s.box(470, 452, 220, 92, "Operational plane", ["messages and APIs between systems:", "FHIR profiles, HL7 v2 segments"], OPS, fill="#f3f8fd", dash=True)
+    s.box(230, 452, 220, 92, "Analytical plane", ["data products, warehouses,", "OMOP tables"], ANA, fill="#f8f2f5", dash=True)
+    s.box(710, 452, 220, 92, "Both planes", ["the same profiles can be the target", "of an analytical pipeline"], GOV, fill="#f1f8f4", dash=True)
+    # arrows down
+    for c in range(3):
+        x = cols[c][2] + 110
+        s.arrow(x, 178, x, 222, MUTED, 2)
+        if c < 2:
+            s.arrow(x, 318, x, 362, MUTED, 2)
+    s.arrow(820, 318, 762, 362, MUTED, 2); s.arrow(820, 318, 877, 362, MUTED, 2)
+    # openEHR straddle note
+    s.a(f'<rect x="30" y="580" width="940" height="56" rx="10" fill="#fff" stroke="{EVT}" stroke-width="2" stroke-dasharray="6 4"/>')
+    s.text(46, 602, "openEHR", 13, EVT, "start", True)
+    s.text(120, 602, "can be the logical model for clinical content (archetypes and templates), but straddles the logical and physical layers:", 11, INK, "start")
+    s.text(120, 620, "in an openEHR system the template is also the physical model. Identifiers, workflow and events come from HL7 v2, IHE and the NHS Data Dictionary.", 11, INK, "start")
+    s.text(500, 668, "Moving from UK Core to HL7 Europe Core changed only the physical model: the logical model agreed with the Trusts stayed the same.", 12, INK, bold=True)
+    s.text(500, 688, "Source: NHS England DAPB4121 Canonical Data Model, layers of CDM; HL7 Europe Base and Core FHIR IG 2.0.1", 10, MUTED)
+    return s.svg()
+
+
 def write(svg_text, name):
     """Write images/<name>.svg and, if rsvg-convert is installed, a 1600px wide PNG beside it."""
     import os, shutil, subprocess
@@ -189,3 +245,4 @@ def write(svg_text, name):
 if __name__ == "__main__":
     write(divide(), "data_planes_divide")
     write(domains(), "data_mesh_domains")
+    write(layers(), "data_model_layers")
