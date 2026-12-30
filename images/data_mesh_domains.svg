@@ -2,48 +2,54 @@
 <title>Data mesh on the railway: domains own their data and publish data products to contracts, on a self-serve platform, under federated computational governance</title>
 <rect width="1000" height="690" fill="#fff"/>
 <text x="500" y="34" text-anchor="middle" font-size="22" fill="#1d2b36" font-weight="bold">Data mesh on the railway: four principles</text>
-<text x="500" y="57" text-anchor="middle" font-size="12" fill="#55636e">Each domain owns its data and publishes it as products, to a contract. A shared platform carries it; shared rules make it joinable.</text>
+<text x="500" y="57" text-anchor="middle" font-size="12" fill="#55636e">Domains follow IHE’s split, not organisations: one NHS Trust has systems in all three. Each domain publishes products to a contract.</text>
 <rect x="30" y="78" width="940" height="62" rx="10" fill="#007f3b" fill-opacity="0.08" stroke="#007f3b" stroke-width="2"/>
 <text x="48" y="101" text-anchor="start" font-size="14" fill="#007f3b" font-weight="bold">4. Federated computational governance</text>
 <text x="48" y="122" text-anchor="start" font-size="11" fill="#1d2b36">National: UK Core, NHS Data Dictionary, SNOMED CT, LOINC, dm+d, Genomic Test Directory  ·  Regional: NW Genomics and Interweave IGs  ·  checked by validation</text>
 <rect x="40" y="165" width="280" height="250" rx="12" fill="#0072ce" fill-opacity="0.05" stroke="#0072ce" stroke-width="2"/>
-<text x="54" y="188" text-anchor="start" font-size="13" fill="#0072ce" font-weight="bold">1. Domain: NHS Trust</text>
-<rect x="60" y="200" width="240" height="54" rx="8" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
-<text x="180.0" y="224.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Operational systems</text>
-<text x="180.0" y="240.0" text-anchor="middle" font-size="10" fill="#55636e">EPR, PAS</text>
+<text x="54" y="188" text-anchor="start" font-size="13" fill="#0072ce" font-weight="bold">1. Domain: Laboratory</text>
+<text x="306" y="188" text-anchor="end" font-size="10" fill="#55636e">IHE PaLM</text>
+<rect x="60" y="198" width="240" height="62" rx="8" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
+<text x="180.0" y="219.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Operational systems</text>
+<text x="180.0" y="235.0" text-anchor="middle" font-size="10" fill="#55636e">LIMS, analysers</text>
+<text x="180.0" y="248.0" text-anchor="middle" font-size="10" fill="#55636e">Trust laboratories, GLHs</text>
 <rect x="60" y="282" width="240" height="114" rx="8" fill="#fff" stroke="#ed8b00" stroke-width="2.5"/>
 <text x="180" y="302" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">2. Data products</text>
-<text x="180" y="322" text-anchor="middle" font-size="10" fill="#55636e">Encounters (ADT)</text>
-<text x="180" y="338" text-anchor="middle" font-size="10" fill="#55636e">Orders (OML_O21)</text>
+<text x="180" y="322" text-anchor="middle" font-size="10" fill="#55636e">Orders, results (LTW)</text>
+<text x="180" y="338" text-anchor="middle" font-size="10" fill="#55636e">Specimens, reports</text>
 <rect x="91.3" y="363" width="177.4" height="20" rx="10" fill="#ed8b00"/>
 <text x="180" y="377" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">contract: published profile</text>
-<line x1="180.0" y1="254.0" x2="180.0" y2="273.0" stroke="#0072ce" stroke-width="2"/>
+<line x1="180.0" y1="260.0" x2="180.0" y2="273.0" stroke="#0072ce" stroke-width="2"/>
 <path d="M180.0 282.0 L175.2 272.1 L184.8 272.1 z" fill="#0072ce"/>
 <rect x="360" y="165" width="280" height="250" rx="12" fill="#0072ce" fill-opacity="0.05" stroke="#0072ce" stroke-width="2"/>
-<text x="374" y="188" text-anchor="start" font-size="13" fill="#0072ce" font-weight="bold">1. Domain: Laboratory</text>
-<rect x="380" y="200" width="240" height="54" rx="8" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
-<text x="500.0" y="224.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Operational systems</text>
-<text x="500.0" y="240.0" text-anchor="middle" font-size="10" fill="#55636e">LIMS, analysers</text>
+<text x="374" y="188" text-anchor="start" font-size="13" fill="#0072ce" font-weight="bold">1. Domain: Imaging</text>
+<text x="626" y="188" text-anchor="end" font-size="10" fill="#55636e">IHE Radiology</text>
+<rect x="380" y="198" width="240" height="62" rx="8" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
+<text x="500.0" y="219.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Operational systems</text>
+<text x="500.0" y="235.0" text-anchor="middle" font-size="10" fill="#55636e">RIS, PACS</text>
+<text x="500.0" y="248.0" text-anchor="middle" font-size="10" fill="#55636e">Trust imaging departments</text>
 <rect x="380" y="282" width="240" height="114" rx="8" fill="#fff" stroke="#ed8b00" stroke-width="2.5"/>
 <text x="500" y="302" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">2. Data products</text>
-<text x="500" y="322" text-anchor="middle" font-size="10" fill="#55636e">Reports (ORU_R01)</text>
-<text x="500" y="338" text-anchor="middle" font-size="10" fill="#55636e">Order status (OSU_O51)</text>
+<text x="500" y="322" text-anchor="middle" font-size="10" fill="#55636e">Orders (OMG_O19)</text>
+<text x="500" y="338" text-anchor="middle" font-size="10" fill="#55636e">Reports, images (NIR)</text>
 <rect x="411.3" y="363" width="177.4" height="20" rx="10" fill="#ed8b00"/>
 <text x="500" y="377" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">contract: published profile</text>
-<line x1="500.0" y1="254.0" x2="500.0" y2="273.0" stroke="#0072ce" stroke-width="2"/>
+<line x1="500.0" y1="260.0" x2="500.0" y2="273.0" stroke="#0072ce" stroke-width="2"/>
 <path d="M500.0 282.0 L495.2 272.1 L504.8 272.1 z" fill="#0072ce"/>
 <rect x="680" y="165" width="280" height="250" rx="12" fill="#0072ce" fill-opacity="0.05" stroke="#0072ce" stroke-width="2"/>
-<text x="694" y="188" text-anchor="start" font-size="13" fill="#0072ce" font-weight="bold">1. Domain: GP practice</text>
-<rect x="700" y="200" width="240" height="54" rx="8" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
-<text x="820.0" y="224.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Operational systems</text>
-<text x="820.0" y="240.0" text-anchor="middle" font-size="10" fill="#55636e">GP system</text>
+<text x="694" y="188" text-anchor="start" font-size="13" fill="#0072ce" font-weight="bold">1. Domain: Care coordination</text>
+<text x="946" y="188" text-anchor="end" font-size="10" fill="#55636e">IHE PCC, ITI</text>
+<rect x="700" y="198" width="240" height="62" rx="8" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
+<text x="820.0" y="219.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Operational systems</text>
+<text x="820.0" y="235.0" text-anchor="middle" font-size="10" fill="#55636e">EPR, PAS (secondary care)</text>
+<text x="820.0" y="248.0" text-anchor="middle" font-size="10" fill="#55636e">GP systems (primary care)</text>
 <rect x="700" y="282" width="240" height="114" rx="8" fill="#fff" stroke="#ed8b00" stroke-width="2.5"/>
 <text x="820" y="302" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">2. Data products</text>
-<text x="820" y="322" text-anchor="middle" font-size="10" fill="#55636e">GP record (GP Connect)</text>
-<text x="820" y="338" text-anchor="middle" font-size="10" fill="#55636e">Registrations</text>
+<text x="820" y="322" text-anchor="middle" font-size="10" fill="#55636e">Encounters (ADT), referrals</text>
+<text x="820" y="338" text-anchor="middle" font-size="10" fill="#55636e">GP record, care plans</text>
 <rect x="731.3" y="363" width="177.4" height="20" rx="10" fill="#ed8b00"/>
 <text x="820" y="377" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">contract: published profile</text>
-<line x1="820.0" y1="254.0" x2="820.0" y2="273.0" stroke="#0072ce" stroke-width="2"/>
+<line x1="820.0" y1="260.0" x2="820.0" y2="273.0" stroke="#0072ce" stroke-width="2"/>
 <path d="M820.0 282.0 L815.2 272.1 L824.8 272.1 z" fill="#0072ce"/>
 <line x1="329.0" y1="340.0" x2="371.0" y2="340.0" stroke="#0072ce" stroke-width="2"/>
 <path d="M380.0 340.0 L370.1 344.8 L370.1 335.2 z" fill="#0072ce"/>

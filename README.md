@@ -253,6 +253,7 @@ Where software engineering hands over to data engineering: the data mesh pattern
 - [2. Data as a Product](17-DataEngineeringPatterns.md#2-data-as-a-product-published-to-a-contract): FHIR profiles as data contracts, openly published, agreed by the parties that exchange the data
 - [3. Self-Serve Data Platform](17-DataEngineeringPatterns.md#3-self-serve-data-platform-shared-infrastructure-and-tooling): the ROX, repositories, terminology services and the IG toolchain; the IGs are contracts, not the platform
 - [4. Federated Computational Governance](17-DataEngineeringPatterns.md#4-federated-computational-governance-shared-rules-checked-by-machine): national, regional and local rules, enforced by validation
+- [Layered models: conceptual, logical and physical](17-DataEngineeringPatterns.md#layered-models-conceptual-logical-and-physical): the DAPB4121 layers, with NHS England, EHDS (HL7 Europe Base and Core) and the NW Core Data Model as examples
 
 ### 18. [Data Pipelines from Files to FHIR: Loading the Wagons](18-DataPipelines.md)
 

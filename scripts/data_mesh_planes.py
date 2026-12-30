@@ -124,27 +124,28 @@ def divide():
 def domains():
     s = Svg(1000, 690, "Data mesh on the railway: domains own their data and publish data products to contracts, on a self-serve platform, under federated computational governance")
     s.text(500, 34, "Data mesh on the railway: four principles", 22, INK, bold=True)
-    s.text(500, 57, "Each domain owns its data and publishes it as products, to a contract. A shared platform carries it; shared rules make it joinable.", 12, MUTED)
+    s.text(500, 57, "Domains follow IHE\u2019s split, not organisations: one NHS Trust has systems in all three. Each domain publishes products to a contract.", 12, MUTED)
 
     # governance bar
     s.a(f'<rect x="30" y="78" width="940" height="62" rx="10" fill="{GOV}" fill-opacity="0.08" stroke="{GOV}" stroke-width="2"/>')
     s.text(48, 101, "4. Federated computational governance", 14, GOV, "start", True)
     s.text(48, 122, "National: UK Core, NHS Data Dictionary, SNOMED CT, LOINC, dm+d, Genomic Test Directory  ·  Regional: NW Genomics and Interweave IGs  ·  checked by validation", 11, INK, "start")
 
-    # domains
-    cols = [(40, "NHS Trust", ["EPR, PAS"], ["Encounters (ADT)", "Orders (OML_O21)"]),
-            (360, "Laboratory", ["LIMS, analysers"], ["Reports (ORU_R01)", "Order status (OSU_O51)"]),
-            (680, "GP practice", ["GP system"], ["GP record (GP Connect)", "Registrations"])]
-    for x, name, systems, products in cols:
+    # domains, split as IHE splits them, not by organisation
+    cols = [(40, "Laboratory", "IHE PaLM", ["LIMS, analysers", "Trust laboratories, GLHs"], ["Orders, results (LTW)", "Specimens, reports"]),
+            (360, "Imaging", "IHE Radiology", ["RIS, PACS", "Trust imaging departments"], ["Orders (OMG_O19)", "Reports, images (NIR)"]),
+            (680, "Care coordination", "IHE PCC, ITI", ["EPR, PAS (secondary care)", "GP systems (primary care)"], ["Encounters (ADT), referrals", "GP record, care plans"])]
+    for x, name, ihe, systems, products in cols:
         s.a(f'<rect x="{x}" y="165" width="280" height="250" rx="12" fill="{OPS}" fill-opacity="0.05" stroke="{OPS}" stroke-width="2"/>')
         s.text(x + 14, 188, f"1. Domain: {name}", 13, OPS, "start", True)
-        s.box(x + 20, 200, 240, 54, "Operational systems", systems, OPS)
+        s.text(x + 266, 188, ihe, 10, MUTED, "end")
+        s.box(x + 20, 198, 240, 62, "Operational systems", systems, OPS)
         s.a(f'<rect x="{x + 20}" y="282" width="240" height="114" rx="8" fill="#fff" stroke="{PIPE}" stroke-width="2.5"/>')
         s.text(x + 140, 302, "2. Data products", 12, INK, bold=True)
         for i, p in enumerate(products):
             s.text(x + 140, 322 + i * 16, p, 10, MUTED)
         s.chip(x + 140, 374, "contract: published profile", PIPE)
-        s.arrow(x + 140, 254, x + 140, 282, OPS, 2)
+        s.arrow(x + 140, 260, x + 140, 282, OPS, 2)
     # exchanges between domains
     s.arrow(320, 340, 380, 340, OPS, 2, both=True)
     s.arrow(640, 340, 700, 340, OPS, 2, both=True)
