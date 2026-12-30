@@ -131,7 +131,7 @@ the same answers go into the matching segments instead.
 
 The reverse happens when the report reaches a shared care record: the wagons
 are assembled back into one document. See
-[Chapter 13: assembling the document from the wagons](13-SharedCareRecordsAndSPR.md#assembling-the-document-from-the-wagons).
+[Chapter 12: assembling the document from the wagons](12-SharedCareRecordsAndSPR.md#assembling-the-document-from-the-wagons).
 
 | Section of the form | Wagon (FHIR) | HL7 v2 | Owned by |
 |---|---|---|---|

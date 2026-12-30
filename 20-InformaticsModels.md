@@ -10,7 +10,7 @@ they answer different questions.
 
 Analytics uses a third set of models again: registries, data platforms and research databases such as
 OMOP, built from copies of the operational data. See
-[Chapter 20: different models for different jobs](20-MonitoringNetworkPerformance.md#different-models-for-different-jobs).
+[Chapter 19: different models for different jobs](19-MonitoringNetworkPerformance.md#different-models-for-different-jobs).
 
 ## 1. Why the link is hard
 
@@ -105,7 +105,7 @@ templates, so a specimen means the same thing on a request form and in a report.
 *To write: templates are mostly about data capture, such as an order entry form.*
 
 openEHR templates also define forms, as FHIR Questionnaires do: see
-[Chapter 22](22-OrderEntryForm.md#from-paper-to-electronic-forms). How archetypes and templates fit a
+[Chapter 21](21-OrderEntryForm.md#from-paper-to-electronic-forms). How archetypes and templates fit a
 national standards chain is described in
 [Chapter 4: a standards delivery chain](04-CancerPathwaysAndStandards.md#part-2-a-standards-delivery-chain-for-cancer-care).
 
@@ -119,7 +119,7 @@ PRSB defines the headings for the English NHS.
 
 This is why, to clinical informatics, FHIR often *is* the FHIR Document. Diagnostic workflow doesn't
 naturally produce one: the `Composition` can only be assembled at the end, from the orders and results
-that travelled the network. See [Chapter 13: the Composition wagon](13-SharedCareRecordsAndSPR.md#the-composition-wagon).
+that travelled the network. See [Chapter 12: the Composition wagon](12-SharedCareRecordsAndSPR.md#the-composition-wagon).
 
 ### How the three fit together
 
@@ -166,7 +166,7 @@ each with its own models and standards:
 | **Laboratory informatics** | The work of the laboratory: orders, specimens, results | LIMS, HL7 v2 and FHIR orders and results, IHE PaLM |
 | **Bioinformatics** | Genomic data and its analysis | Sequence and variant files (for example VCF), analysis pipelines, GA4GH standards, FHIR Genomics Reporting, openEHR Genomics |
 | **Imaging informatics** | Images and imaging reports | DICOM, PACS, IHE RAD |
-| **Health data science** | Data for analytics, registries and research | OMOP, registries, data platforms (see [Chapter 20](20-MonitoringNetworkPerformance.md)) |
+| **Health data science** | Data for analytics, registries and research | OMOP, registries, data platforms (see [Chapter 19](19-MonitoringNetworkPerformance.md)) |
 
 Laboratory informatics, bioinformatics and imaging informatics belong together as **diagnostic
 informatics**. They share a common data model, for orders, specimens, results and reports, and a common
@@ -195,7 +195,7 @@ one domain's data is handed to another.
 In this handbook, FHIR profiles and HL7 v2 conformance profiles are the data contracts between systems:
 see [Chapter 7: the data contract](07-CoreDataModel.md#the-data-contract). Where the contract is defined
 matters as much as what it says: see
-[Chapter 20: putting the contract in the wrong place](20-MonitoringNetworkPerformance.md#putting-the-contract-in-the-wrong-place).
+[Chapter 19: putting the contract in the wrong place](19-MonitoringNetworkPerformance.md#putting-the-contract-in-the-wrong-place).
 
 Alongside the data contract, on the same boundary, sits an **Open Host Service**: the protocol the
 providing context offers to anyone who needs its data, such as a FHIR API or an HL7 v2 feed. The Open
@@ -242,8 +242,8 @@ fills a section.
 ![Events to Composition: events assembled into the report](images/informatics-events-to-composition.svg)
 
 *To write: link to the wagon versions of these two steps, in
-[Chapter 22: from the form to the wagons](22-OrderEntryForm.md#from-the-form-to-the-wagons) and
-[Chapter 13: assembling the document from the wagons](13-SharedCareRecordsAndSPR.md#assembling-the-document-from-the-wagons).*
+[Chapter 21: from the form to the wagons](21-OrderEntryForm.md#from-the-form-to-the-wagons) and
+[Chapter 12: assembling the document from the wagons](12-SharedCareRecordsAndSPR.md#assembling-the-document-from-the-wagons).*
 
 #### Assembling the aggregate from many messages
 
@@ -319,7 +319,7 @@ decoupled PDF.
 ### Commands
 
 *To write: a command is an intent to change something, such as "place this order". It often results
-from an order entry template, see [Chapter 22: from the form to the wagons](22-OrderEntryForm.md#from-the-form-to-the-wagons).*
+from an order entry template, see [Chapter 21: from the form to the wagons](21-OrderEntryForm.md#from-the-form-to-the-wagons).*
 
 ### Domain Events
 
@@ -345,9 +345,9 @@ The [terminology diagram](#a-ubiquitous-language-problem) gives the full set of 
 | Implementation model | What it fixes | Where it is covered |
 |---|---|---|
 | HL7 v2 segments (`PID`, `PV1`, `ORC`, `OBR`, `OBX`, `SPM`) and FHIR resources | What each message carries | [Chapter 7: the wagons](07-CoreDataModel.md#the-patient-wagon) |
-| The canonical data model, built on EU Core and the EU Laboratory Report | One definition per data item, applied to HL7 v2 and FHIR | [Chapter 7](07-CoreDataModel.md#a-canonical-data-model-built-use-case-by-use-case), [Chapter 6, pattern 6](06-ImplementationPatterns.md#6-canonical-data-model-the-reason-the-other-patterns-stay-simple) |
+| The canonical data model, built on EU Core and the EU Laboratory Report | One definition per data item, applied to HL7 v2 and FHIR | [Chapter 7](07-CoreDataModel.md#a-core-data-model-built-use-case-by-use-case), [Chapter 7: the core data model](07-CoreDataModel.md#the-integration-pattern-why-the-other-patterns-stay-simple) |
 | FHIR profiles and HL7 v2 conformance profiles | The data contract between systems | [Chapter 7: the data contract](07-CoreDataModel.md#the-data-contract) |
-| FHIR Questionnaires | The order entry form, `$populate` and `$extract` | [Chapter 22](22-OrderEntryForm.md) |
+| FHIR Questionnaires | The order entry form, `$populate` and `$extract` | [Chapter 21](21-OrderEntryForm.md) |
 | Messages, events and APIs (IHE LTW, FHIR Messaging, the EU Health Data API) | How the data moves | [Chapter 5](05-ProcessModels.md), [Chapter 8](08-EventNotifications.md), [Chapter 6](06-ImplementationPatterns.md) |
 
 ## 5. From document messaging to Domain Events and Resource APIs
@@ -356,7 +356,7 @@ The [terminology diagram](#a-ubiquitous-language-problem) gives the full set of 
 For practical and historic reasons we often use document messaging instead (`OML_O21` and `ORU_R01`).
 With FHIR RESTful, resource based APIs, the messaging can become event based and the data retrieved
 through the resource API: Domain Event = Resource. See
-[Chapter 12: REST API](12-APIImplementationPatterns.md#1-rest-api-share-persisted-data-as-resources) and
+[Chapter 11: REST API](11-APIImplementationPatterns.md#1-rest-api-share-persisted-data-as-resources) and
 [Event Message](08-EventNotifications.md#10-event-message-notify-dont-send-the-document).*
 
 The three models below reflect an evolving architecture. In practical terms it moved from HL7 v2
@@ -388,7 +388,7 @@ Sourcing grew up alongside it. They are widely treated as part of the DDD toolki
 Looking back, the work fell into three stages, each building on the one
 before and none needing the Trusts to change first:
 
-1. **Align the model with the EU Laboratory Report, plus workflow.** From the early stages the canonical model followed HL7 Europe Core and the EU Laboratory Report for its semantics (see [Chapter 7](07-CoreDataModel.md#a-canonical-data-model-built-use-case-by-use-case)). What we added was the workflow modelling those models leave out: the IHE LTW loops and the identifiers that close them ([above](05-ProcessModels.md#several-closed-related-loops)). That model was carried in HL7 v2, because that is what the Trusts and laboratories already used.
+1. **Align the model with the EU Laboratory Report, plus workflow.** From the early stages the canonical model followed HL7 Europe Core and the EU Laboratory Report for its semantics (see [Chapter 7](07-CoreDataModel.md#a-core-data-model-built-use-case-by-use-case)). What we added was the workflow modelling those models leave out: the IHE LTW loops and the identifiers that close them ([above](05-ProcessModels.md#several-closed-related-loops)). That model was carried in HL7 v2, because that is what the Trusts and laboratories already used.
 2. **Populate a FHIR repository, and gain the EU Health Data API.** Wiretapping the HL7 v2 flows into an off-the-shelf FHIR repository assembled the aggregate ([the general pattern](06-ImplementationPatterns.md#the-general-pattern)), and its FHIR RESTful API brought us into line with the Euridice EU Health Data API without changing any endpoint. The EU Laboratory Report then becomes an output of that aggregate.
 3. **Use the API to move to FHIR Workflow, and eventually replace HL7 v2.** Once orders and reports are available through the API, FHIR Workflow can be introduced alongside HL7 v2, one Trust or one interaction at a time, using the options in
 [Chapter 8: FHIR Workflow alongside IHE LTW](08-EventNotifications.md#future-fhir-workflow-alongside-ihe-ltw). As more Order Placers and Order Fillers move over, HL7 v2 can be retired interaction by interaction rather than in a single switch-over.

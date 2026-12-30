@@ -51,7 +51,7 @@ Each part of a pathway points to a typical analysis output:
 | Roles and services | Who does each step, and in which organisation? | Swimlanes per organisation or role; actor and transaction diagrams | [Chapter 5](05-ProcessModels.md#a-process-model-mapped-to-ihe-ltw) |
 | Hand-offs between organisations | Where does work or information pass to someone else? | The exchanges between systems: orders, reports, notifications | [Chapter 6](06-ImplementationPatterns.md) |
 | Decisions and rules | Which criteria choose the next step? | **DMN** decision tables, such as reflex testing rules | [Chapter 5: reflex orders](05-ProcessModels.md#orders-the-laboratory-raises-reflex-orders) |
-| Target timings | How quickly must each step happen, and who is told when it doesn't? | Task and state models; event notifications and alerts | [Chapter 8](08-EventNotifications.md), [Chapter 11](11-JourneyAlerts.md) |
+| Target timings | How quickly must each step happen, and who is told when it doesn't? | Task and state models; event notifications and alerts | [Chapter 8](08-EventNotifications.md), [Chapter 9](09-DirectoryServicesAndRouting.md#subscriptions-the-receiver-decides) |
 | Information needed at each step | What must the next person know to act? | Information requirements, then a data model | [Chapter 7](07-CoreDataModel.md) |
 | Outcomes | How do we know the pathway worked? | Use case narratives and user stories, with testable statements | [Chapter 4](04-CancerPathwaysAndStandards.md#process-modelling-in-parallel-with-the-information-path) |
 {:.grid}

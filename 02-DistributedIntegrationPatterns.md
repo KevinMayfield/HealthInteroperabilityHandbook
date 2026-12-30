@@ -125,10 +125,10 @@ flowchart LR
 ```
 
 - **Shared care records**: each care setting publishes its documents once, and the others in the ICS can find
-  and read them, for example through IHE XDS. See [Chapter 13](13-SharedCareRecordsAndSPR.md).
+  and read them, for example through IHE XDS. See [Chapter 12](12-SharedCareRecordsAndSPR.md).
 - **Operational data platforms**: a platform that keeps a copy of the orders, reports and data exchanged, for use
   in direct care, can also sit at ICS level. It may be the shared care record system itself
-  ([Chapter 14](14-GenomicClinicalRepository.md) describes one at regional level).
+  ([Chapter 13](13-GenomicClinicalRepository.md) describes one at regional level).
 
 > **Health Information Exchange (HIE).** This chapter uses Health Information Exchange (HIE) as a catch-all term
 > for shared care records and operational data platforms: any service that holds or shares patients' records,
@@ -170,7 +170,7 @@ flowchart LR
 - **The RIE** joins every Trust in the region to the genomics laboratory, and the region to the other regions
   ([Chapter 6](06-ImplementationPatterns.md)).
 - The **Genomic LIMS** does the testing, and the **operational data platform** keeps a copy of every order and
-  report ([Chapter 14](14-GenomicClinicalRepository.md)).
+  report ([Chapter 13](13-GenomicClinicalRepository.md)).
 - Genomic reports are published to each ICS's shared care record, so they sit alongside the pathology and imaging
   reports there.
 
@@ -207,7 +207,7 @@ flowchart LR
   [Chapter 9](09-DirectoryServicesAndRouting.md).
 - **Helper services**: services that carry a particular kind of exchange between care settings, such as the
   e-Referral Service (e-RS) for referrals and the Electronic Prescription Service (EPS) for prescriptions.
-- **Operational data platforms**: HIEs also work at national level, such as the Single Patient Record ([Chapter 13](13-SharedCareRecordsAndSPR.md)), holding copies of reports from the levels below.
+- **Operational data platforms**: HIEs also work at national level, such as the Single Patient Record ([Chapter 12](12-SharedCareRecordsAndSPR.md)), holding copies of reports from the levels below.
 
 Other national services described in this handbook, such as the Multicast Notification Service (MNS), the
 Genomic Order Management Service (GOMS), the National Imaging Registry (NIR) and the Single Patient Record (SPR),
@@ -243,7 +243,7 @@ flowchart LR
 | --- | --- | --- |
 | **1. Within an organisation** (GP practice, NHS Trust) | **HL7 v2** and **FHIR APIs** | HL7 v2 carries orders, results and patient updates between the EPR, LIMS, RIS and the TIE. FHIR APIs give apps and other systems access to the data. Both define the message or resource, but not the workflow between organisations |
 | **2. Across organisations in an ICS** | **IHE XDS** and **IHE LTW** (with IHE RAD for imaging) | XDS lets each organisation publish its documents once to the shared care record, for the others to find and read. LTW defines the closed loop when the Order Placer and Order Filler are in different organisations, as with shared LIMS, RIS and PACS: the actors, the transactions and the identifiers that match each report to its order ([Chapter 5](05-ProcessModels.md)) |
-| **3 and 4. Across communities** (region, national) | **IHE XCA** with **IHE mCSD** | XCA joins communities, such as ICS shared care records, so a query in one reaches the documents held in others, as the [National Imaging Registry](12-APIImplementationPatterns.md#radiology-national-imaging-registry) does for imaging. mCSD is the directory that makes this work at scale: which organisations exist, the services they offer, and the endpoints to reach them ([Chapter 9](09-DirectoryServicesAndRouting.md)) |
+| **3 and 4. Across communities** (region, national) | **IHE XCA** with **IHE mCSD** | XCA joins communities, such as ICS shared care records, so a query in one reaches the documents held in others, as the [National Imaging Registry](11-APIImplementationPatterns.md#radiology-national-imaging-registry) does for imaging. mCSD is the directory that makes this work at scale: which organisations exist, the services they offer, and the endpoints to reach them ([Chapter 9](09-DirectoryServicesAndRouting.md)) |
 {:.grid}
 
 Each level keeps the standards of the level below: XDS documents and LTW messages are still HL7 v2, CDA or FHIR
@@ -255,6 +255,6 @@ communities.
 
 - [Chapter 6: System of Systems](06-ImplementationPatterns.md#8-system-of-systems-systems-built-from-systems): the
   integration engines that join the systems
-- [Chapter 9: Directory Services and Routing](09-DirectoryServicesAndRouting.md)
-- [Chapter 13: Regional Shared Care Records and the Single Patient Record](13-SharedCareRecordsAndSPR.md)
+- [Chapter 9: Directory Services, Routing and Subscriptions](09-DirectoryServicesAndRouting.md)
+- [Chapter 12: Regional Shared Care Records and the Single Patient Record](12-SharedCareRecordsAndSPR.md)
 - [North West network map](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/TestDirectory.md#network-map)

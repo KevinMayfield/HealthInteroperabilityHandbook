@@ -90,9 +90,8 @@ nav:
       - "6. Health (Diagnostics) Implementation Patterns": 06-ImplementationPatterns.md
       - "7. Core Data Model": 07-CoreDataModel.md
       - "8. Events and Message Patterns: Station Announcements": 08-EventNotifications.md
-      - "9. Directory Services and Routing: Which Station Takes Which Train": 09-DirectoryServicesAndRouting.md
+      - "9. Directory Services, Routing and Subscriptions: Which Station Takes Which Train": 09-DirectoryServicesAndRouting.md
       - "10. Specimen Tracking with GS1: Tracking the Wagons": 10-TrackingTheWagons.md
-      - "11. Topic-Based Subscriptions: Journey Alerts": 11-JourneyAlerts.md
       - Worked examples:
           - "Notebook 02: Work orders with Task": notebooks/02-work-orders-worked-example.ipynb
           - "Notebook 04: HL7 v2 ORU_R01 to a FHIR Message": notebooks/04-laboratory-report-fhir-from-hl7v2.ipynb
@@ -100,21 +99,21 @@ nav:
           - "Notebook 09: GOMS: FHIR to HL7 v2 for a LIMS": notebooks/09-genomic-order-management-fhir-to-hl7v2-for-lims.ipynb
           - "Notebook 10: H&I: HL7 v2 NW standard": notebooks/10-histocompatibility-immunogenetics-hl7v2-nw-standard.ipynb
   - "Part 3: Data and document sharing":
-      - "12. API Implementation Patterns": 12-APIImplementationPatterns.md
-      - "13. Regional Shared Care Records and the Single Patient Record: Reports at the Depot": 13-SharedCareRecordsAndSPR.md
-      - "14. A Genomic Clinical Repository: The Rail Yard": 14-GenomicClinicalRepository.md
-      - "15. EU Reports and the NHS England Single Patient Record": 15-EUReportsAndSPR.md
-      - "16. Security Considerations": 16-SecurityConsiderations.md
+      - "11. API Implementation Patterns": 11-APIImplementationPatterns.md
+      - "12. Regional Shared Care Records and the Single Patient Record: Reports at the Depot": 12-SharedCareRecordsAndSPR.md
+      - "13. A Genomic Clinical Repository: The Rail Yard": 13-GenomicClinicalRepository.md
+      - "14. EU Reports and the NHS England Single Patient Record": 14-EUReportsAndSPR.md
+      - "15. Security Considerations": 15-SecurityConsiderations.md
       - Worked examples:
           - "Notebook 01: FHIR search basics": notebooks/01-fhir-search-basics.ipynb
           - "Notebook 16: PractitionerRole in five stacks": notebooks/16-practitionerrole-across-languages.ipynb
           - "Notebook 07: RESTful writes to a FHIR repository": notebooks/07-fhir-repository-events-and-aggregates.ipynb
           - "Notebook 06: EU Laboratory Report Document": notebooks/06-eu-laboratory-report-fhir-document.ipynb
   - "Part 4: Data engineering: from messages to data":
-      - "17. Data Engineering: Domains, Contracts and APIs on the Railway": 17-DataEngineering.md
-      - "18. Data Pipelines from Files to FHIR: Loading the Wagons": 18-DataPipelines.md
-      - "19. From Free Text to Coded Data: Labelling the Wagons": 19-StructuredData.md
-      - "20. Monitoring Network Performance: Data Engineering with NDRS, FDP and OMOP": 20-MonitoringNetworkPerformance.md
+      - "16. Data Engineering: Domains, Contracts and APIs on the Railway": 16-DataEngineering.md
+      - "17. Data Pipelines from Files to FHIR: Loading the Wagons": 17-DataPipelines.md
+      - "18. From Free Text to Coded Data: Labelling the Wagons": 18-StructuredData.md
+      - "19. Monitoring Network Performance: Data Engineering with NDRS, FDP and OMOP": 19-MonitoringNetworkPerformance.md
       - Worked examples:
           - "Notebook 03: An order from a CSV": notebooks/03-laboratory-order-from-csv.ipynb
           - "Notebook 05: Test results from a VCF": notebooks/05-test-results-from-vcf.ipynb
@@ -123,13 +122,13 @@ nav:
           - "Notebook 13: SNOMED CT to HPO": notebooks/13-snomed-to-hpo-genomic-clinical-indication.ipynb
           - "Notebook 15: Genomic results to the problem list": notebooks/15-genomic-results-to-epr-problem-list.ipynb
   - "Part 5: EHR standards":
-      - "21. Informatics Models": 21-InformaticsModels.md
-      - "22. The Order Entry Form": 22-OrderEntryForm.md
+      - "20. Informatics Models": 20-InformaticsModels.md
+      - "21. The Order Entry Form": 21-OrderEntryForm.md
       - Worked examples:
           - "Notebook 11: Questionnaire to an O21 order": notebooks/11-order-entry-forms-questionnaire-to-fhir-o21.ipynb
   - "Part 6: Across all four":
-      - "23. Informatics Issues for NHS England": 23-InformaticsIssues.md
-      - "24. Terminology Patterns: Translating Codes and Units": 24-TerminologyPatterns.md
+      - "22. Informatics Issues for NHS England": 22-InformaticsIssues.md
+      - "23. Terminology Patterns: Translating Codes and Units": 23-TerminologyPatterns.md
   - Annexes:
       - "Annex A: Identifiers and Codes": AnnexA-IdentifiersAndCodes.md
   - About:

@@ -35,7 +35,7 @@ already run. It is in live use at NW Genomics, and the code is NHS owned.
 
 > **Railway analogy:** [Chapter 1: Genomic testing is already a rail network](01-DiagnosticRailNetwork.md#genomic-testing-is-already-a-rail-network)
 
-## How it works: fourteen proven patterns
+## How it works: fifteen proven patterns
 
 The RIE is built from established
 [Enterprise Integration Patterns](https://www.enterpriseintegrationpatterns.com/), the common
@@ -43,15 +43,15 @@ language integration architects use worldwide. The diagrams follow the same nota
 are systems, pipes are message channels, yellow boxes are patterns, and the small token on each
 pipe shows the message format. Most are Enterprise Integration Patterns. Pattern 8, System of
 Systems, comes from systems engineering and describes how systems are built from other systems.
-Pattern 14, Gossip, comes from distributed systems, and keeps the engines' knowledge of each other's
+Pattern 15, Gossip, comes from distributed systems, and keeps the engines' knowledge of each other's
 destinations in step.
 
 This chapter describes the engine itself. The patterns for **what kind** of message it carries, and for
 events, are in [Chapter 8: Events and Message Patterns](08-EventNotifications.md#event-patterns), and the
 patterns that decide **where** a message goes are in
-[Chapter 9: Directory Services and Routing](09-DirectoryServicesAndRouting.md#routing-patterns). The patterns for sharing data
+[Chapter 9: Directory Services, Routing and Subscriptions](09-DirectoryServicesAndRouting.md#routing-patterns). The patterns for sharing data
 and documents through APIs, REST API, API Gateway and API Composition, are in
-[Chapter 12: API Implementation Patterns](12-APIImplementationPatterns.md).
+[Chapter 11: API Implementation Patterns](11-APIImplementationPatterns.md).
 
 | # | Pattern | What it does | Where |
 |---|---|---|---|
@@ -60,7 +60,7 @@ and documents through APIs, REST API, API Gateway and API Composition, are in
 | 3 | [Content-Based Router](09-DirectoryServicesAndRouting.md#3-content-based-router-one-inbound-channel-many-destinations) | One inbound channel, many destinations | Chapter 9 |
 | 4 | [Messaging Gateway](#4-messaging-gateway-one-way-to-reach-every-external-api) | One way to reach every external API | This chapter |
 | 5 | [Message enrichment](#5-message-enrichment-narrative-and-structured-results-in-one-report) | Narrative and structured results in one report | This chapter |
-| 6 | [Canonical Data Model](#6-canonical-data-model-the-reason-the-other-patterns-stay-simple) | One model, so the other patterns stay simple | This chapter |
+| 6 | [Canonical Data Model](07-CoreDataModel.md#the-integration-pattern-why-the-other-patterns-stay-simple): in this handbook, the **Core Data Model** | One model, so the other patterns stay simple | Chapter 7 |
 | 7 | [Message Dispatcher](09-DirectoryServicesAndRouting.md#7-message-dispatcher-one-message-many-systems) | One message, many systems | Chapter 9 |
 | 8 | [System of Systems](#8-system-of-systems-systems-built-from-systems) | Systems built from systems | This chapter |
 | 9 | [Messaging Bridge](09-DirectoryServicesAndRouting.md#9-messaging-bridge-joining-two-integration-engines) | Joining two integration engines | Chapter 9 |
@@ -68,7 +68,8 @@ and documents through APIs, REST API, API Gateway and API Composition, are in
 | 11 | [Publish-Subscribe Channel](08-EventNotifications.md#11-publish-subscribe-channel-every-subscriber-gets-the-event) | Every subscriber gets the event | Chapter 8 |
 | 12 | [Wire Tap](#12-wire-tap-an-audit-record-of-every-exchange) | An audit record of every exchange | This chapter |
 | 13 | [Message Filter](09-DirectoryServicesAndRouting.md#13-message-filter-only-what-each-recipient-should-receive) | Only what each recipient should receive | Chapter 9 |
-| 14 | [Gossip](09-DirectoryServicesAndRouting.md#14-gossip-every-engine-learns-every-route) | Every engine learns every route | Chapter 9 |
+| 14 | [Dynamic Discovery](09-DirectoryServicesAndRouting.md#14-dynamic-discovery-find-each-destination-when-it-is-needed) | Find each destination when it is needed, ideally from a central IHE mCSD directory | Chapter 9 |
+| 15 | [Gossip](09-DirectoryServicesAndRouting.md#15-gossip-every-engine-learns-every-route) | Every engine learns every route | Chapter 9 |
 {:.grid}
 
 ### The general pattern
@@ -143,7 +144,7 @@ In Domain Driven Design terms a Message Translator is an
 a translating layer at the boundary between two systems, which stops one system's model leaking into
 the other's. Each LIMS keeps its own model, the network keeps the canonical model, and only the
 translator knows both. See
-[Chapter 21: a ubiquitous language problem](21-InformaticsModels.md#a-ubiquitous-language-problem).
+[Chapter 20: a ubiquitous language problem](20-InformaticsModels.md#a-ubiquitous-language-problem).
 
 > **Railway analogy:** [Chapter 1: Steam, diesel and electric](01-DiagnosticRailNetwork.md#steam-diesel-and-electric)
 
@@ -186,10 +187,10 @@ yard beside the line. Wagons from earlier trains wait in its sidings.
 **The patient's genomic record is assembled during the pathway.** No single message carries the whole
 test request, so the repository builds it up as each message passes, correlated on the patient,
 order and specimen identifiers (the aggregate of
-[Chapter 21](21-InformaticsModels.md#assembling-the-aggregate-from-many-messages)). Enrichment reads
+[Chapter 20](20-InformaticsModels.md#assembling-the-aggregate-from-many-messages)). Enrichment reads
 from that assembled genomic record: by the time the report arrives, the order, sub-orders, work orders,
 specimens and structured results for the same request are already there. See
-[Chapter 14: A Genomic Clinical Repository](14-GenomicClinicalRepository.md) for the repository itself.
+[Chapter 13: A Genomic Clinical Repository](13-GenomicClinicalRepository.md) for the repository itself.
 
 **When a report passes the Results Switch, the RIE picks up wagons from the yard.** It looks in
 the FHIR Repository for structured results that belong to the same order, matching on the
@@ -276,7 +277,7 @@ add results that weren't part of the reviewed report. This keeps the rules simpl
 
 The recipient gets one report with both the attested narrative and the structured results, in
 HL7 v2 or FHIR. That is what the HTML + structured document train for shared care records and the
-Single Patient Record (UGR) needs ([Chapter 13](13-SharedCareRecordsAndSPR.md#marshalling-the-document-train)). Most LIMS
+Single Patient Record (UGR) needs ([Chapter 12](12-SharedCareRecordsAndSPR.md#marshalling-the-document-train)). Most LIMS
 cannot produce this kind of report on their own, and none of them have to: the analyser and the
 LIMS each send what they already have.
 
@@ -294,38 +295,9 @@ order on as it arrived. See [Pathology to Genomics Reflex, option
 ![Content Enricher: order enriched with the pathology report](images/rie-enricher-order.svg)
 
 For a less technical version, see
-[Chapter 14: A Genomic Clinical Repository](14-GenomicClinicalRepository.md#picking-up-wagons-message-enrichment).
+[Chapter 13: A Genomic Clinical Repository](13-GenomicClinicalRepository.md#picking-up-wagons-message-enrichment).
 
 > **Railway analogy:** [Chapter 1: Depots and yards: where the UGR fits](01-DiagnosticRailNetwork.md#depots-and-yards-where-the-ugr-fits)
-
-### 6. Canonical Data Model: the reason the other patterns stay simple
-
-The [Canonical Data Model](https://www.enterpriseintegrationpatterns.com/patterns/messaging/CanonicalDataModel.html)
-is one shared data model that every system translates to and from. It does not belong to any one
-EPR or LIMS.
-
-> **Note: this is not the FDP Canonical Data Model.** The canonical data model here is not the NHS
-> England Federated Data Platform (FDP) Canonical Data Model. It is an NHS superset of that model for
-> diagnostics. See [NHS FDP Canonical Data Model](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/FDPCanonicalDataModel.md).
-
-![Canonical Data Model](images/rie-canonical.svg)
-
-The RIE's canonical model is the [NW Genomics FHIR Implementation Guide](https://nw-gmsa.github.io/).
-It defines each requirement once, as a FHIR profile, and applies it to HL7 v2, FHIR and IHE XDS.
-It conforms to:
-
-- HL7 Europe Laboratory Report (the EU laboratory report standard, and the route to European
-  Health Data Space conformance)
-- HL7 FHIR Genomics Reporting
-- NHS England Genomics FHIR Implementation Guide and the Genomics Master Dataset
-- NHS Data Dictionary
-- HL7 UK Core
-
-Local LIMS are converted to the canonical model by translators in the RIE. NHS Trust systems are
-converted by their existing TIEs, which their own teams already maintain. With N laboratories and
-M Trusts, this needs **N + M** translations rather than **N × M** point-to-point interfaces.
-
-> **Railway analogy:** [Chapter 1: Steam, diesel and electric](01-DiagnosticRailNetwork.md#steam-diesel-and-electric)
 
 ### 8. System of Systems: systems built from systems
 
@@ -377,12 +349,12 @@ carries on to its destination unchanged.
 | What is tapped | Where | What the audit record says |
 |---|---|---|
 | Message exchanges: orders, reports, status updates and events (HL7 v2 and FHIR Messages) | The Order Switch and Results Switch, the [Messaging Bridge](09-DirectoryServicesAndRouting.md#9-messaging-bridge-joining-two-integration-engines) and the [Messaging Gateway](#4-messaging-gateway-one-way-to-reach-every-external-api) (for example to NHS England GOMS) | Who sent it, who received it, when, the message type (for example `OML_O21`, `ORU_R01`) and the patient it concerns |
-| API queries: FHIR RESTful reads and searches | The RIE's FHIR server and the regional FHIR APIs in front of the FHIR Repository ([Chapter 14](14-GenomicClinicalRepository.md)) | Which client (and user, where known) asked, when, what was asked for, and the patient it concerns |
+| API queries: FHIR RESTful reads and searches | The RIE's FHIR server and the regional FHIR APIs in front of the FHIR Repository ([Chapter 13](13-GenomicClinicalRepository.md)) | Which client (and user, where known) asked, when, what was asked for, and the patient it concerns |
 
 Audit consumers, such as information governance, search the repository with IHE Retrieve ATNA Audit
 Event [ITI-81] (`GET /AuditEvent`). They can answer the questions that matter for accountability: who sent
 which patient's order or report, to whom, and when; and who looked at which patient's data. See
-[Chapter 16: Audit logging](16-SecurityConsiderations.md#audit-logging).
+[Chapter 15: Audit logging](15-SecurityConsiderations.md#audit-logging).
 
 The clinical content itself reaches the
 [FHIR Repository](#5-message-enrichment-narrative-and-structured-results-in-one-report) and the
@@ -530,7 +502,7 @@ what goes to it.
 > the order comms software, which created the order and gets the report back from the LIMS. The actual
 > laboratory middleware is the RIE described in this chapter, which sits between the LIMS and every other
 > system. See
-> [Chapter 23, Appendix E](23-InformaticsIssues.md#how-it-works-from-an-nhs-trust-or-regional-diagnostic-service).
+> [Chapter 22, Appendix E](22-InformaticsIssues.md#how-it-works-from-an-nhs-trust-or-regional-diagnostic-service).
 
 Sending the results (the numbered steps):
 
@@ -592,10 +564,11 @@ on Apache Camel in a Docker container.
 | Use NHS England GOMS, FHIR repositories, IHE XDS | Messaging Gateway, so the choice is configuration |
 | Deliver outside the region | Forward to a partner RIE over a Messaging Bridge, using routing rules |
 | Reports with narrative and structured results | Message enrichment: stored results from the FHIR Repository added to the attested report as it passes the Results Switch |
-| Standards compliance (NHS, EU, international) | Canonical Data Model: the NW Genomics FHIR IG |
+| Standards compliance (NHS, EU, international) | One shared model (the Canonical Data Model pattern), which this handbook calls the [Core Data Model](07-CoreDataModel.md): the NW Genomics FHIR IG |
 | Placer and Filler kept in step without copying documents | Event Messages (Order Created, Accepted, Rejected, Completed), once orders and reports are held in a shared record |
 | Accountability: who sent, received or viewed which patient's data | Wire Tap on every message exchange and API query, recorded as IHE BALP `AuditEvent`s in the Audit Record Repository |
 | Each recipient gets only what it should (information governance, clinical safety) | Message Filter, for example only cancer reports for patients in the GMCR catchment |
+| Find each destination's Endpoint when it is needed | Dynamic Discovery, ideally against a central IHE mCSD Care Services Directory |
 | Every engine knows what the others reach, with no central register | Gossip: each RIE publishes its own signed Endpoint set, and every RIE pulls and passes on newer sets |
 | Low cost of adoption for Trusts | Runs on Health Connect, on site or in the cloud |
 
@@ -613,7 +586,7 @@ Notebooks that work through this chapter's ideas, shown with their saved outputs
 
 ## Further reading
 
-- [Chapter 12: API Implementation Patterns](12-APIImplementationPatterns.md): REST API, API Gateway and API Composition
+- [Chapter 11: API Implementation Patterns](11-APIImplementationPatterns.md): REST API, API Gateway and API Composition
 - [Regional Integration Engine (RIE)](https://nw-gmsa.github.io/en/overview.html)
 - [Genomic Order Management Service](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/GenomicOrderManagementService.md)
 - [dWGS](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/dWGS.md) and [BCR-ABL1 Monitoring (Cepheid)](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/BCRABLMonitoring.md)
