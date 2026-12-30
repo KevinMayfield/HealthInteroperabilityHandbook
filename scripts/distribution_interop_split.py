@@ -15,7 +15,7 @@ ROWS = [  # top to bottom: level, colour, operational systems, analytical system
      "e-RS, EPS, GOMS, NRL and PDM, care directories",
      "NDRS registries (COSD), SUS, the Federated Data Platform"),
     ("Region", "#00a499",
-     "Genomics: RIE, Genomic LIMS, operational data platform",
+     "Genomics: ROX, Genomic LIMS, operational data platform",
      "Secure Data Environments for research, regional reporting"),
     ("ICS", "#0072ce",
      "Shared care record (IHE XDS); pathology and imaging networks (shared LIMS, RIS, PACS)",

@@ -12,7 +12,7 @@
 <text x="643.2" y="158.8" font-size="12" fill="#55636e">national</text>
 <polygon points="332.9,201.7 667.1,201.7 747.2,304.4 252.8,304.4" fill="#eef7f6" stroke="#00a499" stroke-width="3" stroke-linejoin="round"/>
 <text x="500.0" y="249.0434782608696" text-anchor="middle" font-size="16" font-weight="bold" fill="#1d2b36">Level 3: region</text>
-<text x="500.0" y="271.0434782608696" text-anchor="middle" font-size="13" font-weight="normal" fill="#55636e">Genomics: RIE, Genomic LIMS, HIE (operational data platform)</text>
+<text x="500.0" y="271.0434782608696" text-anchor="middle" font-size="13" font-weight="normal" fill="#55636e">Genomics: ROX, Genomic LIMS, HIE (operational data platform)</text>
 <text x="729.2" y="251.0" font-size="15" font-weight="bold" fill="#00a499">7 regions</text>
 <text x="729.2" y="269.0" font-size="12" fill="#55636e">7 Genomic Laboratory Hubs</text>
 <polygon points="248.1,310.4 751.9,310.4 832.0,413.1 168.0,413.1" fill="#eef4fb" stroke="#0072ce" stroke-width="3" stroke-linejoin="round"/>

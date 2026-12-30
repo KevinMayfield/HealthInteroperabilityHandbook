@@ -1,4 +1,4 @@
-"""Generate images/rdx_network_routes.svg for the RDX introduction (Network aware): the RDX as an interchange
+"""Generate images/rdx_network_routes.svg for the ROX introduction (Network aware): the ROX as an interchange
 station, with a line to each network it can deliver over. Solid lines run today or are built; dashed ones don't yet."""
 
 INK, MUTED, FAINT = "#1d2b36", "#55636e", "#8a8f94"
@@ -11,7 +11,7 @@ a(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="H
 a('<title>One station, many lines: the Regional Diagnostic Exchange delivers over whichever network reaches the recipient</title>')
 a(f'<rect width="{W}" height="{H}" fill="#fff"/>')
 a(f'<text x="{W/2}" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="{INK}">One station, many lines</text>')
-a(f'<text x="{W/2}" y="60" text-anchor="middle" font-size="13" fill="{MUTED}">The laboratory sends once; the RDX puts each order or report on the line that reaches the recipient</text>')
+a(f'<text x="{W/2}" y="60" text-anchor="middle" font-size="13" fill="{MUTED}">The laboratory sends once; the ROX puts each order or report on the line that reaches the recipient</text>')
 
 HUB = (420, 320)
 
@@ -27,14 +27,14 @@ def station(x, y, title, sub, colour, anchor="start"):
 
 # lines out of the interchange: (end, colour, dash, title, subtitle)
 lines = [
-    ((720, 120), BLUE, None, "Direct", "Trusts connected to this RDX"),
-    ((760, 210), PURPLE, None, "Another RDX", "everything it can reach"),
+    ((720, 120), BLUE, None, "Direct", "Trusts connected to this ROX"),
+    ((760, 210), PURPLE, None, "Another ROX", "everything it can reach"),
     ((780, 300), ORANGE, None, "NHS England GOMS", "national genomic orders"),
     ((780, 390), GREEN, "4 12", "NPEx", "pathology laboratories"),
     ((760, 480), TEAL, "4 12", "e-RS", "NHS e-Referral Service"),
     ((720, 560), GREY, "4 12", "BaRS", "Booking and Referral Standard"),
 ]
-# dashed lines first, so the running lines are drawn over them; each leaves the RDX at its own height
+# dashed lines first, so the running lines are drawn over them; each leaves the ROX at its own height
 order = sorted(range(len(lines)), key=lambda i: lines[i][2] is None)
 for i in order:
     (x, y), colour, dash, title, sub = lines[i]
@@ -49,7 +49,7 @@ path(f"M120 {HUB[1]} H{HUB[0]}", INK, w=12)
 a(f'<circle cx="120" cy="{HUB[1]}" r="11" fill="#fff" stroke="{INK}" stroke-width="5"/>')
 a(f'<text x="120" y="{HUB[1]-30}" text-anchor="middle" font-size="15" font-weight="bold" fill="{INK}">Laboratory</text>')
 a(f'<text x="120" y="{HUB[1]+38}" text-anchor="middle" font-size="12" fill="{MUTED}">sends once</text>')
-a(f'<text x="120" y="{HUB[1]+54}" text-anchor="middle" font-size="12" fill="{MUTED}">(or a Trust, or another RDX)</text>')
+a(f'<text x="120" y="{HUB[1]+54}" text-anchor="middle" font-size="12" fill="{MUTED}">(or a Trust, or another ROX)</text>')
 
 # a train on the laboratory line
 tx, ty = 290, HUB[1]
@@ -61,7 +61,7 @@ a('</g>')
 
 # the interchange
 a(f'<rect x="{HUB[0]-44}" y="{HUB[1]-60}" width="88" height="120" rx="44" fill="#fff" stroke="{INK}" stroke-width="6"/>')
-a(f'<text x="{HUB[0]}" y="{HUB[1]-6}" text-anchor="middle" font-size="20" font-weight="bold" fill="{INK}">RDX</text>')
+a(f'<text x="{HUB[0]}" y="{HUB[1]-6}" text-anchor="middle" font-size="20" font-weight="bold" fill="{INK}">ROX</text>')
 a(f'<text x="{HUB[0]}" y="{HUB[1]+14}" text-anchor="middle" font-size="11" fill="{MUTED}">sets the</text>')
 a(f'<text x="{HUB[0]}" y="{HUB[1]+28}" text-anchor="middle" font-size="11" fill="{MUTED}">route</text>')
 

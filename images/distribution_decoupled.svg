@@ -56,7 +56,7 @@
 <text x="642.5" y="512.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#0072ce">data APIs</text>
 <rect x="395.0" y="747.0" width="210" height="56" rx="10" fill="#fff" stroke="#00a499" stroke-width="2.5"/>
 <text x="500" y="771" text-anchor="middle" font-size="14" font-weight="bold" fill="#00a499">Region: genomics</text>
-<text x="500" y="789" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#55636e">RIE, Genomic LIMS</text>
+<text x="500" y="789" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#55636e">ROX, Genomic LIMS</text>
 <rect x="440.0" y="646.5" width="120" height="23" rx="6" fill="#fff" stroke="#0072ce" stroke-width="1.5"/>
 <text x="500.0" y="662.5" text-anchor="middle" font-size="11" font-weight="bold" fill="#0072ce">IHE XDS or MHD</text>
 <circle cx="122.5" cy="275.0" r="12" fill="#fff" stroke="#8a96a0" stroke-width="2"/>
@@ -67,7 +67,7 @@
 <text x="835.0" y="505.0" text-anchor="middle" font-size="15" font-weight="bold" fill="#55636e">?</text>
 <circle cx="410" cy="615" r="12" fill="#fff" stroke="#8a96a0" stroke-width="2"/>
 <text x="410" y="620" text-anchor="middle" font-size="15" font-weight="bold" fill="#55636e">?</text>
-<text x="380" y="645" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#55636e">orders and reports?</text>
+<text x="410" y="645" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#55636e">orders and reports?</text>
 <rect x="287.5" y="676.0" width="140" height="38" rx="6" fill="#fff" stroke="#2e8b57" stroke-width="1.5"/>
 <text x="357.5" y="692.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#2e8b57">IHE LTW and ILW</text>
 <text x="357.5" y="707.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#2e8b57">OML_O21, ORU_R01</text>
@@ -87,5 +87,5 @@
 <text x="376" y="839" text-anchor="start" font-size="12" font-weight="normal" fill="#55636e">orders and reports: often not defined</text>
 <line x1="630" y1="835" x2="670" y2="835" stroke="#2e8b57" stroke-width="3"/>
 <text x="678" y="839" text-anchor="start" font-size="12" font-weight="normal" fill="#55636e">workflow defined on top (NW Genomics)</text>
-<text x="500.0" y="865" text-anchor="middle" font-size="11" font-weight="normal" fill="#55636e">NW Genomics added IHE LTW and ILW, through the RIE, on top of the existing sharing: the same way the workflows are defined inside a Trust.</text>
+<text x="500.0" y="865" text-anchor="middle" font-size="11" font-weight="normal" fill="#55636e">NW Genomics added IHE LTW and ILW, through the ROX, on top of the existing sharing: the same way the workflows are defined inside a Trust.</text>
 </svg>

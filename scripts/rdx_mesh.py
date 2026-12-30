@@ -1,8 +1,8 @@
-"""Generate images/rdx_mesh.svg for the RDX introduction (A genomic NPEx): RDXs drawn as the routers of a mesh
-network, after the wireless mesh network (https://en.wikipedia.org/wiki/Wireless_mesh_network). Each RDX is a
+"""Generate images/rdx_mesh.svg for the ROX introduction (A genomic NPEx): ROXs drawn as the routers of a mesh
+network, after the wireless mesh network (https://en.wikipedia.org/wiki/Wireless_mesh_network). Each ROX is a
 router; Trusts and laboratories are its clients; the routers link to each other, so a message can hop from router to
 router, by more than one path; some routers are gateways to national services, and Lancashire and South Cumbria
-Pathology's to NPEx. An NHS Trust can run its own RDX, with its EPR and EDMS connected locally. L&SC Pathology,
+Pathology's to NPEx. An NHS Trust can run its own ROX, with its EPR and EDMS connected locally. L&SC Pathology,
 Nottingham, the NHS Trust and the fourth region are illustrative."""
 
 INK, MUTED, FAINT = "#1d2b36", "#55636e", "#8a8f94"
@@ -17,10 +17,10 @@ DY = 130  # the mesh sits below the national services band
 LSC = "#00a499"
 TRUST = "#330072"
 a(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="Helvetica, Arial, sans-serif">')
-a('<title>A mesh of Regional Diagnostic Exchanges: each RDX is a router, Trusts and laboratories are its clients, and messages hop between routers</title>')
+a('<title>A mesh of Regional Diagnostic Exchanges: each ROX is a router, Trusts and laboratories are its clients, and messages hop between routers</title>')
 a(f'<rect width="{W}" height="{H}" fill="#fff"/>')
 a(f'<text x="{W/2}" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="{INK}">A mesh of exchanges</text>')
-a(f'<text x="{W/2}" y="60" text-anchor="middle" font-size="13" fill="{MUTED}">Each RDX is a router: its Trusts and laboratories connect only to it, and the RDXs connect to each other</text>')
+a(f'<text x="{W/2}" y="60" text-anchor="middle" font-size="13" fill="{MUTED}">Each ROX is a router: its Trusts and laboratories connect only to it, and the ROXs connect to each other</text>')
 
 R = {  # routers, in the mesh's coordinates (shifted down by DY): centre, colour, name
     "lsc": ((140, 190), LSC, "L&amp;SC Pathology*"),
@@ -45,7 +45,7 @@ def client(x, y, label, colour, anchor_to):
     a(f'<text x="{x}" y="{y + 4}" text-anchor="middle" font-size="12" fill="{INK}">{label}</text>')
 
 
-# national services and pathology networks: the "internet" of the mesh, reached through gateway RDXs
+# national services and pathology networks: the "internet" of the mesh, reached through gateway ROXs
 a(f'<rect x="30" y="78" width="{W-60}" height="124" rx="14" fill="#f4f6f8"/>')
 a(f'<text x="46" y="98" font-size="13" font-weight="bold" fill="{INK}">National services and pathology networks</text>')
 boxes = [
@@ -119,27 +119,27 @@ client(900, 440, "Laboratory*", OTHER, R["oth"][0])
 # routers on top
 for key, ((x, y), colour, name) in R.items():
     a(f'<circle cx="{x}" cy="{y}" r="42" fill="#fff" stroke="{colour}" stroke-width="7"/>')
-    a(f'<text x="{x}" y="{y + 2}" text-anchor="middle" font-size="18" font-weight="bold" fill="{INK}">RDX</text>')
+    a(f'<text x="{x}" y="{y + 2}" text-anchor="middle" font-size="18" font-weight="bold" fill="{INK}">ROX</text>')
     a(f'<text x="{x}" y="{y + 19}" text-anchor="middle" font-size="10" fill="{MUTED}">router</text>')
     if key == "ney":  # beside the router: the link to Nottingham runs below it
         a(f'<text x="{x + 52}" y="{y + 8}" font-size="13" font-weight="bold" fill="{colour}">{name}</text>')
     elif key == "lsc":  # under the router, left of the link to NW
         a(f'<text x="{x - 30}" y="{y + 62}" text-anchor="middle" font-size="13" font-weight="bold" fill="{colour}">{name}</text>')
-    elif key == "nw":  # right of the link down to the Trust's RDX
+    elif key == "nw":  # right of the link down to the Trust's ROX
         a(f'<text x="{x + 20}" y="{y + 62}" font-size="13" font-weight="bold" fill="{colour}">{name}</text>')
     else:
         a(f'<text x="{x}" y="{y + 62}" text-anchor="middle" font-size="13" font-weight="bold" fill="{colour}">{name}</text>')
 
 # the route's label
 a(f'<rect x="650" y="643" width="240" height="40" rx="6" fill="#fff" stroke="{ROUTE}" stroke-width="2"/>')
-a(f'<text x="770" y="659" text-anchor="middle" font-size="12" font-weight="bold" fill="{INK}">A report for Derby: NW lab → NW RDX</text>')
-a(f'<text x="770" y="675" text-anchor="middle" font-size="12" fill="{INK}">→ Nottingham RDX → Derby</text>')
+a(f'<text x="770" y="659" text-anchor="middle" font-size="12" font-weight="bold" fill="{INK}">A report for Derby: NW lab → NW ROX</text>')
+a(f'<text x="770" y="675" text-anchor="middle" font-size="12" fill="{INK}">→ Nottingham ROX → Derby</text>')
 
 a('</g>')
 # key
 kx, ky = 30, 745 + DY
 a(f'<line x1="{kx}" y1="{ky}" x2="{kx+40}" y2="{ky}" stroke="{MESH}" stroke-width="10" stroke-linecap="round"/>')
-a(f'<text x="{kx+50}" y="{ky+4}" font-size="11" fill="{INK}">link between RDXs</text>')
+a(f'<text x="{kx+50}" y="{ky+4}" font-size="11" fill="{INK}">link between ROXs</text>')
 a(f'<line x1="{kx+170}" y1="{ky}" x2="{kx+210}" y2="{ky}" stroke="{FAINT}" stroke-width="2" stroke-dasharray="3 5"/>')
 a(f'<text x="{kx+220}" y="{ky+4}" font-size="11" fill="{INK}">existing connection</text>')
 a(f'<text x="{kx}" y="{ky+24}" font-size="11" font-style="italic" fill="{MUTED}">* illustrative</text>')

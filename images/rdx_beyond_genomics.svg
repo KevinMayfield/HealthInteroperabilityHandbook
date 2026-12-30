@@ -9,7 +9,7 @@
 </defs>
 <rect width="1000" height="720" fill="#fff"/>
 <text x="500.0" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#1d2b36">One exchange, three diagnostic services</text>
-<text x="500.0" y="60" text-anchor="middle" font-size="13" fill="#55636e">The RDX carries the order and report workflow where no network does, and delivers reports to the national record</text>
+<text x="500.0" y="60" text-anchor="middle" font-size="13" fill="#55636e">The ROX carries the order and report workflow where no network does, and delivers reports to the national record</text>
 <rect x="20" y="82" width="960" height="190" rx="14" fill="#eef4fb"/>
 <rect x="20" y="82" width="34" height="190" rx="14" fill="#0072ce"/>
 <rect x="40" y="82" width="14" height="190" fill="#0072ce"/>
@@ -18,7 +18,7 @@
 <text x="205" y="133" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d2b36">NHS Trust</text>
 <text x="205" y="152" text-anchor="middle" font-size="11" fill="#55636e">EPR (Order Placer)</text>
 <rect x="415.0" y="108.0" width="200" height="58" rx="10" fill="#fff" stroke="#1d2b36" stroke-width="3"/>
-<text x="515" y="133" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d2b36">RDX</text>
+<text x="515" y="133" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d2b36">ROX</text>
 <text x="515" y="152" text-anchor="middle" font-size="11" fill="#55636e">routes and converts</text>
 <rect x="725.0" y="108.0" width="200" height="58" rx="10" fill="#fff" stroke="#0072ce" stroke-width="3"/>
 <text x="825" y="133" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d2b36">Genomic laboratory</text>
@@ -60,7 +60,7 @@
 <line x1="721.0" y1="354" x2="619.0" y2="354" stroke="#009639" stroke-width="3" marker-end="url(#arr-path)"/>
 <text x="670.0" y="374" text-anchor="middle" font-size="11" fill="#1d2b36">report</text>
 <rect x="725.0" y="401.0" width="200" height="58" rx="10" fill="#fff" stroke="#1d2b36" stroke-width="3"/>
-<text x="825" y="426" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d2b36">RDX</text>
+<text x="825" y="426" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d2b36">ROX</text>
 <text x="825" y="445" text-anchor="middle" font-size="11" fill="#55636e">delivery to the national record</text>
 <rect x="415.0" y="401.0" width="200" height="58" rx="10" fill="#fff" stroke="#00a499" stroke-width="3"/>
 <text x="515" y="426" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d2b36">Single Patient Record</text>
@@ -78,7 +78,7 @@
 <text x="205" y="549" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d2b36">NHS Trust</text>
 <text x="205" y="568" text-anchor="middle" font-size="11" fill="#55636e">EPR (Order Placer)</text>
 <rect x="415.0" y="524.0" width="200" height="58" rx="10" fill="#fff" stroke="#1d2b36" stroke-width="3"/>
-<text x="515" y="549" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d2b36">RDX</text>
+<text x="515" y="549" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d2b36">ROX</text>
 <text x="515" y="568" text-anchor="middle" font-size="11" fill="#55636e">routes and converts</text>
 <rect x="725.0" y="524.0" width="200" height="58" rx="10" fill="#fff" stroke="#7c2855" stroke-width="3"/>
 <text x="825" y="549" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d2b36">Imaging department</text>

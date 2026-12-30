@@ -8,7 +8,7 @@ Between organisations the nearest thing to a hub is the Health Information Excha
 Pathology and imaging networks are moving to this level too, running a shared LIMS, or a shared RIS and PACS,
 for several Trusts. Its spokes (solid blue) define document and data sharing. Orders and reports between organisations are not defined
 at this level (dashed, "?"). They can be defined in the same way as inside a Trust: NW Genomics added IHE LTW and
-ILW (HL7 v2 OML_O21, ORU_R01, through the RIE) on top of the existing sharing (solid green).
+ILW (HL7 v2 OML_O21, ORU_R01, through the ROX) on top of the existing sharing (solid green).
 Each organisation uses the colour of its level in the pyramid (distribution_pyramid.py)."""
 
 INK, MUTED, LINK = "#1d2b36", "#55636e", "#8a96a0"
@@ -53,12 +53,12 @@ ORGS = {  # key: centre x, centre y, title, colour, its own systems, sharing on 
     "img": (885, 385, "Imaging network", ICS, "shared RIS and PACS", ("XDS or MHD",)),
     "ta": (215, 615, "NHS Trust A", L1, "TIE, EPR, order comms", ("IHE XDS or MHD,", "data APIs")),
     "tb": (785, 615, "NHS Trust B", L1, "TIE, EPR, order comms", ("IHE XDS or MHD,", "data APIs")),
-    "reg": (500, 775, "Region: genomics", REG, "RIE, Genomic LIMS", ("IHE XDS or MHD",)),
+    "reg": (500, 775, "Region: genomics", REG, "ROX, Genomic LIMS", ("IHE XDS or MHD",)),
 }
 UNDEFINED = [("gp", "path"), ("ta", "path"), ("tb", "img"), ("ta", "tb")]  # orders and reports: often not defined
 DEFINED = [("gp", "ta"), ("ta", "tb"), ("soc", "tb"), ("ta", "path"), ("tb", "img")]  # orders and reports
 DEFINED = [("gp", "ta"), ("ta", "tb"), ("soc", "tb")]   # orders and reports: often not defined
-DEFINED = [("reg", "ta"), ("reg", "tb")]                  # defined on top: IHE LTW and ILW, through the RIE
+DEFINED = [("reg", "ta"), ("reg", "tb")]                  # defined on top: IHE LTW and ILW, through the ROX
 
 # sharing spokes, workflow links, then boxes on top
 for k, (x, y, *_r) in ORGS.items():
@@ -106,7 +106,7 @@ text(358, ky + 4, "?", 13, MUTED, "bold")
 text(376, ky + 4, "orders and reports: often not defined", 12, MUTED, anchor="start")
 a(f'<line x1="630" y1="{ky}" x2="670" y2="{ky}" stroke="{WF}" stroke-width="3"/>')
 text(678, ky + 4, "workflow defined on top (NW Genomics)", 12, MUTED, anchor="start")
-text(W / 2, ky + 30, "NW Genomics added IHE LTW and ILW, through the RIE, on top of the existing sharing: "
+text(W / 2, ky + 30, "NW Genomics added IHE LTW and ILW, through the ROX, on top of the existing sharing: "
      "the same way the workflows are defined inside a Trust.", 11, MUTED)
 
 

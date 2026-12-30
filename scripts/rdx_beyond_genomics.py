@@ -1,15 +1,15 @@
-"""Generate images/rdx_beyond_genomics.svg for the RDX introduction (Beyond genomics: pathology and imaging): one lane
+"""Generate images/rdx_beyond_genomics.svg for the ROX introduction (Beyond genomics: pathology and imaging): one lane
 per diagnostic service, showing who carries the order and report workflow and who delivers to the national record.
 
-- Genomics: the RDX carries the workflow (IHE LTW and ILW: LAB-1, LAB-3) and delivers to the UGR.
-- Pathology: NPEx carries the workflow; the RDX delivers the reports to the NHS England Single Patient Record.
-- Imaging: the RDX carries the workflow (IHE Radiology Scheduled Workflow: RAD-2, RAD-128; RAD-4 and RAD-13 inside the
+- Genomics: the ROX carries the workflow (IHE LTW and ILW: LAB-1, LAB-3) and delivers to the UGR.
+- Pathology: NPEx carries the workflow; the ROX delivers the reports to the NHS England Single Patient Record.
+- Imaging: the ROX carries the workflow (IHE Radiology Scheduled Workflow: RAD-2, RAD-128; RAD-4 and RAD-13 inside the
   imaging department) and delivers imaging reports (HL7 Europe Imaging Report) to the NHS England Single Patient
   Record; the images themselves are indexed and shared by the National Imaging Registry (NIR)."""
 
 INK, MUTED = "#1d2b36", "#55636e"
 GEN, PATH, IMG = "#0072ce", "#009639", "#7c2855"
-RDX, NPEX, NAT = "#1d2b36", "#009639", "#00a499"
+ROX, NPEX, NAT = "#1d2b36", "#009639", "#00a499"
 TINT = {"gen": "#eef4fb", "path": "#eef7f0", "img": "#f6eef3"}
 
 o = []
@@ -24,7 +24,7 @@ for name, colour in (("ink", INK), ("gen", GEN), ("path", PATH), ("img", IMG), (
 a('</defs>')
 a(f'<rect width="{W}" height="{H}" fill="#fff"/>')
 a(f'<text x="{W/2}" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="{INK}">One exchange, three diagnostic services</text>')
-a(f'<text x="{W/2}" y="60" text-anchor="middle" font-size="13" fill="{MUTED}">The RDX carries the order and report workflow where no network does, and delivers reports to the national record</text>')
+a(f'<text x="{W/2}" y="60" text-anchor="middle" font-size="13" fill="{MUTED}">The ROX carries the order and report workflow where no network does, and delivers reports to the national record</text>')
 
 C1, C2, C3 = 205, 515, 825      # column centres: requester, network, service
 BW, BH = 200, 58                # box size
@@ -60,12 +60,12 @@ def lane(top, key, colour, name):
     a(f'<text transform="translate(42,{top+95}) rotate(-90)" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">{name}</text>')
 
 
-# --- Genomics: the RDX carries the workflow and delivers to the UGR
+# --- Genomics: the ROX carries the workflow and delivers to the UGR
 top = 82
 lane(top, "gen", GEN, "Genomics")
 r1, r2 = top + 55, top + 140
 box(C1, r1, "NHS Trust", "EPR (Order Placer)", GEN)
-box(C2, r1, "RDX", "routes and converts", RDX, bold=True)
+box(C2, r1, "ROX", "routes and converts", ROX, bold=True)
 box(C3, r1, "Genomic laboratory", "GLH LIMS (Order Filler)", GEN)
 workflow(r1, GEN, "gen", "order (LAB-1)", "report (LAB-3)")
 box(C2, r2, "Unified Genomic Record", "NHS England Single Patient Record", NAT, fill="#fff")
@@ -73,7 +73,7 @@ arrow(C2, r1 + BH / 2 + 2, C2, r2 - BH / 2 - 4, NAT, "nat", "final reports", lx=
 a(f'<text x="{C3}" y="{r2+4}" text-anchor="middle" font-size="12" fill="{MUTED}">IHE LTW and ILW; sub-orders</text>')
 a(f'<text x="{C3}" y="{r2+20}" text-anchor="middle" font-size="12" fill="{MUTED}">between laboratories (LAB-35, LAB-36)</text>')
 
-# --- Pathology: NPEx carries the workflow; the RDX delivers to the Single Patient Record
+# --- Pathology: NPEx carries the workflow; the ROX delivers to the Single Patient Record
 top = 290
 lane(top, "path", PATH, "Pathology")
 r1, r2 = top + 55, top + 140
@@ -81,19 +81,19 @@ box(C1, r1, "NHS Trust", "EPR (Order Placer)", PATH)
 box(C2, r1, "NPEx", "the pathology network", NPEX)
 box(C3, r1, "Pathology laboratory", "LIMS (Order Filler)", PATH)
 workflow(r1, PATH, "path", "order", "report")
-box(C3, r2, "RDX", "delivery to the national record", RDX)
+box(C3, r2, "ROX", "delivery to the national record", ROX)
 box(C2, r2, "Single Patient Record", "NHS England (pathology reports)", NAT)
 arrow(C3, r1 + BH / 2 + 2, C3, r2 - BH / 2 - 4, PATH, "path", "reports", lx=C3 + 10, ly=(r1 + r2) / 2 + 4, anchor="start")
 arrow(C3 - BW / 2 - 2, r2, C2 + BW / 2 + 4, r2, NAT, "nat", "in the form", ly=r2 - 10)
 a(f'<text x="{(C2+C3)/2}" y="{r2+20}" text-anchor="middle" font-size="11" fill="{INK}">it asks for</text>')
 
-# --- Imaging: the RDX carries the workflow (IHE Radiology Scheduled Workflow) and delivers the reports to the Single
+# --- Imaging: the ROX carries the workflow (IHE Radiology Scheduled Workflow) and delivers the reports to the Single
 #     Patient Record; the NIR indexes and shares the images
 top = 498
 lane(top, "img", IMG, "Imaging")
 r1, r2 = top + 55, top + 140
 box(C1, r1, "NHS Trust", "EPR (Order Placer)", IMG)
-box(C2, r1, "RDX", "routes and converts", RDX)
+box(C2, r1, "ROX", "routes and converts", ROX)
 box(C3, r1, "Imaging department", "RIS (Order Filler), PACS", IMG)
 workflow(r1, IMG, "img", "order (RAD-2)", "report (RAD-128)")
 box(C2, r2, "Single Patient Record", "NHS England (imaging reports)", NAT)

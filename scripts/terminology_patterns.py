@@ -1,7 +1,7 @@
 """Generate images/terminology_patterns.svg for Chapter 23 (Terminology Patterns): the two kinds of translation.
 
 - Local to standard, at the edge: a sender's local codes (a specimen type, an observation code, a unit spelling) get a
-  SNOMED CT, LOINC or UCUM code next to them, from a small lookup table owned by the laboratory, used by the RIE's
+  SNOMED CT, LOINC or UCUM code next to them, from a small lookup table owned by the laboratory, used by the ROX's
   Message Translator (Enterprise Integration Patterns).
 - Standard to national, from a terminology server: standard codes are translated to a national dataset's codes (the
   NHS England Genomics Master Dataset, MDS) with a FHIR ConceptMap and Translate Code (IHE SVCM ITI-101). One standard

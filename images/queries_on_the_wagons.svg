@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 985" font-family="Helvetica, Arial, sans-serif">
-<title>Queries on the wagons: Data Engineering and the RIE query the Regional Genomic Data Repository directly; the Regional Genomic Document API and the future Regional Genomic Data API are drawn from it; clinical systems, shared care records and portals find and fetch documents (ITI-67, ITI-68), signposted by the National Record Locator; in future, systems outside the network query the wagons themselves</title>
+<title>Queries on the wagons: Data Engineering and the ROX query the Regional Genomic Data Repository directly; the Regional Genomic Document API and the future Regional Genomic Data API are drawn from it; clinical systems, shared care records and portals find and fetch documents (ITI-67, ITI-68), signposted by the National Record Locator; in future, systems outside the network query the wagons themselves</title>
 <rect width="960" height="985" fill="#fff"/>
 <text x="480" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#1d2b36">Queries on the wagons</text>
 <text x="480" y="60" text-anchor="middle" font-size="13" fill="#55636e">Internal systems query the yard directly; everyone else queries its wagons through two external APIs</text>
@@ -86,7 +86,7 @@
 <circle cx="458" cy="328" r="8" fill="#1d2b36"/>
 <rect x="700" y="150" width="230" height="120" rx="6" fill="#eef1f4" stroke="#1d2b36" stroke-width="2"/>
 <text x="815.0" y="178" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d2b36">Data Engineering</text>
-<text x="815.0" y="195" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d2b36">and the RIE</text>
+<text x="815.0" y="195" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d2b36">and the ROX</text>
 <text x="815.0" y="216" text-anchor="middle" font-size="11" fill="#55636e">internal: query the yard directly</text>
 <circle cx="908" cy="246" r="13" fill="#fff" stroke="#330072" stroke-width="4"/>
 <line x1="917" y1="255" x2="930" y2="268" stroke="#330072" stroke-width="6" stroke-linecap="round"/>

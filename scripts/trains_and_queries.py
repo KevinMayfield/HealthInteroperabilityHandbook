@@ -1,8 +1,8 @@
 """Generate two handbook diagrams for chapter 13:
 
-- images/trains_into_the_yard.svg: message trains arrive at the Regional Integration Engine FHIR Server, which sends
+- images/trains_into_the_yard.svg: message trains arrive at the Regional Orchestration Exchange FHIR Server, which sends
   each train on and unloads its wagons into the Regional Genomic Data Repository (the yard).
-- images/queries_on_the_wagons.svg: internal systems (Data Engineering, the RIE) query the repository directly;
+- images/queries_on_the_wagons.svg: internal systems (Data Engineering, the ROX) query the repository directly;
   the two external APIs, the Regional Genomic Document API and the future Regional
   Genomic Data API, are drawn from the repository, and systems query the wagons through them.
 """
@@ -194,7 +194,7 @@ def write(name):
 
 
 def trains_into_the_yard():
-    start(720, "Trains into the yard: message trains arrive at the Regional Integration Engine FHIR Server, which sends "
+    start(720, "Trains into the yard: message trains arrive at the Regional Orchestration Exchange FHIR Server, which sends "
           "each train on and unloads its wagons into the Regional Genomic Data Repository, sorted by patient, order and specimen",
           "Trains into the yard",
           "Every train is sent on as before, and a copy of each of its wagons is unloaded into the yard")
@@ -210,7 +210,7 @@ def trains_into_the_yard():
     arrow(336, 260, 366, 260)
     GX, GY, GW, GH = 376, 120, 300, 150
     gate(GX, GY, GW, GH, FHIR, "#eaf2fb", "WAY IN: external",
-         ["Regional Integration Engine", "FHIR Server"],
+         ["Regional Orchestration Exchange", "FHIR Server"],
          ["Receives each train", "Unloads its wagons into the yard", "Sends the train on"])
     arrow(GX + GW + 6, 208, 760, 208, label="carries on", lx=GX + GW + 47, ly=230)
     a(f'<rect x="770" y="160" width="160" height="96" rx="6" fill="#eef1f4" stroke="{INK}" stroke-width="2"/>')
@@ -238,7 +238,7 @@ def trains_into_the_yard():
 
 def queries_on_the_wagons():
     OFF = -230  # the layout below was drawn with the repository at y=330
-    start(985, "Queries on the wagons: Data Engineering and the RIE query the Regional Genomic Data Repository directly; the "
+    start(985, "Queries on the wagons: Data Engineering and the ROX query the Regional Genomic Data Repository directly; the "
           "Regional Genomic Document API and the future Regional Genomic Data API are drawn from it; clinical systems, shared care records and portals find and "
           "fetch documents (ITI-67, ITI-68), signposted by the National Record Locator; in future, systems outside the "
           "network query the wagons themselves",
@@ -248,7 +248,7 @@ def queries_on_the_wagons():
     repository(YX, YY, YW, YH)
     # internal queries: straight onto the yard's wagons
     WAG_END = YX + 120 + 4 * 82 - 6
-    party(700, 380 + OFF, 230, 120, ["Data Engineering", "and the RIE"], "internal: query the yard directly")
+    party(700, 380 + OFF, 230, 120, ["Data Engineering", "and the ROX"], "internal: query the yard directly")
     query(696, 412 + OFF, WAG_END + 6, YY + 140 - 44, "work waiting", 690, 404 + OFF, anchor="end")
     query(696, 470 + OFF, WAG_END + 6, YY + 240 - 44, "results for this order", 690, 462 + OFF, anchor="end")
     # Document API

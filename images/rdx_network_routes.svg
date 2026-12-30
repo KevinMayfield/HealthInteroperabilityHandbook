@@ -2,7 +2,7 @@
 <title>One station, many lines: the Regional Diagnostic Exchange delivers over whichever network reaches the recipient</title>
 <rect width="960" height="600" fill="#fff"/>
 <text x="480.0" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#1d2b36">One station, many lines</text>
-<text x="480.0" y="60" text-anchor="middle" font-size="13" fill="#55636e">The laboratory sends once; the RDX puts each order or report on the line that reaches the recipient</text>
+<text x="480.0" y="60" text-anchor="middle" font-size="13" fill="#55636e">The laboratory sends once; the ROX puts each order or report on the line that reaches the recipient</text>
 <path d="M464 328 H534 C 614 328, 594 390, 684 390 H780" fill="none" stroke="#009639" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 12"/>
 <circle cx="780" cy="390" r="11" fill="#fff" stroke="#009639" stroke-width="5"/>
 <text x="802" y="388" text-anchor="start" font-size="15" font-weight="bold" fill="#1d2b36">NPEx</text>
@@ -18,10 +18,10 @@
 <path d="M464 280 H534 C 614 280, 594 120, 684 120 H720" fill="none" stroke="#0072ce" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="720" cy="120" r="11" fill="#fff" stroke="#0072ce" stroke-width="5"/>
 <text x="742" y="118" text-anchor="start" font-size="15" font-weight="bold" fill="#1d2b36">Direct</text>
-<text x="742" y="136" text-anchor="start" font-size="12" fill="#55636e">Trusts connected to this RDX</text>
+<text x="742" y="136" text-anchor="start" font-size="12" fill="#55636e">Trusts connected to this ROX</text>
 <path d="M464 296 H534 C 614 296, 594 210, 684 210 H760" fill="none" stroke="#7c2855" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="760" cy="210" r="11" fill="#fff" stroke="#7c2855" stroke-width="5"/>
-<text x="782" y="208" text-anchor="start" font-size="15" font-weight="bold" fill="#1d2b36">Another RDX</text>
+<text x="782" y="208" text-anchor="start" font-size="15" font-weight="bold" fill="#1d2b36">Another ROX</text>
 <text x="782" y="226" text-anchor="start" font-size="12" fill="#55636e">everything it can reach</text>
 <path d="M464 312 H534 C 614 312, 594 300, 684 300 H780" fill="none" stroke="#ed8b00" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="780" cy="300" r="11" fill="#fff" stroke="#ed8b00" stroke-width="5"/>
@@ -31,14 +31,14 @@
 <circle cx="120" cy="320" r="11" fill="#fff" stroke="#1d2b36" stroke-width="5"/>
 <text x="120" y="290" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d2b36">Laboratory</text>
 <text x="120" y="358" text-anchor="middle" font-size="12" fill="#55636e">sends once</text>
-<text x="120" y="374" text-anchor="middle" font-size="12" fill="#55636e">(or a Trust, or another RDX)</text>
+<text x="120" y="374" text-anchor="middle" font-size="12" fill="#55636e">(or a Trust, or another ROX)</text>
 <g transform="translate(250,306)">
 <rect x="0" y="2" width="46" height="24" rx="4" fill="#0072ce" stroke="#1d2b36" stroke-width="2"/>
 <text x="23" y="19" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">Report</text>
 <rect x="50" y="0" width="34" height="28" rx="5" fill="#1d2b36"/>
 </g>
 <rect x="376" y="260" width="88" height="120" rx="44" fill="#fff" stroke="#1d2b36" stroke-width="6"/>
-<text x="420" y="314" text-anchor="middle" font-size="20" font-weight="bold" fill="#1d2b36">RDX</text>
+<text x="420" y="314" text-anchor="middle" font-size="20" font-weight="bold" fill="#1d2b36">ROX</text>
 <text x="420" y="334" text-anchor="middle" font-size="11" fill="#55636e">sets the</text>
 <text x="420" y="348" text-anchor="middle" font-size="11" fill="#55636e">route</text>
 <line x1="60" y1="120" x2="110" y2="120" stroke="#1d2b36" stroke-width="8" stroke-linecap="round"/>

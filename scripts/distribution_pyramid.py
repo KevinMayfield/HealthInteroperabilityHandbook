@@ -2,7 +2,7 @@
 
 - Level 1, care settings, at the base: primary, secondary and tertiary care, social care and community-based support.
 - Level 2, Integrated Care Systems: shared care records and shared diagnostics.
-- Level 3, region: genomics (RIE, Genomic LIMS, operational data platform).
+- Level 3, region: genomics (ROX, Genomic LIMS, operational data platform).
 - Level 4, national: NHS England services, few, at the top.
 The pyramid shows the scope of each level, not containment.
 
@@ -13,7 +13,7 @@ GP practices (King's Fund, mid 2025) and 153 local authorities with social care 
 INK, MUTED = "#1d2b36", "#55636e"
 LEVELS = [  # top to bottom: title, examples, fill, stroke
     ("Level 4: national", "NHS England: directories,|e-RS, EPS,|HIE (operational data platforms)", "#f6eef3", "#7c2855"),
-    ("Level 3: region", "Genomics: RIE, Genomic LIMS, HIE (operational data platform)", "#eef7f6", "#00a499"),
+    ("Level 3: region", "Genomics: ROX, Genomic LIMS, HIE (operational data platform)", "#eef7f6", "#00a499"),
     ("Level 2: Integrated Care System", "HIE (shared care records, operational data platforms), shared RIS, PACS and LIMS", "#eef4fb", "#0072ce"),
     ("Level 1: care settings", "", "#f3f5f6", "#425563"),
 ]

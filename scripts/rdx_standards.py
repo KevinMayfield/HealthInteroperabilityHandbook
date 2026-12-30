@@ -1,5 +1,5 @@
-"""Generate images/rdx_standards.svg for the RDX introduction (Built on international standards): the standards the
-RDX follows as a wall of badges, by layer. The badges are drawn here; they are not the standards bodies' logos."""
+"""Generate images/rdx_standards.svg for the ROX introduction (Built on international standards): the standards the
+ROX follows as a wall of badges, by layer. The badges are drawn here; they are not the standards bodies' logos."""
 
 INK, MUTED = "#1d2b36", "#55636e"
 BAND = {"int": "#eef3f8", "eu": "#eef5ee", "uk": "#f6eef3"}
@@ -12,7 +12,7 @@ a(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="H
 a('<title>The standards the Regional Diagnostic Exchange follows: international, European, and UK (NHS England and Wales)</title>')
 a(f'<rect width="{W}" height="{H}" fill="#fff"/>')
 a(f'<text x="{W/2}" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="{INK}">Built on published standards</text>')
-a(f'<text x="{W/2}" y="60" text-anchor="middle" font-size="13" fill="{MUTED}">Each layer builds on the one above; the RDX uses one agreed data model across them all</text>')
+a(f'<text x="{W/2}" y="60" text-anchor="middle" font-size="13" fill="{MUTED}">Each layer builds on the one above; the ROX uses one agreed data model across them all</text>')
 
 
 def badge(x, y, w, colour, mark, name, sub):
@@ -53,7 +53,7 @@ band(360, 150, BAND["eu"], "European")
 row(392, [
     (EU, "EHDS", "European Health Data Space", "the EU framework for health data"),
     (EU, "EU Lab Report", "HL7 Europe Laboratory Report", "the report as a FHIR Document"),
-    (EU, "EU Health Data API", "HL7 Europe Health Data API", "the RDX's FHIR APIs"),
+    (EU, "EU Health Data API", "HL7 Europe Health Data API", "the ROX's FHIR APIs"),
 ])
 band(522, 150, BAND["uk"], "UK: NHS England and Wales")
 row(554, [

@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" font-family="Helvetica, Arial, sans-serif">
-<title>Inside an RDX node: local systems connect through their TIE using one of four standards; RDXs exchange FHIR messages and share who they can reach by gossip</title>
+<title>Inside a ROX node: local systems connect through their TIE using one of four standards; ROXs exchange FHIR messages and share who they can reach by gossip</title>
 <rect width="960" height="600" fill="#fff"/>
-<text x="480.0" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#1d2b36">Inside an RDX node</text>
-<text x="480.0" y="60" text-anchor="middle" font-size="13" fill="#55636e">Local systems connect through their TIE; RDXs send each other FHIR messages, and share who they can reach by gossip</text>
+<text x="480.0" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#1d2b36">Inside a ROX node</text>
+<text x="480.0" y="60" text-anchor="middle" font-size="13" fill="#55636e">Local systems connect through their TIE; ROXs send each other FHIR messages, and share who they can reach by gossip</text>
 <rect x="450" y="84" width="300" height="50" rx="10" fill="#fff" stroke="#1d2b36" stroke-width="2"/>
 <text x="600" y="106" text-anchor="middle" font-size="13" font-weight="bold" font-style="normal" fill="#1d2b36">National services and pathology networks</text>
 <text x="600" y="123" text-anchor="middle" font-size="11" font-weight="normal" font-style="normal" fill="#55636e">GOMS, Genomics England, UGR, NPEx</text>
 <line x1="600" y1="134" x2="600" y2="234" stroke="#1d2b36" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 6"/>
-<text x="608" y="170" text-anchor="start" font-size="11" font-weight="bold" font-style="normal" fill="#1d2b36">gateway (some RDXs)</text>
+<text x="608" y="170" text-anchor="start" font-size="11" font-weight="bold" font-style="normal" fill="#1d2b36">gateway (some ROXs)</text>
 <line x1="600" y1="330" x2="860" y2="200" stroke="#b8bec4" stroke-width="14" stroke-linecap="round"/>
 <line x1="685.8650103359919" y1="287.06749483200406" x2="813.4897860680044" y2="223.2551069659978" stroke="#ed8b00" stroke-width="5" stroke-linecap="round"/>
 <line x1="692.1260006729913" y1="299.5894755060029" x2="819.7507764050038" y2="235.77708763999664" stroke="#00a499" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
@@ -15,23 +15,23 @@
 <line x1="684.5252255925288" y1="375.5135830113617" x2="814.2155028040469" y2="445.3468092021791" stroke="#ed8b00" stroke-width="5" stroke-linecap="round"/>
 <line x1="691.1626231150191" y1="363.1869876124512" x2="820.8529003265371" y2="433.02021380326863" stroke="#00a499" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
 <circle cx="860" cy="200" r="48" fill="#fff" stroke="#009639" stroke-width="7"/>
-<text x="860" y="202" text-anchor="middle" font-size="18" font-weight="bold" font-style="normal" fill="#1d2b36">RDX</text>
+<text x="860" y="202" text-anchor="middle" font-size="18" font-weight="bold" font-style="normal" fill="#1d2b36">ROX</text>
 <text x="860" y="219" text-anchor="middle" font-size="10" font-weight="normal" font-style="normal" fill="#55636e">router</text>
-<text x="860" y="268" text-anchor="middle" font-size="13" font-weight="bold" font-style="normal" fill="#009639">Leeds GLH RDX</text>
+<text x="860" y="268" text-anchor="middle" font-size="13" font-weight="bold" font-style="normal" fill="#009639">Leeds GLH ROX</text>
 <circle cx="860" cy="470" r="48" fill="#fff" stroke="#7c2855" stroke-width="7"/>
-<text x="860" y="472" text-anchor="middle" font-size="18" font-weight="bold" font-style="normal" fill="#1d2b36">RDX</text>
+<text x="860" y="472" text-anchor="middle" font-size="18" font-weight="bold" font-style="normal" fill="#1d2b36">ROX</text>
 <text x="860" y="489" text-anchor="middle" font-size="10" font-weight="normal" font-style="normal" fill="#55636e">router</text>
-<text x="860" y="538" text-anchor="middle" font-size="13" font-weight="bold" font-style="normal" fill="#7c2855">Nottingham RDX*</text>
+<text x="860" y="538" text-anchor="middle" font-size="13" font-weight="bold" font-style="normal" fill="#7c2855">Nottingham ROX*</text>
 <text x="800" y="300" text-anchor="middle" font-size="12" font-weight="bold" font-style="normal" fill="#ed8b00">FHIR Messaging</text>
 <text x="800" y="315" text-anchor="middle" font-size="11" font-weight="normal" font-style="normal" fill="#55636e">orders, reports, status</text>
 <text x="800" y="362" text-anchor="middle" font-size="12" font-weight="bold" font-style="normal" fill="#00a499">Gossip</text>
-<text x="800" y="377" text-anchor="middle" font-size="11" font-weight="normal" font-style="normal" fill="#55636e">who each RDX can reach</text>
+<text x="800" y="377" text-anchor="middle" font-size="11" font-weight="normal" font-style="normal" fill="#55636e">who each ROX can reach</text>
 <rect x="200" y="170" width="112" height="320" rx="12" fill="#fff" stroke="#8a8f94" stroke-width="2.5"/>
 <text x="256.0" y="198" text-anchor="middle" font-size="15" font-weight="bold" font-style="normal" fill="#1d2b36">Local TIE</text>
 <text x="256.0" y="300.0" text-anchor="middle" font-size="11" font-weight="normal" font-style="normal" fill="#55636e">translates the</text>
 <text x="256.0" y="316.0" text-anchor="middle" font-size="11" font-weight="normal" font-style="normal" fill="#55636e">system's own</text>
 <text x="256.0" y="332.0" text-anchor="middle" font-size="11" font-weight="normal" font-style="normal" fill="#55636e">HL7 v2 or FHIR</text>
-<text x="256.0" y="348.0" text-anchor="middle" font-size="11" font-weight="normal" font-style="normal" fill="#55636e">to the RDX's</text>
+<text x="256.0" y="348.0" text-anchor="middle" font-size="11" font-weight="normal" font-style="normal" fill="#55636e">to the ROX's</text>
 <text x="256.0" y="364.0" text-anchor="middle" font-size="11" font-weight="normal" font-style="normal" fill="#55636e">canonical model</text>
 <text x="256.0" y="474" text-anchor="middle" font-size="10" font-weight="normal" font-style="italic" fill="#55636e">(where needed)</text>
 <line x1="150" y1="220" x2="200" y2="220" stroke="#0072ce" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 5"/>
@@ -65,14 +65,14 @@
 <text x="412" y="433.0174636256516" text-anchor="middle" font-size="10" font-weight="normal" font-style="normal" fill="#55636e">documents, XML</text>
 <text x="412" y="520" text-anchor="middle" font-size="11" font-weight="normal" font-style="italic" fill="#55636e">one of four standards</text>
 <circle cx="600" cy="330" r="96" fill="#fff" stroke="#0072ce" stroke-width="9"/>
-<text x="600" y="298" text-anchor="middle" font-size="24" font-weight="bold" font-style="normal" fill="#1d2b36">RDX</text>
+<text x="600" y="298" text-anchor="middle" font-size="24" font-weight="bold" font-style="normal" fill="#1d2b36">ROX</text>
 <text x="600" y="322" text-anchor="middle" font-size="12" font-weight="normal" font-style="normal" fill="#1d2b36">canonical model</text>
 <text x="600" y="340" text-anchor="middle" font-size="12" font-weight="normal" font-style="normal" fill="#1d2b36">routing</text>
 <text x="600" y="358" text-anchor="middle" font-size="12" font-weight="normal" font-style="normal" fill="#1d2b36">directory: who can</text>
 <text x="600" y="374" text-anchor="middle" font-size="12" font-weight="normal" font-style="normal" fill="#1d2b36">be reached, and how</text>
-<text x="600" y="452" text-anchor="middle" font-size="14" font-weight="bold" font-style="normal" fill="#0072ce">NW Genomics RDX</text>
+<text x="600" y="452" text-anchor="middle" font-size="14" font-weight="bold" font-style="normal" fill="#0072ce">NW Genomics ROX</text>
 <line x1="30" y1="568" x2="70" y2="568" stroke="#b8bec4" stroke-width="12" stroke-linecap="round"/>
-<text x="80" y="572" text-anchor="start" font-size="11" font-weight="normal" font-style="normal" fill="#1d2b36">link between RDXs</text>
+<text x="80" y="572" text-anchor="start" font-size="11" font-weight="normal" font-style="normal" fill="#1d2b36">link between ROXs</text>
 <line x1="210" y1="568" x2="250" y2="568" stroke="#ed8b00" stroke-width="5" stroke-linecap="round"/>
 <text x="260" y="572" text-anchor="start" font-size="11" font-weight="normal" font-style="normal" fill="#1d2b36">FHIR messages</text>
 <line x1="370" y1="568" x2="410" y2="568" stroke="#00a499" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
