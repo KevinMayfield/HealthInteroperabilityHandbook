@@ -13,6 +13,54 @@ Software engineers call it [Domain Driven Design](22-InformaticsModels.md#3-doma
 Data engineers call it **data mesh**, from Zhamak Dehghani's
 [Data Mesh Principles and Logical Architecture](https://martinfowler.com/articles/data-mesh-principles.html).
 
+## The great divide of data
+
+Dehghani starts from a divide. On one side is **operational data**: the systems that run the organisation, holding
+current state and serving the applications that use them. On the other is **analytical data**: copies of the facts
+over time, aggregated and joined for reports, planning, research and machine learning. Different people work on
+each side, with different tools, and data crosses from one to the other through **data pipelines**: extract,
+transform and load jobs. As the number of sources grows, the pipelines become a tangle that breaks easily, and the
+analytical side is split again into lakes and warehouses.
+
+The NHS has the same divide, and this handbook spans it. Parts 1 to 3 are the **operational plane**; this part is
+the **analytical plane**. The distinction that matters is **how data moves on each side**:
+
+- **Within the operational plane, data moves as messages and APIs**, as care happens:
+  [Command, Event and Document Messages](08-EventNotifications.md#three-kinds-of-message-command-event-and-document)
+  (an order, a status change, a report) and FHIR REST and document APIs. Each message is built for one journey,
+  to a receiver that must act on it.
+- **From the operational plane to the analytical plane, data moves through data pipelines.** "Data pipeline" is the
+  right term here, and only here. A pipeline copies the facts for people who will analyse them later; it is not how
+  a Trust tells a laboratory what to do.
+
+![The great divide: Command, Event and Document Messages and APIs within the operational plane; data pipelines across to the analytical plane; FHIR profiles as the data contract across both](images/data_planes_divide.svg)
+
+Calling operational exchange a "pipeline", or treating an analytical extract as if it were a message, is where
+projects go wrong: a discharge notification becomes a nightly extract, or a national return becomes a message
+that no receiver acts on.
+
+**The contract can cross the divide.** The FHIR profiles that are the contract for operational messages
+([pattern 2](#2-data-as-a-product-published-to-a-contract)) can describe the same data on the analytical side too.
+Used that way, they are a **Core Data Model across both planes**: the identifiers and codes keep their meaning as
+the data crosses, and a pipeline that starts from the messages, events and APIs inherits them rather than
+reconstructing them ([Chapter 7](07-CoreDataModel.md); for the naming, see
+[Annex B: Which Canonical Data Model?](AnnexB-FDPCanonicalDataModel.md#which-canonical-data-model)).
+
+**A gotcha: the standards don't sit neatly on one side.** HL7 has traditionally worked in the operational plane,
+and HL7 v2 and the IHE profiles built on it still do: they are about events and workflow between systems, with
+event support, `ADT` and order and result messages, at their core
+([Chapter 8](08-EventNotifications.md)). Many FHIR Implementation Guides, though, lean towards data engineering:
+they define data to be queried, extracted and reused, such as FHIR Bulk Data Access (`$export`) for population
+extracts, and guides written for data access, registries and research. They model resources well, but events and
+workflow less so. So "FHIR" on a project doesn't say which plane it serves: check whether a guide defines
+messages and events between systems, or data for someone to read later. The contract can cross the divide, but
+the operational side still needs the events.
+
+Data mesh's answer to the divide is not to remove either plane, but to give each domain ownership of its data on
+both sides, published as products to contracts. The four principles are the patterns of this chapter.
+
+## Four principles, four patterns
+
 This handbook leans towards data mesh, and data mesh depends on Domain Driven Design: its first principle is
 domain ownership, and its domains are DDD's bounded contexts. This chapter takes the four data mesh principles in
 turn, as patterns, and shows what each looks like on the diagnostic railway.
@@ -24,6 +72,8 @@ turn, as patterns, and shows what each looks like on the diagnostic railway.
 | [3. Self-Serve Data Platform](#3-self-serve-data-platform-shared-infrastructure-and-tooling) | Shared infrastructure, so each domain doesn't build its own | The ROX, FHIR repositories, terminology services, national services, and the IG toolchain |
 | [4. Federated Computational Governance](#4-federated-computational-governance-shared-rules-checked-by-machine) | Shared rules, agreed federally and enforced automatically | UK Core, the NHS Data Dictionary and regional IGs, enforced by validation |
 {:.grid}
+
+![Data mesh on the railway: each domain owns its operational systems and publishes data products to a contract; consumers read the products through events and APIs; a self-serve platform underneath and federated computational governance above](images/data_mesh_domains.svg)
 
 ## 1. Domain Ownership: the source owns the data
 
@@ -94,6 +144,23 @@ where the data is created, not where it lands.** A field the source system doesn
 be recovered reliably downstream. [Chapter 21](21-MonitoringNetworkPerformance.md#putting-the-contract-in-the-wrong-place)
 gives the examples, such as clinical codes defined in an analytics model that no source system
 sends.
+
+### One contract on both sides of the divide
+
+A data contract written as a FHIR profile isn't only for the operational plane. The same profile can be the target
+of an analytical pipeline, so the contract is a **Core Data Model across both planes**
+([The great divide of data](#the-great-divide-of-data)). The operational systems publish to it, and the analytical
+side reads, stores and joins to it, without a second model to keep in step.
+
+### openEHR: an influence on the contract, aimed at the system
+
+openEHR archetypes and templates can influence a data contract, or form the basis of one: they are carefully
+modelled, clinically reviewed definitions of the same content, and a FHIR profile or an HL7 v2 segment can be
+derived from them ([Chapter 22: Health informatics models](22-InformaticsModels.md#2-health-informatics-models-archetype-template-composition)).
+But openEHR is often aimed at something different: the **design of an individual system** in the operational plane,
+how one EHR stores and captures its data. That is the inside of a domain, its bounded context. A data contract is
+about what crosses **between** domains, and across the divide. Use openEHR models as a source for the contract,
+not as a substitute for it.
 
 ### Contracts are agreed by the parties that exchange the data
 

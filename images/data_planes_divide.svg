@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" font-family="Helvetica, Arial, sans-serif">
+<title>The great divide of data: messages in the operational plane, data pipelines to the analytical plane, and FHIR profiles as the data contract across both</title>
+<rect width="1000" height="720" fill="#fff"/>
+<text x="500" y="34" text-anchor="middle" font-size="22" fill="#1d2b36" font-weight="bold">The great divide: two planes, two ways of moving data</text>
+<text x="500" y="57" text-anchor="middle" font-size="12" fill="#55636e">Between operational systems, data moves as messages. From the operational plane to the analytical plane, it moves through data pipelines.</text>
+<rect x="30" y="78" width="850" height="300" rx="12" fill="#0072ce" fill-opacity="0.06" stroke="#0072ce" stroke-width="2"/>
+<text x="46" y="102" text-anchor="start" font-size="15" fill="#0072ce" font-weight="bold">Operational plane: software engineering</text>
+<text x="46" y="120" text-anchor="start" font-size="11" fill="#55636e">Systems that run care, holding current state. Data moves as it happens, system to system.</text>
+<rect x="50" y="160" width="170" height="64" rx="8" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
+<text x="135.0" y="182.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">NHS Trust</text>
+<text x="135.0" y="198.0" text-anchor="middle" font-size="10" fill="#55636e">EPR, PAS, Trust</text>
+<text x="135.0" y="211.0" text-anchor="middle" font-size="10" fill="#55636e">integration engine</text>
+<rect x="370" y="160" width="170" height="64" rx="8" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
+<text x="455.0" y="182.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">ROX</text>
+<text x="455.0" y="198.0" text-anchor="middle" font-size="10" fill="#55636e">routes, translates,</text>
+<text x="455.0" y="211.0" text-anchor="middle" font-size="10" fill="#55636e">enriches</text>
+<rect x="690" y="160" width="170" height="64" rx="8" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
+<text x="775.0" y="182.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Laboratory</text>
+<text x="775.0" y="198.0" text-anchor="middle" font-size="10" fill="#55636e">LIMS, analysers,</text>
+<text x="775.0" y="211.0" text-anchor="middle" font-size="10" fill="#55636e">pipelines</text>
+<rect x="370" y="290" width="170" height="60" rx="8" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
+<text x="455.0" y="317.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Shared care record</text>
+<text x="455.0" y="333.0" text-anchor="middle" font-size="10" fill="#55636e">FHIR repository</text>
+<line x1="220.0" y1="176.0" x2="361.0" y2="176.0" stroke="#d5281b" stroke-width="2.5"/>
+<path d="M370.0 176.0 L360.1 180.8 L360.1 171.2 z" fill="#d5281b"/>
+<line x1="540.0" y1="176.0" x2="681.0" y2="176.0" stroke="#d5281b" stroke-width="2.5"/>
+<path d="M690.0 176.0 L680.1 180.8 L680.1 171.2 z" fill="#d5281b"/>
+<rect x="240.4" y="155" width="109.2" height="20" rx="10" fill="#d5281b"/>
+<text x="295" y="169" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">Command: OML_O21</text>
+<rect x="560.4" y="155" width="109.2" height="20" rx="10" fill="#d5281b"/>
+<text x="615" y="169" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">Command: OML_O21</text>
+<line x1="690.0" y1="196.0" x2="549.0" y2="196.0" stroke="#7c4dbe" stroke-width="2.5"/>
+<path d="M540.0 196.0 L549.9 191.2 L549.9 200.8 z" fill="#7c4dbe"/>
+<line x1="370.0" y1="196.0" x2="229.0" y2="196.0" stroke="#7c4dbe" stroke-width="2.5"/>
+<path d="M220.0 196.0 L229.9 191.2 L229.9 200.8 z" fill="#7c4dbe"/>
+<rect x="566.6" y="203" width="96.8" height="20" rx="10" fill="#7c4dbe"/>
+<text x="615" y="217" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">Event: OSU_O51</text>
+<rect x="246.6" y="203" width="96.8" height="20" rx="10" fill="#7c4dbe"/>
+<text x="295" y="217" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">Event: OSU_O51</text>
+<line x1="455.0" y1="224.0" x2="455.0" y2="281.0" stroke="#00857a" stroke-width="2.5"/>
+<path d="M455.0 290.0 L450.2 280.1 L459.8 280.1 z" fill="#00857a"/>
+<rect x="381.8" y="247" width="146.4" height="20" rx="10" fill="#00857a"/>
+<text x="455" y="261" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">Document: ORU_R01, MDM</text>
+<line x1="180.0" y1="224.0" x2="356.8" y2="306.2" stroke="#7c4dbe" stroke-width="2.5"/>
+<path d="M365.0 310.0 L354.0 310.2 L358.0 301.5 z" fill="#7c4dbe"/>
+<rect x="181.6" y="269" width="96.8" height="20" rx="10" fill="#7c4dbe"/>
+<text x="230" y="283" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">Event: ADT^A01</text>
+<line x1="553.2" y1="306.2" x2="721.8" y2="227.8" stroke="#0072ce" stroke-width="2.5" stroke-dasharray="7 5"/>
+<path d="M730.0 224.0 L723.0 232.5 L719.0 223.8 z" fill="#0072ce"/>
+<path d="M545.0 310.0 L552.0 301.5 L556.0 310.2 z" fill="#0072ce"/>
+<rect x="626.1" y="269" width="127.8" height="20" rx="10" fill="#0072ce"/>
+<text x="690" y="283" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">API: FHIR REST, MHD</text>
+<text x="455" y="140" text-anchor="middle" font-size="11" fill="#0072ce">Command, Event and Document Messages, and APIs</text>
+<line x1="30" y1="420" x2="880" y2="420" stroke="#55636e" stroke-width="1.5" stroke-dasharray="3 5"/>
+<rect x="215" y="408" width="170" height="24" fill="#fff"/>
+<text x="300" y="425" text-anchor="middle" font-size="13" fill="#55636e" font-weight="bold">the great divide</text>
+<line x1="135.0" y1="378.0" x2="135.0" y2="467.0" stroke="#ed8b00" stroke-width="3"/>
+<path d="M135.0 476.0 L130.2 466.1 L139.8 466.1 z" fill="#ed8b00"/>
+<rect x="74.2" y="441" width="121.6" height="20" rx="10" fill="#ed8b00"/>
+<text x="135" y="455" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">data pipeline: ETL</text>
+<line x1="455.0" y1="350.0" x2="455.0" y2="467.0" stroke="#ed8b00" stroke-width="3"/>
+<path d="M455.0 476.0 L450.2 466.1 L459.8 466.1 z" fill="#ed8b00"/>
+<rect x="384.9" y="441" width="140.2" height="20" rx="10" fill="#ed8b00"/>
+<text x="455" y="455" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">data pipeline: events</text>
+<line x1="775.0" y1="378.0" x2="775.0" y2="467.0" stroke="#ed8b00" stroke-width="3"/>
+<path d="M775.0 476.0 L770.2 466.1 L779.8 466.1 z" fill="#ed8b00"/>
+<rect x="714.2" y="441" width="121.6" height="20" rx="10" fill="#ed8b00"/>
+<text x="775" y="455" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">data pipeline: ETL</text>
+<rect x="30" y="476" width="850" height="170" rx="12" fill="#7c2855" fill-opacity="0.06" stroke="#7c2855" stroke-width="2"/>
+<text x="46" y="500" text-anchor="start" font-size="15" fill="#7c2855" font-weight="bold">Analytical plane: data engineering</text>
+<text x="46" y="518" text-anchor="start" font-size="11" fill="#55636e">Copies of the facts, over time: aggregated, joined and modelled for analysis and research.</text>
+<rect x="50" y="550" width="190" height="70" rx="8" fill="#fff" stroke="#7c2855" stroke-width="2.5"/>
+<text x="145.0" y="575.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Federated Data Platform</text>
+<text x="145.0" y="591.0" text-anchor="middle" font-size="10" fill="#55636e">FDP CDM, per Trust</text>
+<text x="145.0" y="604.0" text-anchor="middle" font-size="10" fill="#55636e">or ICB</text>
+<rect x="255" y="550" width="190" height="70" rx="8" fill="#fff" stroke="#7c2855" stroke-width="2.5"/>
+<text x="350.0" y="575.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Warehouses, lakes</text>
+<text x="350.0" y="591.0" text-anchor="middle" font-size="10" fill="#55636e">Trust and ICS</text>
+<text x="350.0" y="604.0" text-anchor="middle" font-size="10" fill="#55636e">analytics</text>
+<rect x="460" y="550" width="190" height="70" rx="8" fill="#fff" stroke="#7c2855" stroke-width="2.5"/>
+<text x="555.0" y="575.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Registries</text>
+<text x="555.0" y="591.0" text-anchor="middle" font-size="10" fill="#55636e">NDRS, national</text>
+<text x="555.0" y="604.0" text-anchor="middle" font-size="10" fill="#55636e">returns</text>
+<rect x="665" y="550" width="190" height="70" rx="8" fill="#fff" stroke="#7c2855" stroke-width="2.5"/>
+<text x="760.0" y="575.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Research</text>
+<text x="760.0" y="591.0" text-anchor="middle" font-size="10" fill="#55636e">OMOP, trusted research</text>
+<text x="760.0" y="604.0" text-anchor="middle" font-size="10" fill="#55636e">environments</text>
+<rect x="895" y="78" width="80" height="568" rx="12" fill="#007f3b" fill-opacity="0.10" stroke="#007f3b" stroke-width="2.5"/>
+<text x="935" y="300" text-anchor="middle" font-size="12" fill="#007f3b" font-weight="bold">Data</text>
+<text x="935" y="317" text-anchor="middle" font-size="12" fill="#007f3b" font-weight="bold">contract</text>
+<text x="935" y="334" text-anchor="middle" font-size="11" fill="#007f3b"></text>
+<text x="935" y="351" text-anchor="middle" font-size="11" fill="#007f3b">FHIR</text>
+<text x="935" y="368" text-anchor="middle" font-size="11" fill="#007f3b">profiles</text>
+<text x="935" y="385" text-anchor="middle" font-size="11" fill="#007f3b"></text>
+<text x="935" y="402" text-anchor="middle" font-size="11" fill="#007f3b" font-weight="bold">one Core</text>
+<text x="935" y="419" text-anchor="middle" font-size="11" fill="#007f3b" font-weight="bold">Data Model</text>
+<text x="935" y="436" text-anchor="middle" font-size="11" fill="#007f3b">across both</text>
+<text x="935" y="453" text-anchor="middle" font-size="11" fill="#007f3b">planes</text>
+<line x1="880" y1="192" x2="895" y2="192" stroke="#007f3b" stroke-width="2.5"/>
+<line x1="880" y1="585" x2="895" y2="585" stroke="#007f3b" stroke-width="2.5"/>
+<text x="500" y="678" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Messages are built for one journey, to a receiver that must act on them. Pipelines copy the facts for people who analyse them later.</text>
+<text x="500" y="700" text-anchor="middle" font-size="11" fill="#55636e">The same FHIR profiles describe the data on both sides: identifiers and codes keep their meaning as they cross the divide.</text>
+</svg>

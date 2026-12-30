@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 690" font-family="Helvetica, Arial, sans-serif">
+<title>Data mesh on the railway: domains own their data and publish data products to contracts, on a self-serve platform, under federated computational governance</title>
+<rect width="1000" height="690" fill="#fff"/>
+<text x="500" y="34" text-anchor="middle" font-size="22" fill="#1d2b36" font-weight="bold">Data mesh on the railway: four principles</text>
+<text x="500" y="57" text-anchor="middle" font-size="12" fill="#55636e">Each domain owns its data and publishes it as products, to a contract. A shared platform carries it; shared rules make it joinable.</text>
+<rect x="30" y="78" width="940" height="62" rx="10" fill="#007f3b" fill-opacity="0.08" stroke="#007f3b" stroke-width="2"/>
+<text x="48" y="101" text-anchor="start" font-size="14" fill="#007f3b" font-weight="bold">4. Federated computational governance</text>
+<text x="48" y="122" text-anchor="start" font-size="11" fill="#1d2b36">National: UK Core, NHS Data Dictionary, SNOMED CT, LOINC, dm+d, Genomic Test Directory  ·  Regional: NW Genomics and Interweave IGs  ·  checked by validation</text>
+<rect x="40" y="165" width="280" height="250" rx="12" fill="#0072ce" fill-opacity="0.05" stroke="#0072ce" stroke-width="2"/>
+<text x="54" y="188" text-anchor="start" font-size="13" fill="#0072ce" font-weight="bold">1. Domain: NHS Trust</text>
+<rect x="60" y="200" width="240" height="54" rx="8" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
+<text x="180.0" y="224.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Operational systems</text>
+<text x="180.0" y="240.0" text-anchor="middle" font-size="10" fill="#55636e">EPR, PAS</text>
+<rect x="60" y="282" width="240" height="114" rx="8" fill="#fff" stroke="#ed8b00" stroke-width="2.5"/>
+<text x="180" y="302" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">2. Data products</text>
+<text x="180" y="322" text-anchor="middle" font-size="10" fill="#55636e">Encounters (ADT)</text>
+<text x="180" y="338" text-anchor="middle" font-size="10" fill="#55636e">Orders (OML_O21)</text>
+<rect x="91.3" y="363" width="177.4" height="20" rx="10" fill="#ed8b00"/>
+<text x="180" y="377" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">contract: published profile</text>
+<line x1="180.0" y1="254.0" x2="180.0" y2="273.0" stroke="#0072ce" stroke-width="2"/>
+<path d="M180.0 282.0 L175.2 272.1 L184.8 272.1 z" fill="#0072ce"/>
+<rect x="360" y="165" width="280" height="250" rx="12" fill="#0072ce" fill-opacity="0.05" stroke="#0072ce" stroke-width="2"/>
+<text x="374" y="188" text-anchor="start" font-size="13" fill="#0072ce" font-weight="bold">1. Domain: Laboratory</text>
+<rect x="380" y="200" width="240" height="54" rx="8" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
+<text x="500.0" y="224.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Operational systems</text>
+<text x="500.0" y="240.0" text-anchor="middle" font-size="10" fill="#55636e">LIMS, analysers</text>
+<rect x="380" y="282" width="240" height="114" rx="8" fill="#fff" stroke="#ed8b00" stroke-width="2.5"/>
+<text x="500" y="302" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">2. Data products</text>
+<text x="500" y="322" text-anchor="middle" font-size="10" fill="#55636e">Reports (ORU_R01)</text>
+<text x="500" y="338" text-anchor="middle" font-size="10" fill="#55636e">Order status (OSU_O51)</text>
+<rect x="411.3" y="363" width="177.4" height="20" rx="10" fill="#ed8b00"/>
+<text x="500" y="377" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">contract: published profile</text>
+<line x1="500.0" y1="254.0" x2="500.0" y2="273.0" stroke="#0072ce" stroke-width="2"/>
+<path d="M500.0 282.0 L495.2 272.1 L504.8 272.1 z" fill="#0072ce"/>
+<rect x="680" y="165" width="280" height="250" rx="12" fill="#0072ce" fill-opacity="0.05" stroke="#0072ce" stroke-width="2"/>
+<text x="694" y="188" text-anchor="start" font-size="13" fill="#0072ce" font-weight="bold">1. Domain: GP practice</text>
+<rect x="700" y="200" width="240" height="54" rx="8" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
+<text x="820.0" y="224.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Operational systems</text>
+<text x="820.0" y="240.0" text-anchor="middle" font-size="10" fill="#55636e">GP system</text>
+<rect x="700" y="282" width="240" height="114" rx="8" fill="#fff" stroke="#ed8b00" stroke-width="2.5"/>
+<text x="820" y="302" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">2. Data products</text>
+<text x="820" y="322" text-anchor="middle" font-size="10" fill="#55636e">GP record (GP Connect)</text>
+<text x="820" y="338" text-anchor="middle" font-size="10" fill="#55636e">Registrations</text>
+<rect x="731.3" y="363" width="177.4" height="20" rx="10" fill="#ed8b00"/>
+<text x="820" y="377" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">contract: published profile</text>
+<line x1="820.0" y1="254.0" x2="820.0" y2="273.0" stroke="#0072ce" stroke-width="2"/>
+<path d="M820.0 282.0 L815.2 272.1 L824.8 272.1 z" fill="#0072ce"/>
+<line x1="329.0" y1="340.0" x2="371.0" y2="340.0" stroke="#0072ce" stroke-width="2"/>
+<path d="M380.0 340.0 L370.1 344.8 L370.1 335.2 z" fill="#0072ce"/>
+<path d="M320.0 340.0 L329.9 335.2 L329.9 344.8 z" fill="#0072ce"/>
+<line x1="649.0" y1="340.0" x2="691.0" y2="340.0" stroke="#0072ce" stroke-width="2"/>
+<path d="M700.0 340.0 L690.1 344.8 L690.1 335.2 z" fill="#0072ce"/>
+<path d="M640.0 340.0 L649.9 335.2 L649.9 344.8 z" fill="#0072ce"/>
+<rect x="200" y="440" width="600" height="70" rx="10" fill="#7c2855" fill-opacity="0.06" stroke="#7c2855" stroke-width="2"/>
+<text x="500" y="466" text-anchor="middle" font-size="12" fill="#7c2855" font-weight="bold">Consumers: other domains, FDP, warehouses, registries, research (OMOP)</text>
+<text x="500" y="486" text-anchor="middle" font-size="11" fill="#55636e">read the same products through events and APIs, rather than a bespoke extract from each source</text>
+<line x1="180.0" y1="396.0" x2="291.6" y2="436.9" stroke="#ed8b00" stroke-width="2" stroke-dasharray="7 5"/>
+<path d="M300.0 440.0 L289.1 441.1 L292.3 432.1 z" fill="#ed8b00"/>
+<line x1="500.0" y1="396.0" x2="500.0" y2="431.0" stroke="#ed8b00" stroke-width="2" stroke-dasharray="7 5"/>
+<path d="M500.0 440.0 L495.2 430.1 L504.8 430.1 z" fill="#ed8b00"/>
+<line x1="820.0" y1="396.0" x2="708.4" y2="436.9" stroke="#ed8b00" stroke-width="2" stroke-dasharray="7 5"/>
+<path d="M700.0 440.0 L707.7 432.1 L710.9 441.1 z" fill="#ed8b00"/>
+<rect x="30" y="535" width="940" height="92" rx="10" fill="#4a535c" fill-opacity="0.07" stroke="#4a535c" stroke-width="2"/>
+<text x="48" y="558" text-anchor="start" font-size="14" fill="#4a535c" font-weight="bold">3. Self-serve data platform</text>
+<rect x="48" y="568" width="143" height="48" rx="8" fill="#fff" stroke="#4a535c" stroke-width="2.5"/>
+<text x="119.5" y="589.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Integration engines</text>
+<text x="119.5" y="605.0" text-anchor="middle" font-size="10" fill="#55636e">ROX, TIEs: move data</text>
+<rect x="201" y="568" width="143" height="48" rx="8" fill="#fff" stroke="#4a535c" stroke-width="2.5"/>
+<text x="272.5" y="589.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">FHIR repositories</text>
+<text x="272.5" y="605.0" text-anchor="middle" font-size="10" fill="#55636e">store and serve</text>
+<rect x="354" y="568" width="143" height="48" rx="8" fill="#fff" stroke="#4a535c" stroke-width="2.5"/>
+<text x="425.5" y="589.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Terminology services</text>
+<text x="425.5" y="605.0" text-anchor="middle" font-size="10" fill="#55636e">translate codes</text>
+<rect x="507" y="568" width="143" height="48" rx="8" fill="#fff" stroke="#4a535c" stroke-width="2.5"/>
+<text x="578.5" y="589.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">IG toolchain</text>
+<text x="578.5" y="605.0" text-anchor="middle" font-size="10" fill="#55636e">SUSHI, IG Publisher</text>
+<rect x="660" y="568" width="143" height="48" rx="8" fill="#fff" stroke="#4a535c" stroke-width="2.5"/>
+<text x="731.5" y="589.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Validators</text>
+<text x="731.5" y="605.0" text-anchor="middle" font-size="10" fill="#55636e">check the contract</text>
+<rect x="813" y="568" width="143" height="48" rx="8" fill="#fff" stroke="#4a535c" stroke-width="2.5"/>
+<text x="884.5" y="589.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">MESH, MNS</text>
+<text x="884.5" y="605.0" text-anchor="middle" font-size="10" fill="#55636e">national services</text>
+<text x="500" y="662" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">The Implementation Guides are the contracts and the rules (2 and 4), not the platform: the platform is what lets a domain meet them.</text>
+<text x="500" y="682" text-anchor="middle" font-size="10" fill="#55636e">After Zhamak Dehghani, Data Mesh Principles and Logical Architecture (martinfowler.com, 2020)</text>
+</svg>

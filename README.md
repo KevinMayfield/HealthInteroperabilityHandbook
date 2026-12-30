@@ -248,6 +248,7 @@ Where software engineering hands over to data engineering: the data mesh pattern
 
 ### 17. [Data Engineering Patterns: Domains, Products and Contracts](17-DataEngineeringPatterns.md)
 
+- [The great divide of data](17-DataEngineeringPatterns.md#the-great-divide-of-data): operational and analytical planes; messages within the operational plane, data pipelines across; FHIR profiles as a Core Data Model across both
 - [1. Domain Ownership](17-DataEngineeringPatterns.md#1-domain-ownership-the-source-owns-the-data): the source owns the data and fixes its quality; DDD bounded contexts; terminology owned at three levels
 - [2. Data as a Product](17-DataEngineeringPatterns.md#2-data-as-a-product-published-to-a-contract): FHIR profiles as data contracts, openly published, agreed by the parties that exchange the data
 - [3. Self-Serve Data Platform](17-DataEngineeringPatterns.md#3-self-serve-data-platform-shared-infrastructure-and-tooling): the ROX, repositories, terminology services and the IG toolchain; the IGs are contracts, not the platform
