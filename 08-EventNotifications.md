@@ -621,6 +621,10 @@ the PDS FHIR API or to MNS. The receivers keep the Event Message network they al
 national record joins it. The same flow sends a FHIR Event Message (`MessageHeader` + `Patient`) to a receiver
 that takes FHIR. Change of GP works the same way, with `PD1` carrying the new practice.
 
+HL7 v2 ADT used this way is also the IHE PIX **Patient Identity Feed [ITI-8]**, the same transaction a Trust's PAS
+uses to keep the region's patient identities up to date. One difference in trigger events: ITI-8 sends an update
+as `ADT^A08`, where IHE PAM [ITI-30] uses `ADT^A31`. Send the one the receiver supports.
+
 ## One event model, several carriers
 
 The Regional Orchestration Exchange should treat events the way it treats orders
