@@ -1,4 +1,4 @@
-"""Generate the handbook diagram images/clearing_house_wagons.svg (chapter 19): copies of the wagons
+"""Generate the handbook diagram images/clearing_house_wagons.svg (chapter 21): copies of the wagons
 reach the clearing house and are flattened into analytic tables, OMOP CDM and the NHS FDP
 Canonical Data Model, with the labels that don't survive the journey marked.
 

@@ -1,0 +1,174 @@
+# Data Engineering Patterns: Domains, Products and Contracts
+
+<div class="alert alert-danger" role="alert">
+Draft chapter. This is for information and analysis purposes only and is not in active development.
+</div>
+
+*This chapter is written for data engineers, and for the architects deciding how operational and analytical data
+fit together.*
+
+[Chapter 16](16-DataEngineering.md) showed that software engineering in health and data engineering are reaching the
+same idea from opposite ends: **domains** that own their data, and **contracts** for what crosses between them.
+Software engineers call it [Domain Driven Design](22-InformaticsModels.md#3-domain-driven-design-the-hidden-bridge).
+Data engineers call it **data mesh**, from Zhamak Dehghani's
+[Data Mesh Principles and Logical Architecture](https://martinfowler.com/articles/data-mesh-principles.html).
+
+This handbook leans towards data mesh, and data mesh depends on Domain Driven Design: its first principle is
+domain ownership, and its domains are DDD's bounded contexts. This chapter takes the four data mesh principles in
+turn, as patterns, and shows what each looks like on the diagnostic railway.
+
+| Pattern | The data mesh principle | On the railway |
+|---|---|---|
+| [1. Domain Ownership](#1-domain-ownership-the-source-owns-the-data) | Data is owned by the domain that produces it | The laboratory owns its results, the Trust its encounters, the GP practice its record |
+| [2. Data as a Product](#2-data-as-a-product-published-to-a-contract) | Each domain publishes data that others can rely on, to a contract | Messages, events and APIs, to an openly published FHIR profile |
+| [3. Self-Serve Data Platform](#3-self-serve-data-platform-shared-infrastructure-and-tooling) | Shared infrastructure, so each domain doesn't build its own | The ROX, FHIR repositories, terminology services, national services, and the IG toolchain |
+| [4. Federated Computational Governance](#4-federated-computational-governance-shared-rules-checked-by-machine) | Shared rules, agreed federally and enforced automatically | UK Core, the NHS Data Dictionary and regional IGs, enforced by validation |
+{:.grid}
+
+## 1. Domain Ownership: the source owns the data
+
+**The domain that produces the data owns it, and is responsible for it.** The laboratory owns the result, the Trust
+owns the hospital stay, the GP practice owns the GP record. Each is the source of truth for its own data, in its own
+model and its own words.
+
+This is Domain Driven Design's **bounded context** ([Chapter 5: Bounded contexts](05-ProcessModels.md#bounded-contexts)).
+What is standardised is the exchange between contexts, not the inside of each system. Neither the laboratory nor
+the Trust redesigns its system around the other: they agree what crosses the boundary.
+
+For data engineers, domain ownership has two consequences:
+
+- **Quality is fixed at the source.** A missing code or a wrong identifier is the producing domain's to correct,
+  in its own system. A pipeline that patches it downstream hides the fault from the only people who can fix it.
+- **The domain is not always one organisation.** Some data is owned at more than one level. Terminology is the
+  clearest case: the centre owns the standard, the region the shared implementation, and the laboratory its local
+  codes and the sign-off of its own maps
+  ([Chapter 20: Who owns what](20-TerminologyPatterns.md#who-owns-what-central-regional-and-local)).
+
+## 2. Data as a Product: published to a contract
+
+**Each domain publishes its data as a product that others can rely on, for consumers it may never meet.** A data
+product has a contract: what it contains, how it is identified and coded, its quality rules, its version and its
+owner. In data mesh the contract is part of the product, its interface. So **a data contract is how data is treated
+as a product**: without one, the data is an extract.
+
+On the railway the products are the messages, events and APIs each domain publishes
+([Chapter 16: The main link](16-DataEngineering.md#the-main-link-data-and-document-apis)), and the contract is the
+FHIR profile.
+
+### Data contracts: FHIR profiles
+
+This handbook uses **FHIR profiles as data contracts**, and you can start with
+[Chapter 7: Core Data Model](07-CoreDataModel.md). It describes five "wagons" that appear in
+every diagnostic exchange: the patient, the encounter (hospital spell), the service request (the
+order), the specimen, and the diagnostic report.
+
+A profile gives you what you would expect from a data contract:
+
+| You'd expect | A FHIR profile gives you |
+|---|---|
+| Schema | The elements of a resource, their data types, and which are required (cardinality) |
+| Keys | Typed identifiers: an NHS Number, a hospital number with the issuing Trust, a spell number, placer and filler order numbers |
+| Reference data | Code bindings: which code system or value set each coded field must use |
+| Quality rules | Constraints (invariants), and validation that checks every instance against them |
+| Versioning | A published, versioned Implementation Guide |
+| Ownership | A publisher, and the domains that agreed it |
+
+Chapter 7 also describes how the contract was agreed: as a flat list of data items, first in
+FHIR Questionnaires, which the chapter compares to a model in first normal form, before deciding
+how the items are grouped into resources or HL7 v2 segments. It was agreed **between the
+producer and the consumer**, the Trust placing the order and the laboratory filling it, the way
+data mesh recommends (see
+[Chapter 7: The data contract](07-CoreDataModel.md#the-data-contract)). The same contract is
+carried in HL7 v2 and in FHIR, so it doesn't depend on the wire format.
+
+**Publish the contract openly.** The regional contracts are public web
+pages that anyone can read without an account or an agreement: the
+[NW Genomics FHIR IG](https://nw-gmsa.github.io/en/), and the
+[Interweave FHIR IG](https://fhir.interweavedigital.com/R4/index.html) published by the Trusts of Yorkshire &
+Humberside and the North Midlands. A supplier, a new Trust or a data platform can read the contract, and
+validate against it, before it joins. Data mesh asks the same of a data product: that it is **discoverable,
+addressable and self-describing**. An openly published Implementation Guide is all three.
+
+One rule follows, and it is the most important one for data engineers: **define the contract
+where the data is created, not where it lands.** A field the source system doesn't send can't
+be recovered reliably downstream. [Chapter 21](21-MonitoringNetworkPerformance.md#putting-the-contract-in-the-wrong-place)
+gives the examples, such as clinical codes defined in an analytics model that no source system
+sends.
+
+### Contracts are agreed by the parties that exchange the data
+
+The strongest contracts are agreed together. The
+[NW Genomics FHIR IG](https://nw-gmsa.github.io/en/) and the
+[Interweave FHIR IG](https://fhir.interweavedigital.com/R4/index.html) are published regional standards, each
+worked out in conjunction with many NHS Trusts. A model written by one organisation, or inside one platform, is a
+schema; a model agreed and published by the parties that exchange the data is a contract
+([Annex B: Two regional FHIR IGs](AnnexB-FDPCanonicalDataModel.md#two-regional-fhir-igs-data-contracts-built-together)).
+
+## 3. Self-Serve Data Platform: shared infrastructure and tooling
+
+**Domains shouldn't each build their own infrastructure to publish and consume data products.** A platform team
+provides the shared capabilities, so a domain can publish a product without becoming an infrastructure team.
+
+**Are the FHIR IGs the platform?** Not quite. An Implementation Guide is the *contract* (pattern 2) and the shared
+*rules* (pattern 4). The self-serve platform is what lets a domain meet that contract without building it all
+itself:
+
+| Platform capability | On the railway |
+|---|---|
+| Move data between domains | The [ROX](06-ImplementationPatterns.md), Trust integration engines, and national services such as MESH and MNS: no Trust builds its own network |
+| Store and serve data | FHIR repositories, such as the [Genomic Clinical Repository](13-GenomicClinicalRepository.md), and shared care records |
+| Translate codes | Terminology services ([Chapter 20: Terminology Service](20-TerminologyPatterns.md#pattern-4-terminology-service)) |
+| Publish a contract | The FHIR IG toolchain: FHIR Shorthand (SUSHI) and the HL7 IG Publisher, which build a versioned, browsable IG from source |
+| Check against the contract | FHIR validators, run by the publisher, by the integration engine, and by data pipelines ([Chapter 18](18-DataPipelines.md)) |
+{:.grid}
+
+The IG toolchain is the closest thing the NHS has to a self-serve platform for contracts. Any domain, a region,
+a network or a national programme, can write its profiles in FHIR Shorthand and publish an IG in the same way,
+with the same validation, without building tools of its own. The regional IGs in this handbook are built that way.
+
+The gap is on the data side. Each FDP instance, warehouse and research platform still builds its own ingestion. A
+self-serve platform would let it consume the domains' published products, through their APIs and events, rather
+than build a feed for each source.
+
+## 4. Federated Computational Governance: shared rules, checked by machine
+
+**Some rules must be shared by every domain, so that products can be joined.** Data mesh makes these rules
+*federated*, agreed by the domains and the centre together, and *computational*, enforced by software rather than
+by review.
+
+| Level | Sets | Examples |
+|---|---|---|
+| **National** | The rules every product shares | UK Core, the NHS Data Dictionary (identifiers and code sets), SNOMED CT, LOINC, dm+d, the National Genomic Test Directory |
+| **Regional** | The rules for a group of domains that exchange data | The NW Genomics and Interweave IGs, regional terminology maps |
+| **Local** | Its own data, within those rules | A Trust's or laboratory's local codes and its maps to the standard |
+{:.grid}
+
+**Computational** is the part that matters. A rule in a document is advice; a rule in a profile is checked every
+time data crosses a boundary. Validation against the profile, with its cardinality, identifier types, code bindings
+and invariants, is federated computational governance in practice.
+
+The shared identifiers and codes are what make products joinable: they are the **join keys** between domains
+([Chapter 16: A common root](16-DataEngineering.md#some-good-news-a-common-root),
+[Annex A](AnnexA-IdentifiersAndCodes.md)). Which model should hold the national rules, and how UK Core, EU Core and
+the NHS Data Dictionary fit, is discussed in
+[Annex B: Which Canonical Data Model?](AnnexB-FDPCanonicalDataModel.md#which-canonical-data-model).
+
+## Summary
+
+- Data mesh's four principles are patterns for the railway, and they depend on Domain Driven Design.
+- **Domain Ownership**: the source owns its data and fixes its quality; some data, such as terminology, is owned at
+  several levels.
+- **Data as a Product**: a data contract is how data becomes a product. FHIR profiles are the contracts: agreed by
+  the parties that exchange the data, openly published, and defined where the data is created.
+- **Self-Serve Data Platform**: the ROX, repositories, terminology services and the IG toolchain are the platform;
+  the IGs themselves are contracts and rules, not the platform.
+- **Federated Computational Governance**: national, regional and local rules, enforced by validation at every
+  boundary.
+
+## Further reading
+
+- Zhamak Dehghani, [Data Mesh Principles and Logical Architecture](https://martinfowler.com/articles/data-mesh-principles.html) (martinfowler.com)
+- [Data Contract](https://en.wikipedia.org/wiki/Data_contract)
+- [Chapter 7: Core Data Model](07-CoreDataModel.md): the data contract and the five wagons
+- [Chapter 20: Terminology Patterns](20-TerminologyPatterns.md): who owns the translation
+- [Annex B: The NHS FDP Canonical Data Model and the Upstream Operational Models](AnnexB-FDPCanonicalDataModel.md)

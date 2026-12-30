@@ -34,9 +34,9 @@ the same railway described in the terms you already use:
 | A row, a record | A **message** (one order, one result) or a **resource** (one `Patient`, one `Observation`) | [Chapter 6](06-ImplementationPatterns.md) |
 | Table schema | A **profile**: a FHIR profile or an HL7 v2 conformance profile | [Chapter 7](07-CoreDataModel.md) |
 | Primary and foreign keys | **Identifiers** (NHS Number, hospital number, spell number, order numbers) and **references** between resources | [Chapter 7: Closing the loop](07-CoreDataModel.md#closing-the-loop-identifiers) |
-| Reference data, dimension tables | **Code systems** and value sets: SNOMED CT, LOINC, ODS, the National Genomic Test Directory | [Chapter 23](23-TerminologyPatterns.md) |
+| Reference data, dimension tables | **Code systems** and value sets: SNOMED CT, LOINC, ODS, the National Genomic Test Directory | [Chapter 20](20-TerminologyPatterns.md) |
 | A source API or extract endpoint | **Data and document APIs**: FHIR REST, IHE document sharing | [Chapter 11](11-APIImplementationPatterns.md) |
-| Schema tests, data quality rules | **Validation** against a profile | [Chapter 17](17-DataPipelines.md#the-same-four-steps-every-time) |
+| Schema tests, data quality rules | **Validation** against a profile | [Chapter 18](18-DataPipelines.md#the-same-four-steps-every-time) |
 | The integration layer | The **integration engine**: it routes, translates and enriches messages | [Chapter 6](06-ImplementationPatterns.md) |
 
 Two differences matter most.
@@ -56,55 +56,15 @@ Software engineering in health increasingly follows **Domain Driven Design**. Ea
 organisation, or each service within one, is a **bounded context**: it owns its own model, in
 its own words, and what is standardised is the exchange between contexts, not the inside of
 each system (see [Chapter 5: Bounded contexts](05-ProcessModels.md#bounded-contexts) and
-[Chapter 20: Domain Driven Design](20-InformaticsModels.md#3-domain-driven-design-the-hidden-bridge)).
+[Chapter 22: Domain Driven Design](22-InformaticsModels.md#3-domain-driven-design-the-hidden-bridge)).
 The laboratory owns the result. The Trust owns the hospital stay. Neither redesigns its system
 around the other; they agree what crosses the boundary.
 
-Data engineering has reached the same idea from the other direction, as **data mesh**. Its four
-principles line up closely:
-
-| Data mesh principle | The same idea on the railway |
-|---|---|
-| **Domain ownership**: data is owned by the domain that produces it | The laboratory owns its results, the Trust its encounters, the GP practice its record. Each is the source of truth for its own data |
-| **Data as a product**: each domain publishes data that others can rely on | Each domain publishes through messages, events and APIs, to a published profile, for consumers it may never meet |
-| **Self-serve data platform**: shared infrastructure, so each domain doesn't build its own | Integration engines, shared care records and national services carry the data; no Trust builds its own network |
-| **Federated computational governance**: shared rules, enforced automatically | Shared profiles, identifiers and code systems, enforced by validation at every boundary |
-
-So when you see a FHIR profile, read **the contract for a data product**. When you see an
-integration engine, read **the platform**. The domain approach is the same; only the words
-differ.
-
-## FHIR profiles as data contracts
-
-This handbook uses **FHIR profiles as data contracts**, and you can start with
-[Chapter 7: Core Data Model](07-CoreDataModel.md). It describes five "wagons" that appear in
-every diagnostic exchange: the patient, the encounter (hospital spell), the service request (the
-order), the specimen, and the diagnostic report.
-
-A profile gives you what you would expect from a data contract:
-
-| You'd expect | A FHIR profile gives you |
-|---|---|
-| Schema | The elements of a resource, their data types, and which are required (cardinality) |
-| Keys | Typed identifiers: an NHS Number, a hospital number with the issuing Trust, a spell number, placer and filler order numbers |
-| Reference data | Code bindings: which code system or value set each coded field must use |
-| Quality rules | Constraints (invariants), and validation that checks every instance against them |
-| Versioning | A published, versioned Implementation Guide |
-| Ownership | A publisher, and the domains that agreed it |
-
-Chapter 7 also describes how the contract was agreed: as a flat list of data items, first in
-FHIR Questionnaires, which the chapter compares to a model in first normal form, before deciding
-how the items are grouped into resources or HL7 v2 segments. It was agreed **between the
-producer and the consumer**, the Trust placing the order and the laboratory filling it, the way
-data mesh recommends (see
-[Chapter 7: The data contract](07-CoreDataModel.md#the-data-contract)). The same contract is
-carried in HL7 v2 and in FHIR, so it doesn't depend on the wire format.
-
-One rule follows, and it is the most important one for data engineers: **define the contract
-where the data is created, not where it lands.** A field the source system doesn't send can't
-be recovered reliably downstream. [Chapter 19](19-MonitoringNetworkPerformance.md#putting-the-contract-in-the-wrong-place)
-gives the examples, such as clinical codes defined in an analytics model that no source system
-sends.
+Data engineering has reached the same idea from the other direction, as **data mesh**: domains own their data
+and publish it as products, to contracts, on a shared platform, under shared rules. When you see a FHIR profile,
+read **the contract for a data product**. When you see an integration engine, read **the platform**. The four
+data mesh principles, and FHIR profiles as data contracts, are the patterns of
+[Chapter 17: Data Engineering Patterns](17-DataEngineeringPatterns.md).
 
 ## Some good news: a common root
 
@@ -171,12 +131,17 @@ an API built for direct care doesn't automatically permit secondary use.
 
 The rest of this part follows data from the railway into data engineering:
 
-- [Chapter 17: Data Pipelines](17-DataPipelines.md) is the reverse journey: pipelines that
+- [Chapter 17: Data Engineering Patterns](17-DataEngineeringPatterns.md) takes the four data mesh
+  principles as patterns: domain ownership, data as a product (data contracts), the self-serve data
+  platform, and federated computational governance.
+- [Chapter 18: Data Pipelines](18-DataPipelines.md) is the reverse journey: pipelines that
   load files, such as CSVs, VCFs and spreadsheets, onto the network's wagons, validated against
   the profiles.
-- [Chapter 18: From Free Text to Coded Data](18-StructuredData.md) covers coded data: why analytics
+- [Chapter 19: From Free Text to Coded Data](19-StructuredData.md) covers coded data: why analytics
   depends on codes that only operational systems can add.
-- [Chapter 19: Monitoring Network Performance](19-MonitoringNetworkPerformance.md) is where the
+- [Chapter 20: Terminology Patterns](20-TerminologyPatterns.md) covers translating codes and units:
+  lookup tables, value sets, ConceptMaps and terminology services, and who owns each map.
+- [Chapter 21: Monitoring Network Performance](21-MonitoringNetworkPerformance.md) is where the
   data goes afterwards: the telegraph that watches the network, and the registries and
   platforms that reuse its data.
 
@@ -187,7 +152,7 @@ The rest of this part follows data from the railway into data engineering:
 - Software engineering follows Domain Driven Design; data engineering follows data mesh. They
   are the same domain approach: domains own their data, and publish it to an agreed contract.
 - FHIR profiles are the data contracts, starting with the five wagons in Chapter 7. Define the
-  contract where the data is created, not where it lands.
+  contract where the data is created, not where it lands ([Chapter 17](17-DataEngineeringPatterns.md)).
 - The two sides share a root in the NHS Data Dictionary. Its identifiers and codes are the join
   keys between operational and analytical models.
 - Data and document APIs are the main link: they can be where analytics pipelines start.
@@ -204,7 +169,7 @@ The rest of this part follows data from the railway into data engineering:
 - [Chapter 7: Core Data Model](07-CoreDataModel.md): the data contract and the five wagons
 - [Chapter 11: API Implementation Patterns](11-APIImplementationPatterns.md): sharing data and
   documents through APIs
-- [Chapter 19: Same railway, different words](19-MonitoringNetworkPerformance.md#same-railway-different-words)
+- [Chapter 21: Same railway, different words](21-MonitoringNetworkPerformance.md#same-railway-different-words)
 - [Annex A: Identifiers and Codes, the Links Between the Models](AnnexA-IdentifiersAndCodes.md)
 - [Annex B: the NHS FDP Canonical Data Model and the upstream operational models](AnnexB-FDPCanonicalDataModel.md)
 - [EU Health Data API](https://build.fhir.org/ig/euridice-org/eu-health-data-api/en/): resource

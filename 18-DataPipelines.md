@@ -140,7 +140,7 @@ The lessons are the ones a data engineer would apply to any slowly changing refe
 Reference data is easy to overlook, because it isn't patient data. But every order carries a
 test code and every report is matched against one, so a pipeline that refreshes it is part of
 the network (see [Chapter 9](09-DirectoryServicesAndRouting.md) and
-[Chapter 23: Terminology Patterns](23-TerminologyPatterns.md)).
+[Chapter 20: Terminology Patterns](20-TerminologyPatterns.md)).
 
 ## Where software and data engineering meet
 
@@ -176,8 +176,8 @@ every code and never invent values (the data engineering ones).
 ## Further reading
 
 - [Chapter 7: Core Data Model](07-CoreDataModel.md): the wagons the pipelines load
-- [Chapter 18: From Free Text to Coded Data](18-StructuredData.md): when the source is free text
-- [Chapter 19: Monitoring Network Performance](19-MonitoringNetworkPerformance.md): where the
+- [Chapter 19: From Free Text to Coded Data](19-StructuredData.md): when the source is free text
+- [Chapter 21: Monitoring Network Performance](21-MonitoringNetworkPerformance.md): where the
   data goes after the network
 - [NW Genomics FHIR Implementation Guide](https://nw-gmsa.github.io/en/): the profiles and
   messages the pipelines load into

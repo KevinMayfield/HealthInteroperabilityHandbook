@@ -111,9 +111,11 @@ nav:
           - "Notebook 06: EU Laboratory Report Document": notebooks/06-eu-laboratory-report-fhir-document.ipynb
   - "Part 4: Data engineering: from messages to data":
       - "16. Data Engineering: Domains, Contracts and APIs on the Railway": 16-DataEngineering.md
-      - "17. Data Pipelines from Files to FHIR: Loading the Wagons": 17-DataPipelines.md
-      - "18. From Free Text to Coded Data: Labelling the Wagons": 18-StructuredData.md
-      - "19. Monitoring Network Performance: Data Engineering with NDRS, FDP and OMOP": 19-MonitoringNetworkPerformance.md
+      - "17. Data Engineering Patterns: Domains, Products and Contracts": 17-DataEngineeringPatterns.md
+      - "18. Data Pipelines from Files to FHIR: Loading the Wagons": 18-DataPipelines.md
+      - "19. From Free Text to Coded Data: Labelling the Wagons": 19-StructuredData.md
+      - "20. Terminology Patterns: Translating Codes and Units": 20-TerminologyPatterns.md
+      - "21. Monitoring Network Performance: Data Engineering with NDRS, FDP and OMOP": 21-MonitoringNetworkPerformance.md
       - Worked examples:
           - "Notebook 03: An order from a CSV": notebooks/03-laboratory-order-from-csv.ipynb
           - "Notebook 05: Test results from a VCF": notebooks/05-test-results-from-vcf.ipynb
@@ -122,13 +124,12 @@ nav:
           - "Notebook 13: SNOMED CT to HPO": notebooks/13-snomed-to-hpo-genomic-clinical-indication.ipynb
           - "Notebook 15: Genomic results to the problem list": notebooks/15-genomic-results-to-epr-problem-list.ipynb
   - "Part 5: EHR standards":
-      - "20. Informatics Models": 20-InformaticsModels.md
-      - "21. The Order Entry Form": 21-OrderEntryForm.md
+      - "22. Informatics Models": 22-InformaticsModels.md
+      - "23. The Order Entry Form": 23-OrderEntryForm.md
       - Worked examples:
           - "Notebook 11: Questionnaire to an O21 order": notebooks/11-order-entry-forms-questionnaire-to-fhir-o21.ipynb
   - "Part 6: Across all four":
-      - "22. Informatics Issues for NHS England": 22-InformaticsIssues.md
-      - "23. Terminology Patterns: Translating Codes and Units": 23-TerminologyPatterns.md
+      - "24. Informatics Issues for NHS England": 24-InformaticsIssues.md
   - Annexes:
       - "Annex A: Identifiers and Codes": AnnexA-IdentifiersAndCodes.md
       - "Annex B: FDP Canonical Data Model": AnnexB-FDPCanonicalDataModel.md

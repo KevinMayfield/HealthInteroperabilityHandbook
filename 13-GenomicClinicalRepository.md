@@ -398,7 +398,7 @@ and the running system are the same document.
 
 The Genomic Clinical Repository is an **operational data repository**. It is
 part of running the railway, not of studying it afterwards
-([Chapter 19: Where operational ends and analytics begins](19-MonitoringNetworkPerformance.md#where-operational-ends-and-analytics-begins)).
+([Chapter 21: Where operational ends and analytics begins](21-MonitoringNetworkPerformance.md#where-operational-ends-and-analytics-begins)).
 
 | | Genomic Clinical Repository (operational) | Analytics platforms (the clearing house) |
 |---|---|---|

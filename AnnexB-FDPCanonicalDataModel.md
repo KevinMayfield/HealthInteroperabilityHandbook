@@ -6,7 +6,7 @@ This is for information and analysis purposes only and is not in active developm
 
 *This annex is reference material for [Chapter 7: Core Data Model](07-CoreDataModel.md),
 [Chapter 16: Data Engineering](16-DataEngineering.md) and
-[Chapter 19: Monitoring Network Performance](19-MonitoringNetworkPerformance.md). It is taken from the research note
+[Chapter 21: Monitoring Network Performance](21-MonitoringNetworkPerformance.md). It is taken from the research note
 [NHS FDP Canonical Data Model and the upstream operational models](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/FDPCanonicalDataModel.md).
 Its identifiers and codes sections are in [Annex A](AnnexA-IdentifiersAndCodes.md).*
 
@@ -29,120 +29,6 @@ NHS FDP Canonical Data Model (CDM) and the upstream operational models: the NHS 
 - **Hospital Provider Spell / Consultant Episode** — NHS Data Dictionary terms for an inpatient stay, and the part of that stay under one consultant.
 
 </details>
-
-## References
-
-1. [NHS FDP Canonical Data Model](https://cdm.solutionexchange.federateddataplatform.nhs.uk/) - Documents v1.0.0 - [Canonical Data Model](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/canonical-data-model), [Build Guidance](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/guide)
-2. [NHS England Digital - Canonical Data Model (CDM)](https://digital.nhs.uk/data-and-information/nhs-data-architecture/canonical-data-model-cdm)
-3. [NHS North West Genomics FHIR IG](https://nw-gmsa.github.io/en/) - [Artifacts](https://nw-gmsa.github.io/en/artifacts.html), [Hospital Spell](https://nw-gmsa.github.io/en/StructureDefinition-HospitalSpell.html), [Visit](https://nw-gmsa.github.io/en/StructureDefinition-Visit.html)
-4. [Interweave Implementation Guide (R4)](https://fhir.interweavedigital.com/R4/index.html) - [Patient](https://fhir.interweavedigital.com/R4/StructureDefinition-Interweave-Patient.html), [Encounter](https://fhir.interweavedigital.com/R4/StructureDefinition-Interweave-Encounter.html), [EpisodeOfCare](https://fhir.interweavedigital.com/R4/StructureDefinition-Interweave-EpisodeOfCare.html)
-5. [NHS Data Dictionary - Consultant Episode (Hospital Provider)](https://www.datadictionary.nhs.uk/nhs_business_definitions/consultant_episode__hospital_provider_.html), [Emergency Care Attendance](https://www.datadictionary.nhs.uk/nhs_business_definitions/emergency_care_attendance.html)
-6. [Canonical Data Model](https://www.enterpriseintegrationpatterns.com/patterns/messaging/CanonicalDataModel.html) pattern (Enterprise Integration Patterns)
-7. [Shared Care Record Integration Strategy](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/proposals/SharedCareRecordIntegrationStrategy.md) - Interweave as a regional exchange
-8. [Patient Demographics - Matching and Identifier Issues](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/PatientDemographics.md)
-9. HSCIC ITK - HL7 v2 Interoperability Message Specifications - use of `PV1-19` for the hospital spell
-10. [GP Connect Access Record: Structured 1.5.0](https://webarchive.nationalarchives.gov.uk/ukgwa/20240629173818/https://developer.nhs.uk/apis/gpconnect-1-5-0/accessrecord_structured.html) (UK Government Web Archive, June 2024)
-11. [OHDSI - OMOP Common Data Model and Standardized Vocabularies](https://www.ohdsi.org/data-standardization/)
-12. Interweave [National Interim Clinical Imaging Procedure (NICIP) codes](https://fhir.interweavedigital.com/R4/CodeSystem-Interweave-NICIP.html), NW Genomics [Genomic Test Directory](https://nw-gmsa.github.io/en/CodeSystem-GenomicTestCode.html) and [Digital Genomic Test Services](https://nw-gmsa.github.io/en/CodeSystem-DigitalGenomicTestServices.html)
-13. NHS FDP CDM full specification export (`nhs_fdp_spec_1.0.0.csv`, from the [Full Specification](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/specification) page) - 142 objects, 3,374 properties
-14. [Data Contract](https://en.wikipedia.org/wiki/Data_contract), [Data Mesh Principles and Logical Architecture](https://martinfowler.com/articles/data-mesh-principles.html) (Zhamak Dehghani, martinfowler.com)
-
-## Summary
-
-These models describe largely the same NHS reality (patients, admissions, attendances,
-referrals, results) but they are built for different jobs.
-
-| | NW Genomics FHIR IG | Interweave FHIR IG | GP Connect Access Record: Structured | NHS FDP CDM |
-|---|---|---|---|---|
-| **Job** | Exchange orders, results and reports between NHS Trusts, GLHs and labs | Exchange shared care record data between providers across Yorkshire & Humberside and the North Midlands, using a model defined jointly by those organisations | Let other care settings retrieve a patient's GP record in coded form | Give FDP applications one shared structure for a trust's data, for analytics and operational products |
-| **Position** | Upstream: between organisations | Upstream: between organisations | Upstream: between organisations | Downstream: inside an FDP instance, fed from trust source systems |
-| **Style** | Event and order messaging (HL7 v2, FHIR Messaging), documents (MHD), APIs | APIs (federated FHIR query) | API (`$gpc.getstructuredrecord`) | Analytic / application data model |
-| **Technology** | FHIR R4 (plus HL7 v2 and IHE profiles) | FHIR R4 (STU3 legacy) | FHIR STU3 (CareConnect) | Palantir Foundry ontology (object types, properties, links) |
-| **Base** | UK Core, HL7 Europe, HL7 Genomics Reporting | UK Core (CareConnect for STU3) | CareConnect STU3 | NHS CDM (logical), NHS Data Dictionary |
-| **Shape** | Resource graph, references between resources | Resource graph, references between resources | Resource graph, returned as a bundle with one `List` per clinical area | Flattened, denormalised objects (118 objects, 2,817 properties, 277 links in the v1.0.0 CDM; 142 objects in the full specification) |
-| **Scope driven by** | Genomic and pathology workflows (IHE LTW / ILW) | Shared care record use cases | The GP record | FDP products (Inpatient CCS, Unified Pathway Manager, OPTICA, ...) |
-| **Consumers** | Other organisations' systems | Regional shared care record viewers and aggregators | Other organisations' systems | FDP applications and analytics within the platform |
-{:.grid}
-
-The high-level difference is therefore:
-
-- **The upstream models are operational and are used between organisations.** They are a mix
-  of NHS FHIR IGs (UK Core, NW Genomics, Interweave, GP Connect) and HL7 v2 IGs (England and
-  Wales, such as the HSCIC ITK HL7 v2 specifications). They support communication through APIs
-  and event and order messaging. Each defines what one organisation sends to another, and must
-  be correct for any receiver. **They tend to be much stronger on models, and their use of
-  identifiers is critical and well defined.**
-- **The FDP CDM is an NHS analytic model.** It sits downstream, inside the platform. Its object
-  definitions are written around the products that use them. For example, the FDP `Patient`
-  "should at minimum contain details on patients who are on the trust Elective Admission List or
-  Outpatient Waiting List". In purpose it is related to **OMOP**, not to HL7 v2, FHIR, openEHR or
-  IHE XDS (see [FDP as an analytic model](#fdp-as-an-analytic-model)).
-
-There is real overlap. `Patient` is close across all the models. **Encounter** and **Episode**
-appear in all three, but **they do not mean the same thing**, and these are the terms most
-likely to cause mapping errors (see [Encounters, spells and episodes](#encounters-spells-and-episodes)).
-
-**Identifiers and codes are the links between the models.** The NHS Number, Local Patient
-Identifier (MRN), Hospital Provider Spell Identifier (HL7 v2 `PV1-19`) and the Order
-Placer and Filler numbers are what join a Trust EPR record to its HL7 v2 and FHIR messages and
-to FDP objects. Codes (SNOMED CT, ICD-10, OPCS-4, ODS, NHS Data Dictionary) link meaning. The
-FDP CDM holds the NHS Number and Local Patient Identifier well. It has no named spell
-identifier and no order numbers for tests, although its referral identifiers (UBRN and PPID)
-can be read as order numbers (see [Identifiers and codes](AnnexA-IdentifiersAndCodes.md)).
-
-**Interweave is not one organisation's model.** It is the trading name for a model defined
-jointly by multiple organisations across Yorkshire & Humberside, and it now includes several in
-the North Midlands. The NW Genomics IG already aligns its encounter profiles with it. Taken
-together, this is a **common FHIR model being converged on across much of the North of
-England**, which is likely to be significant for the FDP CDM (see [A shared model across the
-North](#a-shared-model-across-the-north)).
-
-**The upstream models may point to another canonical model.** GP Connect (primary care),
-Interweave (secondary care) and NW Genomics (diagnostics and workflow) cover complementary parts
-of the record with a common lineage and identifier backbone. Together they describe an
-**NHS Operational Core Model**, sitting between UK Core and downstream models such as the FDP
-CDM. The missing piece is not another destination for data, but a consistently defined
-operational model upstream of those destinations (see [Three upstream models](#three-upstream-models-primary-care-secondary-care-and-diagnostics)).
-
-**Some codes are in the wrong place.** The FDP CDM contains clinical coding (for example
-SNOMED CT for findings, injuries, allergies and languages, and CTV3 for findings and
-observations) that should be defined in the upstream operational standards, so that it arrives
-from source systems rather than being added in FDP. In the NW GMSA view, the cooperation within
-NHS England is not moving this coding into the upstream operational models. The upstream models
-also carry NHS England code sets that the FDP CDM does not have, such as **NICIP** imaging codes
-(Interweave) and the **National Genomic Test Directory** (NW Genomics) (see [National code
-systems in the models](AnnexA-IdentifiersAndCodes.md#national-code-systems-in-the-models)).
-
-The NHS CDM describes itself as "standards aligned, not standards bound" and lists FHIR,
-HL7, OMOP and openEHR as standards it works alongside. No published mapping from the FDP CDM
-to FHIR (UK Core or otherwise) was found.
-
-### Summary comment
-
-This analysis could be read as "Game of Thrones: The North Says No". Two of the three upstream
-models (Interweave and NW Genomics) are northern, and GP Connect was also developed in
-collaboration with two northern GP system suppliers: **EMIS** (EMIS Web) and **TPP**
-(SystmOne), both based in Leeds.
-
-That reading could be wrong. The central assertion, that **these operational models sit
-upstream of analytics and FDP**, fits established data analytics concepts:
-
-| Concept | How it applies here |
-|---|---|
-| **Data contracts** | The FHIR and HL7 v2 profiles (UK Core, GP Connect, Interweave, NW Genomics, HSCIC ITK) already are the contracts between producers and consumers: structure, identifiers, codes and obligations |
-| **Data mesh** | Data is owned by the domains that produce it (GP practices and their suppliers, NHS Trusts, laboratories). They publish it through those contracts, and analytic platforms such as FDP consume it |
-| **Data engineering** | FDP ingest and transform pipelines are the downstream step that turns contracted operational data into analytic objects. They should not have to define the clinical content themselves |
-{:.grid}
-
-It may also fit NHS England statements about wanting to use **events** in future. But the belief
-that this still needs to be done contradicts the event messaging already present around the
-operational models: HL7 v2 ADT and order and result messages, FHIR Messaging and IHE workflow
-profiles are all event-driven and in use today.
-
-There is also an organisational issue. The data contracts (FHIR and HL7 v2 profiles, UK Core,
-GP Connect) come from **NHS England** sources, not from FDP. Aligning the FDP CDM with them would
-logically fit better inside NHS England, as one collaboration between its standards and
-analytics teams, rather than being externalised.
 
 ## Which Canonical Data Model?
 
@@ -194,39 +80,117 @@ may be the **European Health Data Space (EHDS)** models, profiled as **HL7 Europ
 [UK Core FHIR Release 4 governance](https://standards.nhs.uk/published-standards/uk-core-fhir-release-4-governance)
 standard, DAPB4020), so choosing EU Core for content does not mean leaving UK Core.
 
-## Where the models sit
+## References
 
-```mermaid
-flowchart LR
-    subgraph Upstream["Upstream operational models - APIs and event / order messaging<br/>NHS FHIR IGs and HL7 v2 IGs (England and Wales)"]
-        EPR[Trust EPR / PAS]
-        LIMS[LIMS / GLH]
-        GP[GP system<br/>GP Connect Access Record Structured]
-        ROX[NW Genomics ROX<br/>NW Genomics FHIR IG]
-        SCR[Regional shared care record<br/>e.g. Interweave FHIR IG]
-    end
-    subgraph Downstream["Downstream analytic models"]
-        ING[Ingest and<br/>transform pipelines]
-        CDM[NHS FDP CDM<br/>Foundry ontology]
-        APPS[FDP products<br/>Inpatient CCS, UPM, OPTICA]
-        OMOP[OMOP CDM<br/>research analytics]
-    end
-    EPR -- HL7 v2 / FHIR --> ROX
-    LIMS -- HL7 v2 / FHIR --> ROX
-    EPR -- FHIR --> SCR
-    ROX -- FHIR / MHD --> SCR
-    GP -- FHIR API --> SCR
-    EPR -- source extracts --> ING
-    ING --> CDM --> APPS
-    ROX -. possible feed .-> ING
-    CDM -. similar purpose .- OMOP
-```
+1. [NHS FDP Canonical Data Model](https://cdm.solutionexchange.federateddataplatform.nhs.uk/) - Documents v1.0.0 - [Canonical Data Model](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/canonical-data-model), [Build Guidance](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/guide)
+2. [NHS England Digital - Canonical Data Model (CDM)](https://digital.nhs.uk/data-and-information/nhs-data-architecture/canonical-data-model-cdm)
+3. [NHS North West Genomics FHIR IG](https://nw-gmsa.github.io/en/) - [Artifacts](https://nw-gmsa.github.io/en/artifacts.html), [Hospital Spell](https://nw-gmsa.github.io/en/StructureDefinition-HospitalSpell.html), [Visit](https://nw-gmsa.github.io/en/StructureDefinition-Visit.html)
+4. [Interweave Implementation Guide (R4)](https://fhir.interweavedigital.com/R4/index.html) - [Patient](https://fhir.interweavedigital.com/R4/StructureDefinition-Interweave-Patient.html), [Encounter](https://fhir.interweavedigital.com/R4/StructureDefinition-Interweave-Encounter.html), [EpisodeOfCare](https://fhir.interweavedigital.com/R4/StructureDefinition-Interweave-EpisodeOfCare.html)
+5. [NHS Data Dictionary - Consultant Episode (Hospital Provider)](https://www.datadictionary.nhs.uk/nhs_business_definitions/consultant_episode__hospital_provider_.html), [Emergency Care Attendance](https://www.datadictionary.nhs.uk/nhs_business_definitions/emergency_care_attendance.html)
+6. [Canonical Data Model](https://www.enterpriseintegrationpatterns.com/patterns/messaging/CanonicalDataModel.html) pattern (Enterprise Integration Patterns)
+7. [Shared Care Record Integration Strategy](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/proposals/SharedCareRecordIntegrationStrategy.md) - Interweave as a regional exchange
+8. [Patient Demographics - Matching and Identifier Issues](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/PatientDemographics.md)
+9. HSCIC ITK - HL7 v2 Interoperability Message Specifications - use of `PV1-19` for the hospital spell
+10. [GP Connect Access Record: Structured 1.5.0](https://webarchive.nationalarchives.gov.uk/ukgwa/20240629173818/https://developer.nhs.uk/apis/gpconnect-1-5-0/accessrecord_structured.html) (UK Government Web Archive, June 2024)
+11. [OHDSI - OMOP Common Data Model and Standardized Vocabularies](https://www.ohdsi.org/data-standardization/)
+12. Interweave [National Interim Clinical Imaging Procedure (NICIP) codes](https://fhir.interweavedigital.com/R4/CodeSystem-Interweave-NICIP.html), NW Genomics [Genomic Test Directory](https://nw-gmsa.github.io/en/CodeSystem-GenomicTestCode.html) and [Digital Genomic Test Services](https://nw-gmsa.github.io/en/CodeSystem-DigitalGenomicTestServices.html)
+13. NHS FDP CDM full specification export (`nhs_fdp_spec_1.0.0.csv`, from the [Full Specification](https://cdm.solutionexchange.federateddataplatform.nhs.uk/1.0.0/specification) page) - 142 objects, 3,374 properties
+14. [Data Contract](https://en.wikipedia.org/wiki/Data_contract), [Data Mesh Principles and Logical Architecture](https://martinfowler.com/articles/data-mesh-principles.html) (Zhamak Dehghani, martinfowler.com)
 
-The FDP Build Guidance says FDP "is not a database". It is a federation layer that connects
-trust source systems to a shared ontology, and applications should read from the trust source
-of truth. Today FDP is fed mainly from trust source system extracts (PAS, EPR, theatres,
-etc.) and not from the regional FHIR exchanges. The dotted line above is a possible future
-feed, not something in place.
+## Summary
+
+These models describe largely the same NHS reality (patients, admissions, attendances,
+referrals, results) but they are built for different jobs.
+
+| | NW Genomics FHIR IG | Interweave FHIR IG | GP Connect Access Record: Structured | NHS FDP CDM |
+|---|---|---|---|---|
+| **Job** | Exchange orders, results and reports between NHS Trusts, GLHs and labs | Exchange shared care record data between providers across Yorkshire & Humberside and the North Midlands, using a model defined jointly by those organisations | Let other care settings retrieve a patient's GP record in coded form | Give FDP applications one shared structure for a trust's data, for analytics and operational products |
+| **Position** | Upstream: between organisations | Upstream: between organisations | Upstream: between organisations | Downstream: inside an FDP instance, fed from trust source systems |
+| **Style** | Event and order messaging (HL7 v2, FHIR Messaging), documents (MHD), APIs | APIs (federated FHIR query) | API (`$gpc.getstructuredrecord`) | Analytic / application data model |
+| **Technology** | FHIR R4 (plus HL7 v2 and IHE profiles) | FHIR R4 (STU3 legacy) | FHIR STU3 (CareConnect) | Palantir Foundry ontology (object types, properties, links) |
+| **Base** | UK Core, HL7 Europe, HL7 Genomics Reporting | UK Core (CareConnect for STU3) | CareConnect STU3 | NHS CDM (logical), NHS Data Dictionary |
+| **Shape** | Resource graph, references between resources | Resource graph, references between resources | Resource graph, returned as a bundle with one `List` per clinical area | Flattened, denormalised objects (118 objects, 2,817 properties, 277 links in the v1.0.0 CDM; 142 objects in the full specification) |
+| **Scope driven by** | Genomic and pathology workflows (IHE LTW / ILW) | Shared care record use cases | The GP record | FDP products (Inpatient CCS, Unified Pathway Manager, OPTICA, ...) |
+| **Consumers** | Other organisations' systems | Regional shared care record viewers and aggregators | Other organisations' systems | FDP applications and analytics within the platform |
+{:.grid}
+
+- **The upstream models are operational and are used between organisations.** They are a mix
+  of NHS FHIR IGs (UK Core, NW Genomics, Interweave, GP Connect) and HL7 v2 IGs (England and
+  Wales, such as the HSCIC ITK HL7 v2 specifications). They support communication through APIs
+  and event and order messaging. Each defines what one organisation sends to another, and must
+  be correct for any receiver. **They tend to be much stronger on models, and their use of
+  identifiers is critical and well defined.**
+- **The FDP CDM is an NHS analytic model.** It sits downstream, inside the platform. Its object
+  definitions are written around the products that use them. For example, the FDP `Patient`
+  "should at minimum contain details on patients who are on the trust Elective Admission List or
+  Outpatient Waiting List". In purpose it is related to **OMOP**, not to HL7 v2, FHIR, openEHR or
+  IHE XDS (see [FDP as an analytic model](#fdp-as-an-analytic-model)).
+
+There is real overlap. `Patient` is close across all the models. **Encounter** and **Episode**
+appear in all three, but **they do not mean the same thing**, and these are the terms most
+likely to cause mapping errors (see [Encounters, spells and episodes](#encounters-spells-and-episodes)).
+
+**Identifiers and codes are the links between the models.** The NHS Number, Local Patient
+Identifier (MRN), Hospital Provider Spell Identifier (HL7 v2 `PV1-19`) and the Order
+Placer and Filler numbers are what join a Trust EPR record to its HL7 v2 and FHIR messages and
+to FDP objects. Codes (SNOMED CT, ICD-10, OPCS-4, ODS, NHS Data Dictionary) link meaning. The
+FDP CDM holds the NHS Number and Local Patient Identifier well. It has no named spell
+identifier and no order numbers for tests, although its referral identifiers (UBRN and PPID)
+can be read as order numbers (see [Identifiers and codes](AnnexA-IdentifiersAndCodes.md)).
+
+**Interweave is not one organisation's model.** It is the trading name for a model defined
+jointly by multiple organisations across Yorkshire & Humberside, and it now includes several in
+the North Midlands. The NW Genomics IG already aligns its encounter profiles with it. Taken
+together, this is a **common FHIR model being converged on across much of the North of
+England**, which is likely to be significant for the FDP CDM (see [Two regional FHIR IGs: data
+contracts built together](#two-regional-fhir-igs-data-contracts-built-together)).
+
+**The upstream models may point to another canonical model.** GP Connect (primary care),
+Interweave (secondary care) and NW Genomics (diagnostics and workflow) cover complementary parts
+of the record with a common lineage and identifier backbone. Together they describe an
+**NHS Operational Core Model**, sitting between UK Core and downstream models such as the FDP
+CDM. The missing piece is not another destination for data, but a consistently defined
+operational model upstream of those destinations (see [Three upstream models](#three-upstream-models-primary-care-secondary-care-and-diagnostics)).
+
+**Some codes are in the wrong place.** The FDP CDM contains clinical coding (for example
+SNOMED CT for findings, injuries, allergies and languages, and CTV3 for findings and
+observations) that should be defined in the upstream operational standards, so that it arrives
+from source systems rather than being added in FDP. In the NW GMSA view, the cooperation within
+NHS England is not moving this coding into the upstream operational models. The upstream models
+also carry NHS England code sets that the FDP CDM does not have, such as **NICIP** imaging codes
+(Interweave) and the **National Genomic Test Directory** (NW Genomics) (see [National code
+systems in the models](AnnexA-IdentifiersAndCodes.md#national-code-systems-in-the-models)).
+
+The NHS CDM describes itself as "standards aligned, not standards bound" and lists FHIR,
+HL7, OMOP and openEHR as standards it works alongside. No published mapping from the FDP CDM
+to FHIR (UK Core or otherwise) was found.
+
+### Summary comment
+
+This analysis could be read as "Game of Thrones: The North Says No". Two of the three upstream
+models (Interweave and NW Genomics) are northern, and GP Connect was also developed in
+collaboration with two northern GP system suppliers: **EMIS** (EMIS Web) and **TPP**
+(SystmOne), both based in Leeds.
+
+That reading could be wrong. The central assertion, that **these operational models sit
+upstream of analytics and FDP**, fits established data analytics concepts:
+
+| Concept | How it applies here |
+|---|---|
+| **Data contracts** | The FHIR and HL7 v2 profiles (UK Core, GP Connect, Interweave, NW Genomics, HSCIC ITK) already are the contracts between producers and consumers: structure, identifiers, codes and obligations |
+| **Data mesh** | Data is owned by the domains that produce it (GP practices and their suppliers, NHS Trusts, laboratories). They publish it through those contracts, and analytic platforms such as FDP consume it |
+| **Data engineering** | FDP ingest and transform pipelines are the downstream step that turns contracted operational data into analytic objects. They should not have to define the clinical content themselves |
+{:.grid}
+
+It may also fit NHS England statements about wanting to use **events** in future. But the belief
+that this still needs to be done contradicts the event messaging already present around the
+operational models: HL7 v2 ADT and order and result messages, FHIR Messaging and IHE workflow
+profiles are all event-driven and in use today.
+
+There is also an organisational issue. The data contracts (FHIR and HL7 v2 profiles, UK Core,
+GP Connect) come from **NHS England** sources, not from FDP. Aligning the FDP CDM with them would
+logically fit better inside NHS England, as one collaboration between its standards and
+analytics teams, rather than being externalised.
 
 ## FDP as an analytic model
 
@@ -254,40 +218,29 @@ The difference is in vocabularies. OMOP maps every source code to one **standard
 keeps national and local codes side by side in separate properties and does not choose a
 standard concept. It has no medication objects and no LOINC.
 
-## Lineage between the two FHIR IGs
+## Two regional FHIR IGs: data contracts built together
 
-The NW Genomics IG and the Interweave IG are closer to each other than either is to the FDP
-CDM:
+The NW Genomics IG and the Interweave IG are **published regional standards, each worked out in conjunction with
+many NHS Trusts**. Interweave is a trading name, not a single organisation: its model is defined jointly by
+organisations across Yorkshire & Humberside, and now several in the North Midlands. The NW Genomics IG is agreed
+with the Trusts and laboratories of the North West genomics network.
 
-- Both are FHIR R4 and build on **UK Core**.
-- The NW Genomics `Hospital Spell` and `Visit` profiles both state that they relate to the
-  Yorkshire and Humberside (Interweave) Encounter and Encounter Grouping guidance.
-- Both use local identifiers made unique by the issuing organisation, and both treat the
-  **NHS Number** as the primary patient identifier.
+**That collaboration is the important part.** It is the core pattern for establishing a
+[data contract](17-DataEngineeringPatterns.md#data-contracts-fhir-profiles): the producers and consumers agree the structure, identifiers, codes and obligations
+together, publish them once, and every system conforms to the same contract. A model written by one
+organisation, or inside one platform, is a schema; a model agreed and published by the parties that exchange
+the data is a contract.
 
-### A shared model across the North
+**The contracts are also openly published,** another good pattern. Both IGs are public web pages that any
+supplier, Trust or data platform, FDP included, can read and validate against without an account or an
+agreement. In data mesh terms the contract is discoverable, addressable and self-describing
+([data contracts](17-DataEngineeringPatterns.md#data-contracts-fhir-profiles)).
 
-Interweave is a trading name, not a single organisation. Its model is defined jointly by
-multiple organisations in Yorkshire & Humberside and now includes several in the North
-Midlands. Combined with NW Genomics' alignment to it, this means:
-
-- **A large, multi-region population is converging on one FHIR model.** Patient, Encounter,
-  Encounter grouping and EpisodeOfCare are already modelled the same way (or deliberately
-  aligned) across the North West genomics network and the Interweave regions.
-- **The model is grounded in what source systems actually send.** Interweave was written to
-  "address real-world practical problems" found in implementation, across many providers and
-  EPR suppliers. That is the same raw material FDP ingests from trusts.
-- **It gives FDP a regional reference point, not just trust-by-trust mappings.** Each FDP
-  instance is currently fed from its own trust's source systems. A common northern FHIR model
-  could act as a shared upstream contract for those feeds, and as evidence when deciding how
-  the NHS CDM should map to UK Core.
-- **Differences should be raised as a region, not by each trust.** Where the FDP CDM and the
-  northern model disagree (for example the meaning of `Encounter`, see below), a combined
-  position from the North is more likely to influence the NHS CDM than individual trusts.
-
-The main difference in scope: Interweave covers the general shared care record (vital signs,
-NEWS2, care plans, social care, medications). NW Genomics covers ordering and reporting
-(`ServiceRequest`, `Task`, `Specimen`, `DiagnosticReport`, genomic `Observation`s).
+The two IGs are also close to each other: both are FHIR R4 on **UK Core**, both treat the **NHS Number** as
+the primary patient identifier, and the NW Genomics `Hospital Spell` and `Visit` profiles are aligned with
+Interweave's Encounter guidance. Interweave covers the general shared care record; NW Genomics covers ordering
+and reporting. Together they are a common FHIR model across much of the North, grounded in what source systems
+actually send, and a regional reference point for how the NHS CDM should map to UK Core.
 
 ## Primary care: GP Connect Access Record Structured
 
@@ -396,7 +349,7 @@ Layer 2 does not compete with UK Core. It is the layer that makes UK Core usable
 across primary care, secondary care and diagnostics. This is close to what CareConnect
 originally set out to be, and that work is unfinished. With Interweave and NW Genomics both in
 the North and GP Connect national, the [shared model across the
-North](#a-shared-model-across-the-north) already has primary care covered nationally.
+North](#two-regional-fhir-igs-data-contracts-built-together) already has primary care covered nationally.
 
 **The missing piece is not another destination for data, but a consistently defined
 operational model upstream of those destinations.**
@@ -667,23 +620,6 @@ The links in the FDP half are simplified: the exact relationships are in the
 These are normal differences between an exchange model and an analytical / application model.
 They are not defects in either. They do mean that any feed from FHIR into FDP is a
 transform (flatten, split history, resolve references to keys), not a direct load.
-
-## Observations for NW Genomics
-
-- **Patient matches well.** The identifier issues described in [Patient Demographics](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/PatientDemographics.md)
-  (MRN misuse, false merges) would carry straight into FDP `Patient Identifier History`
-  if FDP were fed from the same sources. NHS Number with verification status is the common key
-  across all three models.
-- **Genomics is not in the FDP CDM.** There are no objects for genomic test orders, specimens,
-  variants or genomic reports. Genomic results would currently only appear as a generic
-  `Test Result` row or a document. If FDP products are to use genomic data, the CDM would need
-  extending. The HL7 Genomics Reporting model used by the NW Genomics IG is a candidate source.
-- **Orders are thin in FDP.** FDP has no equivalent of the `ServiceRequest` / `Task` order
-  hierarchy described in [Order hierarchy](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/OrderHierarchyServiceRequestAndTask.md). Order
-  status is a property on `Test Result`.
-- **Use the NHS Data Dictionary terms when talking across the models.** "Hospital Provider
-  Spell", "Consultant Episode", "Emergency Care Attendance" and "Outpatient Attendance" are
-  unambiguous. "Encounter" and "Episode" are not.
 
 ## Open questions
 
