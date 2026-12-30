@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" font-family="Helvetica, Arial, sans-serif">
+<title>The two planes at a glance: applications and events in the operational plane, data pipelines across, and SQL alongside FHIR REST in the analytical plane</title>
+<rect width="1000" height="640" fill="#fff"/>
+<text x="500" y="34" text-anchor="middle" font-size="22" fill="#1d2b36" font-weight="bold">The two planes at a glance: who uses each, and how</text>
+<text x="500" y="57" text-anchor="middle" font-size="12" fill="#55636e">After Dehghani’s great divide. When the analytical store is FHIR based, FHIR REST works alongside SQL.</text>
+<g transform="translate(0,40)">
+<rect x="30" y="78" width="400" height="420" rx="12" fill="#0072ce" fill-opacity="0.06" stroke="#0072ce" stroke-width="2"/>
+<text x="46" y="102" text-anchor="start" font-size="15" fill="#0072ce" font-weight="bold">Operational plane</text>
+<text x="46" y="120" text-anchor="start" font-size="11" fill="#55636e">running care: current state</text>
+<rect x="570" y="78" width="400" height="420" rx="12" fill="#7c2855" fill-opacity="0.06" stroke="#7c2855" stroke-width="2"/>
+<text x="586" y="102" text-anchor="start" font-size="15" fill="#7c2855" font-weight="bold">Analytical plane</text>
+<text x="586" y="120" text-anchor="start" font-size="11" fill="#55636e">facts over time: analysis and research</text>
+<rect x="60" y="140" width="160" height="70" rx="8" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
+<text x="140.0" y="165.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Applications</text>
+<text x="140.0" y="181.0" text-anchor="middle" font-size="10" fill="#55636e">clinician apps, portals,</text>
+<text x="140.0" y="194.0" text-anchor="middle" font-size="10" fill="#55636e">order entry</text>
+<rect x="250" y="140" width="160" height="70" rx="8" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
+<text x="330.0" y="165.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Systems of record</text>
+<text x="330.0" y="181.0" text-anchor="middle" font-size="10" fill="#55636e">EPR, LIMS, RIS,</text>
+<text x="330.0" y="194.0" text-anchor="middle" font-size="10" fill="#55636e">GP systems</text>
+<line x1="229.0" y1="175.0" x2="241.0" y2="175.0" stroke="#0072ce" stroke-width="2.5"/>
+<path d="M250.0 175.0 L240.1 179.8 L240.1 170.2 z" fill="#0072ce"/>
+<path d="M220.0 175.0 L229.9 170.2 L229.9 179.8 z" fill="#0072ce"/>
+<rect x="158.7" y="219" width="152.6" height="20" rx="10" fill="#0072ce"/>
+<text x="235" y="233" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">FHIR REST: read, search</text>
+<rect x="250" y="270" width="160" height="64" rx="8" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
+<text x="330.0" y="292.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Other systems</text>
+<text x="330.0" y="308.0" text-anchor="middle" font-size="10" fill="#55636e">Trusts, laboratories,</text>
+<text x="330.0" y="321.0" text-anchor="middle" font-size="10" fill="#55636e">national services</text>
+<line x1="330.0" y1="219.0" x2="330.0" y2="261.0" stroke="#7c4dbe" stroke-width="2.5"/>
+<path d="M330.0 270.0 L325.2 260.1 L334.8 260.1 z" fill="#7c4dbe"/>
+<path d="M330.0 210.0 L334.8 219.9 L325.2 219.9 z" fill="#7c4dbe"/>
+<rect x="266.1" y="241" width="127.8" height="20" rx="10" fill="#7c4dbe"/>
+<text x="330" y="255" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">events and messages</text>
+<rect x="60" y="270" width="160" height="64" rx="8" fill="#fff" stroke="#0072ce" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="140.0" y="299.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Inside one system</text>
+<text x="140.0" y="315.0" text-anchor="middle" font-size="10" fill="#55636e">its own components</text>
+<rect x="45.1" y="341" width="189.8" height="20" rx="10" fill="#55636e"/>
+<text x="140" y="355" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">REST writes: PUT, POST, PATCH</text>
+<text x="230" y="392" text-anchor="middle" font-size="11" fill="#1d2b36" font-weight="bold">Between systems, state changes travel as events.</text>
+<text x="230" y="408" text-anchor="middle" font-size="11" fill="#55636e">REST writes belong inside a system,</text>
+<text x="230" y="424" text-anchor="middle" font-size="11" fill="#55636e">and FHIR REST reads serve applications.</text>
+<text x="230" y="470" text-anchor="middle" font-size="11" fill="#0072ce" font-weight="bold">Users: clinicians, application teams</text>
+<line x1="430.0" y1="240.0" x2="561.0" y2="240.0" stroke="#ed8b00" stroke-width="4"/>
+<path d="M570.0 240.0 L560.1 244.8 L560.1 235.2 z" fill="#ed8b00"/>
+<rect x="451.6" y="211" width="96.8" height="20" rx="10" fill="#ed8b00"/>
+<text x="500" y="225" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">data pipelines</text>
+<text x="500" y="262" text-anchor="middle" font-size="10" fill="#55636e">ETL, or events</text>
+<text x="500" y="276" text-anchor="middle" font-size="10" fill="#55636e">and Bulk export</text>
+<rect x="600" y="140" width="340" height="80" rx="8" fill="#fff" stroke="#7c2855" stroke-width="2.5"/>
+<text x="770.0" y="170.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Analytical store</text>
+<text x="770.0" y="186.0" text-anchor="middle" font-size="10" fill="#55636e">warehouse, lake, FDP, OMOP, or a FHIR repository</text>
+<text x="770.0" y="199.0" text-anchor="middle" font-size="10" fill="#55636e">such as the Genomic Clinical Repository</text>
+<rect x="600" y="270" width="160" height="70" rx="8" fill="#fff" stroke="#7c2855" stroke-width="2.5"/>
+<text x="680.0" y="295.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">SQL</text>
+<text x="680.0" y="311.0" text-anchor="middle" font-size="10" fill="#55636e">data analysts, BI;</text>
+<text x="680.0" y="324.0" text-anchor="middle" font-size="10" fill="#55636e">SQL on FHIR views</text>
+<rect x="780" y="270" width="160" height="70" rx="8" fill="#fff" stroke="#7c2855" stroke-width="2.5"/>
+<text x="860.0" y="295.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">FHIR REST</text>
+<text x="860.0" y="311.0" text-anchor="middle" font-size="10" fill="#55636e">search, read, Bulk</text>
+<text x="860.0" y="324.0" text-anchor="middle" font-size="10" fill="#55636e">export ($export)</text>
+<line x1="680.0" y1="229.0" x2="680.0" y2="261.0" stroke="#7c2855" stroke-width="2.5"/>
+<path d="M680.0 270.0 L675.2 260.1 L684.8 260.1 z" fill="#7c2855"/>
+<path d="M680.0 220.0 L684.8 229.9 L675.2 229.9 z" fill="#7c2855"/>
+<line x1="860.0" y1="229.0" x2="860.0" y2="261.0" stroke="#7c2855" stroke-width="2.5"/>
+<path d="M860.0 270.0 L855.2 260.1 L864.8 260.1 z" fill="#7c2855"/>
+<path d="M860.0 220.0 L864.8 229.9 L855.2 229.9 z" fill="#7c2855"/>
+<text x="770" y="372" text-anchor="middle" font-size="11" fill="#1d2b36" font-weight="bold">If the store is FHIR based, both work on the</text>
+<text x="770" y="388" text-anchor="middle" font-size="11" fill="#1d2b36" font-weight="bold">same data: SQL for analysts, FHIR REST for</text>
+<text x="770" y="404" text-anchor="middle" font-size="11" fill="#1d2b36" font-weight="bold">data scientists and for applications.</text>
+<text x="770" y="470" text-anchor="middle" font-size="11" fill="#7c2855" font-weight="bold">Users: analysts, data scientists, researchers</text>
+<path d="M205 140 C 205 40, 860 40, 860 136" fill="none" stroke="#0072ce" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M854 128 L860 138 L866 128" fill="none" stroke="#0072ce" stroke-width="2"/>
+<rect x="300" y="44" width="400" height="34" fill="#fff"/>
+<text x="500" y="58" text-anchor="middle" font-size="10" fill="#0072ce" font-weight="bold">applications read a FHIR repository too: fed by real-time</text>
+<text x="500" y="72" text-anchor="middle" font-size="10" fill="#0072ce" font-weight="bold">events, it becomes an operational data lake</text>
+<text x="500" y="540" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">The same FHIR API can serve both planes: reads and searches for applications and data scientists,</text>
+<text x="500" y="560" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">while state changes between systems stay as events, and analysts keep SQL.</text>
+<text x="500" y="585" text-anchor="middle" font-size="10" fill="#55636e">After Zhamak Dehghani, Data Mesh Principles and Logical Architecture (martinfowler.com, 2020)</text>
+</g>
+</svg>

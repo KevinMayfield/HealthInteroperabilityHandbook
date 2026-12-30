@@ -1,5 +1,7 @@
 """Generate the Chapter 17 diagrams:
 
+- images/data_planes_overview.svg: the two planes at a glance: users and interfaces of each; FHIR REST alongside
+  SQL when the analytical store is FHIR based; REST writes inside a system, events between systems.
 - images/data_planes_divide.svg: the great divide of data. The operational plane moves data between
   systems as Command, Event and Document Messages (and APIs); data pipelines carry copies across to the
   analytical plane; FHIR profiles are the data contract, a Core Data Model across both planes.
@@ -231,6 +233,56 @@ def layers():
     return s.svg()
 
 
+def overview():
+    s = Svg(1000, 640, "The two planes at a glance: applications and events in the operational plane, data pipelines across, and SQL alongside FHIR REST in the analytical plane")
+    s.text(500, 34, "The two planes at a glance: who uses each, and how", 22, INK, bold=True)
+    s.text(500, 57, "After Dehghani\u2019s great divide. When the analytical store is FHIR based, FHIR REST works alongside SQL.", 12, MUTED)
+    s.a('<g transform="translate(0,40)">')
+    # planes side by side
+    s.plane(30, 78, 400, 420, OPS, "Operational plane", "running care: current state")
+    s.plane(570, 78, 400, 420, ANA, "Analytical plane", "facts over time: analysis and research")
+    # operational contents
+    s.box(60, 140, 160, 70, "Applications", ["clinician apps, portals,", "order entry"], OPS)
+    s.box(250, 140, 160, 70, "Systems of record", ["EPR, LIMS, RIS,", "GP systems"], OPS)
+    s.arrow(220, 175, 250, 175, OPS, 2.5, both=True)
+    s.chip(235, 230, "FHIR REST: read, search", OPS)
+    s.box(250, 270, 160, 64, "Other systems", ["Trusts, laboratories,", "national services"], OPS)
+    s.arrow(330, 210, 330, 270, EVT, 2.5, both=True)
+    s.chip(330, 252, "events and messages", EVT)
+    s.box(60, 270, 160, 64, "Inside one system", ["its own components"], OPS, dash=True)
+    s.chip(140, 352, "REST writes: PUT, POST, PATCH", MUTED)
+    s.text(230, 392, "Between systems, state changes travel as events.", 11, INK, bold=True)
+    s.text(230, 408, "REST writes belong inside a system,", 11, MUTED)
+    s.text(230, 424, "and FHIR REST reads serve applications.", 11, MUTED)
+    s.text(230, 470, "Users: clinicians, application teams", 11, OPS, bold=True)
+    # pipeline across
+    s.arrow(430, 240, 570, 240, PIPE, 4)
+    s.chip(500, 222, "data pipelines", PIPE)
+    s.text(500, 262, "ETL, or events", 10, MUTED)
+    s.text(500, 276, "and Bulk export", 10, MUTED)
+    # analytical contents
+    s.box(600, 140, 340, 80, "Analytical store", ["warehouse, lake, FDP, OMOP, or a FHIR repository", "such as the Genomic Clinical Repository"], ANA)
+    s.box(600, 270, 160, 70, "SQL", ["data analysts, BI;", "SQL on FHIR views"], ANA)
+    s.box(780, 270, 160, 70, "FHIR REST", ["search, read, Bulk", "export ($export)"], ANA)
+    s.arrow(680, 220, 680, 270, ANA, 2.5, both=True)
+    s.arrow(860, 220, 860, 270, ANA, 2.5, both=True)
+    s.text(770, 372, "If the store is FHIR based, both work on the", 11, INK, bold=True)
+    s.text(770, 388, "same data: SQL for analysts, FHIR REST for", 11, INK, bold=True)
+    s.text(770, 404, "data scientists and for applications.", 11, INK, bold=True)
+    s.text(770, 470, "Users: analysts, data scientists, researchers", 11, ANA, bold=True)
+    # REST across: applications also read the FHIR repository
+    s.a(f'<path d="M205 140 C 205 40, 860 40, 860 136" fill="none" stroke="{OPS}" stroke-width="2" stroke-dasharray="6 5"/>')
+    s.a(f'<path d="M854 128 L860 138 L866 128" fill="none" stroke="{OPS}" stroke-width="2"/>')
+    s.a('<rect x="300" y="44" width="400" height="34" fill="#fff"/>')
+    s.text(500, 58, "applications read a FHIR repository too: fed by real-time", 10, OPS, bold=True)
+    s.text(500, 72, "events, it becomes an operational data lake", 10, OPS, bold=True)
+    s.text(500, 540, "The same FHIR API can serve both planes: reads and searches for applications and data scientists,", 12, INK, bold=True)
+    s.text(500, 560, "while state changes between systems stay as events, and analysts keep SQL.", 12, INK, bold=True)
+    s.text(500, 585, "After Zhamak Dehghani, Data Mesh Principles and Logical Architecture (martinfowler.com, 2020)", 10, MUTED)
+    s.a('</g>')
+    return s.svg()
+
+
 def write(svg_text, name):
     """Write images/<name>.svg and, if rsvg-convert is installed, a 1600px wide PNG beside it."""
     import os, shutil, subprocess
@@ -246,6 +298,7 @@ def write(svg_text, name):
 
 
 if __name__ == "__main__":
+    write(overview(), "data_planes_overview")
     write(divide(), "data_planes_divide")
     write(domains(), "data_mesh_domains")
     write(layers(), "data_model_layers")

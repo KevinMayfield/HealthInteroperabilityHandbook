@@ -22,6 +22,27 @@ each side, with different tools, and data crosses from one to the other through 
 transform and load jobs. As the number of sources grows, the pipelines become a tangle that breaks easily, and the
 analytical side is split again into lakes and warehouses.
 
+![The two planes at a glance: applications and systems of record in the operational plane, using FHIR REST reads and events between systems; data pipelines across; analysts using SQL and data scientists using FHIR REST on the analytical store](images/data_planes_overview.svg)
+
+In Dehghani's picture, analysts reach the analytical plane through **SQL**. When the analytical store is FHIR based,
+such as a FHIR repository like the [Genomic Clinical Repository](13-GenomicClinicalRepository.md), **FHIR REST works
+alongside SQL**: analysts keep SQL, increasingly through [SQL on FHIR](https://build.fhir.org/ig/FHIR/sql-on-fhir-v2/)
+views, while data scientists and applications use FHIR search, read and Bulk export (`$export`) on the same data.
+Applications in the operational plane use FHIR REST too, to read and search. What differs is **writing**. Between
+systems, a change of state travels as an event; RESTful writes (`PUT`, `POST`, `PATCH`) belong inside a system,
+between its own components ([Chapter 8: Messaging, REST and FHIR](08-EventNotifications.md#messaging-rest-and-fhir-what-replaces-what),
+[Chapter 22: Domain Event = Resource](22-InformaticsModels.md#domain-event--resource)). So the same FHIR API can serve
+both planes for reading, while the operational plane keeps its events.
+
+**With real-time events, the lake can move across the divide.** A data lake is usually analytical: loaded overnight,
+read later. But a FHIR repository fed by the network's events as they happen, holding the same resources the
+messages carry, is current enough to use for care. It becomes an **operational data lake** and effectively moves
+into the operational plane: clinicians and applications read it through FHIR REST while care is happening, and
+analysts and data scientists read the same data through SQL and FHIR search. The
+[Genomic Clinical Repository](13-GenomicClinicalRepository.md) is built this way: every train's wagons are unloaded
+into the yard as they pass. The divide doesn't disappear, but the pipeline across it becomes the event stream itself,
+and one store, to one contract, can serve both planes.
+
 The NHS has the same divide, and this handbook spans it. Parts 1 to 3 are the **operational plane**; this part is
 the **analytical plane**. The distinction that matters is **how data moves on each side**:
 
