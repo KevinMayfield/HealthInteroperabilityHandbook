@@ -34,6 +34,8 @@ between its own components ([Chapter 8: Messaging, REST and FHIR](08-EventNotifi
 [Chapter 22: Domain Event = Resource](22-InformaticsModels.md#domain-event--resource)). So the same FHIR API can serve
 both planes for reading, while the operational plane keeps its events.
 
+![SQL and FHIR REST side by side: analysts use SQL and data scientists and applications use FHIR REST on the same FHIR-based store; between systems, a change of state is an event, not a REST write](images/sql_and_fhir_rest.svg)
+
 **With real-time events, the lake can move across the divide.** A data lake is usually analytical: loaded overnight,
 read later. But a FHIR repository fed by the network's events as they happen, holding the same resources the
 messages carry, is current enough to use for care. It becomes an **operational data lake** and effectively moves
