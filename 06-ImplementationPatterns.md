@@ -1,4 +1,9 @@
-# Health (Diagnostics) Implementation Patterns
+# Health Enterprise Integration Patterns
+
+> **Acknowledgement.** The patterns in this chapter, and in chapters 7 to 9, are taken from
+> [Enterprise Integration Patterns](https://www.enterpriseintegrationpatterns.com/index.html) by Gregor Hohpe
+> and Bobby Woolf (Addison-Wesley, 2003). Their names, and the pattern links throughout, are theirs; this
+> handbook applies them to health and diagnostics, which is where the chapter title comes from.
 
 *Executive summary*
 
@@ -159,7 +164,7 @@ recipient's mailbox, and the recipient collects it when it is ready.
 
 A channel on its own only carries messages from one system to another. Most of the patterns that follow
 need an integration engine on the channel: a Trust integration engine (TIE), or the ROX. A Regional
-Integration Engine is often implemented using the same middleware solutions used to deliver a TIE. The
+Orchestration Exchange is often implemented using the same middleware solutions used to deliver a TIE. The
 NW Genomics ROX, for example, runs on InterSystems Health Connect, which many NHS Trusts already use as
 their TIE.
 
@@ -568,6 +573,7 @@ Notebooks that work through this chapter's ideas, shown with their saved outputs
 
 ## Further reading
 
+- Gregor Hohpe and Bobby Woolf, [Enterprise Integration Patterns](https://www.enterpriseintegrationpatterns.com/index.html) (Addison-Wesley, 2003): the source of the patterns in this chapter
 - [Chapter 11: API Implementation Patterns](11-APIImplementationPatterns.md): REST API, API Gateway and API Composition
 - [Regional Orchestration Exchange (ROX)](https://nw-gmsa.github.io/en/overview.html)
 - [Genomic Order Management Service](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/GenomicOrderManagementService.md)

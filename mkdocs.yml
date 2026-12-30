@@ -87,7 +87,7 @@ nav:
       - "4. Cancer Pathways and a Standards Delivery Chain": 04-CancerPathwaysAndStandards.md
       - "5. Process Models": 05-ProcessModels.md
   - "Part 2: Workflow":
-      - "6. Health (Diagnostics) Implementation Patterns": 06-ImplementationPatterns.md
+      - "6. Health Enterprise Integration Patterns": 06-ImplementationPatterns.md
       - "7. Core Data Model": 07-CoreDataModel.md
       - "8. Events and Message Patterns: Station Announcements": 08-EventNotifications.md
       - "9. Directory Services, Routing and Subscriptions: Which Station Takes Which Train": 09-DirectoryServicesAndRouting.md

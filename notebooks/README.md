@@ -13,12 +13,12 @@ Each notebook is a worked example for a chapter; the chapter says what it shows.
 | 01 | [FHIR Basics — Part 1: Searching](01-fhir-search-basics.ipynb) | [11. API Implementation Patterns](../11-APIImplementationPatterns.md) |
 | 02 | [Work Orders — Part 2: A Worked Example (Task-Based)](02-work-orders-worked-example.ipynb) | [5. Process Models](../05-ProcessModels.md) |
 | 03 | [Orders — Part 3: Building a FHIR Order Message from a CSV](03-laboratory-order-from-csv.ipynb) | [17. Data Pipelines](../17-DataPipelines.md) |
-| 04 | [Reports — Part 4: Converting HL7 v2 `ORU^R01` into a FHIR Message](04-laboratory-report-fhir-from-hl7v2.ipynb) | [6. Health (Diagnostics) Implementation Patterns](../06-ImplementationPatterns.md) |
+| 04 | [Reports — Part 4: Converting HL7 v2 `ORU^R01` into a FHIR Message](04-laboratory-report-fhir-from-hl7v2.ipynb) | [6. Health Enterprise Integration Patterns](../06-ImplementationPatterns.md) |
 | 05 | [Test Results — Part 5: GA4GH VCF → FHIR Genomics Reporting + NW-GMSA R01](05-test-results-from-vcf.ipynb) | [17. Data Pipelines](../17-DataPipelines.md) |
 | 06 | [EU Laboratory Report — Part 6: From FHIR Messages to a FHIR Document](06-eu-laboratory-report-fhir-document.ipynb) | [14. EU Reports and the NHS England Single Patient Record](../14-EUReportsAndSPR.md) |
 | 07 | [FHIR Repository — Part 7: RESTful Events and Aggregates](07-fhir-repository-events-and-aggregates.ipynb) | [13. A Genomic Clinical Repository](../13-GenomicClinicalRepository.md) |
 | 08 | [dWGS — Part 8: Data Requirements (NEY GMS → NW GMS, RGL to SGL)](08-subcontracted-laboratory-order-from-external-glh.ipynb) | [7. Core Data Model](../07-CoreDataModel.md) |
-| 09 | [LIMS Integration with the Genomic Order Management Service — FHIR to HL7 v2](09-genomic-order-management-fhir-to-hl7v2-for-lims.ipynb) | [6. Health (Diagnostics) Implementation Patterns](../06-ImplementationPatterns.md) |
+| 09 | [LIMS Integration with the Genomic Order Management Service — FHIR to HL7 v2](09-genomic-order-management-fhir-to-hl7v2-for-lims.ipynb) | [6. Health Enterprise Integration Patterns](../06-ImplementationPatterns.md) |
 | 10 | [Histocompatibility and Immunogenetics — HL7 v2 to and from the NW Standard](10-histocompatibility-immunogenetics-hl7v2-nw-standard.ipynb) | [7. Core Data Model](../07-CoreDataModel.md) |
 | 11 | [Forms — From `Questionnaire` to a FHIR `O21` Order](11-order-entry-forms-questionnaire-to-fhir-o21.ipynb) | [21. The Order Entry Form](../21-OrderEntryForm.md) |
 | 12 | [Haemato-Oncology Cytogenetics: From Free-Text HL7 v2 to Structured Observations](12-haemato-oncology-cytogenetics-structured-observations.ipynb) | [18. From Free Text to Coded Data](../18-StructuredData.md) |

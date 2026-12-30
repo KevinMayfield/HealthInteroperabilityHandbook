@@ -678,6 +678,15 @@ look likely for us. In both, the order sits in a FHIR repository as a
 the other party what has happened and what to do next. They differ in who
 holds the `ServiceRequest` and who creates the `Task`.
 
+[HL7 FHIR Clinical Order Workflows (CoW)](https://build.fhir.org/ig/HL7/fhir-cow-ig/en/) is probably the
+preferred implementation of FHIR Workflow for orders. It turns the workflow patterns into an agreed profile:
+the `ServiceRequest` held once by the Order Placer, a shared Coordination Task for the fulfilment, and the same
+data model whether it is exchanged RESTfully or by messaging (see
+[Refactoring](#refactoring-from-document-messages-to-events-and-fhir-rest-apis) above). It is closest to
+[Option 2](#option-2-the-request-stays-with-the-order-placer), and it is related to
+[HL7 Australia's AU eRequesting](https://build.fhir.org/ig/hl7au/au-fhir-erequesting/). CoW is at ballot, so it
+sets the direction rather than something to build on today.
+
 
 ### Forward porting the process into FHIR
 
@@ -766,6 +775,14 @@ track their fulfilment from placement to completion. It needs direct
 communication between the two systems, and write access for the Order Placer
 on the Order Filler's server.
 
+This is the pattern [HL7 FHIR Clinical Order Workflows (CoW)](https://build.fhir.org/ig/HL7/fhir-cow-ig/en/)
+profiles, and CoW is probably how Option 2 should be implemented: the Order Placer creates the `ServiceRequest`
+and a Coordination Task with status `requested`; the Order Filler is told of the Task, reads the
+`ServiceRequest`, and sets the Task to `accepted` or `rejected`, then `completed` with the reports in its
+output. The Coordination Task can sit on either party's FHIR server, as the two agree, which removes the
+need for write access on the Order Filler's server when it sits with the Order Placer. Following CoW, rather
+than a regional variant of Option G, keeps the region aligned with HL7 and with AU eRequesting.
+
 ```mermaid
 flowchart LR
     subgraph OP["Order Placer (Trust)"]
@@ -792,8 +809,8 @@ HL7 v2**. A Trust's FHIR API rarely connects its EPR or LIMS straight to the
 outside world: the Trust Integration Engine usually sits in between, and for
 some years yet it is likely to convert FHIR Workflow back into HL7 v2
 (`OML_O21`, `ORU_R01`) for the systems behind it, as it does today for
-`ORM_O01`. The same applies to our own LIMS behind the Regional Integration
-Engine. FHIR Workflow therefore cannot add information or states that the NW
+`ORM_O01`. The same applies to our own LIMS behind the Regional Orchestration
+Exchange. FHIR Workflow therefore cannot add information or states that the NW
 HL7 v2 standard cannot carry. `ServiceRequest`, `Task` and `DiagnosticReport`
 must round-trip to and from `OML_O21` and `ORU_R01` without loss, using the
 same identifiers and order status codes. The IHE LTW mapping below is what

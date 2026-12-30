@@ -385,7 +385,7 @@ The detail, including what happens in each of those situations, is in
 ### When an identifier is misused
 
 Identifiers only help if each one means what it says. In the Regional
-Integration Engine we have seen two kinds of problem when matching mostly on
+Orchestration Exchange we have seen two kinds of problem when matching mostly on
 the MRN:
 
 | Problem | Likely cause | Outcome |

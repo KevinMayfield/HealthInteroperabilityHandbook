@@ -34,7 +34,7 @@ different reader. The [introduction](00-Introduction.md#where-to-start-by-role) 
 
 | Chapter | Title | What it covers |
 |---|---|---|
-| 6 | [Health (Diagnostics) Implementation Patterns](06-ImplementationPatterns.md) | One exchange for regional diagnostics, the Regional Orchestration Exchange (ROX): connect each system once, then reach every partner. The ROX as an intermediary, its Order Switch and Results Switch, its own patterns (channel, translator, gateway, enrichment, wire tap) and its use cases, with a list of all fifteen patterns |
+| 6 | [Health Enterprise Integration Patterns](06-ImplementationPatterns.md) | One exchange for regional diagnostics, the Regional Orchestration Exchange (ROX): connect each system once, then reach every partner. The ROX as an intermediary, its Order Switch and Results Switch, its own patterns (channel, translator, gateway, enrichment, wire tap) and its use cases, with a list of all fifteen patterns |
 | 7 | [Core Data Model](07-CoreDataModel.md) | What each message carries: the Patient (`PID`), Encounter (`PV1`), Service Request (`ORC`, `OBR`) and Diagnostic Report (`OBR`, `OBX`) wagons in HL7 v2 and FHIR, the data contract, the canonical model, and back- and forward porting |
 | 8 | [Events and Message Patterns: Station Announcements](08-EventNotifications.md) | Three kinds of message (command, event, document); refactoring document messages into events and FHIR REST APIs; what NHS England is doing, and whether regions could go first; agreed workflow events (accepted, received, cancelled, final); the Event Message and Publish-Subscribe patterns; MNS; one event model carried several ways |
 | 9 | [Directory Services, Routing and Subscriptions: Which Station Takes Which Train](09-DirectoryServicesAndRouting.md) | A directory of which lab accepts which test, and routing that uses it to send each order to the right lab automatically: the Content-Based Router, Message Dispatcher, Message Filter, System of Systems, Messaging Bridge, Dynamic Discovery and Gossip patterns, and the integration adaptor (a micro ROX in a Trust). Then topic-based subscriptions, where the receiver chooses what it hears (journey alerts), with specimen tracking and regional management information examples |
@@ -155,7 +155,7 @@ Where software engineering hands over to data engineering: loading files onto th
 - [Process and data: two branches](05-ProcessModels.md#process-and-data-two-branches)
 - [Use case examples](05-ProcessModels.md#use-case-examples): [NW Children's Cancer](05-ProcessModels.md#nw-childrens-cancer-blood-tests-during-treatment), [pathology to genomics reflex](05-ProcessModels.md#pathology-to-genomics-a-reflex-order), [cancer MDT (draft)](05-ProcessModels.md#cancer-mdt-imaging-pathology-and-genomic-reports-together)
 
-### 6. [Health (Diagnostics) Implementation Patterns](06-ImplementationPatterns.md)
+### 6. [Health Enterprise Integration Patterns](06-ImplementationPatterns.md)
 
 - [Why it matters](06-ImplementationPatterns.md#why-it-matters)
 - [The ROX is an intermediary](06-ImplementationPatterns.md#the-rox-is-an-intermediary)

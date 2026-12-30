@@ -104,7 +104,7 @@ sends the order to the hub, and the hub sets the route.
 ## Routing patterns
 
 The directory says where each destination is. These integration patterns do the routing in the Regional
-Integration Engine. They are numbered as in the
+Orchestration Exchange. They are numbered as in the
 [pattern list in Chapter 6](06-ImplementationPatterns.md#how-it-works-fifteen-proven-patterns).
 
 ### 3. Content-Based Router: one inbound channel, many destinations

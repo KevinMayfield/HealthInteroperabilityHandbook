@@ -1,6 +1,6 @@
 # API Implementation Patterns
 
-Status: draft, December 2026. Moved from [Chapter 6: Implementation Patterns](06-ImplementationPatterns.md), which
+Status: draft, December 2026. Moved from [Chapter 6: Health Enterprise Integration Patterns](06-ImplementationPatterns.md), which
 covers the messaging patterns for workflow.
 
 Part 3 of the handbook is about **data and document sharing**: making what each organisation holds available to the
@@ -162,7 +162,7 @@ Notebooks that work through this chapter's ideas, shown with their saved outputs
 
 ## Further reading
 
-- [Chapter 6: Implementation Patterns](06-ImplementationPatterns.md): the messaging patterns for workflow
+- [Chapter 6: Health Enterprise Integration Patterns](06-ImplementationPatterns.md): the messaging patterns for workflow
 - [Chapter 12: Regional Shared Care Records and the Single Patient Record](12-SharedCareRecordsAndSPR.md)
 - [Chapter 13: A Genomic Clinical Repository](13-GenomicClinicalRepository.md): the FHIR Repository behind the REST API
 - [Chapter 15: Security Considerations](15-SecurityConsiderations.md): authentication and authorisation for APIs

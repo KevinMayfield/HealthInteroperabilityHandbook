@@ -179,13 +179,13 @@ cancer pathway and a standards delivery chain) and [Chapter 5](05-ProcessModels.
 
 | If you are | You are mostly interested in | Start with |
 | --- | --- | --- |
-| An integration engineer, or a LIMS or EPR supplier | **Workflow**: orders, reports and closed loops | [Chapter 5: Process Models](05-ProcessModels.md), [Chapter 6: Implementation Patterns](06-ImplementationPatterns.md), [Chapter 7: Core Data Model](07-CoreDataModel.md) |
+| An integration engineer, or a LIMS or EPR supplier | **Workflow**: orders, reports and closed loops | [Chapter 5: Process Models](05-ProcessModels.md), [Chapter 6: Health Enterprise Integration Patterns](06-ImplementationPatterns.md), [Chapter 7: Core Data Model](07-CoreDataModel.md) |
 | A laboratory or service manager | **Workflow**: where each order and specimen is | [Chapter 5: Process Models](05-ProcessModels.md), [Chapter 8: Events and Message Patterns](08-EventNotifications.md), [Chapter 10: Specimen Tracking](10-TrackingTheWagons.md) |
 | In a shared care record or HIE team, or an ICS or national architect | **Data and document sharing** | [Chapter 11: API Implementation Patterns](11-APIImplementationPatterns.md), [Chapter 12: Shared Care Records and the SPR](12-SharedCareRecordsAndSPR.md), [Chapter 13: A Genomic Clinical Repository](13-GenomicClinicalRepository.md), [Chapter 14: EU Reports and the SPR](14-EUReportsAndSPR.md), [Chapter 15: Security Considerations](15-SecurityConsiderations.md) |
 | A data engineer, analyst, or in performance, commissioning or research | **Data engineering and analytics** | [Chapter 16: Data Engineering](16-DataEngineering.md), then [Chapter 19: Monitoring Network Performance](19-MonitoringNetworkPerformance.md) |
 | A business analyst | **Clinical pathways and process**: from NICE and GIRFT to the process each system supports | [Chapter 3: Clinical Pathways](03-ClinicalPathways.md), [Chapter 4: Cancer Pathways and a Standards Delivery Chain](04-CancerPathwaysAndStandards.md), [Chapter 5: Process Models](05-ProcessModels.md), then [Chapter 20: Informatics Models](20-InformaticsModels.md) |
 | A clinical informatician or application developer | **EHR standards**: data capture in applications | [Chapter 20: Informatics Models](20-InformaticsModels.md), [Chapter 21: The Order Entry Form](21-OrderEntryForm.md) |
-| An architect, or at NHS England | **All four**, and how they fit together | [Chapter 6: Implementation Patterns](06-ImplementationPatterns.md), [Chapter 15: Security Considerations](15-SecurityConsiderations.md), [Chapter 22: Informatics Issues for NHS England](22-InformaticsIssues.md), [Chapter 23: Terminology Patterns](23-TerminologyPatterns.md) |
+| An architect, or at NHS England | **All four**, and how they fit together | [Chapter 6: Health Enterprise Integration Patterns](06-ImplementationPatterns.md), [Chapter 15: Security Considerations](15-SecurityConsiderations.md), [Chapter 22: Informatics Issues for NHS England](22-InformaticsIssues.md), [Chapter 23: Terminology Patterns](23-TerminologyPatterns.md) |
 {:.grid}
 
 ## Interoperability, the hard parts
