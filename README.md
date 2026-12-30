@@ -67,21 +67,14 @@ Where software engineering hands over to data engineering: the data mesh pattern
 | 20 | [Terminology Patterns: Translating Codes and Units](20-TerminologyPatterns.md) | Six patterns, simplest first: Lookup Table (local codes to SNOMED CT, LOINC and UCUM); Value Set (which standard codes a field may carry); Concept Map (shared maps, such as standard codes to the MDS); Terminology Service (IHE SVCM `ITI-101`); External Terminology Service (`ITI-99`); and AI-Assisted Mapping for building the maps. Use cases: NPEx and SNOMED CT PaLM, GM Pathology and Snoflake; and where national bodies can reduce technical debt. A specimen type, a tumour cell content Observation and its UCUM unit as examples, simplest pattern first |
 | 21 | [Monitoring Network Performance: Data Engineering with NDRS, FDP and OMOP](21-MonitoringNetworkPerformance.md) | Monitoring turnaround from copies of the network's traffic, and the downstream registries and data platforms that reuse its data |
 
-### Part 5: EHR standards: data capture in applications
+### Part 5: Informatics: EHR standards and issues for NHS England
 
-*For: Clinical informaticians, business analysts and application developers.*
+*For: Clinical informaticians, business analysts, application developers, architects and NHS England.*
 
 | Chapter | Title | What it covers |
 |---|---|---|
 | 22 | [Informatics Models](22-InformaticsModels.md) | Two kinds of model for the same data: informatics models (compositions, archetypes and templates, logical models, and the spreadsheets BAs and project staff use) and implementation models (HL7 v2, FHIR profiles, Questionnaires, APIs), joined by a logical model mapped to each |
 | 23 | [The Order Entry Form](23-OrderEntryForm.md) | Where the order starts: paper request forms that travel with the specimen, electronic forms defined once as FHIR Questionnaires or openEHR templates, pre-population from the EPR (SDC `$populate`), and extraction into the wagons (`$extract`, `OML_O21`) |
-
-### Part 6: Across all four
-
-*For: Architects and NHS England.*
-
-| Chapter | Title | What it covers |
-|---|---|---|
 | 24 | [Informatics Issues for NHS England](24-InformaticsIssues.md) | Issues found along the clinical pathway and across NHS England services, with recommendations, written for discussion with NHS England |
 
 ### Annexes
