@@ -174,6 +174,43 @@ Each community has its own patient identifiers, so the gateways must also agree 
 [Cross-Community Patient Discovery (XCPD)](https://profiles.ihe.net/ITI/TF/Volume1/ch-27.html), the cross-community
 counterpart of the PIX feed.
 
+### XCA with MHD: ITI-67 and ITI-68 outside and inside
+
+The same Scatter-Gather works with FHIR. The document consumer finds and retrieves with MHD
+[ITI-67](https://profiles.ihe.net/ITI/MHD/ITI-67.html) and [ITI-68](https://profiles.ihe.net/ITI/MHD/ITI-68.html),
+so the Initiating Gateway's external interface is an MHD Document Responder. Inside, the Initiating Gateway can use
+ITI-67 and ITI-68 too: it scatters each search and retrieve to every community's MHD Document Responder and gathers
+the answers, just as it does with ITI-38 and ITI-39. MHD's
+[Target Communities Option](https://profiles.ihe.net/ITI/MHD/1332_actor_options.html) adds the `homeCommunityId`, so
+each result says which community holds the document.
+
+![XCA with MHD: in community A, the document consumer finds and retrieves with ITI-67 and ITI-68; the Initiating Gateway scatters ITI-67 and ITI-68 to the MHD Document Responders of communities B and C and gathers the answers](../images/xca_mhd_hexagonal.svg)
+
+## Notifications: a Message/Topic Broker
+
+XDS is pull: consumers fetch what they know to look for. To know that a new document exists, they need a
+notification, and that needs a **Message/Topic Broker**: a
+[Message Broker](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageBroker.html) with a
+[Publish-Subscribe Channel](https://www.enterpriseintegrationpatterns.com/patterns/messaging/PublishSubscribeChannel.html).
+A publisher announces each document once, and every subscriber interested in it is told. The broker is often
+implemented as an **extension of the [Trust Integration Engine](01-TrustIntegrationEngine.md)**, which already sees
+every `MDM_T02` and already routes to every system.
+
+| Style | Subscribe | Notify | Publish to the broker |
+|---|---|---|---|
+| **Topics, SOAP:** IHE [Document Metadata Subscription (DSUB)](https://profiles.ihe.net/ITI/TF/Volume1/ch-26.html) | [ITI-52](https://profiles.ihe.net/ITI/TF/Volume2/ITI-52.html) Document Metadata Subscribe | [ITI-53](https://profiles.ihe.net/ITI/TF/Volume2/ITI-53.html) Document Metadata Notify | [ITI-54](https://profiles.ihe.net/ITI/TF/Volume2/ITI-54.html) Document Metadata Publish |
+| **Topics, FHIR:** IHE [Document Subscription for Mobile (DSUBm)](https://profiles.ihe.net/ITI/DSUBm/) | [ITI-110](https://profiles.ihe.net/ITI/DSUBm/ITI-110.html) Resource Subscription | [ITI-112](https://profiles.ihe.net/ITI/DSUBm/ITI-112.html) Resource Notify | [ITI-111](https://profiles.ihe.net/ITI/DSUBm/ITI-111.html) Resource Publish |
+| **Messages:** HL7 v2 | Configured as a route in the TIE | `MDM_T01`, the document notification without the document | `MDM_T02`, the document feed itself |
+{:.grid}
+
+![A Message/Topic Broker for document notifications, often an extension of the TIE: a Publisher actor publishes with DSUB ITI-54, DSUBm ITI-111 or HL7 v2 MDM_T02; a Subscriber and Notification Recipient actor subscribes with DSUB ITI-52 or DSUBm ITI-110, is notified with DSUB ITI-53, DSUBm ITI-112 or HL7 v2 MDM_T01, then fetches with ITI-18/43 or ITI-67/68](../images/broker_hexagonal.svg)
+
+As with the document feed, the actors stay the same and the format varies: one publisher, one subscriber, and topics
+in SOAP or FHIR or messages in HL7 v2. Every style sends an **anemic event**: it says a document exists, and the
+recipient then fetches it from the registry and repository with ITI-18 and ITI-43, or ITI-67 and ITI-68. NHS
+England's Multicast Notification Service (MNS) works the same way, with an event much like `MDM_T01`
+([Handbook, Chapter 8: anemic events](../08-EventNotifications.md#three-kinds-of-announcement-anemic-event-event-message-and-full-payload)).
+
 ## Consequences
 
 **Benefits:**
@@ -193,7 +230,7 @@ counterpart of the PIX feed.
 - **Documents, not data.** A document is read by a person. Structured results still need messages or APIs
   ([Handbook, Chapter 8: three kinds of message](../08-EventNotifications.md#three-kinds-of-message-command-event-and-document)).
 - **Pull needs a prompt.** Consumers only fetch what they know to look for, so XDS is often paired with a
-  notification: in England, the Multicast Notification Service (MNS) sends an anemic event, much like `MDM_T01`,
+  [Message/Topic Broker](#notifications-a-messagetopic-broker): in England, the Multicast Notification Service (MNS) sends an anemic event, much like `MDM_T01`,
   saying a document exists ([Handbook, Chapter 8: anemic events](../08-EventNotifications.md#three-kinds-of-announcement-anemic-event-event-message-and-full-payload)).
 
 ## Known uses
@@ -210,7 +247,10 @@ counterpart of the PIX feed.
   the `MDM_T02` document feed.
 - [MHD](#modernising-xds-mhd-adds-a-fhir-api): the same pattern with a FHIR REST API (`DocumentReference`,
   `Binary`), added as a facade over XDS, directly to an EDMS, or natively.
-- [XCA](#across-communities-xca-and-scatter-gather): XDS across communities, using the EIP Scatter-Gather.
+- [XCA](#across-communities-xca-and-scatter-gather): XDS across communities, using the EIP Scatter-Gather, with
+  ITI-38 and ITI-39 or MHD's ITI-67 and ITI-68.
+- [Message/Topic Broker](#notifications-a-messagetopic-broker): notifications with DSUB, DSUBm or `MDM_T01`, often
+  an extension of the TIE.
 
 ## Further reading
 
@@ -218,5 +258,6 @@ counterpart of the PIX feed.
 - IHE, [Mobile access to Health Documents (MHD)](https://profiles.ihe.net/ITI/MHD/)
 - IHE, [PIXm](https://profiles.ihe.net/ITI/PIXm/) and [PMIR](https://profiles.ihe.net/ITI/PMIR/)
 - IHE, [Cross-Community Access (XCA)](https://profiles.ihe.net/ITI/TF/Volume1/ch-18.html)
+- IHE, [DSUB](https://profiles.ihe.net/ITI/TF/Volume1/ch-26.html) and [DSUBm](https://profiles.ihe.net/ITI/DSUBm/)
 - Gregor Hohpe and Bobby Woolf, [Scatter-Gather](https://www.enterpriseintegrationpatterns.com/patterns/messaging/BroadcastAggregate.html)
 - Alistair Cockburn, [Hexagonal Architecture](https://alistair.cockburn.us/hexagonal-architecture/)

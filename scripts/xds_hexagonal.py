@@ -10,6 +10,8 @@
   ITI-67 and ITI-68 out) alongside the XDS ports.
 - images/xca_hexagonal.svg: IHE XCA: community A's Initiating Gateway scatters ITI-38 queries and ITI-39
   retrieves to the Responding Gateways of communities B and C and gathers the answers (EIP Scatter-Gather).
+- images/xca_mhd_hexagonal.svg: XCA with MHD: ITI-67 and ITI-68 used by the document consumer and, in the same
+  Scatter-Gather, by the Initiating Gateway to every community.
 
 After Alistair Cockburn, Hexagonal Architecture, and IHE ITI XDS.b, MHD and XCA.
 Reuses the drawing helpers in data_mesh_planes.py. Run: python3 scripts/xds_hexagonal.py
@@ -148,10 +150,16 @@ def hexagonal(mhd=False):
     return s.svg()
 
 
-def xca():
-    s = Svg(1100, 680, "IHE XCA as a hexagonal architecture: community A's Initiating Gateway scatters each query and retrieve to the Responding Gateways of communities B and C and gathers the results")
-    s.text(550, 34, "IHE XCA: one query, every community (Scatter-Gather)", 22, INK, bold=True)
-    s.text(550, 57, "The Initiating Gateway sends each query to every community's Responding Gateway, then aggregates the answers.", 12, MUTED)
+def xca(mhd=False):
+    """XCA as Scatter-Gather. With mhd=True, ITI-67 and ITI-68 are used both by the consumer and between gateways."""
+    if mhd:
+        s = Svg(1100, 680, "XCA with MHD: the document consumer uses ITI-67 and ITI-68, and the Initiating Gateway scatters ITI-67 and ITI-68 to the other communities and gathers the results")
+        s.text(550, 34, "XCA with MHD: ITI-67 and ITI-68 outside and inside (Scatter-Gather)", 22, INK, bold=True)
+        s.text(550, 57, "The consumer finds and retrieves with FHIR; the Initiating Gateway uses the same transactions to every community.", 12, MUTED)
+    else:
+        s = Svg(1100, 680, "IHE XCA as a hexagonal architecture: community A's Initiating Gateway scatters each query and retrieve to the Responding Gateways of communities B and C and gathers the results")
+        s.text(550, 34, "IHE XCA: one query, every community (Scatter-Gather)", 22, INK, bold=True)
+        s.text(550, 57, "The Initiating Gateway sends each query to every community's Responding Gateway, then aggregates the answers.", 12, MUTED)
 
     def hexagon(cx, cy, r, colour, width=3):
         pts = [(cx + r * math.cos(math.radians(a)), cy + r * math.sin(math.radians(a))) for a in (30, 90, 150, 210, 270, 330)]
@@ -168,7 +176,7 @@ def xca():
     cx, cy, r = 470, 370, 250
     half = r * math.cos(math.radians(30))
     hexagon(cx, cy, r, GOV)
-    s.text(cx, 176, "Community A: XDS", 15, GOV, bold=True)
+    s.text(cx, 176, "Community A: XDS" + (" with MHD" if mhd else ""), 15, GOV, bold=True)
     s.text(cx, 192, "a region, or a country", 11, MUTED)
     s.box(290, 236, 170, 56, "Document Registry", ["metadata"], PLAT)
     s.box(290, 446, 170, 56, "Document Repository", ["documents"], PLAT)
@@ -183,7 +191,7 @@ def xca():
     s.box(30, 330, 140, 80, "Document consumer", ["EPR, viewer,", "shared care record"], OPS)
     port(lx, 370, OPS)
     s.arrow(170, 370, lx - 8, 370, OPS, 2.5, both=True)
-    s.chip((170 + lx - 8) / 2, 352, "ITI-18/43", OPS)
+    s.chip((170 + lx - 8) / 2, 352, "ITI-67/68" if mhd else "ITI-18/43", PIPE if mhd else OPS)
     wire(lx + 8, 370, 290, 264)
     wire(lx + 8, 370, 290, 474)
     s.a(f'<path d="M{lx + 8:.1f} 370 C 330 370, 330 395, 505 395" fill="none" stroke="{MUTED}" stroke-width="1" stroke-dasharray="3 4"/>')
@@ -201,21 +209,21 @@ def xca():
         port(ex, ry, PIPE)
         s.text(bx + 8, ry - 22, name, 13, GOV, bold=True)
         s.text(bx + 8, ry - 2, "Responding Gateway", 11, PIPE, bold=True)
-        s.text(bx + 8, ry + 16, "registry, repositories", 10, MUTED)
+        s.text(bx + 8, ry + 16, "MHD Document Responder" if mhd else "registry, repositories", 10, MUTED)
         s.arrow(rx + 8, 370, ex - 8, ry, PIPE, 3, both=True)
-    s.chip(785, 268, "ITI-38, ITI-39", PIPE)
-    s.chip(785, 478, "ITI-38, ITI-39", PIPE)
+    s.chip(785, 268, "ITI-67, ITI-68" if mhd else "ITI-38, ITI-39", PIPE)
+    s.chip(785, 478, "ITI-67, ITI-68" if mhd else "ITI-38, ITI-39", PIPE)
     s.text(800, 366, "scatter to every", 11, PIPE, bold=True)
     s.text(800, 382, "community, gather", 11, PIPE, bold=True)
     s.text(800, 398, "the answers", 11, PIPE, bold=True)
-    s.text(800, 420, "ITI-38 query, ITI-39 retrieve", 10, MUTED)
+    s.text(800, 420, "ITI-67 find, ITI-68 retrieve" if mhd else "ITI-38 query, ITI-39 retrieve", 10, MUTED)
 
     lgx = 300
-    for t, col in (("local XDS API", OPS), ("XCA: Scatter-Gather", PIPE), ("core actor", PLAT), ("community", GOV)):
+    for t, col in (("local MHD API" if mhd else "local XDS API", OPS), ("XCA: Scatter-Gather", PIPE), ("core actor", PLAT), ("community", GOV)):
         s.a(f'<rect x="{lgx}" y="626" width="14" height="14" rx="3" fill="{col}"/>')
         s.text(lgx + 20, 638, t, 11, INK, "start")
         lgx += 20 + 6.3 * len(t) + 30
-    s.text(550, 668, "After IHE ITI Cross-Community Access (XCA) and Hohpe and Woolf, Enterprise Integration Patterns: Scatter-Gather", 10, MUTED)
+    s.text(550, 668, "After IHE ITI Cross-Community Access (XCA)" + (" and MHD" if mhd else "") + ", and Hohpe and Woolf, Enterprise Integration Patterns: Scatter-Gather", 10, MUTED)
     return s.svg()
 
 
@@ -223,3 +231,4 @@ if __name__ == "__main__":
     write(hexagonal(), "xds_hexagonal")
     write(hexagonal(mhd=True), "xds_mhd_hexagonal")
     write(xca(), "xca_hexagonal")
+    write(xca(mhd=True), "xca_mhd_hexagonal")

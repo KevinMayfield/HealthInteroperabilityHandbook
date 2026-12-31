@@ -72,5 +72,5 @@
 <text x="621.5999999999999" y="638" text-anchor="start" font-size="11" fill="#1d2b36">core actor</text>
 <rect x="714.5999999999999" y="626" width="14" height="14" rx="3" fill="#007f3b"/>
 <text x="734.5999999999999" y="638" text-anchor="start" font-size="11" fill="#1d2b36">community</text>
-<text x="550" y="668" text-anchor="middle" font-size="10" fill="#55636e">After IHE ITI Cross-Community Access (XCA) and Hohpe and Woolf, Enterprise Integration Patterns: Scatter-Gather</text>
+<text x="550" y="668" text-anchor="middle" font-size="10" fill="#55636e">After IHE ITI Cross-Community Access (XCA), and Hohpe and Woolf, Enterprise Integration Patterns: Scatter-Gather</text>
 </svg>
