@@ -288,7 +288,7 @@ population: Orion Health reports eight ICSs and more than 12 million people on i
 Care Record covers about 2.8 million, and the West Midlands Collaborative Care Record about 3.2 million. That reach
 is why the infrastructure matters.
 
-● the pattern is in use; ◐ in use, but how it is built is not confirmed.
+● the pattern is in use; ◐ in use, but how it is built is not confirmed; ○ planned.
 
 | Shared care record or service | Region | Platform | [Enterprise Document Sharing](17-DocumentAndDataSharingInfrastructure.md#enterprise-document-sharing) | [Cross-Community Document Sharing](17-DocumentAndDataSharingInfrastructure.md#cross-community-document-sharing) | [Federated HIE](17-DocumentAndDataSharingInfrastructure.md#federated-the-hie-version-of-xca) | [Centralised Clinical Repository](17-DocumentAndDataSharingInfrastructure.md#centralised-a-centralised-clinical-repository) | [Topics Broker (Pub/Sub)](11-EnterpriseIntegrationInfrastructure.md#topics-broker-pubsub) | [ROX](11-EnterpriseIntegrationInfrastructure.md#regional-orchestration-exchange) |
 |---|---|---|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -312,7 +312,7 @@ is why the infrastructure matters.
 | National Record Locator (NRL) | England | NHS England | ● |  |  |  |  |  |
 | [National Imaging Registry (NIR)](https://digital.nhs.uk/services/national-imaging-registry) | England (imaging networks) | NHS England (federated, XCA); moving towards private beta |  | ● |  |  |  |  |
 | Multicast Notification Service (MNS) | England | NHS England |  |  |  |  | ● |  |
-| NW Genomics ROX and Genomic Clinical Repository | North West (genomics) | InterSystems Health Connect |  |  |  | ● | ● | ● |
+| NW Genomics ROX and Genomic Clinical Repository | North West (genomics) | InterSystems Health Connect | ○ | ○ |  | ● | ● | ● |
 {:.grid}
 
 Three things stand out:
