@@ -35,6 +35,28 @@ This is the **hidden infrastructure of the NHS**. It is shared, long-lived and c
 strategies, business cases or books, so each new project risks building it again. Naming it in patterns, as
 Chapters [11](11-EnterpriseIntegrationInfrastructure.md) and [17](17-DocumentAndDataSharingInfrastructure.md) do, is a first step to seeing what already exists, and what could be reused or joined.
 
+### The consequence: the core data model isn't defined
+
+There is a corollary. If the infrastructure is hidden, so is the data it carries, and **the core NHS data model never
+gets defined**.
+
+People often say that HL7 v2 has too many variations, so we need to replace it with FHIR. But the variations aren't
+only down to the standard. HL7 v2 gives the structure of a message; it was for the NHS to define what it means by a
+patient, an order or a report, and which identifiers and codes each must carry. That was only done in part, so each
+Trust and supplier filled the gaps in its own way, and the
+[Trust Integration Engine](11-EnterpriseIntegrationInfrastructure.md#trust-integration-engine-message-broker)
+translates between the results.
+
+**The same problem is now occurring in FHIR.** UK Core is a general-purpose base, not a core data model: of the
+identifiers that close the loop between an order and its report, it defines only the NHS Number
+([Chapter 7](07-CoreDataModel.md#closing-the-loop-identifiers)). National services each add their own FHIR profiles,
+so the same order or report is modelled differently from one service to the next. A new standard on top of an undefined
+model gives new variations.
+
+The model has to come first, independent of the format. HL7 v2, FHIR and documents can then all carry it.
+[Chapter 7](07-CoreDataModel.md#a-core-data-model-built-use-case-by-use-case) shows one built this way, use case by use
+case.
+
 ## Level 1: care settings
 
 The first level is where care is given: primary care (GP practices), secondary care (NHS Trusts), tertiary care
