@@ -86,6 +86,12 @@ Where software engineering hands over to data engineering: the data mesh pattern
 | A | [Identifiers and Codes, the Links Between the Models](AnnexA-IdentifiersAndCodes.md) | How HL7 v2, the NW Genomics and Interweave FHIR IGs, GP Connect and the NHS FDP Canonical Data Model hold the key identifiers (NHS Number, MRN, spell, placer and filler, accession, UBRN, PPID, ODS) and national code systems: the join keys between operational and analytic models |
 | B | [The NHS FDP Canonical Data Model and the Upstream Operational Models](AnnexB-FDPCanonicalDataModel.md) | Which Canonical Data Model (the FDP CDM and NHS England's DAPB4121), the operational and data engineering models beneath a national standard, and a comparison of the NW Genomics and Interweave (YHCR) FHIR IGs, GP Connect and the FDP CDM by FHIR module |
 
+### Companion book: Health Infrastructure Patterns
+
+[Health Infrastructure Patterns](infrastructure/index.md) describes the infrastructure the handbook's messages move
+on, one type at a time: [1. Trust Integration Engine](infrastructure/01-TrustIntegrationEngine.md); next, IHE XDS
+(Cross-Enterprise Document Sharing).
+
 ## Chapter outlines
 
 ### 0. [Introduction: Interoperability, the Hard Parts](00-Introduction.md)
