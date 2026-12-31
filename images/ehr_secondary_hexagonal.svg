@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 764" font-family="Helvetica, Arial, sans-serif">
+<title>A secondary care EHR as a hexagonal architecture: ADT, ORM_O01 or OML_O21 and MDM_T02 out to the Trust Integration Engine and ORU_R01 in; APIs for data: MHD ITI-67 and ITI-68 for documents, and IHE QEDm and HL7 IPA (or US Core) for resources</title>
+<rect width="1000" height="764" fill="#fff"/>
+<text x="500" y="34" text-anchor="middle" font-size="22" fill="#1d2b36" font-weight="bold">The EHR in secondary care: messages for workflow, APIs for data</text>
+<text x="500" y="57" text-anchor="middle" font-size="12" fill="#55636e">HL7 v2 messages with the Trust Integration Engine on one side; FHIR APIs that expose the record on the other.</text>
+<polygon points="712.2,497.5 500.0,620.0 287.8,497.5 287.8,252.5 500.0,130.0 712.2,252.5" fill="#007f3b" fill-opacity="0.06" stroke="#007f3b" stroke-width="3"/>
+<text x="500" y="196" text-anchor="middle" font-size="15" fill="#007f3b" font-weight="bold">EHR</text>
+<text x="500" y="212" text-anchor="middle" font-size="11" fill="#55636e">the patient record; often also the PAS</text>
+<rect x="400" y="240" width="200" height="60" rx="8" fill="#fff" stroke="#4a535c" stroke-width="2.5"/>
+<text x="500.0" y="267.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Patients and encounters</text>
+<text x="500.0" y="283.0" text-anchor="middle" font-size="10" fill="#55636e">PAS: admissions, transfers</text>
+<rect x="400" y="335" width="200" height="60" rx="8" fill="#fff" stroke="#4a535c" stroke-width="2.5"/>
+<text x="500.0" y="362.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Orders and results</text>
+<text x="500.0" y="378.0" text-anchor="middle" font-size="10" fill="#55636e">order entry, results review</text>
+<rect x="400" y="430" width="200" height="60" rx="8" fill="#fff" stroke="#4a535c" stroke-width="2.5"/>
+<text x="500.0" y="457.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Documents</text>
+<text x="500.0" y="473.0" text-anchor="middle" font-size="10" fill="#55636e">letters, discharge summaries</text>
+<rect x="20" y="250" width="160" height="310" rx="8" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
+<text x="100.0" y="274" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">TIE</text>
+<text x="100.0" y="292" text-anchor="middle" font-size="10" fill="#55636e">Trust Integration</text>
+<text x="100.0" y="305" text-anchor="middle" font-size="10" fill="#55636e">Engine (pattern 1):</text>
+<text x="100.0" y="318" text-anchor="middle" font-size="10" fill="#55636e">routes each message</text>
+<text x="100.0" y="331" text-anchor="middle" font-size="10" fill="#55636e">to the LIMS, RIS, EDMS</text>
+<text x="100.0" y="533" text-anchor="middle" font-size="10" fill="#0072ce" font-weight="bold">actual interfaces</text>
+<text x="100.0" y="546" text-anchor="middle" font-size="10" fill="#0072ce" font-weight="bold">vary by product</text>
+<rect x="279.8" y="290" width="16" height="20" rx="3" fill="#fff" stroke="#7c4dbe" stroke-width="2.5"/>
+<line x1="279.8" y1="300.0" x2="189.0" y2="300.0" stroke="#7c4dbe" stroke-width="2.5"/>
+<path d="M180.0 300.0 L189.9 295.2 L189.9 304.8 z" fill="#7c4dbe"/>
+<rect x="186.0" y="275" width="96.8" height="20" rx="10" fill="#7c4dbe"/>
+<text x="234.4" y="289" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">ADT, PIX ITI-8</text>
+<text x="234.4" y="316" text-anchor="middle" font-size="10" fill="#7c4dbe" font-weight="bold">out: patient events</text>
+<line x1="295.8" y1="300" x2="400" y2="270" stroke="#55636e" stroke-width="1" stroke-dasharray="3 4"/>
+<rect x="279.8" y="370" width="16" height="20" rx="3" fill="#fff" stroke="#d5281b" stroke-width="2.5"/>
+<line x1="279.8" y1="380.0" x2="189.0" y2="380.0" stroke="#d5281b" stroke-width="2.5"/>
+<path d="M180.0 380.0 L189.9 375.2 L189.9 384.8 z" fill="#d5281b"/>
+<rect x="186.0" y="355" width="109.2" height="20" rx="10" fill="#d5281b"/>
+<text x="240.6" y="369" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">ORM_O01, OML_O21</text>
+<text x="240.6" y="396" text-anchor="middle" font-size="10" fill="#d5281b" font-weight="bold">out: orders</text>
+<line x1="295.8" y1="380" x2="400" y2="365" stroke="#55636e" stroke-width="1" stroke-dasharray="3 4"/>
+<rect x="279.8" y="450" width="16" height="20" rx="3" fill="#fff" stroke="#00857a" stroke-width="2.5"/>
+<line x1="180.0" y1="460.0" x2="270.8" y2="460.0" stroke="#00857a" stroke-width="2.5"/>
+<path d="M279.8 460.0 L269.9 464.8 L269.9 455.2 z" fill="#00857a"/>
+<rect x="203.2" y="435" width="53.4" height="20" rx="10" fill="#00857a"/>
+<text x="229.91188803640625" y="449" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">ORU_R01</text>
+<text x="229.91188803640625" y="476" text-anchor="middle" font-size="10" fill="#00857a" font-weight="bold">in: results</text>
+<line x1="295.8" y1="460" x2="400" y2="365" stroke="#55636e" stroke-width="1" stroke-dasharray="3 4"/>
+<rect x="336.1" y="520" width="16" height="20" rx="3" fill="#fff" stroke="#00857a" stroke-width="2.5"/>
+<line x1="336.1" y1="530.0" x2="189.0" y2="530.0" stroke="#00857a" stroke-width="2.5"/>
+<path d="M180.0 530.0 L189.9 525.2 L189.9 534.8 z" fill="#00857a"/>
+<rect x="231.4" y="505" width="53.4" height="20" rx="10" fill="#00857a"/>
+<text x="258.0577136594005" y="519" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">MDM_T02</text>
+<text x="258.0577136594005" y="546" text-anchor="middle" font-size="10" fill="#00857a" font-weight="bold">out: documents</text>
+<line x1="352.1" y1="530" x2="400" y2="460" stroke="#55636e" stroke-width="1" stroke-dasharray="3 4"/>
+<rect x="840" y="230" width="140" height="310" rx="8" fill="#fff" stroke="#ed8b00" stroke-width="2.5"/>
+<text x="910.0" y="254" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">API consumers</text>
+<text x="910.0" y="272" text-anchor="middle" font-size="10" fill="#55636e">shared care record,</text>
+<text x="910.0" y="285" text-anchor="middle" font-size="10" fill="#55636e">other providers,</text>
+<text x="910.0" y="298" text-anchor="middle" font-size="10" fill="#55636e">apps, the HIE</text>
+<text x="910.0" y="513" text-anchor="middle" font-size="10" fill="#ed8b00" font-weight="bold">US EHRs: often</text>
+<text x="910.0" y="526" text-anchor="middle" font-size="10" fill="#ed8b00" font-weight="bold">US Core APIs</text>
+<rect x="704.2" y="270" width="16" height="20" rx="3" fill="#fff" stroke="#ed8b00" stroke-width="2.5"/>
+<line x1="729.2" y1="280.0" x2="831.0" y2="280.0" stroke="#ed8b00" stroke-width="2.5"/>
+<path d="M840.0 280.0 L830.1 284.8 L830.1 275.2 z" fill="#ed8b00"/>
+<path d="M720.2 280.0 L730.1 275.2 L730.1 284.8 z" fill="#ed8b00"/>
+<rect x="744.1" y="255" width="72.0" height="20" rx="10" fill="#ed8b00"/>
+<text x="780.0881119635937" y="269" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">MHD ITI-67</text>
+<text x="780.0881119635937" y="296" text-anchor="middle" font-size="10" fill="#ed8b00" font-weight="bold">documents: find</text>
+<line x1="600.0" y1="460" x2="704.1762239271875" y2="280" stroke="#55636e" stroke-width="1" stroke-dasharray="3 4"/>
+<rect x="704.2" y="340" width="16" height="20" rx="3" fill="#fff" stroke="#ed8b00" stroke-width="2.5"/>
+<line x1="729.2" y1="350.0" x2="831.0" y2="350.0" stroke="#ed8b00" stroke-width="2.5"/>
+<path d="M840.0 350.0 L830.1 354.8 L830.1 345.2 z" fill="#ed8b00"/>
+<path d="M720.2 350.0 L730.1 345.2 L730.1 354.8 z" fill="#ed8b00"/>
+<rect x="744.1" y="325" width="72.0" height="20" rx="10" fill="#ed8b00"/>
+<text x="780.0881119635937" y="339" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">MHD ITI-68</text>
+<text x="780.0881119635937" y="366" text-anchor="middle" font-size="10" fill="#ed8b00" font-weight="bold">documents: retrieve</text>
+<line x1="600.0" y1="460" x2="704.1762239271875" y2="350" stroke="#55636e" stroke-width="1" stroke-dasharray="3 4"/>
+<rect x="704.2" y="430" width="16" height="20" rx="3" fill="#fff" stroke="#ed8b00" stroke-width="2.5"/>
+<line x1="729.2" y1="440.0" x2="831.0" y2="440.0" stroke="#ed8b00" stroke-width="2.5"/>
+<path d="M840.0 440.0 L830.1 444.8 L830.1 435.2 z" fill="#ed8b00"/>
+<path d="M720.2 440.0 L730.1 435.2 L730.1 444.8 z" fill="#ed8b00"/>
+<rect x="744.1" y="415" width="72.0" height="20" rx="10" fill="#ed8b00"/>
+<text x="780.0881119635937" y="429" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">QEDm / IPA</text>
+<text x="780.0881119635937" y="456" text-anchor="middle" font-size="10" fill="#ed8b00" font-weight="bold">resources: search</text>
+<line x1="600.0" y1="365" x2="704.1762239271875" y2="440" stroke="#55636e" stroke-width="1" stroke-dasharray="3 4"/>
+<rect x="691.2" y="495" width="16" height="20" rx="3" fill="#fff" stroke="#ed8b00" stroke-width="2.5"/>
+<line x1="716.2" y1="505.0" x2="831.0" y2="505.0" stroke="#ed8b00" stroke-width="2.5"/>
+<path d="M840.0 505.0 L830.1 509.8 L830.1 500.2 z" fill="#ed8b00"/>
+<path d="M707.2 505.0 L717.1 500.2 L717.1 509.8 z" fill="#ed8b00"/>
+<rect x="737.6" y="480" width="72.0" height="20" rx="10" fill="#ed8b00"/>
+<text x="773.5929214352104" y="494" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">QEDm / IPA</text>
+<text x="773.5929214352104" y="521" text-anchor="middle" font-size="10" fill="#ed8b00" font-weight="bold">resources: read</text>
+<line x1="600.0" y1="270" x2="691.1858428704209" y2="505" stroke="#55636e" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="100" y="236" text-anchor="middle" font-size="13" fill="#1d2b36" font-weight="bold">Messages</text>
+<text x="910" y="216" text-anchor="middle" font-size="13" fill="#1d2b36" font-weight="bold">APIs for data</text>
+<rect x="40" y="636" width="920" height="44" rx="8" fill="#007f3b" fill-opacity="0.08" stroke="#007f3b" stroke-width="1.5"/>
+<text x="500" y="654" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Messages move the workflow; APIs expose the record (HL7 Europe Health Data API)</text>
+<text x="500" y="671" text-anchor="middle" font-size="11" fill="#55636e">Document exchange: IHE MHD ITI-67 and ITI-68. Resource access: HL7 IPA and IHE QEDm, or US Core in US EHRs</text>
+<rect x="270" y="702" width="14" height="14" rx="3" fill="#7c4dbe"/>
+<text x="290" y="714" text-anchor="start" font-size="11" fill="#1d2b36">event</text>
+<rect x="351.5" y="702" width="14" height="14" rx="3" fill="#d5281b"/>
+<text x="371.5" y="714" text-anchor="start" font-size="11" fill="#1d2b36">command</text>
+<rect x="445.6" y="702" width="14" height="14" rx="3" fill="#00857a"/>
+<text x="465.6" y="714" text-anchor="start" font-size="11" fill="#1d2b36">document</text>
+<rect x="546.0" y="702" width="14" height="14" rx="3" fill="#ed8b00"/>
+<text x="566.0" y="714" text-anchor="start" font-size="11" fill="#1d2b36">FHIR API</text>
+<rect x="646.4" y="702" width="14" height="14" rx="3" fill="#4a535c"/>
+<text x="666.4" y="714" text-anchor="start" font-size="11" fill="#1d2b36">core</text>
+<text x="500" y="748" text-anchor="middle" font-size="10" fill="#55636e">After Alistair Cockburn, Hexagonal Architecture; HL7 Europe Health Data API; IHE MHD and QEDm; HL7 IPA</text>
+</svg>

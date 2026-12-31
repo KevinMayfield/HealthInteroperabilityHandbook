@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 790" font-family="Helvetica, Arial, sans-serif">
+<title>A federated Health Information Exchange, the HIE version of XCA: a consumer asks once; the HIE matches the patient in its Master Patient Index, finds which EHRs hold records, scatters the request to each EHR's API and gathers one answer</title>
+<rect width="1100" height="790" fill="#fff"/>
+<text x="550" y="34" text-anchor="middle" font-size="22" fill="#1d2b36" font-weight="bold">Federated HIE: ask every EHR, gather one answer (Scatter-Gather)</text>
+<text x="550" y="57" text-anchor="middle" font-size="12" fill="#55636e">The HIE version of XCA. The data stays in each EHR; the HIE calls each EHR's API and combines the replies.</text>
+<polygon points="686.5,505.0 470.0,630.0 253.5,505.0 253.5,255.0 470.0,130.0 686.5,255.0" fill="#007f3b" fill-opacity="0.06" stroke="#007f3b" stroke-width="3"/>
+<text x="470" y="186" text-anchor="middle" font-size="15" fill="#007f3b" font-weight="bold">Health Information Exchange</text>
+<text x="470" y="202" text-anchor="middle" font-size="11" fill="#55636e">federated: no copy of the record</text>
+<rect x="290" y="246" width="170" height="60" rx="8" fill="#fff" stroke="#4a535c" stroke-width="2.5"/>
+<text x="375.0" y="266.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Master Patient Index</text>
+<text x="375.0" y="282.0" text-anchor="middle" font-size="10" fill="#55636e">PMIR Patient Identity</text>
+<text x="375.0" y="295.0" text-anchor="middle" font-size="10" fill="#55636e">Registry: golden record</text>
+<rect x="290" y="456" width="170" height="60" rx="8" fill="#fff" stroke="#4a535c" stroke-width="2.5"/>
+<text x="375.0" y="476.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Record locator</text>
+<text x="375.0" y="492.0" text-anchor="middle" font-size="10" fill="#55636e">which EHRs hold</text>
+<text x="375.0" y="505.0" text-anchor="middle" font-size="10" fill="#55636e">this patient</text>
+<rect x="505" y="325" width="165" height="110" rx="8" fill="#fff" stroke="#4a535c" stroke-width="2.5"/>
+<text x="587.5" y="356.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Scatter-Gather</text>
+<text x="587.5" y="372.0" text-anchor="middle" font-size="10" fill="#55636e">ask each EHR in</text>
+<text x="587.5" y="385.0" text-anchor="middle" font-size="10" fill="#55636e">its own API, then</text>
+<text x="587.5" y="398.0" text-anchor="middle" font-size="10" fill="#55636e">aggregate one</text>
+<text x="587.5" y="411.0" text-anchor="middle" font-size="10" fill="#55636e">answer</text>
+<line x1="375.0" y1="306.0" x2="375.0" y2="447.0" stroke="#4a535c" stroke-width="2"/>
+<path d="M375.0 456.0 L370.2 446.1 L379.8 446.1 z" fill="#4a535c"/>
+<rect x="20" y="150" width="150" height="70" rx="8" fill="#fff" stroke="#7c4dbe" stroke-width="2.5"/>
+<text x="95.0" y="175.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Patient Identity</text>
+<text x="95.0" y="191.0" text-anchor="middle" font-size="10" fill="#55636e">Sources: PAS, PDS,</text>
+<text x="95.0" y="204.0" text-anchor="middle" font-size="10" fill="#55636e">GP registration</text>
+<rect x="245.5" y="258" width="16" height="20" rx="3" fill="#fff" stroke="#7c4dbe" stroke-width="2.5"/>
+<line x1="170.0" y1="200.0" x2="238.8" y2="262.0" stroke="#7c4dbe" stroke-width="2.5"/>
+<path d="M245.5 268.0 L234.9 264.9 L241.3 257.8 z" fill="#7c4dbe"/>
+<rect x="189.2" y="201" width="121.6" height="20" rx="10" fill="#7c4dbe"/>
+<text x="250" y="215" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">ITI-8, PMIR ITI-93</text>
+<line x1="261.5" y1="268" x2="290" y2="276" stroke="#55636e" stroke-width="1" stroke-dasharray="3 4"/>
+<rect x="20" y="300" width="150" height="200" rx="8" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
+<text x="95.0" y="324" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Document and</text>
+<text x="95.0" y="342" text-anchor="middle" font-size="10" fill="#55636e">Resource Consumer:</text>
+<text x="95.0" y="355" text-anchor="middle" font-size="10" fill="#55636e">clinician viewer,</text>
+<text x="95.0" y="368" text-anchor="middle" font-size="10" fill="#55636e">shared care record,</text>
+<text x="95.0" y="381" text-anchor="middle" font-size="10" fill="#55636e">apps</text>
+<text x="95.0" y="473" text-anchor="middle" font-size="10" fill="#0072ce" font-weight="bold">asks once, for</text>
+<text x="95.0" y="486" text-anchor="middle" font-size="10" fill="#0072ce" font-weight="bold">every organisation</text>
+<rect x="245.5" y="350" width="16" height="20" rx="3" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
+<line x1="179.0" y1="360.0" x2="236.5" y2="360.0" stroke="#0072ce" stroke-width="2.5"/>
+<path d="M245.5 360.0 L235.6 364.8 L235.6 355.2 z" fill="#0072ce"/>
+<path d="M170.0 360.0 L179.9 355.2 L179.9 364.8 z" fill="#0072ce"/>
+<rect x="162.4" y="335" width="90.6" height="20" rx="10" fill="#0072ce"/>
+<text x="207.74682452694515" y="349" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">MHD ITI-67/68</text>
+<text x="207.74682452694515" y="376" text-anchor="middle" font-size="10" fill="#0072ce" font-weight="bold">documents</text>
+<line x1="261.5" y1="360" x2="505" y2="380" stroke="#55636e" stroke-width="1" stroke-dasharray="3 4"/>
+<rect x="245.5" y="430" width="16" height="20" rx="3" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
+<line x1="179.0" y1="440.0" x2="236.5" y2="440.0" stroke="#0072ce" stroke-width="2.5"/>
+<path d="M245.5 440.0 L235.6 444.8 L235.6 435.2 z" fill="#0072ce"/>
+<path d="M170.0 440.0 L179.9 435.2 L179.9 444.8 z" fill="#0072ce"/>
+<rect x="174.8" y="415" width="65.8" height="20" rx="10" fill="#0072ce"/>
+<text x="207.74682452694515" y="429" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">IPA, QEDm</text>
+<text x="207.74682452694515" y="456" text-anchor="middle" font-size="10" fill="#0072ce" font-weight="bold">resources</text>
+<line x1="261.5" y1="440" x2="505" y2="380" stroke="#55636e" stroke-width="1" stroke-dasharray="3 4"/>
+<polygon points="1048.6,212.5 975.0,255.0 901.4,212.5 901.4,127.5 975.0,85.0 1048.6,127.5" fill="#007f3b" fill-opacity="0.06" stroke="#007f3b" stroke-width="2.5"/>
+<rect x="678.5" y="290" width="16" height="20" rx="3" fill="#fff" stroke="#ed8b00" stroke-width="2.5"/>
+<line x1="670.0" y1="380" x2="678.5063509461097" y2="300" stroke="#55636e" stroke-width="1" stroke-dasharray="3 4"/>
+<rect x="893.4" y="160" width="16" height="20" rx="3" fill="#fff" stroke="#ed8b00" stroke-width="2.5"/>
+<text x="981" y="152" text-anchor="middle" font-size="13" fill="#007f3b" font-weight="bold">Trust A EHR</text>
+<text x="981" y="170" text-anchor="middle" font-size="10" fill="#1d2b36" font-weight="bold">EHR API</text>
+<text x="981" y="186" text-anchor="middle" font-size="10" fill="#ed8b00" font-weight="bold">MHD and IPA</text>
+<line x1="702.0" y1="295.1" x2="885.9" y2="174.9" stroke="#ed8b00" stroke-width="3"/>
+<path d="M893.4 170.0 L887.7 179.4 L882.5 171.4 z" fill="#ed8b00"/>
+<path d="M694.5 300.0 L700.2 290.6 L705.4 298.6 z" fill="#ed8b00"/>
+<rect x="745.5" y="210.0" width="96.8" height="20" rx="10" fill="#ed8b00"/>
+<text x="793.9470958122163" y="224.0" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">ITI-67/68, IPA</text>
+<polygon points="1048.6,422.5 975.0,465.0 901.4,422.5 901.4,337.5 975.0,295.0 1048.6,337.5" fill="#007f3b" fill-opacity="0.06" stroke="#007f3b" stroke-width="2.5"/>
+<rect x="678.5" y="370" width="16" height="20" rx="3" fill="#fff" stroke="#ed8b00" stroke-width="2.5"/>
+<line x1="670.0" y1="380" x2="678.5063509461097" y2="380" stroke="#55636e" stroke-width="1" stroke-dasharray="3 4"/>
+<rect x="893.4" y="370" width="16" height="20" rx="3" fill="#fff" stroke="#ed8b00" stroke-width="2.5"/>
+<text x="981" y="362" text-anchor="middle" font-size="13" fill="#007f3b" font-weight="bold">Trust B EHR</text>
+<text x="981" y="380" text-anchor="middle" font-size="10" fill="#1d2b36" font-weight="bold">EHR API</text>
+<text x="981" y="396" text-anchor="middle" font-size="10" fill="#ed8b00" font-weight="bold">US supplier: US Core</text>
+<line x1="703.5" y1="380.0" x2="884.4" y2="380.0" stroke="#ed8b00" stroke-width="3"/>
+<path d="M893.4 380.0 L883.5 384.8 L883.5 375.2 z" fill="#ed8b00"/>
+<path d="M694.5 380.0 L704.4 375.2 L704.4 384.8 z" fill="#ed8b00"/>
+<rect x="767.2" y="355.0" width="53.4" height="20" rx="10" fill="#ed8b00"/>
+<text x="793.9470958122163" y="369.0" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">US Core</text>
+<polygon points="1048.6,632.5 975.0,675.0 901.4,632.5 901.4,547.5 975.0,505.0 1048.6,547.5" fill="#007f3b" fill-opacity="0.06" stroke="#007f3b" stroke-width="2.5"/>
+<rect x="678.5" y="450" width="16" height="20" rx="3" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
+<line x1="670.0" y1="380" x2="678.5063509461097" y2="460" stroke="#55636e" stroke-width="1" stroke-dasharray="3 4"/>
+<rect x="893.4" y="580" width="16" height="20" rx="3" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
+<text x="981" y="572" text-anchor="middle" font-size="13" fill="#007f3b" font-weight="bold">GP practice</text>
+<text x="981" y="590" text-anchor="middle" font-size="10" fill="#1d2b36" font-weight="bold">EHR API</text>
+<text x="981" y="606" text-anchor="middle" font-size="10" fill="#0072ce" font-weight="bold">GP Connect</text>
+<line x1="702.0" y1="464.9" x2="885.9" y2="585.1" stroke="#0072ce" stroke-width="3"/>
+<path d="M893.4 590.0 L882.5 588.6 L887.7 580.6 z" fill="#0072ce"/>
+<path d="M694.5 460.0 L705.4 461.4 L700.2 469.4 z" fill="#0072ce"/>
+<rect x="757.9" y="500.0" width="72.0" height="20" rx="10" fill="#0072ce"/>
+<text x="793.9470958122163" y="514.0" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">GP Connect</text>
+<rect x="60" y="690" width="980" height="44" rx="8" fill="#007f3b" fill-opacity="0.08" stroke="#007f3b" stroke-width="1.5"/>
+<text x="550" y="708" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Current data, held once, at its source; but every EHR must be online, fast, and matched to the patient</text>
+<text x="550" y="725" text-anchor="middle" font-size="11" fill="#55636e">Like XCA, with each EHR's API in place of a Responding Gateway: MHD and IPA, US Core, or GP Connect</text>
+<rect x="330" y="748" width="14" height="14" rx="3" fill="#7c4dbe"/>
+<text x="350" y="760" text-anchor="start" font-size="11" fill="#1d2b36">patient identity</text>
+<rect x="480.8" y="748" width="14" height="14" rx="3" fill="#0072ce"/>
+<text x="500.8" y="760" text-anchor="start" font-size="11" fill="#1d2b36">consumer API</text>
+<rect x="606.4" y="748" width="14" height="14" rx="3" fill="#ed8b00"/>
+<text x="626.4" y="760" text-anchor="start" font-size="11" fill="#1d2b36">EHR API (FHIR)</text>
+<rect x="744.5999999999999" y="748" width="14" height="14" rx="3" fill="#4a535c"/>
+<text x="764.5999999999999" y="760" text-anchor="start" font-size="11" fill="#1d2b36">core</text>
+<text x="550" y="782" text-anchor="middle" font-size="10" fill="#55636e">After IHE XCA and MHDS, HL7 Europe Health Data API, and Hohpe and Woolf, Enterprise Integration Patterns: Scatter-Gather</text>
+</svg>

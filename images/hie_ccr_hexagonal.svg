@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 764" font-family="Helvetica, Arial, sans-serif">
+<title>A Centralised Clinical Repository, an evolution of the XDS Document Repository: data producers feed it with MDM_T02, XDS ITI-41, MHD ITI-65 or ITI-105, or FHIR RESTful writes (with a caution); consumers find and retrieve with XDS, MHD, IPA or QEDm</title>
+<rect width="1000" height="764" fill="#fff"/>
+<text x="500" y="34" text-anchor="middle" font-size="22" fill="#1d2b36" font-weight="bold">Centralised Clinical Repository: documents and resources</text>
+<text x="500" y="57" text-anchor="middle" font-size="12" fill="#55636e">An evolution of the XDS Document Repository: it holds structured resources as well as documents.</text>
+<polygon points="712.2,497.5 500.0,620.0 287.8,497.5 287.8,252.5 500.0,130.0 712.2,252.5" fill="#007f3b" fill-opacity="0.06" stroke="#007f3b" stroke-width="3"/>
+<text x="500" y="196" text-anchor="middle" font-size="15" fill="#007f3b" font-weight="bold">Centralised Clinical Repository</text>
+<text x="500" y="212" text-anchor="middle" font-size="11" fill="#55636e">a copy of the record, kept current</text>
+<rect x="400" y="236" width="200" height="60" rx="8" fill="#fff" stroke="#4a535c" stroke-width="2.5"/>
+<text x="500.0" y="256.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Registry and MPI</text>
+<text x="500.0" y="272.0" text-anchor="middle" font-size="10" fill="#55636e">patients (PMIR); index of</text>
+<text x="500.0" y="285.0" text-anchor="middle" font-size="10" fill="#55636e">documents and resources</text>
+<rect x="400" y="331" width="200" height="60" rx="8" fill="#fff" stroke="#4a535c" stroke-width="2.5"/>
+<text x="500.0" y="358.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Document repository</text>
+<text x="500.0" y="374.0" text-anchor="middle" font-size="10" fill="#55636e">documents, as in XDS</text>
+<rect x="400" y="426" width="200" height="60" rx="8" fill="#fff" stroke="#4a535c" stroke-width="2.5"/>
+<text x="500.0" y="446.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Clinical data store</text>
+<text x="500.0" y="462.0" text-anchor="middle" font-size="10" fill="#55636e">FHIR resources: results,</text>
+<text x="500.0" y="475.0" text-anchor="middle" font-size="10" fill="#55636e">conditions, medications</text>
+<rect x="20" y="160" width="160" height="66" rx="8" fill="#fff" stroke="#7c4dbe" stroke-width="2.5"/>
+<text x="100.0" y="190.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Patient Identity Source</text>
+<text x="100.0" y="206.0" text-anchor="middle" font-size="10" fill="#55636e">PAS, PDS</text>
+<rect x="279.8" y="252" width="16" height="20" rx="3" fill="#fff" stroke="#7c4dbe" stroke-width="2.5"/>
+<line x1="180.0" y1="200.0" x2="272.2" y2="257.3" stroke="#7c4dbe" stroke-width="2.5"/>
+<path d="M279.8 262.0 L268.9 260.8 L273.9 252.7 z" fill="#7c4dbe"/>
+<rect x="191.2" y="211" width="121.6" height="20" rx="10" fill="#7c4dbe"/>
+<text x="252" y="225" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">ITI-8, PMIR ITI-93</text>
+<line x1="295.8" y1="262" x2="400" y2="266" stroke="#55636e" stroke-width="1" stroke-dasharray="3 4"/>
+<rect x="20" y="280" width="160" height="320" rx="8" fill="#fff" stroke="#00857a" stroke-width="2.5"/>
+<text x="100.0" y="304" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Data Producer</text>
+<text x="100.0" y="322" text-anchor="middle" font-size="10" fill="#55636e">EPR, LIMS, RIS,</text>
+<text x="100.0" y="335" text-anchor="middle" font-size="10" fill="#55636e">GP system, apps</text>
+<text x="100.0" y="560" text-anchor="middle" font-size="10" fill="#00857a" font-weight="bold">one record,</text>
+<text x="100.0" y="573" text-anchor="middle" font-size="10" fill="#00857a" font-weight="bold">several formats;</text>
+<text x="100.0" y="586" text-anchor="middle" font-size="10" fill="#00857a" font-weight="bold">prefer event feeds</text>
+<rect x="279.8" y="305" width="16" height="20" rx="3" fill="#fff" stroke="#00857a" stroke-width="2.5"/>
+<line x1="180.0" y1="315.0" x2="270.8" y2="315.0" stroke="#00857a" stroke-width="2.5"/>
+<path d="M279.8 315.0 L269.9 319.8 L269.9 310.2 z" fill="#00857a"/>
+<rect x="186.0" y="290" width="96.8" height="20" rx="10" fill="#00857a"/>
+<text x="234.4" y="304" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">HL7 v2 MDM_T02</text>
+<text x="234.4" y="331" text-anchor="middle" font-size="10" fill="#00857a" font-weight="bold">event feed (TIE)</text>
+<line x1="295.8" y1="315" x2="400" y2="361" stroke="#55636e" stroke-width="1" stroke-dasharray="3 4"/>
+<rect x="279.8" y="380" width="16" height="20" rx="3" fill="#fff" stroke="#00857a" stroke-width="2.5"/>
+<line x1="180.0" y1="390.0" x2="270.8" y2="390.0" stroke="#00857a" stroke-width="2.5"/>
+<path d="M279.8 390.0 L269.9 394.8 L269.9 385.2 z" fill="#00857a"/>
+<rect x="193.9" y="365" width="72.0" height="20" rx="10" fill="#00857a"/>
+<text x="229.91188803640625" y="379" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">XDS ITI-41</text>
+<text x="229.91188803640625" y="406" text-anchor="middle" font-size="10" fill="#00857a" font-weight="bold">document feed</text>
+<line x1="295.8" y1="390" x2="400" y2="361" stroke="#55636e" stroke-width="1" stroke-dasharray="3 4"/>
+<rect x="279.8" y="455" width="16" height="20" rx="3" fill="#fff" stroke="#00857a" stroke-width="2.5"/>
+<line x1="180.0" y1="465.0" x2="270.8" y2="465.0" stroke="#00857a" stroke-width="2.5"/>
+<path d="M279.8 465.0 L269.9 469.8 L269.9 460.2 z" fill="#00857a"/>
+<rect x="186.0" y="440" width="96.8" height="20" rx="10" fill="#00857a"/>
+<text x="234.4" y="454" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">MHD ITI-65/105</text>
+<text x="234.4" y="481" text-anchor="middle" font-size="10" fill="#00857a" font-weight="bold">document feed</text>
+<line x1="295.8" y1="465" x2="400" y2="361" stroke="#55636e" stroke-width="1" stroke-dasharray="3 4"/>
+<rect x="362.1" y="535" width="16" height="20" rx="3" fill="#fff" stroke="#d5281b" stroke-width="2.5"/>
+<line x1="180.0" y1="545.0" x2="353.1" y2="545.0" stroke="#d5281b" stroke-width="2.5" stroke-dasharray="7 5"/>
+<path d="M362.1 545.0 L352.2 549.8 L352.2 540.2 z" fill="#d5281b"/>
+<rect x="228.8" y="520" width="84.4" height="20" rx="10" fill="#d5281b"/>
+<text x="271.0480947161671" y="534" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">FHIR RESTful</text>
+<text x="271.0480947161671" y="561" text-anchor="middle" font-size="10" fill="#d5281b" font-weight="bold">PUT, POST, PATCH: caution</text>
+<line x1="378.1" y1="545" x2="400" y2="456" stroke="#55636e" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="295.8" y1="315" x2="400" y2="456" stroke="#55636e" stroke-width="1" stroke-dasharray="3 4"/>
+<rect x="840" y="230" width="140" height="300" rx="8" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
+<text x="910.0" y="254" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Consumers</text>
+<text x="910.0" y="272" text-anchor="middle" font-size="10" fill="#55636e">clinician viewer,</text>
+<text x="910.0" y="285" text-anchor="middle" font-size="10" fill="#55636e">EHRs, shared care</text>
+<text x="910.0" y="298" text-anchor="middle" font-size="10" fill="#55636e">record, apps</text>
+<text x="910.0" y="516" text-anchor="middle" font-size="10" fill="#0072ce" font-weight="bold">one place to ask</text>
+<rect x="704.2" y="270" width="16" height="20" rx="3" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
+<line x1="729.2" y1="280.0" x2="831.0" y2="280.0" stroke="#0072ce" stroke-width="2.5"/>
+<path d="M840.0 280.0 L830.1 284.8 L830.1 275.2 z" fill="#0072ce"/>
+<path d="M720.2 280.0 L730.1 275.2 L730.1 284.8 z" fill="#0072ce"/>
+<rect x="734.8" y="255" width="90.6" height="20" rx="10" fill="#0072ce"/>
+<text x="780.0881119635937" y="269" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">XDS ITI-18/43</text>
+<text x="780.0881119635937" y="296" text-anchor="middle" font-size="10" fill="#0072ce" font-weight="bold">documents (SOAP)</text>
+<line x1="600.0" y1="361" x2="704.1762239271875" y2="280" stroke="#55636e" stroke-width="1" stroke-dasharray="3 4"/>
+<rect x="704.2" y="360" width="16" height="20" rx="3" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
+<line x1="729.2" y1="370.0" x2="831.0" y2="370.0" stroke="#0072ce" stroke-width="2.5"/>
+<path d="M840.0 370.0 L830.1 374.8 L830.1 365.2 z" fill="#0072ce"/>
+<path d="M720.2 370.0 L730.1 365.2 L730.1 374.8 z" fill="#0072ce"/>
+<rect x="734.8" y="345" width="90.6" height="20" rx="10" fill="#0072ce"/>
+<text x="780.0881119635937" y="359" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">MHD ITI-67/68</text>
+<text x="780.0881119635937" y="386" text-anchor="middle" font-size="10" fill="#0072ce" font-weight="bold">documents (FHIR)</text>
+<line x1="600.0" y1="361" x2="704.1762239271875" y2="370" stroke="#55636e" stroke-width="1" stroke-dasharray="3 4"/>
+<rect x="704.2" y="450" width="16" height="20" rx="3" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
+<line x1="729.2" y1="460.0" x2="831.0" y2="460.0" stroke="#0072ce" stroke-width="2.5"/>
+<path d="M840.0 460.0 L830.1 464.8 L830.1 455.2 z" fill="#0072ce"/>
+<path d="M720.2 460.0 L730.1 455.2 L730.1 464.8 z" fill="#0072ce"/>
+<rect x="747.2" y="435" width="65.8" height="20" rx="10" fill="#0072ce"/>
+<text x="780.0881119635937" y="449" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">IPA, QEDm</text>
+<text x="780.0881119635937" y="476" text-anchor="middle" font-size="10" fill="#0072ce" font-weight="bold">resources: search, read</text>
+<line x1="600.0" y1="456" x2="704.1762239271875" y2="460" stroke="#55636e" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="100" y="150" text-anchor="middle" font-size="13" fill="#1d2b36" font-weight="bold">Feeds in</text>
+<text x="910" y="216" text-anchor="middle" font-size="13" fill="#1d2b36" font-weight="bold">APIs out</text>
+<rect x="40" y="636" width="920" height="44" rx="8" fill="#d5281b" fill-opacity="0.06" stroke="#d5281b" stroke-width="1.5"/>
+<text x="500" y="654" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Caution: RESTful writes are harder for a data producer than an event feed</text>
+<text x="500" y="671" text-anchor="middle" font-size="11" fill="#55636e">With an event feed the producer sends what happened; with REST it must keep the repository's copy of every resource right</text>
+<rect x="190" y="702" width="14" height="14" rx="3" fill="#7c4dbe"/>
+<text x="210" y="714" text-anchor="start" font-size="11" fill="#1d2b36">patient identity</text>
+<rect x="340.8" y="702" width="14" height="14" rx="3" fill="#00857a"/>
+<text x="360.8" y="714" text-anchor="start" font-size="11" fill="#1d2b36">event and document feeds</text>
+<rect x="542.0" y="702" width="14" height="14" rx="3" fill="#d5281b"/>
+<text x="562.0" y="714" text-anchor="start" font-size="11" fill="#1d2b36">RESTful writes</text>
+<rect x="680.2" y="702" width="14" height="14" rx="3" fill="#0072ce"/>
+<text x="700.2" y="714" text-anchor="start" font-size="11" fill="#1d2b36">APIs out</text>
+<rect x="780.6" y="702" width="14" height="14" rx="3" fill="#4a535c"/>
+<text x="800.6" y="714" text-anchor="start" font-size="11" fill="#1d2b36">core</text>
+<text x="500" y="748" text-anchor="middle" font-size="10" fill="#55636e">After Alistair Cockburn, Hexagonal Architecture; IHE XDS, MHD and QEDm; HL7 IPA</text>
+</svg>

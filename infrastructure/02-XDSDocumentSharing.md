@@ -261,6 +261,8 @@ England's Multicast Notification Service (MNS) works the same way, with an event
 - [Message/Topic Broker](#notifications-a-messagetopic-broker): notifications with DSUB, DSUBm or `MDM_T01`, often
   an extension of the TIE.
 
+- **Next: [Health Information Exchange](03-HealthInformationExchange.md).**
+
 ## Further reading
 
 - IHE, [Cross-Enterprise Document Sharing (XDS.b)](https://profiles.ihe.net/ITI/TF/Volume1/ch-10.html)

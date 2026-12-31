@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 764" font-family="Helvetica, Arial, sans-serif">
+<title>An NHS GP system as a hexagonal architecture: registration to NHS England only; pathology results and documents in through MESH, NHS England specified; referrals out through eRS and test orders through external order communications; GP Connect and IM1 APIs for other care providers and apps</title>
+<rect width="1000" height="764" fill="#fff"/>
+<text x="500" y="34" text-anchor="middle" font-size="22" fill="#1d2b36" font-weight="bold">The GP system in NHS primary care: national interfaces</text>
+<text x="500" y="57" text-anchor="middle" font-size="12" fill="#55636e">The same shape as secondary care, but most interfaces are specified by NHS England, and a little bespoke.</text>
+<polygon points="712.2,497.5 500.0,620.0 287.8,497.5 287.8,252.5 500.0,130.0 712.2,252.5" fill="#007f3b" fill-opacity="0.06" stroke="#007f3b" stroke-width="3"/>
+<text x="500" y="196" text-anchor="middle" font-size="15" fill="#007f3b" font-weight="bold">GP system</text>
+<text x="500" y="212" text-anchor="middle" font-size="11" fill="#55636e">the patient record, provided as a service</text>
+<rect x="400" y="240" width="200" height="60" rx="8" fill="#fff" stroke="#4a535c" stroke-width="2.5"/>
+<text x="500.0" y="267.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Registration and patients</text>
+<text x="500.0" y="283.0" text-anchor="middle" font-size="10" fill="#55636e">the registered list</text>
+<rect x="400" y="335" width="200" height="60" rx="8" fill="#fff" stroke="#4a535c" stroke-width="2.5"/>
+<text x="500.0" y="362.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Referrals and orders</text>
+<text x="500.0" y="378.0" text-anchor="middle" font-size="10" fill="#55636e">requests out</text>
+<rect x="400" y="430" width="200" height="60" rx="8" fill="#fff" stroke="#4a535c" stroke-width="2.5"/>
+<text x="500.0" y="457.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Results and documents</text>
+<text x="500.0" y="473.0" text-anchor="middle" font-size="10" fill="#55636e">filed into the record</text>
+<rect x="20" y="250" width="160" height="340" rx="8" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
+<text x="100.0" y="274" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">National and local</text>
+<text x="100.0" y="292" text-anchor="middle" font-size="10" fill="#55636e">services: the Spine,</text>
+<text x="100.0" y="305" text-anchor="middle" font-size="10" fill="#55636e">MESH, eRS,</text>
+<text x="100.0" y="318" text-anchor="middle" font-size="10" fill="#55636e">order comms</text>
+<text x="100.0" y="550" text-anchor="middle" font-size="10" fill="#0072ce" font-weight="bold">NHS England</text>
+<text x="100.0" y="563" text-anchor="middle" font-size="10" fill="#0072ce" font-weight="bold">specified, not</text>
+<text x="100.0" y="576" text-anchor="middle" font-size="10" fill="#0072ce" font-weight="bold">HL7 v2 ADT/ORU/MDM</text>
+<rect x="279.8" y="280" width="16" height="20" rx="3" fill="#fff" stroke="#7c4dbe" stroke-width="2.5"/>
+<line x1="279.8" y1="290.0" x2="189.0" y2="290.0" stroke="#7c4dbe" stroke-width="2.5"/>
+<path d="M180.0 290.0 L189.9 285.2 L189.9 294.8 z" fill="#7c4dbe"/>
+<rect x="187.7" y="265" width="84.4" height="20" rx="10" fill="#7c4dbe"/>
+<text x="229.91188803640625" y="279" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">Registration</text>
+<text x="229.91188803640625" y="306" text-anchor="middle" font-size="10" fill="#7c4dbe" font-weight="bold">NHS England only</text>
+<line x1="295.8" y1="290" x2="400" y2="270" stroke="#55636e" stroke-width="1" stroke-dasharray="3 4"/>
+<rect x="279.8" y="350" width="16" height="20" rx="3" fill="#fff" stroke="#d5281b" stroke-width="2.5"/>
+<line x1="279.8" y1="360.0" x2="189.0" y2="360.0" stroke="#d5281b" stroke-width="2.5"/>
+<path d="M180.0 360.0 L189.9 355.2 L189.9 364.8 z" fill="#d5281b"/>
+<rect x="215.6" y="335" width="28.6" height="20" rx="10" fill="#d5281b"/>
+<text x="229.91188803640625" y="349" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">eRS</text>
+<text x="229.91188803640625" y="376" text-anchor="middle" font-size="10" fill="#d5281b" font-weight="bold">out: referrals</text>
+<line x1="295.8" y1="360" x2="400" y2="365" stroke="#55636e" stroke-width="1" stroke-dasharray="3 4"/>
+<rect x="279.8" y="415" width="16" height="20" rx="3" fill="#fff" stroke="#d5281b" stroke-width="2.5"/>
+<line x1="279.8" y1="425.0" x2="189.0" y2="425.0" stroke="#d5281b" stroke-width="2.5"/>
+<path d="M180.0 425.0 L189.9 420.2 L189.9 429.8 z" fill="#d5281b"/>
+<rect x="190.8" y="400" width="78.2" height="20" rx="10" fill="#d5281b"/>
+<text x="229.91188803640625" y="414" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">Order comms</text>
+<text x="229.91188803640625" y="441" text-anchor="middle" font-size="10" fill="#d5281b" font-weight="bold">out: tests, external</text>
+<line x1="295.8" y1="425" x2="400" y2="365" stroke="#55636e" stroke-width="1" stroke-dasharray="3 4"/>
+<rect x="279.8" y="485" width="16" height="20" rx="3" fill="#fff" stroke="#00857a" stroke-width="2.5"/>
+<line x1="180.0" y1="495.0" x2="270.8" y2="495.0" stroke="#00857a" stroke-width="2.5"/>
+<path d="M279.8 495.0 L269.9 499.8 L269.9 490.2 z" fill="#00857a"/>
+<rect x="186.0" y="470" width="103.0" height="20" rx="10" fill="#00857a"/>
+<text x="237.5" y="484" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">Pathology, MESH</text>
+<text x="237.5" y="511" text-anchor="middle" font-size="10" fill="#00857a" font-weight="bold">in: results</text>
+<line x1="295.8" y1="495" x2="400" y2="460" stroke="#55636e" stroke-width="1" stroke-dasharray="3 4"/>
+<rect x="388.1" y="550" width="16" height="20" rx="3" fill="#fff" stroke="#00857a" stroke-width="2.5"/>
+<line x1="180.0" y1="560.0" x2="379.1" y2="560.0" stroke="#00857a" stroke-width="2.5"/>
+<path d="M388.1 560.0 L378.2 564.8 L378.2 555.2 z" fill="#00857a"/>
+<rect x="232.5" y="535" width="103.0" height="20" rx="10" fill="#00857a"/>
+<text x="284.0384757729337" y="549" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">Documents, MESH</text>
+<text x="284.0384757729337" y="576" text-anchor="middle" font-size="10" fill="#00857a" font-weight="bold">in: discharge, letters</text>
+<line x1="404.1" y1="560" x2="400" y2="460" stroke="#55636e" stroke-width="1" stroke-dasharray="3 4"/>
+<rect x="840" y="230" width="140" height="330" rx="8" fill="#fff" stroke="#ed8b00" stroke-width="2.5"/>
+<text x="910.0" y="254" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">API consumers</text>
+<text x="910.0" y="272" text-anchor="middle" font-size="10" fill="#55636e">other care</text>
+<text x="910.0" y="285" text-anchor="middle" font-size="10" fill="#55636e">providers, shared</text>
+<text x="910.0" y="298" text-anchor="middle" font-size="10" fill="#55636e">care records, apps</text>
+<text x="910.0" y="533" text-anchor="middle" font-size="10" fill="#ed8b00" font-weight="bold">IM1 is each</text>
+<text x="910.0" y="546" text-anchor="middle" font-size="10" fill="#ed8b00" font-weight="bold">supplier's own API</text>
+<rect x="704.2" y="265" width="16" height="20" rx="3" fill="#fff" stroke="#ed8b00" stroke-width="2.5"/>
+<line x1="729.2" y1="275.0" x2="831.0" y2="275.0" stroke="#ed8b00" stroke-width="2.5"/>
+<path d="M840.0 275.0 L830.1 279.8 L830.1 270.2 z" fill="#ed8b00"/>
+<path d="M720.2 275.0 L730.1 270.2 L730.1 279.8 z" fill="#ed8b00"/>
+<rect x="744.1" y="250" width="72.0" height="20" rx="10" fill="#ed8b00"/>
+<text x="780.0881119635937" y="264" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">GP Connect</text>
+<text x="780.0881119635937" y="291" text-anchor="middle" font-size="10" fill="#ed8b00" font-weight="bold">Access Record</text>
+<line x1="600.0" y1="270" x2="704.1762239271875" y2="275" stroke="#55636e" stroke-width="1" stroke-dasharray="3 4"/>
+<rect x="704.2" y="335" width="16" height="20" rx="3" fill="#fff" stroke="#ed8b00" stroke-width="2.5"/>
+<line x1="729.2" y1="345.0" x2="831.0" y2="345.0" stroke="#ed8b00" stroke-width="2.5"/>
+<path d="M840.0 345.0 L830.1 349.8 L830.1 340.2 z" fill="#ed8b00"/>
+<path d="M720.2 345.0 L730.1 340.2 L730.1 349.8 z" fill="#ed8b00"/>
+<rect x="744.1" y="320" width="72.0" height="20" rx="10" fill="#ed8b00"/>
+<text x="780.0881119635937" y="334" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">GP Connect</text>
+<text x="780.0881119635937" y="361" text-anchor="middle" font-size="10" fill="#ed8b00" font-weight="bold">Access Document</text>
+<line x1="600.0" y1="460" x2="704.1762239271875" y2="345" stroke="#55636e" stroke-width="1" stroke-dasharray="3 4"/>
+<rect x="704.2" y="405" width="16" height="20" rx="3" fill="#fff" stroke="#ed8b00" stroke-width="2.5"/>
+<line x1="729.2" y1="415.0" x2="831.0" y2="415.0" stroke="#ed8b00" stroke-width="2.5"/>
+<path d="M840.0 415.0 L830.1 419.8 L830.1 410.2 z" fill="#ed8b00"/>
+<path d="M720.2 415.0 L730.1 410.2 L730.1 419.8 z" fill="#ed8b00"/>
+<rect x="744.1" y="390" width="72.0" height="20" rx="10" fill="#ed8b00"/>
+<text x="780.0881119635937" y="404" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">GP Connect</text>
+<text x="780.0881119635937" y="431" text-anchor="middle" font-size="10" fill="#ed8b00" font-weight="bold">Appointments</text>
+<line x1="600.0" y1="365" x2="704.1762239271875" y2="415" stroke="#55636e" stroke-width="1" stroke-dasharray="3 4"/>
+<rect x="699.8" y="490" width="16" height="20" rx="3" fill="#fff" stroke="#ed8b00" stroke-width="2.5"/>
+<line x1="724.8" y1="500.0" x2="831.0" y2="500.0" stroke="#ed8b00" stroke-width="2.5"/>
+<path d="M840.0 500.0 L830.1 504.8 L830.1 495.2 z" fill="#ed8b00"/>
+<path d="M715.8 500.0 L725.8 495.2 L725.8 504.8 z" fill="#ed8b00"/>
+<rect x="763.6" y="475" width="28.6" height="20" rx="10" fill="#ed8b00"/>
+<text x="777.9230484541326" y="489" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">IM1</text>
+<text x="777.9230484541326" y="516" text-anchor="middle" font-size="10" fill="#ed8b00" font-weight="bold">supplier APIs, paired</text>
+<line x1="600.0" y1="270" x2="699.8460969082653" y2="500" stroke="#55636e" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="100" y="236" text-anchor="middle" font-size="13" fill="#1d2b36" font-weight="bold">National interfaces</text>
+<text x="910" y="216" text-anchor="middle" font-size="13" fill="#1d2b36" font-weight="bold">APIs for data</text>
+<rect x="40" y="636" width="920" height="44" rx="8" fill="#007f3b" fill-opacity="0.08" stroke="#007f3b" stroke-width="1.5"/>
+<text x="500" y="654" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Bespoke but national: NHS England specifies the interfaces, delivered through the Spine and MESH</text>
+<text x="500" y="671" text-anchor="middle" font-size="11" fill="#55636e">GP Connect is an NHS England FHIR API; IM1 pairs third-party products with each GP system supplier's own interface</text>
+<rect x="290" y="702" width="14" height="14" rx="3" fill="#7c4dbe"/>
+<text x="310" y="714" text-anchor="start" font-size="11" fill="#1d2b36">event</text>
+<rect x="371.5" y="702" width="14" height="14" rx="3" fill="#d5281b"/>
+<text x="391.5" y="714" text-anchor="start" font-size="11" fill="#1d2b36">command</text>
+<rect x="465.6" y="702" width="14" height="14" rx="3" fill="#00857a"/>
+<text x="485.6" y="714" text-anchor="start" font-size="11" fill="#1d2b36">document</text>
+<rect x="566.0" y="702" width="14" height="14" rx="3" fill="#ed8b00"/>
+<text x="586.0" y="714" text-anchor="start" font-size="11" fill="#1d2b36">API</text>
+<rect x="634.9" y="702" width="14" height="14" rx="3" fill="#4a535c"/>
+<text x="654.9" y="714" text-anchor="start" font-size="11" fill="#1d2b36">core</text>
+<text x="500" y="748" text-anchor="middle" font-size="10" fill="#55636e">After Alistair Cockburn, Hexagonal Architecture; NHS England GP Connect, IM1, eRS and MESH</text>
+</svg>
