@@ -172,6 +172,7 @@ a system rather than between systems ([Handbook, Chapter 8: Messaging, REST and 
 
 ## Further reading
 
+- NHS England, [Interoperability Handbook](https://www.england.nhs.uk/wp-content/uploads/2017/03/interoperabilty-handbk.pdf) (2015), section 4: architecture patterns to support interoperability
 - HL7 Europe, [Health Data API](https://hl7.eu/fhir/health-data-api/1.0.0-ballot/en/)
 - IHE, [Mobile Health Document Sharing (MHDS)](https://profiles.ihe.net/ITI/MHDS/)
 - IHE, [Patient Master Identity Registry (PMIR)](https://profiles.ihe.net/ITI/PMIR/)

@@ -265,6 +265,7 @@ England's Multicast Notification Service (MNS) works the same way, with an event
 
 ## Further reading
 
+- NHS England, [Interoperability Handbook](https://www.england.nhs.uk/wp-content/uploads/2017/03/interoperabilty-handbk.pdf) (2015), section 4: architecture patterns to support interoperability
 - IHE, [Cross-Enterprise Document Sharing (XDS.b)](https://profiles.ihe.net/ITI/TF/Volume1/ch-10.html)
 - IHE, [Mobile access to Health Documents (MHD)](https://profiles.ihe.net/ITI/MHD/)
 - IHE, [PIXm](https://profiles.ihe.net/ITI/PIXm/) and [PMIR](https://profiles.ihe.net/ITI/PMIR/)

@@ -18,6 +18,24 @@ Each pattern names a type of infrastructure and describes it in the same way:
 | **Consequences** | What it gives you, and what it costs |
 | **Known uses** and **related patterns** | Where it is in use, and which patterns it leads to |
 
+## Earlier guidance: the NHS England Interoperability Handbook
+
+These patterns build on NHS England's [Interoperability Handbook](https://www.england.nhs.uk/wp-content/uploads/2017/03/interoperabilty-handbk.pdf) (2015), whose section 4 describes
+architecture patterns for application sharing, document exchange and data sharing. It also says patterns are often
+*"evolving over time from simpler to more complex patterns"*, the point of [the journey](#the-journey-evolved-not-designed).
+
+| NHS England Interoperability Handbook (2015) | Pattern in this book |
+|---|---|
+| Hub and spoke (2.4); Message broker (4.2, 4.3) | [Trust Integration Engine](01-TrustIntegrationEngine.md); at regional scale, the [Regional Orchestration Exchange](04-RegionalOrchestrationExchange.md) |
+| Shared repository; Registry repository, "an evolution of the shared repository pattern" (4.2) | [IHE XDS](02-XDSDocumentSharing.md): a Document Registry and Document Repository |
+| Store and notify (4.2) | [Message/Topic Broker](02-XDSDocumentSharing.md#notifications-a-messagetopic-broker): a notification with a pointer to the document |
+| Point-to-point portal, federated (4.3); Click-through (4.1) | [Federated Health Information Exchange](03-HealthInformationExchange.md#federated-the-hie-version-of-xca) |
+| Shared repository (4.3) | [Centralised Clinical Repository](03-HealthInformationExchange.md#centralised-a-centralised-clinical-repository) |
+{:.grid}
+
+What this book adds is the next steps: FHIR (MHD, IPA), events and topics, orchestration between organisations, and
+joining regions together.
+
 ## Patterns
 
 | # | Pattern | Summary |
@@ -108,6 +126,8 @@ before relying on any row.*
 One reason this table is hard to compile is that **managers and projects describe products, not infrastructure**.
 A shared care record is announced by the name of the record and the supplier of the viewer, and the registries,
 repositories, exchanges, feeds and APIs underneath are rarely written down.
+
+![The hidden infrastructure as an iceberg: above the waterline, the shared care record's name, supplier and viewer, as described in strategies, business cases and books; below it, Cerner HIEs, IHE XDS registries and repositories, XCA gateways, FHIR APIs, Master Patient Indexes, a Graphnet repository, Trust Integration Engines, brokers, feeds, links between regions and data sharing agreements](../images/hidden_infrastructure.svg)
 
 London shows how much can be missed. *An Introduction to Digital Healthcare in the NHS* (third edition) describes
 One London in terms of IHE XDS, and does not mention the Cerner Health Information Exchanges that clinicians across

@@ -127,6 +127,7 @@ delivered by ROX C; neither the Trust nor the laboratory needs to know the other
 
 ## Further reading
 
+- NHS England, [Interoperability Handbook](https://www.england.nhs.uk/wp-content/uploads/2017/03/interoperabilty-handbk.pdf) (2015), section 4: architecture patterns to support interoperability
 - Melvin Conway, [Conway's Law](https://www.melconway.com/Home/Conways_Law.html)
 - Gregor Hohpe and Bobby Woolf, [Process Manager](https://www.enterpriseintegrationpatterns.com/patterns/messaging/ProcessManager.html)
 - Alistair Cockburn, [Hexagonal Architecture](https://alistair.cockburn.us/hexagonal-architecture/)

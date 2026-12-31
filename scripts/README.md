@@ -40,6 +40,7 @@ python3 scripts/event_signals.py
 | `hie_hexagonal.py` | Health Information Exchange, part 2: federated (Master Patient Index (PMIR), record locator, Scatter-Gather to EHR APIs: MHD and IPA, US Core, GP Connect) and a Centralised Clinical Repository (MDM_T02, ITI-41, ITI-65/105 feeds, and FHIR RESTful writes with a caution) | Health Infrastructure Patterns, pattern 3 |
 | `rox_hexagonal.py` | The Regional Orchestration Exchange as a hexagonal architecture: Process Manager, Router and Translator, topics and subscriptions; ADT/PIX, OML_O21 and events in; ORU_R01, events and topic events out; a mesh of ROXes, each delivering locally inside its own IG boundary | Health Infrastructure Patterns, pattern 4 |
 | `infrastructure_journey.py` | The journey: each infrastructure pattern evolved from a simpler one that worked (Gall's law), with examples, and what is next | Health Infrastructure Patterns, index |
+| `hidden_infrastructure.py` | The hidden infrastructure as an iceberg: the record's name and supplier above the waterline; HIEs, XDS, XCA, FHIR APIs, MPIs, TIEs, feeds and brokers below | Health Infrastructure Patterns, index |
 | `document_from_wagons.py` | Assembling the document from the wagons | Chapter 12 |
 | `order_entry_form.py` | Loading the wagons from the order form | Chapter 23 |
 | `core_wagons.py` | The patient, encounter, service request and diagnostic report wagons | Chapter 7 |
