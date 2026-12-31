@@ -31,16 +31,16 @@ def journey():
         "XCA": (330, 450, "Cross-Community|Document Sharing", "IHE XCA; Chapter 17", DOC),
         "MHD": (550, 175, "MHD: the same, in FHIR", "Chapter 17", DOC),
         "BRK": (550, 280, "Topics Broker", "Pub/Sub; Chapter 11", EVT),
-        "CCR": (550, 385, "Centralised Clinical Repository", "Chapter 17", GOV),
+        "CCR": (550, 385, "Centralised|Clinical Repository", "Chapter 17", GOV),
         "FED": (550, 500, "Federated HIE", "Chapter 17", GOV),
-        "ROX": (770, 300, "Regional Orchestration Exchange", "Chapter 11", PIPE),
+        "ROX": (770, 300, "Regional|Orchestration Exchange", "Chapter 11", PIPE),
         "MESH": (770, 440, "A mesh of ROXes", "Chapter 11", PIPE),
         "NEXT": (990, 360, "Events everywhere", "operational data lakes", PLAT),
     }
     # (from, to, label, label x, label y)
     edges = [("TIE", "XDS", "MDM_T02 feed", 168, 262), ("TIE", "BRK", "", 0, 0), ("XDS", "BRK", "DSUB", 452, 246),
              ("XDS", "MHD", "", 0, 0), ("XDS", "XCA", "", 0, 0), ("XDS", "CCR", "", 0, 0),
-             ("XCA", "FED", "Scatter-Gather", 418, 500), ("BRK", "ROX", "topics", 662, 276),
+             ("XCA", "FED", "Scatter-Gather", 418, 500), ("BRK", "ROX", "topics", 667, 276),
              ("ROX", "MESH", "", 0, 0), ("ROX", "NEXT", "", 0, 0), ("CCR", "NEXT", "", 0, 0)]
 
     def anchor(n, other):
@@ -62,14 +62,14 @@ def journey():
     fx, fy = nodes["FED"][:2]
     s.a(f'<polyline points="{mx + w / 2},{my} {mx + w / 2 + 12},{my} {mx + w / 2 + 12},{fy}" fill="none" stroke="{MUTED}" stroke-width="2"/>')
     s.arrow(mx + w / 2 + 12, fy, fx + w / 2, fy, MUTED, 2)
-    s.text(mx + w / 2 + 16, fy - 30, "FHIR APIs", 9, MUTED, "start", True)
+    s.text(mx + w / 2 + 16, fy - 12, "FHIR APIs", 9, MUTED, "start", True)
 
     # the TIE grows into the ROX: routed over the top of the 2000s and 2010s
     tx, ty = nodes["TIE"][:2]
     rx, ry = nodes["ROX"][:2]
-    s.a(f'<polyline points="{tx},{ty - h / 2} {tx},145 {rx},145" fill="none" stroke="{OPS}" stroke-width="2.5" stroke-dasharray="7 4"/>')
-    s.arrow(rx, 145, rx, ry - h / 2, OPS, 2.5, dash=True)
-    s.text(440, 139, "the TIE grows into the ROX", 10, OPS, bold=True)
+    s.a(f'<polyline points="{tx},{ty - h / 2} {tx},134 {rx},134" fill="none" stroke="{OPS}" stroke-width="2.5" stroke-dasharray="7 4"/>')
+    s.arrow(rx, 134, rx, ry - h / 2, OPS, 2.5, dash=True)
+    s.text(440, 128, "the TIE grows into the ROX", 10, OPS, bold=True)
 
     for k, (x, y, title, sub, col) in nodes.items():
         dash = ' stroke-dasharray="7 5"' if k == "NEXT" else ""

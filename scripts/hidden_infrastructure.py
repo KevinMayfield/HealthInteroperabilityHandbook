@@ -23,8 +23,8 @@ def iceberg():
     s.text(970, water_y - 8, "what is described", 11, sea, "end", True)
     s.text(970, water_y + 20, "what is built and run", 11, sea, "end", True)
     # iceberg: small tip, large body
-    tip = "500,96 600,180 640,250 360,250 410,170"
-    body = "360,250 640,250 760,330 850,450 800,560 640,630 360,630 200,560 150,450 240,330"
+    tip = "500,84 592,132 630,190 660,250 340,250 372,185 408,132"
+    body = "340,250 660,250 775,290 815,360 855,450 800,560 640,630 360,630 200,560 145,450 185,360 225,290"
     s.a(f'<polygon points="{tip}" fill="#fff" stroke="{GOV}" stroke-width="3"/>')
     s.a(f'<polygon points="{body}" fill="#fff" fill-opacity="0.9" stroke="{GOV}" stroke-width="3" stroke-dasharray="8 5"/>')
 

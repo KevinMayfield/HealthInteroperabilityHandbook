@@ -36,7 +36,7 @@
 <text x="418" y="500" text-anchor="middle" font-size="9" fill="#55636e" font-weight="bold">Scatter-Gather</text>
 <line x1="635.0" y1="280.0" x2="676.6" y2="296.7" stroke="#55636e" stroke-width="2"/>
 <path d="M685.0 300.0 L674.0 300.8 L677.6 291.9 z" fill="#55636e"/>
-<text x="662" y="276" text-anchor="middle" font-size="9" fill="#55636e" font-weight="bold">topics</text>
+<text x="667" y="276" text-anchor="middle" font-size="9" fill="#55636e" font-weight="bold">topics</text>
 <line x1="770.0" y1="328.0" x2="770.0" y2="403.0" stroke="#55636e" stroke-width="2"/>
 <path d="M770.0 412.0 L765.2 402.1 L774.8 402.1 z" fill="#55636e"/>
 <line x1="855.0" y1="300.0" x2="899.2" y2="353.1" stroke="#55636e" stroke-width="2"/>
@@ -46,11 +46,11 @@
 <polyline points="635.0,175 647.0,175 647.0,500" fill="none" stroke="#55636e" stroke-width="2"/>
 <line x1="647.0" y1="500.0" x2="644.0" y2="500.0" stroke="#55636e" stroke-width="2"/>
 <path d="M635.0 500.0 L644.9 495.2 L644.9 504.8 z" fill="#55636e"/>
-<text x="651.0" y="470" text-anchor="start" font-size="9" fill="#55636e" font-weight="bold">FHIR APIs</text>
-<polyline points="110,302.0 110,145 770,145" fill="none" stroke="#0072ce" stroke-width="2.5" stroke-dasharray="7 4"/>
-<line x1="770.0" y1="145.0" x2="770.0" y2="263.0" stroke="#0072ce" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="651.0" y="488" text-anchor="start" font-size="9" fill="#55636e" font-weight="bold">FHIR APIs</text>
+<polyline points="110,302.0 110,134 770,134" fill="none" stroke="#0072ce" stroke-width="2.5" stroke-dasharray="7 4"/>
+<line x1="770.0" y1="134.0" x2="770.0" y2="263.0" stroke="#0072ce" stroke-width="2.5" stroke-dasharray="7 5"/>
 <path d="M770.0 272.0 L765.2 262.1 L774.8 262.1 z" fill="#0072ce"/>
-<text x="440" y="139" text-anchor="middle" font-size="10" fill="#0072ce" font-weight="bold">the TIE grows into the ROX</text>
+<text x="440" y="128" text-anchor="middle" font-size="10" fill="#0072ce" font-weight="bold">the TIE grows into the ROX</text>
 <rect x="25.0" y="302.0" width="170" height="56" rx="10" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
 <text x="110" y="327" text-anchor="middle" font-size="11" fill="#1d2b36" font-weight="bold">Trust Integration Engine</text>
 <text x="110" y="343" text-anchor="middle" font-size="9" fill="#0072ce" font-weight="bold">Message Broker; Chapter 11</text>
@@ -69,14 +69,16 @@
 <text x="550" y="277" text-anchor="middle" font-size="11" fill="#1d2b36" font-weight="bold">Topics Broker</text>
 <text x="550" y="293" text-anchor="middle" font-size="9" fill="#7c4dbe" font-weight="bold">Pub/Sub; Chapter 11</text>
 <rect x="465.0" y="357.0" width="170" height="56" rx="10" fill="#fff" stroke="#007f3b" stroke-width="2.5"/>
-<text x="550" y="382" text-anchor="middle" font-size="11" fill="#1d2b36" font-weight="bold">Centralised Clinical Repository</text>
-<text x="550" y="398" text-anchor="middle" font-size="9" fill="#007f3b" font-weight="bold">Chapter 17</text>
+<text x="550" y="376" text-anchor="middle" font-size="11" fill="#1d2b36" font-weight="bold">Centralised</text>
+<text x="550" y="390" text-anchor="middle" font-size="11" fill="#1d2b36" font-weight="bold">Clinical Repository</text>
+<text x="550" y="404" text-anchor="middle" font-size="9" fill="#007f3b" font-weight="bold">Chapter 17</text>
 <rect x="465.0" y="472.0" width="170" height="56" rx="10" fill="#fff" stroke="#007f3b" stroke-width="2.5"/>
 <text x="550" y="497" text-anchor="middle" font-size="11" fill="#1d2b36" font-weight="bold">Federated HIE</text>
 <text x="550" y="513" text-anchor="middle" font-size="9" fill="#007f3b" font-weight="bold">Chapter 17</text>
 <rect x="685.0" y="272.0" width="170" height="56" rx="10" fill="#fff" stroke="#ed8b00" stroke-width="2.5"/>
-<text x="770" y="297" text-anchor="middle" font-size="11" fill="#1d2b36" font-weight="bold">Regional Orchestration Exchange</text>
-<text x="770" y="313" text-anchor="middle" font-size="9" fill="#ed8b00" font-weight="bold">Chapter 11</text>
+<text x="770" y="291" text-anchor="middle" font-size="11" fill="#1d2b36" font-weight="bold">Regional</text>
+<text x="770" y="305" text-anchor="middle" font-size="11" fill="#1d2b36" font-weight="bold">Orchestration Exchange</text>
+<text x="770" y="319" text-anchor="middle" font-size="9" fill="#ed8b00" font-weight="bold">Chapter 11</text>
 <rect x="685.0" y="412.0" width="170" height="56" rx="10" fill="#fff" stroke="#ed8b00" stroke-width="2.5"/>
 <text x="770" y="437" text-anchor="middle" font-size="11" fill="#1d2b36" font-weight="bold">A mesh of ROXes</text>
 <text x="770" y="453" text-anchor="middle" font-size="9" fill="#ed8b00" font-weight="bold">Chapter 11</text>

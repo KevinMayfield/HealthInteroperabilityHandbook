@@ -7,8 +7,8 @@
 <line x1="20" y1="250" x2="980" y2="250" stroke="#1f6fb2" stroke-width="2.5" stroke-dasharray="10 6"/>
 <text x="970" y="242" text-anchor="end" font-size="11" fill="#1f6fb2" font-weight="bold">what is described</text>
 <text x="970" y="270" text-anchor="end" font-size="11" fill="#1f6fb2" font-weight="bold">what is built and run</text>
-<polygon points="500,96 600,180 640,250 360,250 410,170" fill="#fff" stroke="#007f3b" stroke-width="3"/>
-<polygon points="360,250 640,250 760,330 850,450 800,560 640,630 360,630 200,560 150,450 240,330" fill="#fff" fill-opacity="0.9" stroke="#007f3b" stroke-width="3" stroke-dasharray="8 5"/>
+<polygon points="500,84 592,132 630,190 660,250 340,250 372,185 408,132" fill="#fff" stroke="#007f3b" stroke-width="3"/>
+<polygon points="340,250 660,250 775,290 815,360 855,450 800,560 640,630 360,630 200,560 145,450 185,360 225,290" fill="#fff" fill-opacity="0.9" stroke="#007f3b" stroke-width="3" stroke-dasharray="8 5"/>
 <text x="500" y="150" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Infrastructure people name</text>
 <rect x="420.6" y="161" width="158.8" height="20" rx="10" fill="#0072ce"/>
 <text x="500" y="175" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">Trust Integration Engine</text>
