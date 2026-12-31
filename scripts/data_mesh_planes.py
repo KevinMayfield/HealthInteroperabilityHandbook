@@ -4,6 +4,8 @@
   SQL when the analytical store is FHIR based; REST writes inside a system, events between systems.
 - images/sql_and_fhir_rest.svg: the gist: SQL and FHIR REST reading the same FHIR-based store; events, not REST
   writes, between systems.
+- images/operational_data_lake_simple.svg: the gist: events feed one FHIR repository straddling the divide;
+  clinicians use FHIR REST, analysts SQL.
 - images/operational_data_lake.svg: before, an overnight ETL loads a lake in the analytical plane; after, the
   network's events feed a FHIR repository that straddles the divide and serves both planes.
 - images/data_planes_divide.svg: the great divide of data. The operational plane moves data between
@@ -369,6 +371,31 @@ def sql_rest():
     return s.svg()
 
 
+def lake_simple():
+    s = Svg(1000, 440, "Operational data lake, the gist: events feed a FHIR repository that straddles the divide; clinicians read it now, analysts read it later")
+    s.text(500, 34, "The operational data lake, in one picture", 22, INK, bold=True)
+    s.text(500, 57, "Fed by events as they happen, one FHIR repository serves both planes.", 12, MUTED)
+    s.a(f'<rect x="30" y="80" width="940" height="130" rx="10" fill="{OPS}" fill-opacity="0.06" stroke="{OPS}" stroke-width="2"/>')
+    s.text(46, 102, "Operational plane", 13, OPS, "start", True)
+    s.a(f'<rect x="30" y="250" width="940" height="130" rx="10" fill="{ANA}" fill-opacity="0.06" stroke="{ANA}" stroke-width="2"/>')
+    s.text(46, 370, "Analytical plane", 13, ANA, "start", True)
+    s.box(70, 120, 180, 64, "The network", ["events as they happen"], OPS)
+    s.a(f'<rect x="400" y="140" width="200" height="180" rx="14" fill="#fff" stroke="{GOV}" stroke-width="3"/>')
+    s.text(500, 222, "FHIR repository", 16, INK, bold=True)
+    s.text(500, 244, "one contract", 11, MUTED)
+    s.arrow(250, 160, 400, 180, EVT, 3.5)
+    s.chip(325, 148, "events", EVT)
+    s.box(750, 120, 180, 64, "Clinicians", ["care now"], OPS)
+    s.box(750, 290, 180, 64, "Analysts", ["analysis later"], ANA)
+    s.arrow(600, 165, 750, 152, OPS, 3, both=True)
+    s.chip(675, 140, "FHIR REST", OPS)
+    s.arrow(600, 295, 750, 322, ANA, 3, both=True)
+    s.chip(675, 288, "SQL", ANA)
+    s.text(500, 410, "No overnight load: the event stream is the pipeline.", 12, INK, bold=True)
+    s.text(500, 430, "Illustrative", 10, MUTED)
+    return s.svg()
+
+
 def write(svg_text, name):
     """Write images/<name>.svg and, if rsvg-convert is installed, a 1600px wide PNG beside it."""
     import os, shutil, subprocess
@@ -386,6 +413,7 @@ def write(svg_text, name):
 if __name__ == "__main__":
     write(overview(), "data_planes_overview")
     write(divide(), "data_planes_divide")
+    write(lake_simple(), "operational_data_lake_simple")
     write(lake(), "operational_data_lake")
     write(sql_rest(), "sql_and_fhir_rest")
     write(domains(), "data_mesh_domains")

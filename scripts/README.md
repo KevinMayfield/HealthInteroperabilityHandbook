@@ -32,7 +32,7 @@ python3 scripts/event_signals.py
 | `event_signals.py` | Where events are emitted | Chapter 8 |
 | `clearing_house_wagons.py` | The wagons at the clearing house | Chapter 21 |
 | `operational_vs_analytics.py` | Two views of the same railway | Chapter 21 |
-| `data_mesh_planes.py` | The two planes at a glance (users and interfaces; FHIR REST alongside SQL; REST writes inside a system, events between systems); SQL and FHIR REST side by side; The operational data lake (before and after); The great divide (Command, Event and Document Messages within the operational plane, data pipelines to the analytical plane, FHIR profiles as the contract across both); Data mesh on the railway (the four principles, by IHE domain); Layered models (conceptual, logical and physical for DAPB4121, EHDS and NW Genomics) | Chapter 17 |
+| `data_mesh_planes.py` | The two planes at a glance (users and interfaces; FHIR REST alongside SQL; REST writes inside a system, events between systems); SQL and FHIR REST side by side; The operational data lake (in one picture, and before and after); The great divide (Command, Event and Document Messages within the operational plane, data pipelines to the analytical plane, FHIR profiles as the contract across both); Data mesh on the railway (the four principles, by IHE domain); Layered models (conceptual, logical and physical for DAPB4121, EHDS and NW Genomics) | Chapter 17 |
 | `document_from_wagons.py` | Assembling the document from the wagons | Chapter 12 |
 | `order_entry_form.py` | Loading the wagons from the order form | Chapter 23 |
 | `core_wagons.py` | The patient, encounter, service request and diagnostic report wagons | Chapter 7 |

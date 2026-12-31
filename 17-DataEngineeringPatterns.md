@@ -45,6 +45,8 @@ analysts and data scientists read the same data through SQL and FHIR search. The
 into the yard as they pass. The divide doesn't disappear, but the pipeline across it becomes the event stream itself,
 and one store, to one contract, can serve both planes.
 
+![The operational data lake, in one picture: the network's events feed one FHIR repository that straddles the divide; clinicians read it through FHIR REST for care now, analysts through SQL for analysis later](images/operational_data_lake_simple.svg)
+
 ![The operational data lake: before, an overnight ETL loads a lake in the analytical plane that clinicians can't use; after, the network's events feed a FHIR repository that straddles the divide, read by applications through FHIR REST and by analysts and data scientists through SQL and FHIR search](images/operational_data_lake.svg)
 
 The NHS has the same divide, and this handbook spans it. Parts 1 to 3 are the **operational plane**; this part is
