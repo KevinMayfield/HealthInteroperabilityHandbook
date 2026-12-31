@@ -55,13 +55,13 @@ Around the core are two feeds in and a standard API out:
 
 ## Structure: a hexagonal architecture
 
-![IHE XDS as a hexagonal architecture: an EDMS whose core is a Document Registry and a Document Repository, joined by ITI-42; feeds in for patient identity (ADT, PIX ITI-8) and documents (MDM_T02, or ITI-41 or MHD ITI-65); a standard API out for document consumers, find (ITI-18 or MHD ITI-67) and retrieve (ITI-43 or MHD ITI-68)](../images/xds_hexagonal.svg)
+![IHE XDS as a hexagonal architecture: an EDMS whose core is a Document Registry and a Document Repository, joined by ITI-42; feeds in for patient identity (ADT, PIX ITI-8) and documents (MDM_T02, or ITI-41); a standard API out for document consumers, find (ITI-18) and retrieve (ITI-43)](../images/xds_hexagonal.svg)
 
 - **The core** is the Document Registry and the Document Repository. The dashed line between them is the logical
   split, which may also be a physical one.
 - **The ports** are the patient identity feed, the document feed, and the find and retrieve API.
-- **The adapters** connect each system: the TIE for `ADT` and `MDM_T02`, an XDS or FHIR system for ITI-41 or
-  ITI-65, and each consumer through XDS or MHD.
+- **The adapters** connect each system: the TIE for `ADT` and `MDM_T02`, an XDS document source for ITI-41, and
+  each consumer through the XDS API.
 
 Compared with the [Trust Integration Engine](01-TrustIntegrationEngine.md#structure-a-hexagonal-architecture), the
 hexagon has turned around. The TIE's outbound ports **push** messages to systems; the XDS outbound ports are an API
@@ -73,11 +73,71 @@ that consumers **pull** from.
 |---|---|---|
 | Patient identity | PAS, through the TIE, to the registry | `ADT` as PIX ITI-8 |
 | Document in | EPR, LIMS or RIS, through the TIE, to the repository | `MDM_T02` (generally accepted), or `ORU_R01` with an embedded PDF |
-| Document in, IHE | XDS or FHIR document source to the repository | ITI-41, or MHD ITI-65 |
+| Document in, IHE | XDS document source to the repository | ITI-41, or MHD ITI-65 ([below](#modernising-xds-mhd-adds-a-fhir-api)) |
 | Register | Repository to registry | ITI-42 |
 | Find | Consumer to registry | ITI-18, or MHD ITI-67 |
 | Retrieve | Consumer to repository | ITI-43, or MHD ITI-68 |
 {:.grid}
+
+## Modernising XDS: MHD adds a FHIR API
+
+XDS's API is SOAP web services, which suits an EPR or a shared care record platform but not a web or mobile app.
+IHE [Mobile access to Health Documents (MHD)](https://profiles.ihe.net/ITI/MHD/) offers the same document sharing
+through FHIR REST: a document's metadata is a `DocumentReference`, the document is a `Binary` (or an attachment), and
+submission sets and folders are `List` resources.
+
+| Interaction | XDS (SOAP) | MHD (FHIR REST) |
+|---|---|---|
+| Provide a document | [ITI-41](https://profiles.ihe.net/ITI/TF/Volume2/ITI-41.html) Provide and Register Document Set-b | [ITI-65](https://profiles.ihe.net/ITI/MHD/ITI-65.html) Provide Document Bundle: a FHIR transaction `POST` |
+| Find documents | [ITI-18](https://profiles.ihe.net/ITI/TF/Volume2/ITI-18.html) Registry Stored Query | [ITI-67](https://profiles.ihe.net/ITI/MHD/ITI-67.html) Find Document References: `GET DocumentReference?patient=...`; and [ITI-66](https://profiles.ihe.net/ITI/MHD/ITI-66.html) Find Document Lists |
+| Retrieve a document | [ITI-43](https://profiles.ihe.net/ITI/TF/Volume2/ITI-43.html) Retrieve Document Set | [ITI-68](https://profiles.ihe.net/ITI/MHD/ITI-68.html) Retrieve Document: `GET` the document's URL |
+{:.grid}
+
+**Modernising doesn't mean replacing.** An existing XDS registry and repository can be given MHD interfaces by
+adding an **MHD facade** in front of them: the MHD Document Recipient grouped with an XDS Document Source, so an
+ITI-65 arrives and is passed on as ITI-41, and the MHD Document Responder grouped with an XDS Document Consumer, so
+ITI-67 and ITI-68 are answered with ITI-18 and ITI-43. The facade is a
+[Message Translator](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageTranslator.html), mapping
+FHIR `DocumentReference` to and from XDS metadata.
+
+![XDS modernised with IHE MHD: the same Document Registry and Document Repository; an MHD facade adds FHIR ports, Provide Document Bundle (ITI-65) in from FHIR document sources, and Find Document References (ITI-67) and Retrieve Document (ITI-68) out to FHIR consumers, alongside the existing XDS ports (ITI-8, MDM_T02, ITI-41 in; ITI-18, ITI-43 out)](../images/xds_mhd_hexagonal.svg)
+
+This is where the hexagonal architecture pays off. The core, the registry and the repository, doesn't change. MHD
+adds **new ports and adapters**: an ITI-65 port in for FHIR document sources, and ITI-67 and ITI-68 ports out for
+FHIR consumers such as apps, portals and national services. The XDS ports stay, so existing EPRs and the TIE carry on
+as before, and systems move to FHIR one at a time. The patient identity feed can modernise the same way, with
+[PIXm](https://profiles.ihe.net/ITI/PIXm/) or [PMIR](https://profiles.ihe.net/ITI/PMIR/) in FHIR alongside the HL7 v2
+`ADT` feed.
+
+## Across communities: XCA and Scatter-Gather
+
+An XDS registry serves one **community**: a Trust, a region or a country, with one patient identity domain. To find
+documents held in other communities, IHE adds
+[Cross-Community Access (XCA)](https://profiles.ihe.net/ITI/TF/Volume1/ch-18.html). Each community gets two gateways:
+
+| Actor | Role | Transactions |
+|---|---|---|
+| **Initiating Gateway** | Takes a local consumer's query or retrieve, sends it to every other community, and combines the answers | Receives ITI-18 and ITI-43 locally; sends ITI-38 and ITI-39 |
+| **Responding Gateway** | Answers other communities' queries and retrieves from its own registry and repositories | Receives [Cross Gateway Query \[ITI-38\]](https://profiles.ihe.net/ITI/TF/Volume2/ITI-38.html) and [Cross Gateway Retrieve \[ITI-39\]](https://profiles.ihe.net/ITI/TF/Volume2/ITI-39.html) |
+{:.grid}
+
+**The Enterprise Integration Pattern is [Scatter-Gather](https://www.enterpriseintegrationpatterns.com/patterns/messaging/BroadcastAggregate.html).**
+The Initiating Gateway broadcasts each query to every Responding Gateway (the scatter), then an
+[Aggregator](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Aggregator.html) combines the replies into
+one answer for the consumer (the gather). Each gateway is also a
+[Messaging Gateway](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessagingGateway.html): it hides
+the other communities behind the interface the consumer already uses, so the consumer asks once, with ITI-18 and
+ITI-43, for local and remote documents alike.
+
+![IHE XCA as a hexagonal architecture: in community A, a document consumer asks once through ITI-18 and ITI-43; the Initiating Gateway scatters ITI-38 queries and ITI-39 retrieves to the Responding Gateways of communities B and C and gathers the answers](../images/xca_hexagonal.svg)
+
+In the hexagon, XCA adds a port on each side of the community: an outbound port for the Initiating Gateway, and an
+inbound port for the Responding Gateway, which other communities' Initiating Gateways call. The core, the registry and
+the repository, doesn't change.
+
+Each community has its own patient identifiers, so the gateways must also agree which patient is meant. That is
+[Cross-Community Patient Discovery (XCPD)](https://profiles.ihe.net/ITI/TF/Volume1/ch-27.html), the cross-community
+counterpart of the PIX feed.
 
 ## Consequences
 
@@ -88,8 +148,7 @@ that consumers **pull** from.
   indexes.
 - **Consumers choose.** Systems fetch what they need when they need it, instead of receiving everything in advance.
 - **It scales out.** With a physical split, each organisation keeps its own repository and a shared registry joins
-  them; [Cross-Community Access (XCA)](https://profiles.ihe.net/ITI/TF/Volume1/ch-18.html) joins registries
-  between communities.
+  them; [XCA](#across-communities-xca-and-scatter-gather) joins communities, each with its own registry.
 
 **Costs:**
 
@@ -114,11 +173,15 @@ that consumers **pull** from.
 
 - [Trust Integration Engine](01-TrustIntegrationEngine.md): the usual source of the patient identity feed and
   the `MDM_T02` document feed.
-- [MHD](https://profiles.ihe.net/ITI/MHD/): the same actors and pattern with a FHIR REST API (`DocumentReference`,
-  `Binary`).
+- [MHD](#modernising-xds-mhd-adds-a-fhir-api): the same pattern with a FHIR REST API (`DocumentReference`,
+  `Binary`), added to XDS as a facade.
+- [XCA](#across-communities-xca-and-scatter-gather): XDS across communities, using the EIP Scatter-Gather.
 
 ## Further reading
 
 - IHE, [Cross-Enterprise Document Sharing (XDS.b)](https://profiles.ihe.net/ITI/TF/Volume1/ch-10.html)
 - IHE, [Mobile access to Health Documents (MHD)](https://profiles.ihe.net/ITI/MHD/)
+- IHE, [PIXm](https://profiles.ihe.net/ITI/PIXm/) and [PMIR](https://profiles.ihe.net/ITI/PMIR/)
+- IHE, [Cross-Community Access (XCA)](https://profiles.ihe.net/ITI/TF/Volume1/ch-18.html)
+- Gregor Hohpe and Bobby Woolf, [Scatter-Gather](https://www.enterpriseintegrationpatterns.com/patterns/messaging/BroadcastAggregate.html)
 - Alistair Cockburn, [Hexagonal Architecture](https://alistair.cockburn.us/hexagonal-architecture/)

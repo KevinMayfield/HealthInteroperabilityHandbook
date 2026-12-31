@@ -39,13 +39,13 @@
 <text x="239.91188803640625" y="350" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">MDM_T02</text>
 <line x1="295.8" y1="363" x2="400" y2="420" stroke="#55636e" stroke-width="1" stroke-dasharray="3 4"/>
 <rect x="30" y="465" width="170" height="66" rx="8" fill="#fff" stroke="#00857a" stroke-width="2.5"/>
-<text x="115.0" y="495.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Document sources (IHE)</text>
-<text x="115.0" y="511.0" text-anchor="middle" font-size="10" fill="#55636e">XDS or FHIR systems</text>
+<text x="115.0" y="495.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">XDS document sources</text>
+<text x="115.0" y="511.0" text-anchor="middle" font-size="10" fill="#55636e">XDS systems</text>
 <rect x="280.7" y="488" width="16" height="20" rx="3" fill="#fff" stroke="#00857a" stroke-width="2.5"/>
 <line x1="200.0" y1="498.0" x2="271.7" y2="498.0" stroke="#00857a" stroke-width="2.5"/>
 <path d="M280.7 498.0 L270.8 502.8 L270.8 493.2 z" fill="#00857a"/>
-<rect x="206.0" y="471" width="109.2" height="20" rx="10" fill="#00857a"/>
-<text x="260.6" y="485" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">ITI-41 or ITI-65</text>
+<rect x="216.7" y="471" width="47.2" height="20" rx="10" fill="#00857a"/>
+<text x="240.34490073829846" y="485" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">ITI-41</text>
 <line x1="296.7" y1="498" x2="400" y2="440" stroke="#55636e" stroke-width="1" stroke-dasharray="3 4"/>
 <text x="115" y="558" text-anchor="middle" font-size="10" fill="#55636e">MDM_T02 is generally accepted;</text>
 <text x="115" y="572" text-anchor="middle" font-size="10" fill="#55636e">ITI-41 is the official feed</text>
@@ -60,28 +60,28 @@
 <line x1="729.2" y1="290.0" x2="841.0" y2="290.0" stroke="#0072ce" stroke-width="2.5"/>
 <path d="M850.0 290.0 L840.1 294.8 L840.1 285.2 z" fill="#0072ce"/>
 <path d="M720.2 290.0 L730.1 285.2 L730.1 294.8 z" fill="#0072ce"/>
-<rect x="730.5" y="263" width="109.2" height="20" rx="10" fill="#0072ce"/>
-<text x="785.0881119635937" y="277" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">ITI-18 or ITI-67</text>
-<text x="785.0881119635937" y="308" text-anchor="middle" font-size="10" fill="#0072ce" font-weight="bold">find</text>
+<rect x="761.5" y="265" width="47.2" height="20" rx="10" fill="#0072ce"/>
+<text x="785.0881119635937" y="279" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">ITI-18</text>
+<text x="785.0881119635937" y="306" text-anchor="middle" font-size="10" fill="#0072ce" font-weight="bold">find</text>
 <line x1="600.0" y1="262" x2="704.1762239271875" y2="290" stroke="#55636e" stroke-width="1" stroke-dasharray="3 4"/>
 <rect x="704.2" y="430" width="16" height="20" rx="3" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
 <line x1="729.2" y1="440.0" x2="841.0" y2="440.0" stroke="#0072ce" stroke-width="2.5"/>
 <path d="M850.0 440.0 L840.1 444.8 L840.1 435.2 z" fill="#0072ce"/>
 <path d="M720.2 440.0 L730.1 435.2 L730.1 444.8 z" fill="#0072ce"/>
-<rect x="730.5" y="413" width="109.2" height="20" rx="10" fill="#0072ce"/>
-<text x="785.0881119635937" y="427" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">ITI-43 or ITI-68</text>
-<text x="785.0881119635937" y="458" text-anchor="middle" font-size="10" fill="#0072ce" font-weight="bold">retrieve</text>
+<rect x="761.5" y="415" width="47.2" height="20" rx="10" fill="#0072ce"/>
+<text x="785.0881119635937" y="429" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">ITI-43</text>
+<text x="785.0881119635937" y="456" text-anchor="middle" font-size="10" fill="#0072ce" font-weight="bold">retrieve</text>
 <line x1="600.0" y1="430" x2="704.1762239271875" y2="440" stroke="#55636e" stroke-width="1" stroke-dasharray="3 4"/>
 <text x="115" y="180" text-anchor="middle" font-size="13" fill="#1d2b36" font-weight="bold">Feeds in</text>
 <text x="880" y="180" text-anchor="middle" font-size="13" fill="#1d2b36" font-weight="bold">Standard API</text>
-<text x="880" y="198" text-anchor="middle" font-size="10" fill="#55636e">XDS (SOAP) or MHD (FHIR)</text>
-<rect x="300" y="636" width="14" height="14" rx="3" fill="#7c4dbe"/>
-<text x="320" y="648" text-anchor="start" font-size="11" fill="#1d2b36">patient identity (event)</text>
-<rect x="495.2" y="636" width="14" height="14" rx="3" fill="#00857a"/>
-<text x="515.2" y="648" text-anchor="start" font-size="11" fill="#1d2b36">document feed</text>
-<rect x="621.1" y="636" width="14" height="14" rx="3" fill="#0072ce"/>
-<text x="641.1" y="648" text-anchor="start" font-size="11" fill="#1d2b36">API: find and retrieve</text>
-<rect x="803.7" y="636" width="14" height="14" rx="3" fill="#4a535c"/>
-<text x="823.7" y="648" text-anchor="start" font-size="11" fill="#1d2b36">core actor</text>
-<text x="500" y="684" text-anchor="middle" font-size="10" fill="#55636e">After Alistair Cockburn, Hexagonal Architecture, and IHE ITI XDS.b and MHD</text>
+<text x="880" y="198" text-anchor="middle" font-size="10" fill="#55636e">XDS (SOAP)</text>
+<rect x="320" y="636" width="14" height="14" rx="3" fill="#7c4dbe"/>
+<text x="340" y="648" text-anchor="start" font-size="11" fill="#1d2b36">patient identity (event)</text>
+<rect x="515.2" y="636" width="14" height="14" rx="3" fill="#00857a"/>
+<text x="535.2" y="648" text-anchor="start" font-size="11" fill="#1d2b36">document feed</text>
+<rect x="641.1" y="636" width="14" height="14" rx="3" fill="#0072ce"/>
+<text x="661.1" y="648" text-anchor="start" font-size="11" fill="#1d2b36">XDS API</text>
+<rect x="729.2" y="636" width="14" height="14" rx="3" fill="#4a535c"/>
+<text x="749.2" y="648" text-anchor="start" font-size="11" fill="#1d2b36">core actor</text>
+<text x="500" y="684" text-anchor="middle" font-size="10" fill="#55636e">After Alistair Cockburn, Hexagonal Architecture, and IHE ITI XDS.b</text>
 </svg>
