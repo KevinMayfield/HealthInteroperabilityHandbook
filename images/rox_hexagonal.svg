@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 764" font-family="Helvetica, Arial, sans-serif">
+<title>The Regional Orchestration Exchange as a hexagonal architecture, an evolution of the Trust Integration Engine and the Message/Topic Broker: ADT and PIX, OML_O21 orders and event notifications and streams in; ORU_R01 results, event notifications and topic event notifications out</title>
+<rect width="1000" height="764" fill="#fff"/>
+<text x="500" y="34" text-anchor="middle" font-size="22" fill="#1d2b36" font-weight="bold">Regional Orchestration Exchange: a TIE and a topic broker, for a region</text>
+<text x="500" y="57" text-anchor="middle" font-size="12" fill="#55636e">Orders and events in; results, events and topic notifications out. It orchestrates the regional workflow, order to result.</text>
+<polygon points="712.2,497.5 500.0,620.0 287.8,497.5 287.8,252.5 500.0,130.0 712.2,252.5" fill="#007f3b" fill-opacity="0.06" stroke="#007f3b" stroke-width="3"/>
+<text x="500" y="196" text-anchor="middle" font-size="15" fill="#007f3b" font-weight="bold">ROX</text>
+<text x="500" y="212" text-anchor="middle" font-size="11" fill="#55636e">Regional Orchestration Exchange</text>
+<rect x="400" y="240" width="200" height="60" rx="8" fill="#fff" stroke="#4a535c" stroke-width="2.5"/>
+<text x="500.0" y="267.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Process Manager</text>
+<text x="500.0" y="283.0" text-anchor="middle" font-size="10" fill="#55636e">orchestrates order to result</text>
+<rect x="400" y="335" width="200" height="60" rx="8" fill="#fff" stroke="#4a535c" stroke-width="2.5"/>
+<text x="500.0" y="362.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Router and Translator</text>
+<text x="500.0" y="378.0" text-anchor="middle" font-size="10" fill="#55636e">between formats, not within</text>
+<rect x="400" y="430" width="200" height="60" rx="8" fill="#fff" stroke="#4a535c" stroke-width="2.5"/>
+<text x="500.0" y="457.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Topics and subscriptions</text>
+<text x="500.0" y="473.0" text-anchor="middle" font-size="10" fill="#55636e">the broker: who wants what</text>
+<rect x="20" y="250" width="160" height="310" rx="8" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
+<text x="100.0" y="274" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Participants</text>
+<text x="100.0" y="292" text-anchor="middle" font-size="10" fill="#55636e">Trusts, GP and national</text>
+<text x="100.0" y="305" text-anchor="middle" font-size="10" fill="#55636e">services: each connects</text>
+<text x="100.0" y="318" text-anchor="middle" font-size="10" fill="#55636e">once, through its own</text>
+<text x="100.0" y="331" text-anchor="middle" font-size="10" fill="#55636e">TIE or API</text>
+<text x="100.0" y="533" text-anchor="middle" font-size="10" fill="#0072ce" font-weight="bold">orders placed;</text>
+<text x="100.0" y="546" text-anchor="middle" font-size="10" fill="#0072ce" font-weight="bold">events raised</text>
+<rect x="279.8" y="290" width="16" height="20" rx="3" fill="#fff" stroke="#7c4dbe" stroke-width="2.5"/>
+<line x1="180.0" y1="300.0" x2="270.8" y2="300.0" stroke="#7c4dbe" stroke-width="2.5"/>
+<path d="M279.8 300.0 L269.9 304.8 L269.9 295.2 z" fill="#7c4dbe"/>
+<rect x="186.0" y="275" width="96.8" height="20" rx="10" fill="#7c4dbe"/>
+<text x="234.4" y="289" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">ADT, PIX ITI-8</text>
+<text x="234.4" y="316" text-anchor="middle" font-size="10" fill="#7c4dbe" font-weight="bold">in: patients</text>
+<line x1="295.8" y1="300" x2="400" y2="365" stroke="#55636e" stroke-width="1" stroke-dasharray="3 4"/>
+<rect x="279.8" y="380" width="16" height="20" rx="3" fill="#fff" stroke="#d5281b" stroke-width="2.5"/>
+<line x1="180.0" y1="390.0" x2="270.8" y2="390.0" stroke="#d5281b" stroke-width="2.5"/>
+<path d="M279.8 390.0 L269.9 394.8 L269.9 385.2 z" fill="#d5281b"/>
+<rect x="203.2" y="365" width="53.4" height="20" rx="10" fill="#d5281b"/>
+<text x="229.91188803640625" y="379" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">OML_O21</text>
+<text x="229.91188803640625" y="406" text-anchor="middle" font-size="10" fill="#d5281b" font-weight="bold">in: orders</text>
+<line x1="295.8" y1="390" x2="400" y2="270" stroke="#55636e" stroke-width="1" stroke-dasharray="3 4"/>
+<rect x="279.8" y="480" width="16" height="20" rx="3" fill="#fff" stroke="#7c4dbe" stroke-width="2.5"/>
+<line x1="180.0" y1="490.0" x2="270.8" y2="490.0" stroke="#7c4dbe" stroke-width="2.5"/>
+<path d="M279.8 490.0 L269.9 494.8 L269.9 485.2 z" fill="#7c4dbe"/>
+<rect x="206.3" y="465" width="47.2" height="20" rx="10" fill="#7c4dbe"/>
+<text x="229.91188803640625" y="479" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">Events</text>
+<text x="229.91188803640625" y="506" text-anchor="middle" font-size="10" fill="#7c4dbe" font-weight="bold">in: events, streams</text>
+<line x1="295.8" y1="490" x2="400" y2="460" stroke="#55636e" stroke-width="1" stroke-dasharray="3 4"/>
+<rect x="840" y="230" width="140" height="310" rx="8" fill="#fff" stroke="#ed8b00" stroke-width="2.5"/>
+<text x="910.0" y="254" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Recipients</text>
+<text x="910.0" y="272" text-anchor="middle" font-size="10" fill="#55636e">order placers,</text>
+<text x="910.0" y="285" text-anchor="middle" font-size="10" fill="#55636e">laboratories,</text>
+<text x="910.0" y="298" text-anchor="middle" font-size="10" fill="#55636e">subscribers</text>
+<text x="910.0" y="513" text-anchor="middle" font-size="10" fill="#ed8b00" font-weight="bold">HL7 v2 or FHIR,</text>
+<text x="910.0" y="526" text-anchor="middle" font-size="10" fill="#ed8b00" font-weight="bold">as each prefers</text>
+<rect x="704.2" y="280" width="16" height="20" rx="3" fill="#fff" stroke="#00857a" stroke-width="2.5"/>
+<line x1="720.2" y1="290.0" x2="831.0" y2="290.0" stroke="#00857a" stroke-width="2.5"/>
+<path d="M840.0 290.0 L830.1 294.8 L830.1 285.2 z" fill="#00857a"/>
+<rect x="753.4" y="265" width="53.4" height="20" rx="10" fill="#00857a"/>
+<text x="780.0881119635937" y="279" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">ORU_R01</text>
+<text x="780.0881119635937" y="306" text-anchor="middle" font-size="10" fill="#00857a" font-weight="bold">out: results</text>
+<line x1="600.0" y1="270" x2="704.1762239271875" y2="290" stroke="#55636e" stroke-width="1" stroke-dasharray="3 4"/>
+<rect x="704.2" y="375" width="16" height="20" rx="3" fill="#fff" stroke="#7c4dbe" stroke-width="2.5"/>
+<line x1="720.2" y1="385.0" x2="831.0" y2="385.0" stroke="#7c4dbe" stroke-width="2.5"/>
+<path d="M840.0 385.0 L830.1 389.8 L830.1 380.2 z" fill="#7c4dbe"/>
+<rect x="756.5" y="360" width="47.2" height="20" rx="10" fill="#7c4dbe"/>
+<text x="780.0881119635937" y="374" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">Events</text>
+<text x="780.0881119635937" y="401" text-anchor="middle" font-size="10" fill="#7c4dbe" font-weight="bold">out: to a recipient</text>
+<line x1="600.0" y1="270" x2="704.1762239271875" y2="385" stroke="#55636e" stroke-width="1" stroke-dasharray="3 4"/>
+<rect x="704.2" y="470" width="16" height="20" rx="3" fill="#fff" stroke="#ed8b00" stroke-width="2.5"/>
+<line x1="720.2" y1="480.0" x2="831.0" y2="480.0" stroke="#ed8b00" stroke-width="2.5"/>
+<path d="M840.0 480.0 L830.1 484.8 L830.1 475.2 z" fill="#ed8b00"/>
+<rect x="737.9" y="455" width="84.4" height="20" rx="10" fill="#ed8b00"/>
+<text x="780.0881119635937" y="469" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">Topic events</text>
+<text x="780.0881119635937" y="496" text-anchor="middle" font-size="10" fill="#ed8b00" font-weight="bold">out: subscribers</text>
+<line x1="600.0" y1="460" x2="704.1762239271875" y2="480" stroke="#55636e" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="100" y="236" text-anchor="middle" font-size="13" fill="#1d2b36" font-weight="bold">In</text>
+<text x="910" y="216" text-anchor="middle" font-size="13" fill="#1d2b36" font-weight="bold">Out</text>
+<rect x="40" y="636" width="920" height="44" rx="8" fill="#007f3b" fill-opacity="0.08" stroke="#007f3b" stroke-width="1.5"/>
+<text x="500" y="654" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">An evolution of the Trust Integration Engine and the Message/Topic Broker, at regional scale</text>
+<text x="500" y="671" text-anchor="middle" font-size="11" fill="#55636e">Stricter than a TIE: conformant HL7 v2, FHIR and IHE in; it translates between formats, not within them</text>
+<rect x="250" y="702" width="14" height="14" rx="3" fill="#7c4dbe"/>
+<text x="270" y="714" text-anchor="start" font-size="11" fill="#1d2b36">event</text>
+<rect x="331.5" y="702" width="14" height="14" rx="3" fill="#d5281b"/>
+<text x="351.5" y="714" text-anchor="start" font-size="11" fill="#1d2b36">command (order)</text>
+<rect x="476.0" y="702" width="14" height="14" rx="3" fill="#00857a"/>
+<text x="496.0" y="714" text-anchor="start" font-size="11" fill="#1d2b36">document (result)</text>
+<rect x="633.1" y="702" width="14" height="14" rx="3" fill="#ed8b00"/>
+<text x="653.1" y="714" text-anchor="start" font-size="11" fill="#1d2b36">topic</text>
+<rect x="714.6" y="702" width="14" height="14" rx="3" fill="#4a535c"/>
+<text x="734.6" y="714" text-anchor="start" font-size="11" fill="#1d2b36">core</text>
+<text x="500" y="748" text-anchor="middle" font-size="10" fill="#55636e">After Alistair Cockburn, Hexagonal Architecture, and Hohpe and Woolf: Message Broker, Publish-Subscribe Channel, Process Manager</text>
+</svg>

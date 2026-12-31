@@ -90,8 +90,9 @@ Where software engineering hands over to data engineering: the data mesh pattern
 
 [Health Infrastructure Patterns](infrastructure/index.md) describes the infrastructure the handbook's messages move
 on, one type at a time: [1. Trust Integration Engine](infrastructure/01-TrustIntegrationEngine.md),
-[2. IHE XDS: Cross-Enterprise Document Sharing](infrastructure/02-XDSDocumentSharing.md) and
-[3. Health Information Exchange](infrastructure/03-HealthInformationExchange.md).
+[2. IHE XDS: Cross-Enterprise Document Sharing](infrastructure/02-XDSDocumentSharing.md),
+[3. Health Information Exchange](infrastructure/03-HealthInformationExchange.md) and
+[4. Regional Orchestration Exchange](infrastructure/04-RegionalOrchestrationExchange.md).
 
 ## Chapter outlines
 

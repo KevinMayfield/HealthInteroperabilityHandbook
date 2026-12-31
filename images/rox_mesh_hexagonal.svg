@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" font-family="Helvetica, Arial, sans-serif">
+<title>A mesh of Regional Orchestration Exchanges: four ROXes joined by Messaging Bridges, each delivering locally to its own participants inside its own information governance boundary; an order from a Trust in region A reaches a laboratory in region C through ROX A and ROX C</title>
+<rect width="1000" height="720" fill="#fff"/>
+<text x="500" y="34" text-anchor="middle" font-size="22" fill="#1d2b36" font-weight="bold">A mesh of ROXes: each delivers locally</text>
+<text x="500" y="57" text-anchor="middle" font-size="12" fill="#55636e">Each region owns its ROX, its participants and its data sharing agreements. Only what must cross a boundary crosses.</text>
+<rect x="40" y="115" width="400" height="230" rx="16" fill="#007f3b" fill-opacity="0.05" stroke="#007f3b" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="54" y="133" text-anchor="start" font-size="10" fill="#007f3b" font-weight="bold">Region A: IG boundary</text>
+<rect x="560" y="115" width="400" height="230" rx="16" fill="#007f3b" fill-opacity="0.05" stroke="#007f3b" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="946" y="133" text-anchor="end" font-size="10" fill="#007f3b" font-weight="bold">Region B: IG boundary</text>
+<rect x="40" y="385" width="400" height="230" rx="16" fill="#007f3b" fill-opacity="0.05" stroke="#007f3b" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="54" y="403" text-anchor="start" font-size="10" fill="#007f3b" font-weight="bold">Region C: IG boundary</text>
+<rect x="560" y="385" width="400" height="230" rx="16" fill="#007f3b" fill-opacity="0.05" stroke="#007f3b" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="946" y="403" text-anchor="end" font-size="10" fill="#007f3b" font-weight="bold">Region D: IG boundary</text>
+<line x1="330" y1="230" x2="670" y2="230" stroke="#55636e" stroke-width="2"/>
+<line x1="330" y1="500" x2="670" y2="500" stroke="#55636e" stroke-width="2"/>
+<line x1="330" y1="230" x2="330" y2="500" stroke="#ed8b00" stroke-width="4"/>
+<line x1="670" y1="230" x2="670" y2="500" stroke="#55636e" stroke-width="2"/>
+<line x1="330" y1="230" x2="670" y2="500" stroke="#55636e" stroke-width="2"/>
+<line x1="670" y1="230" x2="330" y2="500" stroke="#55636e" stroke-width="2"/>
+<rect x="445.4" y="211" width="109.2" height="20" rx="10" fill="#4a535c"/>
+<text x="500" y="225" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">Messaging Bridge</text>
+<rect x="423.7" y="354" width="152.6" height="20" rx="10" fill="#4a535c"/>
+<text x="500" y="368" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">routes shared by Gossip</text>
+<polygon points="392.4,266.0 330.0,302.0 267.6,266.0 267.6,194.0 330.0,158.0 392.4,194.0" fill="#fff" stroke="#007f3b" stroke-width="3"/>
+<text x="330" y="222" text-anchor="middle" font-size="14" fill="#007f3b" font-weight="bold">ROX A</text>
+<text x="330" y="240" text-anchor="middle" font-size="10" fill="#55636e">local delivery</text>
+<polygon points="732.4,266.0 670.0,302.0 607.6,266.0 607.6,194.0 670.0,158.0 732.4,194.0" fill="#fff" stroke="#007f3b" stroke-width="3"/>
+<text x="670" y="222" text-anchor="middle" font-size="14" fill="#007f3b" font-weight="bold">ROX B</text>
+<text x="670" y="240" text-anchor="middle" font-size="10" fill="#55636e">local delivery</text>
+<polygon points="392.4,536.0 330.0,572.0 267.6,536.0 267.6,464.0 330.0,428.0 392.4,464.0" fill="#fff" stroke="#007f3b" stroke-width="3"/>
+<text x="330" y="492" text-anchor="middle" font-size="14" fill="#007f3b" font-weight="bold">ROX C</text>
+<text x="330" y="510" text-anchor="middle" font-size="10" fill="#55636e">local delivery</text>
+<polygon points="732.4,536.0 670.0,572.0 607.6,536.0 607.6,464.0 670.0,428.0 732.4,464.0" fill="#fff" stroke="#007f3b" stroke-width="3"/>
+<text x="670" y="492" text-anchor="middle" font-size="14" fill="#007f3b" font-weight="bold">ROX D</text>
+<text x="670" y="510" text-anchor="middle" font-size="10" fill="#55636e">local delivery</text>
+<rect x="60" y="160" width="100" height="36" rx="8" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
+<text x="110.0" y="182.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Trust A1</text>
+<line x1="160" y1="178" x2="268" y2="230" stroke="#0072ce" stroke-width="1.5"/>
+<rect x="60" y="212" width="100" height="36" rx="8" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
+<text x="110.0" y="234.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Trust A2</text>
+<line x1="160" y1="230" x2="268" y2="230" stroke="#0072ce" stroke-width="1.5"/>
+<rect x="60" y="264" width="100" height="36" rx="8" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
+<text x="110.0" y="286.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">GP practices</text>
+<line x1="160" y1="282" x2="268" y2="230" stroke="#0072ce" stroke-width="1.5"/>
+<rect x="60" y="430" width="100" height="36" rx="8" fill="#fff" stroke="#d5281b" stroke-width="2.5"/>
+<text x="110.0" y="452.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Laboratory C1</text>
+<line x1="160" y1="448" x2="268" y2="500" stroke="#0072ce" stroke-width="1.5"/>
+<rect x="60" y="482" width="100" height="36" rx="8" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
+<text x="110.0" y="504.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Trust C2</text>
+<line x1="160" y1="500" x2="268" y2="500" stroke="#0072ce" stroke-width="1.5"/>
+<rect x="60" y="534" width="100" height="36" rx="8" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
+<text x="110.0" y="556.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">GP practices</text>
+<line x1="160" y1="552" x2="268" y2="500" stroke="#0072ce" stroke-width="1.5"/>
+<rect x="840" y="160" width="100" height="36" rx="8" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
+<text x="890.0" y="182.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Trust B1</text>
+<line x1="840" y1="178" x2="732" y2="230" stroke="#0072ce" stroke-width="1.5"/>
+<rect x="840" y="212" width="100" height="36" rx="8" fill="#fff" stroke="#d5281b" stroke-width="2.5"/>
+<text x="890.0" y="234.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Laboratory B2</text>
+<line x1="840" y1="230" x2="732" y2="230" stroke="#0072ce" stroke-width="1.5"/>
+<rect x="840" y="264" width="100" height="36" rx="8" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
+<text x="890.0" y="286.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">GP practices</text>
+<line x1="840" y1="282" x2="732" y2="230" stroke="#0072ce" stroke-width="1.5"/>
+<rect x="840" y="430" width="100" height="36" rx="8" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
+<text x="890.0" y="452.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Trust D1</text>
+<line x1="840" y1="448" x2="732" y2="500" stroke="#0072ce" stroke-width="1.5"/>
+<rect x="840" y="482" width="100" height="36" rx="8" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
+<text x="890.0" y="504.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Trust D2</text>
+<line x1="840" y1="500" x2="732" y2="500" stroke="#0072ce" stroke-width="1.5"/>
+<rect x="840" y="534" width="100" height="36" rx="8" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
+<text x="890.0" y="556.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Imaging D3</text>
+<line x1="840" y1="552" x2="732" y2="500" stroke="#0072ce" stroke-width="1.5"/>
+<rect x="177.8" y="354" width="208.4" height="20" rx="10" fill="#ed8b00"/>
+<text x="282" y="368" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">order: Trust A1 to Laboratory C1</text>
+<rect x="40" y="636" width="920" height="44" rx="8" fill="#007f3b" fill-opacity="0.08" stroke="#007f3b" stroke-width="1.5"/>
+<text x="500" y="654" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Conway's law: the network mirrors the organisations that run it, and that is used, not fought</text>
+<text x="500" y="671" text-anchor="middle" font-size="11" fill="#55636e">Each ROX keeps local delivery, local agreements and local governance; regions agree only what crosses between them</text>
+<text x="500" y="704" text-anchor="middle" font-size="10" fill="#55636e">After Hohpe and Woolf, Messaging Bridge; the Handbook, Chapter 9: Gossip; Melvin Conway, How Do Committees Invent? (1968)</text>
+</svg>

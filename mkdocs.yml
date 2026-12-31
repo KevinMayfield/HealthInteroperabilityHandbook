@@ -137,6 +137,7 @@ nav:
       - "1. Trust Integration Engine": infrastructure/01-TrustIntegrationEngine.md
       - "2. IHE XDS: Cross-Enterprise Document Sharing": infrastructure/02-XDSDocumentSharing.md
       - "3. Health Information Exchange": infrastructure/03-HealthInformationExchange.md
+      - "4. Regional Orchestration Exchange": infrastructure/04-RegionalOrchestrationExchange.md
   - About:
       - Contents: contents.md
       - All notebooks: notebooks/README.md

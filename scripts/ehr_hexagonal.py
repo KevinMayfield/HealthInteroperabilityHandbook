@@ -66,10 +66,12 @@ def draw(spec):
 
     ra = spec["right_actor"]
     actor(840, ra["top"], 140, ra["bottom"] - ra["top"], ra["title"], ra["sub"], ra["note"], ra["colour"])
-    for msg, how, yc, col, box in spec["right"]:
+    for row in spec["right"]:
+        msg, how, yc, col, box = row[:5]
+        one_way = len(row) > 5 and row[5] == "out"
         px = edge_x(yc, 1)
         port(px, yc, col)
-        s.arrow(px + 8, yc, 840, yc, col, 2.5, both=True)
+        s.arrow(px + 8, yc, 840, yc, col, 2.5, both=not one_way)
         w = 10 + 6.2 * len(msg)
         c = min((px + 8 + 840) / 2, 840 - w / 2 - 6)
         s.chip(c, yc - 14, msg, col)
