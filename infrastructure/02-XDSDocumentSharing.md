@@ -55,13 +55,33 @@ Around the core are two feeds in and a standard API out:
 
 ## Structure: a hexagonal architecture
 
-![IHE XDS as a hexagonal architecture: an EDMS whose core is a Document Registry and a Document Repository, joined by ITI-42; feeds in for patient identity (ADT, PIX ITI-8) and documents (MDM_T02, or ITI-41); a standard API out for document consumers, find (ITI-18) and retrieve (ITI-43)](../images/xds_hexagonal.svg)
+![IHE XDS as a hexagonal architecture: an EDMS whose core is a Document Registry and a Document Repository, joined by ITI-42; a Patient Identity Source sends ADT (PIX ITI-8); one Document Source actor sends the same document as HL7 v2 MDM_T02 or XDS ITI-41; one Document Consumer actor finds (ITI-18) and retrieves (ITI-43); the data model is the same in every format](../images/xds_hexagonal.svg)
 
 - **The core** is the Document Registry and the Document Repository. The dashed line between them is the logical
   split, which may also be a physical one.
 - **The ports** are the patient identity feed, the document feed, and the find and retrieve API.
 - **The adapters** connect each system: the TIE for `ADT` and `MDM_T02`, an XDS document source for ITI-41, and
   each consumer through the XDS API.
+
+### One actor, several formats
+
+The diagram draws each **actor** once. A Document Source, the document producer, is one actor whether it is an
+EPR, a LIMS, a RIS or an app; what varies is the **format** it uses to provide the document: HL7 v2 `MDM_T02`
+through the TIE, or XDS ITI-41. The choice is not binary, and it is not a choice of data. The document and its
+metadata are effectively the same data model in every format:
+
+| Metadata | HL7 v2 `MDM_T02` | XDS DocumentEntry | FHIR `DocumentReference` (MHD) |
+|---|---|---|---|
+| Patient | `PID-3` | `patientId` | `subject` |
+| Unique document id | `TXA-12` Unique Document Number | `uniqueId` | `masterIdentifier` |
+| Document type | `TXA-2` Document Type | `typeCode` | `type` |
+| Author | `TXA-9` Originator Code/Name | `author` | `author` |
+| The document | `OBX-5`, encapsulated data | the document, in the repository | `content.attachment`, or a `Binary` |
+{:.grid}
+
+So a producer can start with the format it already has, usually `MDM_T02`, and move to another without changing what
+it says. The same holds for the Document Consumer: one actor, the same query and the same metadata, in SOAP or, with
+[MHD](#modernising-xds-mhd-adds-a-fhir-api), in FHIR.
 
 Compared with the [Trust Integration Engine](01-TrustIntegrationEngine.md#structure-a-hexagonal-architecture), the
 hexagon has turned around. The TIE's outbound ports **push** messages to systems; the XDS outbound ports are an API
@@ -100,11 +120,11 @@ ITI-67 and ITI-68 are answered with ITI-18 and ITI-43. The facade is a
 [Message Translator](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageTranslator.html), mapping
 FHIR `DocumentReference` to and from XDS metadata.
 
-![XDS modernised with IHE MHD: the same Document Registry and Document Repository; an MHD facade adds FHIR ports, Provide Document Bundle (ITI-65) in from FHIR document sources, and Find Document References (ITI-67) and Retrieve Document (ITI-68) out to FHIR consumers, alongside the existing XDS ports (ITI-8, MDM_T02, ITI-41 in; ITI-18, ITI-43 out)](../images/xds_mhd_hexagonal.svg)
+![XDS modernised with IHE MHD: the same Document Registry and Document Repository; an MHD facade adds FHIR ports; one Document Source actor can now provide the same document as HL7 v2 MDM_T02, XDS ITI-41 or MHD ITI-65, and one Document Consumer actor can find and retrieve with XDS (ITI-18, ITI-43) or MHD (ITI-67, ITI-68)](../images/xds_mhd_hexagonal.svg)
 
 This is where the hexagonal architecture pays off. The core, the registry and the repository, doesn't change. MHD
-adds **new ports and adapters**: an ITI-65 port in for FHIR document sources, and ITI-67 and ITI-68 ports out for
-FHIR consumers such as apps, portals and national services. The XDS ports stay, so existing EPRs and the TIE carry on
+adds **new ports**: an ITI-65 port in, and ITI-67 and ITI-68 ports out. The actors don't change either: the same
+Document Source gains a third format, and the same Document Consumer a second. The XDS ports stay, so existing EPRs and the TIE carry on
 as before, and systems move to FHIR one at a time. The patient identity feed can modernise the same way, with
 [PIXm](https://profiles.ihe.net/ITI/PIXm/) or [PMIR](https://profiles.ihe.net/ITI/PMIR/) in FHIR alongside the HL7 v2
 `ADT` feed.

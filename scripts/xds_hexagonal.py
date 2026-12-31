@@ -22,11 +22,11 @@ from data_mesh_planes import Svg, write, INK, MUTED, OPS, GOV, PLAT, PIPE, EVT, 
 def hexagonal(mhd=False):
     """XDS as a hexagon. With mhd=True, the same core with IHE MHD (FHIR) ports and a facade added."""
     if mhd:
-        s = Svg(1000, 700, "XDS modernised with IHE MHD: the same Document Registry and Document Repository, with an MHD facade adding FHIR ports: Provide Document Bundle in, and Find Document References and Retrieve Document out, alongside the XDS ports")
+        s = Svg(1000, 764, "XDS modernised with IHE MHD: the same Document Registry and Document Repository, with an MHD facade adding FHIR ports: Provide Document Bundle in, and Find Document References and Retrieve Document out, alongside the XDS ports")
         s.text(500, 34, "XDS modernised: MHD adds FHIR ports to the same core", 22, INK, bold=True)
         s.text(500, 57, "The registry and repository don't change. An MHD facade maps FHIR DocumentReference to and from XDS metadata.", 12, MUTED)
     else:
-        s = Svg(1000, 700, "IHE XDS as a hexagonal architecture: an EDMS split into a Document Registry and a Document Repository, fed by a patient identity feed and a document feed, and read through a standard find and retrieve API")
+        s = Svg(1000, 764, "IHE XDS as a hexagonal architecture: an EDMS split into a Document Registry and a Document Repository, fed by a patient identity feed and a document feed, and read through a standard find and retrieve API")
         s.text(500, 34, "IHE XDS: an EDMS split into a registry and a repository", 22, INK, bold=True)
         s.text(500, 57, "Documents are registered once and fetched when needed, instead of pushed as copies to every system.", 12, MUTED)
 
@@ -62,70 +62,85 @@ def hexagonal(mhd=False):
     def wire(x1, y1, x2, y2):
         s.a(f'<line x1="{x1:.1f}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{MUTED}" stroke-width="1" stroke-dasharray="3 4"/>')
 
-    # inbound: (title, sub, colour, chip, y, target core point)
-    if mhd:
-        ins = [
-            ("PAS, via the TIE", ["patient identity source"], EVT, "ADT: PIX ITI-8", 180, (400, 262)),
-            ("Document sources", ["EPR, LIMS, RIS, via the TIE"], DOC, "MDM_T02", 290, (400, 420)),
-            ("XDS document sources", ["XDS systems"], DOC, "ITI-41", 400, (400, 440)),
-            ("FHIR document sources", ["apps, FHIR systems"], PIPE, "MHD ITI-65", 510, (400, 507)),
-        ]
-    else:
-        ins = [
-            ("PAS, via the TIE", ["patient identity source"], EVT, "ADT: PIX ITI-8", 195, (400, 262)),
-            ("Document sources", ["EPR, LIMS, RIS, via the TIE"], DOC, "MDM_T02", 330, (400, 420)),
-            ("XDS document sources", ["XDS systems"], DOC, "ITI-41", 465, (400, 440)),
-        ]
-    for t, sub, col, msg, y, (tx, ty) in ins:
-        yc = y + 33
-        px = edge_x(yc, -1)
-        s.box(30, y, 170, 66, t, sub, col)
-        port(px, yc, col)
-        s.arrow(200, yc, px - 8, yc, col, 2.5)
-        w = 10 + 6.2 * len(msg)
-        s.chip(max((200 + px - 8) / 2, 200 + w / 2 + 6), yc - 16, msg, col)
-        wire(px + 8, yc, tx, ty)
-    if not mhd:
-        s.text(115, 558, "MDM_T02 is generally accepted;", 10, MUTED)
-        s.text(115, 572, "ITI-41 is the official feed", 10, MUTED)
+    def actor(x, y, w, h, title, sub, note, col):
+        """A tall actor box: one actor, several ports."""
+        s.a(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="#fff" stroke="{col}" stroke-width="2.5"/>')
+        s.text(x + w / 2, y + 24, title, 12, INK, bold=True)
+        s.text(x + w / 2, y + 38, "IHE actor", 9, col, bold=True)
+        for i, t in enumerate(sub):
+            s.text(x + w / 2, y + 58 + i * 13, t, 10, MUTED)
+        for i, t in enumerate(note):
+            s.text(x + w / 2, y + h - 14 - (len(note) - 1 - i) * 13, t, 10, col, bold=True)
 
-    # outbound: the standard API for document consumers
+    # inbound: the Patient Identity Source, and one Document Source with several formats
+    s.box(30, 180, 150, 66, "Patient Identity Source", ["PAS, via the TIE"], EVT)
+    yc = 213
+    px = edge_x(yc, -1)
+    port(px, yc, EVT)
+    s.arrow(180, yc, px - 8, yc, EVT, 2.5)
+    s.chip(max((180 + px - 8) / 2, 180 + 50), yc - 16, "ADT: PIX ITI-8", EVT)
+    wire(px + 8, yc, 400, 262)
+
     if mhd:
-        s.box(850, 230, 120, 120, "XDS", ["consumers:", "EPR, viewers,", "shared care", "record"], OPS)
-        s.box(850, 400, 120, 120, "FHIR", ["consumers:", "apps, portals,", "national services"], PIPE)
-        outs = [
-            ("ITI-18", 265, (600, 262), "find (SOAP)", OPS, 850),
-            ("ITI-43", 320, (600, 430), "retrieve (SOAP)", OPS, 850),
-            ("ITI-67", 430, (600, 507), "find (FHIR)", PIPE, 850),
-            ("ITI-68", 490, (600, 507), "retrieve (FHIR)", PIPE, 850),
-        ]
+        feeds = [("HL7 v2 MDM_T02", "via the TIE", 330, (400, 420), DOC),
+                 ("XDS ITI-41", "SOAP", 430, (400, 440), DOC),
+                 ("MHD ITI-65", "FHIR REST", 530, (400, 507), PIPE)]
+        top, bottom = 280, 580
     else:
-        s.box(850, 240, 120, 250, "Document", ["consumers:", "EPR, clinical", "viewers, shared", "care record,", "portals"], OPS)
-        outs = [
-            ("ITI-18", 290, (600, 262), "find", OPS, 850),
-            ("ITI-43", 440, (600, 430), "retrieve", OPS, 850),
-        ]
-    for msg, yc, (tx, ty), label, col, bx in outs:
+        feeds = [("HL7 v2 MDM_T02", "via the TIE", 350, (400, 420), DOC),
+                 ("XDS ITI-41", "SOAP", 470, (400, 440), DOC)]
+        top, bottom = 290, 530
+    actor(30, top, 150, bottom - top, "Document Source", ["the document producer:", "EPR, LIMS, RIS, apps"],
+          ["one document,", "one data model;", "the format varies"], DOC)
+    for msg, how, yc, (tx, ty), col in feeds:
+        px = edge_x(yc, -1)
+        port(px, yc, col)
+        s.arrow(180, yc, px - 8, yc, col, 2.5)
+        w = 10 + 6.2 * len(msg)
+        cxp = max((180 + px - 8) / 2, 180 + w / 2 + 6)
+        s.chip(cxp, yc - 14, msg, col)
+        s.text(cxp, yc + 16, how, 10, col, bold=True)
+        wire(px + 8, yc, tx, ty)
+
+    # outbound: one Document Consumer with several formats
+    if mhd:
+        outs = [("XDS ITI-18", 265, (600, 262), "find (SOAP)", OPS),
+                ("XDS ITI-43", 320, (600, 430), "retrieve (SOAP)", OPS),
+                ("MHD ITI-67", 430, (600, 507), "find (FHIR)", PIPE),
+                ("MHD ITI-68", 490, (600, 507), "retrieve (FHIR)", PIPE)]
+        top, bottom = 225, 540
+    else:
+        outs = [("XDS ITI-18", 290, (600, 262), "find", OPS),
+                ("XDS ITI-43", 440, (600, 430), "retrieve", OPS)]
+        top, bottom = 240, 490
+    actor(850, top, 120, bottom - top, "Document", ["Consumer:", "EPR, viewers,", "shared care", "record, apps"],
+          ["same query,", "same metadata"], OPS)
+    for msg, yc, (tx, ty), label, col in outs:
         px = edge_x(yc, 1)
         port(px, yc, col)
-        s.arrow(px + 8, yc, bx, yc, col, 2.5, both=True)
-        s.chip((px + 8 + bx) / 2, yc - 14, msg, col)
-        s.text((px + 8 + bx) / 2, yc + 16, label, 10, col, bold=True)
+        s.arrow(px + 8, yc, 850, yc, col, 2.5, both=True)
+        s.chip((px + 8 + 850) / 2, yc - 14, msg, col)
+        s.text((px + 8 + 850) / 2, yc + 16, label, 10, col, bold=True)
         wire(tx, ty, px - 8, yc)
 
-    s.text(115, 165 if mhd else 180, "Feeds in", 13, INK, bold=True)
-    s.text(880, 180, "Standard API", 13, INK, bold=True)
-    s.text(880, 198, "XDS (SOAP)" + (" and MHD (FHIR REST)" if mhd else ""), 10, MUTED)
+    s.text(105, 165, "Feeds in", 13, INK, bold=True)
+    s.text(910, 180, "Standard API", 13, INK, bold=True)
+    s.text(910, 198, "XDS (SOAP)" + (" and MHD (FHIR)" if mhd else ""), 10, MUTED)
+
+    # the data model is the same whatever the format
+    s.a(f'<rect x="60" y="636" width="880" height="44" rx="8" fill="{DOC}" fill-opacity="0.08" stroke="{DOC}" stroke-width="1.5"/>')
+    s.text(500, 654, "One data model, several formats: the document and its metadata (patient, unique id, type, author)", 12, INK, bold=True)
+    s.text(500, 671, "TXA and OBX in HL7 v2 MDM_T02  =  DocumentEntry in XDS  =  DocumentReference in FHIR (MHD)", 11, MUTED)
 
     legend = [("patient identity (event)", EVT), ("document feed", DOC), ("XDS API", OPS), ("core actor", PLAT)]
     if mhd:
         legend.append(("MHD: added", PIPE))
     lx = 260 if mhd else 320
     for t, col in legend:
-        s.a(f'<rect x="{lx}" y="636" width="14" height="14" rx="3" fill="{col}"/>')
-        s.text(lx + 20, 648, t, 11, INK, "start")
+        s.a(f'<rect x="{lx}" y="702" width="14" height="14" rx="3" fill="{col}"/>')
+        s.text(lx + 20, 714, t, 11, INK, "start")
         lx += 20 + 6.3 * len(t) + 24
-    s.text(500, 684, "After Alistair Cockburn, Hexagonal Architecture, and IHE ITI XDS.b" + (" and MHD" if mhd else ""), 10, MUTED)
+    s.text(500, 748, "After Alistair Cockburn, Hexagonal Architecture, and IHE ITI XDS.b" + (" and MHD" if mhd else ""), 10, MUTED)
     return s.svg()
 
 
