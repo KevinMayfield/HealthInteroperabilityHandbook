@@ -79,7 +79,7 @@ events, are in [Chapter 8: Events and Message Patterns](08-EventNotifications.md
 patterns that decide **where** a message goes are in
 [Chapter 9: Directory Services, Routing and Subscriptions](09-DirectoryServicesAndRouting.md#routing-patterns). The patterns for sharing data
 and documents through APIs, REST API, API Gateway and API Composition, are in
-[Chapter 11: API Implementation Patterns](11-APIImplementationPatterns.md).
+[Chapter 12: API Implementation Patterns](12-APIImplementationPatterns.md).
 
 | # | Pattern | What it does | Where |
 |---|---|---|---|
@@ -190,7 +190,7 @@ In Domain Driven Design terms a Message Translator is an
 a translating layer at the boundary between two systems, which stops one system's model leaking into
 the other's. Each LIMS keeps its own model, the network keeps the canonical model, and only the
 translator knows both. See
-[Chapter 22: a ubiquitous language problem](22-InformaticsModels.md#a-ubiquitous-language-problem).
+[Chapter 24: a ubiquitous language problem](24-InformaticsModels.md#a-ubiquitous-language-problem).
 
 > **Railway analogy:** [Chapter 1: Steam, diesel and electric](01-DiagnosticRailNetwork.md#steam-diesel-and-electric)
 
@@ -233,10 +233,10 @@ yard beside the line. Wagons from earlier trains wait in its sidings.
 **The patient's genomic record is assembled during the pathway.** No single message carries the whole
 test request, so the repository builds it up as each message passes, correlated on the patient,
 order and specimen identifiers (the aggregate of
-[Chapter 22](22-InformaticsModels.md#assembling-the-aggregate-from-many-messages)). Enrichment reads
+[Chapter 24](24-InformaticsModels.md#assembling-the-aggregate-from-many-messages)). Enrichment reads
 from that assembled genomic record: by the time the report arrives, the order, sub-orders, work orders,
 specimens and structured results for the same request are already there. See
-[Chapter 13: A Genomic Clinical Repository](13-GenomicClinicalRepository.md) for the repository itself.
+[Chapter 14: A Genomic Clinical Repository](14-GenomicClinicalRepository.md) for the repository itself.
 
 **When a report passes the Results Switch, the ROX picks up wagons from the yard.** It looks in
 the FHIR Repository for structured results that belong to the same order, matching on the
@@ -323,7 +323,7 @@ add results that weren't part of the reviewed report. This keeps the rules simpl
 
 The recipient gets one report with both the attested narrative and the structured results, in
 HL7 v2 or FHIR. That is what the HTML + structured document train for shared care records and the
-Single Patient Record (UGR) needs ([Chapter 12](12-SharedCareRecordsAndSPR.md#marshalling-the-document-train)). Most LIMS
+Single Patient Record (UGR) needs ([Chapter 13](13-SharedCareRecordsAndSPR.md#marshalling-the-document-train)). Most LIMS
 cannot produce this kind of report on their own, and none of them have to: the analyser and the
 LIMS each send what they already have.
 
@@ -341,7 +341,7 @@ order on as it arrived. See [Pathology to Genomics Reflex, option
 ![Content Enricher: order enriched with the pathology report](images/rie-enricher-order.svg)
 
 For a less technical version, see
-[Chapter 13: A Genomic Clinical Repository](13-GenomicClinicalRepository.md#picking-up-wagons-message-enrichment).
+[Chapter 14: A Genomic Clinical Repository](14-GenomicClinicalRepository.md#picking-up-wagons-message-enrichment).
 
 > **Railway analogy:** [Chapter 1: Depots and yards: where the UGR fits](01-DiagnosticRailNetwork.md#depots-and-yards-where-the-ugr-fits)
 
@@ -363,12 +363,12 @@ carries on to its destination unchanged.
 | What is tapped | Where | What the audit record says |
 |---|---|---|
 | Message exchanges: orders, reports, status updates and events (HL7 v2 and FHIR Messages) | The Order Switch and Results Switch, the [Messaging Bridge](09-DirectoryServicesAndRouting.md#9-messaging-bridge-joining-two-integration-engines) and the [Messaging Gateway](#4-messaging-gateway-one-way-to-reach-every-external-api) (for example to NHS England GOMS) | Who sent it, who received it, when, the message type (for example `OML_O21`, `ORU_R01`) and the patient it concerns |
-| API queries: FHIR RESTful reads and searches | The ROX's FHIR server and the regional FHIR APIs in front of the FHIR Repository ([Chapter 13](13-GenomicClinicalRepository.md)) | Which client (and user, where known) asked, when, what was asked for, and the patient it concerns |
+| API queries: FHIR RESTful reads and searches | The ROX's FHIR server and the regional FHIR APIs in front of the FHIR Repository ([Chapter 14](14-GenomicClinicalRepository.md)) | Which client (and user, where known) asked, when, what was asked for, and the patient it concerns |
 
 Audit consumers, such as information governance, search the repository with IHE Retrieve ATNA Audit
 Event [ITI-81] (`GET /AuditEvent`). They can answer the questions that matter for accountability: who sent
 which patient's order or report, to whom, and when; and who looked at which patient's data. See
-[Chapter 15: Audit logging](15-SecurityConsiderations.md#audit-logging).
+[Chapter 16: Audit logging](16-SecurityConsiderations.md#audit-logging).
 
 The clinical content itself reaches the
 [FHIR Repository](#5-message-enrichment-narrative-and-structured-results-in-one-report) and the
@@ -516,7 +516,7 @@ what goes to it.
 > the order comms software, which created the order and gets the report back from the LIMS. The actual
 > laboratory middleware is the ROX described in this chapter, which sits between the LIMS and every other
 > system. See
-> [Chapter 24, Appendix E](24-InformaticsIssues.md#how-it-works-from-an-nhs-trust-or-regional-diagnostic-service).
+> [Chapter 26, Appendix E](26-InformaticsIssues.md#how-it-works-from-an-nhs-trust-or-regional-diagnostic-service).
 
 Sending the results (the numbered steps):
 
@@ -574,7 +574,7 @@ Notebooks that work through this chapter's ideas, shown with their saved outputs
 ## Further reading
 
 - Gregor Hohpe and Bobby Woolf, [Enterprise Integration Patterns](https://www.enterpriseintegrationpatterns.com/index.html) (Addison-Wesley, 2003): the source of the patterns in this chapter
-- [Chapter 11: API Implementation Patterns](11-APIImplementationPatterns.md): REST API, API Gateway and API Composition
+- [Chapter 12: API Implementation Patterns](12-APIImplementationPatterns.md): REST API, API Gateway and API Composition
 - [Regional Orchestration Exchange (ROX)](https://nw-gmsa.github.io/en/overview.html)
 - [Genomic Order Management Service](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/GenomicOrderManagementService.md)
 - [dWGS](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/dWGS.md) and [BCR-ABL1 Monitoring (Cepheid)](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/BCRABLMonitoring.md)

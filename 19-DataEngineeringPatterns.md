@@ -7,9 +7,9 @@ Draft chapter. This is for information and analysis purposes only and is not in 
 *This chapter is written for data engineers, and for the architects deciding how operational and analytical data
 fit together.*
 
-[Chapter 16](16-DataEngineering.md) showed that software engineering in health and data engineering are reaching the
+[Chapter 18](18-DataEngineering.md) showed that software engineering in health and data engineering are reaching the
 same idea from opposite ends: **domains** that own their data, and **contracts** for what crosses between them.
-Software engineers call it [Domain Driven Design](22-InformaticsModels.md#3-domain-driven-design-the-hidden-bridge).
+Software engineers call it [Domain Driven Design](24-InformaticsModels.md#3-domain-driven-design-the-hidden-bridge).
 Data engineers call it **data mesh**, from Zhamak Dehghani's
 [Data Mesh Principles and Logical Architecture](https://martinfowler.com/articles/data-mesh-principles.html).
 
@@ -25,13 +25,13 @@ analytical side is split again into lakes and warehouses.
 ![The two planes at a glance: applications and systems of record in the operational plane, using FHIR REST reads and events between systems; data pipelines across; analysts using SQL and data scientists using FHIR REST on the analytical store](images/data_planes_overview.svg)
 
 In Dehghani's picture, analysts reach the analytical plane through **SQL**. When the analytical store is FHIR based,
-such as a FHIR repository like the [Genomic Clinical Repository](13-GenomicClinicalRepository.md), **FHIR REST works
+such as a FHIR repository like the [Genomic Clinical Repository](14-GenomicClinicalRepository.md), **FHIR REST works
 alongside SQL**: analysts keep SQL, increasingly through [SQL on FHIR](https://build.fhir.org/ig/FHIR/sql-on-fhir-v2/)
 views, while data scientists and applications use FHIR search, read and Bulk export (`$export`) on the same data.
 Applications in the operational plane use FHIR REST too, to read and search. What differs is **writing**. Between
 systems, a change of state travels as an event; RESTful writes (`PUT`, `POST`, `PATCH`) belong inside a system,
 between its own components ([Chapter 8: Messaging, REST and FHIR](08-EventNotifications.md#messaging-rest-and-fhir-what-replaces-what),
-[Chapter 22: Domain Event = Resource](22-InformaticsModels.md#domain-event--resource)). So the same FHIR API can serve
+[Chapter 24: Domain Event = Resource](24-InformaticsModels.md#domain-event--resource)). So the same FHIR API can serve
 both planes for reading, while the operational plane keeps its events.
 
 ![SQL and FHIR REST side by side: analysts use SQL and data scientists and applications use FHIR REST on the same FHIR-based store; between systems, a change of state is an event, not a REST write](images/sql_and_fhir_rest.svg)
@@ -41,7 +41,7 @@ read later. But a FHIR repository fed by the network's events as they happen, ho
 messages carry, is current enough to use for care. It becomes an **operational data lake** and effectively moves
 into the operational plane: clinicians and applications read it through FHIR REST while care is happening, and
 analysts and data scientists read the same data through SQL and FHIR search. The
-[Genomic Clinical Repository](13-GenomicClinicalRepository.md) is built this way: every train's wagons are unloaded
+[Genomic Clinical Repository](14-GenomicClinicalRepository.md) is built this way: every train's wagons are unloaded
 into the yard as they pass. The divide doesn't disappear, but the pipeline across it becomes the event stream itself,
 and one store, to one contract, can serve both planes.
 
@@ -138,7 +138,7 @@ For data engineers, domain ownership has two consequences:
 - **The domain is not always one organisation.** Some data is owned at more than one level. Terminology is the
   clearest case: the centre owns the standard, the region the shared implementation, and the laboratory its local
   codes and the sign-off of its own maps
-  ([Chapter 20: Who owns what](20-TerminologyPatterns.md#who-owns-what-central-regional-and-local)).
+  ([Chapter 22: Who owns what](22-TerminologyPatterns.md#who-owns-what-central-regional-and-local)).
 
 ## 2. Data as a Product: published to a contract
 
@@ -148,7 +148,7 @@ owner. In data mesh the contract is part of the product, its interface. So **a d
 as a product**: without one, the data is an extract.
 
 On the railway the products are the messages, events and APIs each domain publishes
-([Chapter 16: The main link](16-DataEngineering.md#the-main-link-data-and-document-apis)), and the contract is the
+([Chapter 18: The main link](18-DataEngineering.md#the-main-link-data-and-document-apis)), and the contract is the
 FHIR profile.
 
 ### Data contracts: FHIR profiles
@@ -187,7 +187,7 @@ addressable and self-describing**. An openly published Implementation Guide is a
 
 One rule follows, and it is the most important one for data engineers: **define the contract
 where the data is created, not where it lands.** A field the source system doesn't send can't
-be recovered reliably downstream. [Chapter 21](21-MonitoringNetworkPerformance.md#putting-the-contract-in-the-wrong-place)
+be recovered reliably downstream. [Chapter 23](23-MonitoringNetworkPerformance.md#putting-the-contract-in-the-wrong-place)
 gives the examples, such as clinical codes defined in an analytics model that no source system
 sends.
 
@@ -202,7 +202,7 @@ side reads, stores and joins to it, without a second model to keep in step.
 
 openEHR archetypes and templates can influence a data contract, or form the basis of one: they are carefully
 modelled, clinically reviewed definitions of the same content, and a FHIR profile or an HL7 v2 segment can be
-derived from them ([Chapter 22: Health informatics models](22-InformaticsModels.md#2-health-informatics-models-archetype-template-composition)).
+derived from them ([Chapter 24: Health informatics models](24-InformaticsModels.md#2-health-informatics-models-archetype-template-composition)).
 But openEHR is often aimed at something different: the **design of an individual system** in the operational plane,
 how one EHR stores and captures its data. That is the inside of a domain, its bounded context. A data contract is
 about what crosses **between** domains, and across the divide. Use openEHR models as a source for the contract,
@@ -229,10 +229,10 @@ itself:
 | Platform capability | On the railway |
 |---|---|
 | Move data between domains | The [ROX](06-ImplementationPatterns.md), Trust integration engines, and national services such as MESH and MNS: no Trust builds its own network |
-| Store and serve data | FHIR repositories, such as the [Genomic Clinical Repository](13-GenomicClinicalRepository.md), and shared care records |
-| Translate codes | Terminology services ([Chapter 20: Terminology Service](20-TerminologyPatterns.md#pattern-4-terminology-service)) |
+| Store and serve data | FHIR repositories, such as the [Genomic Clinical Repository](14-GenomicClinicalRepository.md), and shared care records |
+| Translate codes | Terminology services ([Chapter 22: Terminology Service](22-TerminologyPatterns.md#pattern-4-terminology-service)) |
 | Publish a contract | The FHIR IG toolchain: FHIR Shorthand (SUSHI) and the HL7 IG Publisher, which build a versioned, browsable IG from source |
-| Check against the contract | FHIR validators, run by the publisher, by the integration engine, and by data pipelines ([Chapter 18](18-DataPipelines.md)) |
+| Check against the contract | FHIR validators, run by the publisher, by the integration engine, and by data pipelines ([Chapter 20](20-DataPipelines.md)) |
 {:.grid}
 
 The IG toolchain is the closest thing the NHS has to a self-serve platform for contracts. Any domain, a region,
@@ -261,7 +261,7 @@ time data crosses a boundary. Validation against the profile, with its cardinali
 and invariants, is federated computational governance in practice.
 
 The shared identifiers and codes are what make products joinable: they are the **join keys** between domains
-([Chapter 16: A common root](16-DataEngineering.md#some-good-news-a-common-root),
+([Chapter 18: A common root](18-DataEngineering.md#some-good-news-a-common-root),
 [Annex A](AnnexA-IdentifiersAndCodes.md)). Which model should hold the national rules, and how UK Core, EU Core and
 the NHS Data Dictionary fit, is discussed in
 [Annex B: Which Canonical Data Model?](AnnexB-FDPCanonicalDataModel.md#which-canonical-data-model).
@@ -294,7 +294,7 @@ in this handbook at three levels:
 **openEHR can be the logical model,** for clinical content. Archetypes define clinical concepts independently of any
 one system, and templates constrain them to a use case, which is logical-layer work; FHIR profiles and HL7 v2
 segments can then be mapped from them as physical models
-([Chapter 22: Health informatics models](22-InformaticsModels.md#2-health-informatics-models-archetype-template-composition)).
+([Chapter 24: Health informatics models](24-InformaticsModels.md#2-health-informatics-models-archetype-template-composition)).
 Two cautions. Archetypes are built on the openEHR reference model, so in an openEHR system a template is also the
 physical model: openEHR straddles the logical and physical layers, and it is often aimed at the design of an
 individual system ([openEHR: an influence on the contract](#openehr-an-influence-on-the-contract-aimed-at-the-system)).
@@ -336,5 +336,5 @@ than reinvent.
 - Zhamak Dehghani, [Data Mesh Principles and Logical Architecture](https://martinfowler.com/articles/data-mesh-principles.html) (martinfowler.com)
 - [Data Contract](https://en.wikipedia.org/wiki/Data_contract)
 - [Chapter 7: Core Data Model](07-CoreDataModel.md): the data contract and the five wagons
-- [Chapter 20: Terminology Patterns](20-TerminologyPatterns.md): who owns the translation
+- [Chapter 22: Terminology Patterns](22-TerminologyPatterns.md): who owns the translation
 - [Annex B: The NHS FDP Canonical Data Model and the Upstream Operational Models](AnnexB-FDPCanonicalDataModel.md)

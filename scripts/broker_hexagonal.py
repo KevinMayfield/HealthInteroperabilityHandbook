@@ -1,6 +1,6 @@
 """Generate the Health Infrastructure Patterns diagram for document notifications:
 
-- images/broker_hexagonal.svg: a Message/Topic Broker, often an extension of the Trust Integration Engine, drawn as a
+- images/broker_hexagonal.svg: a Topics Broker (Pub/Sub), often an extension of the Trust Integration Engine, drawn as a
   hexagonal architecture. At the core: subscriptions (topics and filters), a Publish-Subscribe Channel and
   notification adapters. One publisher actor (the XDS registry, the EDMS, or the document feed through the TIE)
   publishes with DSUB ITI-54, DSUBm ITI-111 or HL7 v2 MDM_T02; one subscriber and notification recipient actor
@@ -15,15 +15,15 @@ from data_mesh_planes import Svg, write, INK, MUTED, OPS, GOV, PLAT, PIPE, EVT, 
 
 
 def hexagonal():
-    s = Svg(1000, 764, "A Message/Topic Broker for document notifications, drawn as a hexagonal architecture: publishers publish with DSUB, DSUBm or MDM_T02; subscribers subscribe with DSUB or DSUBm and are notified with DSUB, DSUBm or MDM_T01")
-    s.text(500, 34, "Document notifications: a Message/Topic Broker", 22, INK, bold=True)
+    s = Svg(1000, 764, "A Topics Broker (Pub/Sub) for document notifications, drawn as a hexagonal architecture: publishers publish with DSUB, DSUBm or MDM_T02; subscribers subscribe with DSUB or DSUBm and are notified with DSUB, DSUBm or MDM_T01")
+    s.text(500, 34, "Document notifications: a Topics Broker (Pub/Sub)", 22, INK, bold=True)
     s.text(500, 57, "Often an extension of the Trust Integration Engine. A notification says a document exists; the recipient then fetches it.", 12, MUTED)
 
     cx, cy, r = 500, 375, 245
     pts = [(cx + r * math.cos(math.radians(a)), cy + r * math.sin(math.radians(a))) for a in (30, 90, 150, 210, 270, 330)]
     s.a('<polygon points="' + " ".join(f"{x:.1f},{y:.1f}" for x, y in pts) +
         f'" fill="{GOV}" fill-opacity="0.06" stroke="{GOV}" stroke-width="3"/>')
-    s.text(cx, 196, "Message/Topic Broker", 15, GOV, bold=True)
+    s.text(cx, 196, "Topics Broker (Pub/Sub)", 15, GOV, bold=True)
     s.text(cx, 212, "an extension of the TIE, or its own service", 11, MUTED)
 
     s.box(400, 236, 200, 60, "Subscriptions", ["topics and filters:", "who wants which documents"], PLAT)

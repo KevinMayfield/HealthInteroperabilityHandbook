@@ -47,7 +47,7 @@ on every order and report, whichever locomotive pulls them:
 Other wagons are opened up elsewhere in the handbook: the
 [specimen wagon](10-TrackingTheWagons.md#the-specimen-wagon), the
 [result wagon](01-DiagnosticRailNetwork.md#steam-diesel-and-electric) and the
-[Composition wagon](12-SharedCareRecordsAndSPR.md#the-composition-wagon) that
+[Composition wagon](13-SharedCareRecordsAndSPR.md#the-composition-wagon) that
 carries a report as a document.
 
 > **Railway analogy:** [Chapter 1: Steam, diesel and electric](01-DiagnosticRailNetwork.md#steam-diesel-and-electric) (the identifiers are part of the gauge) and [Private owners, public rules](01-DiagnosticRailNetwork.md#private-owners-public-rules)
@@ -78,7 +78,7 @@ answers travel as `OBX` segments in `OML_O21`, and as Observations
 referenced from `ServiceRequest.supportingInfo` in FHIR. The questionnaire
 is the data contract; v2 and FHIR are ways of carrying it.
 How the form is built, pre-populated and turned into an order is in
-[Chapter 23: The Order Entry Form](23-OrderEntryForm.md).
+[Chapter 25: The Order Entry Form](25-OrderEntryForm.md).
 
 ### What the hospitals actually asked for
 
@@ -176,7 +176,7 @@ EHDS logical models. The **logical** layer is mostly reused: the EHDS logical mo
 NHS Data Dictionary for identifiers and code sets. NW adds logical models only for genomic orders, referrals and
 reports, where the domain goes further than EHDS. That is why swapping UK Core for HL7 Europe Core didn't change
 what was agreed with the Trusts: only the physical base changed (see
-[Chapter 17: Layered models](17-DataEngineeringPatterns.md#layered-models-conceptual-logical-and-physical)).
+[Chapter 19: Layered models](19-DataEngineeringPatterns.md#layered-models-conceptual-logical-and-physical)).
 
 ### The integration pattern: why the other patterns stay simple
 
@@ -224,7 +224,7 @@ similar elements. Four things moved us from UK Core to the European models:
 1. **Stronger definitions.** In UK Core these elements were often generic or loosely defined. UK Core is a general-purpose base for England, not a laboratory model. The EU Laboratory Report is built for exactly our domain: order, specimen, results and report, with clear definitions and bindings.
 2. **Direction of travel in England.** Pathology and genomics in NHS England were already favouring the EU Laboratory Report.
 3. **Our European partners.** Hospitals in Ireland and Norway send us tests (LAB-1 and LAB-3), and an analytic supplier in Germany interprets variants for us (LAB-4 and LAB-5). These exchanges cross national boundaries, and the UK is not in the EU. For now the practical option is HL7 v2 that follows European Health Data Space (EHDS) semantics. We expect the German supplier already supports the HL7 v2.5.1 Lab Results Interface (LRI) because it integrates with Epic, so an NW standard built on LRI and EHDS definitions should need little new work on their side.
-4. **It fits the aggregate.** The EU Laboratory Report describes the same aggregate we assemble along the workflow (see [Chapter 22: assembling the aggregate](22-InformaticsModels.md#assembling-the-aggregate-from-many-messages)), so it gives us a ready-made output format for it.
+4. **It fits the aggregate.** The EU Laboratory Report describes the same aggregate we assemble along the workflow (see [Chapter 24: assembling the aggregate](24-InformaticsModels.md#assembling-the-aggregate-from-many-messages)), so it gives us a ready-made output format for it.
 
 We also separate **core** and **domain** semantics. Core semantics, such as
 identifiers, specimen, body site and report status, are shared across all
@@ -391,7 +391,7 @@ services that accept **only** the NHS Number work against that design:
   died.
 
 The detail, including what happens in each of those situations, is in
-[Chapter 24, 1.5: Local Patient Identifier (MRN)](24-InformaticsIssues.md#15-local-patient-identifier-mrn).
+[Chapter 26, 1.5: Local Patient Identifier (MRN)](26-InformaticsIssues.md#15-local-patient-identifier-mrn).
 
 ### When an identifier is misused
 
@@ -462,7 +462,7 @@ In HL7 v2 we carry it as the **Account Number** in `PV1-19`. That is a
 convention many NHS Trusts follow (from the HSCIC ITK HL7 v2 specifications),
 not billing: it is not the `PID-18` Patient Account Number. See
 [what the hospitals actually asked for](#what-the-hospitals-actually-asked-for)
-and [Chapter 24, 1.3](24-InformaticsIssues.md#13-hospital-provider-spell-number).
+and [Chapter 26, 1.3](26-InformaticsIssues.md#13-hospital-provider-spell-number).
 
 ```json
 {
@@ -552,7 +552,7 @@ code and the organisation's ODS code. Health professional codes are not only
 GMC numbers: many tests are requested by nurses and other staff registered
 with the NMC or HCPC, and genomic reports are often authorised by Genomic
 Clinical Scientists registered with the HCPC. See
-[Chapter 24, 1.7: common diagnostic coding](24-InformaticsIssues.md#17-common-diagnostic-coding).
+[Chapter 26, 1.7: common diagnostic coding](26-InformaticsIssues.md#17-common-diagnostic-coding).
 
 **ServiceRequest**: the order, with the Order Placer Number, the Placer Group
 Number and the test code.
@@ -605,7 +605,7 @@ or an `Observation` in FHIR, coded in LOINC or SNOMED CT. Many hospitals
 still receive the signed report as a **PDF**, carried as an encapsulated
 `OBX` (value type `ED`) or as `DiagnosticReport.presentedForm`. How a report
 becomes a document for a shared care record is in
-[Chapter 12](12-SharedCareRecordsAndSPR.md).
+[Chapter 13](13-SharedCareRecordsAndSPR.md).
 
 A report that doesn't quote one of our orders is **unsolicited**: see
 [Chapter 5: reports nobody ordered](05-ProcessModels.md#reports-nobody-ordered-unsolicited-reports).
@@ -740,7 +740,7 @@ OBR|1|ORD-0001^REM||R210^Inherited MMR deficiency (Lynch syndrome)^...
 
 Most of these come down to national services that don't carry the
 identifiers, so the gaps are filled locally. See
-[Chapter 24, 1: Workflow modelling](24-InformaticsIssues.md#1-workflow-modelling).
+[Chapter 26, 1: Workflow modelling](26-InformaticsIssues.md#1-workflow-modelling).
 
 ## Different groups, different languages
 
@@ -763,7 +763,7 @@ versus openEHR. That debate does not apply to the other groups, especially
 for workflow. Neither FHIR nor openEHR is a common solution there; HL7 v2 and
 IHE LTW are.
 
-The `Composition` issue in [Chapter 22: assembling the aggregate](22-InformaticsModels.md#assembling-the-aggregate-from-many-messages) is a symptom of this. To clinical
+The `Composition` issue in [Chapter 24: assembling the aggregate](24-InformaticsModels.md#assembling-the-aggregate-from-many-messages) is a symptom of this. To clinical
 informatics, the FHIR Document, with its `Composition` and human-readable
 narrative, *is* FHIR. In the workflow it has no natural home: none of the
 order and result messages (LAB-1, LAB-4, LAB-35, LAB-5) carries one, and the
@@ -815,7 +815,7 @@ FHIR path and its place in the questionnaire, we can show each group the
 same thing in its own terms. But translation depends on people who speak all
 three languages, and that does not scale on its own.
 
-[Chapter 22: Informatics Models](22-InformaticsModels.md)
+[Chapter 24: Informatics Models](24-InformaticsModels.md)
 describes the models each group works with, and how a logical model, mapped to each, joins them.
 
 ## From a local standard to a shared one
@@ -902,7 +902,7 @@ Notebooks that work through this chapter's ideas, shown with their saved outputs
 ## Further reading
 
 - [Chapter 5: Process Models](05-ProcessModels.md): the closed loops these wagons travel in
-- [Chapter 24, 1.1 to 1.7](24-InformaticsIssues.md#11-the-closed-loop): each pathway identifier in detail
+- [Chapter 26, 1.1 to 1.7](26-InformaticsIssues.md#11-the-closed-loop): each pathway identifier in detail
 - [Patient Demographics: matching and identifier issues](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/PatientDemographics.md): the ROX's matching logic, code review findings and proposed changes
 - [NW Genomics HL7 v2 guide](https://nw-gmsa.github.io/en/hl7v2.html): ODS-qualified identifiers
 

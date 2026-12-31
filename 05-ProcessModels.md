@@ -156,7 +156,7 @@ persists the **Order** it sends, and the Order Filler persists the Order it rece
 report (LAB-3, or LAB-36), the laboratory persists the **Report** when it creates it, alongside the order
 it received, and the receiver persists the Report it receives. An Order Placer generally writes its
 orders and reports to a single **Electronic Patient Record (EPR)**, and an Order Filler to a single
-**Laboratory Information Management System (LIMS)**; see [Chapter 22: aggregates](22-InformaticsModels.md#aggregates).
+**Laboratory Information Management System (LIMS)**; see [Chapter 24: aggregates](24-InformaticsModels.md#aggregates).
 In the BPMN diagrams a data store (a cylinder) under a task shows the system the Order or Report is
 written to, and what it keeps.
 
@@ -272,9 +272,9 @@ Sub-contracting is everyday work in NW Genomics. Some orders received in iGene
 are sub-contracted to StarLIMS in Liverpool, cytogenetic results come back
 from another laboratory system as sub-order results, and dWGS sub-orders from
 North East and Yorkshire Genomics are being added. See
-[Chapter 24, Appendix C](24-InformaticsIssues.md#appendix-c-how-organisations-connect-to-the-canonical-model)
+[Chapter 26, Appendix C](26-InformaticsIssues.md#appendix-c-how-organisations-connect-to-the-canonical-model)
 for the current flows, and
-[Chapter 24: the same pathway at local level](24-InformaticsIssues.md#the-same-pathway-at-local-level)
+[Chapter 26: the same pathway at local level](26-InformaticsIssues.md#the-same-pathway-at-local-level)
 for where ILW sits alongside LTW.
 
 ### Following the specimen: IHE Specimen Event Tracking
@@ -310,7 +310,7 @@ blood count, urea and electrolytes, liver function) is requested together,
 from one request form and often one sample. Each test is still its own order
 with its own Order Placer Number, because each is reported separately, often
 hours apart. What says they belong together is the **Placer Group Number**
-(`ORC-4`; [chapter 24](24-InformaticsIssues.md#16-order-group-number) calls
+(`ORC-4`; [chapter 26](26-InformaticsIssues.md#16-order-group-number) calls
 it the Order Group Number).
 
 ![Tests ordered together](images/placer_group_trains.svg)
@@ -333,7 +333,7 @@ The same idea appears in genomics, in both directions. A family test (a
 family member, grouped by the referral. And one genomic order can produce
 several reports, such as an early report on a targetable variant and a later
 full panel report, which the group number keeps together. See
-[Chapter 24, 1.6: Order Group Number](24-InformaticsIssues.md#16-order-group-number).
+[Chapter 26, 1.6: Order Group Number](26-InformaticsIssues.md#16-order-group-number).
 
 ### One spell, many orders
 
@@ -396,7 +396,7 @@ Filler). They differ inside the department, and in how the results are held and 
 | Order from the department | LAB-2 Filler Order Management | RAD-3 Filler Order Management | **Same pattern**: the department creates or changes the order on its side, with the Order Filler Number |
 | Work inside the department | LAB-4 Work Order Management, LAB-5 Test Results Management (analysers, pipelines) | RAD-4 Procedure Scheduled, RAD-13 Procedure Update, RAD-5 Query Modality Worklist (modalities, DICOM) | Different: specific to each department |
 | Report back | LAB-3 Order Results Management (`ORU_R01`) | RAD-128 Send Imaging Result (Results Distribution, a trial implementation supplement); RAD-28 Structured Report Export (`ORU^R01` from the Report Manager to an Enterprise Report Repository) | Similar purpose, but radiology's report transactions sit outside the SWF.b order loop |
-| Sharing beyond the organisation | IHE XDS and XCA documents, or MHD | IHE XDS-I.b and XCA-I, for example RAD-75 Cross Gateway Retrieve Imaging Document Set, used by the [National Imaging Registry](11-APIImplementationPatterns.md#radiology-national-imaging-registry) | Both build on IHE ITI document sharing |
+| Sharing beyond the organisation | IHE XDS and XCA documents, or MHD | IHE XDS-I.b and XCA-I, for example RAD-75 Cross Gateway Retrieve Imaging Document Set, used by the [National Imaging Registry](12-APIImplementationPatterns.md#radiology-national-imaging-registry) | Both build on IHE ITI document sharing |
 
 **What this means.** The part the two profiles share is the **order lifecycle** between requester and
 department: create, accept or reject, cancel, complete and report, matched on the Order Placer and Order
@@ -572,7 +572,7 @@ analysis:
   receive the report as a message and keep it.
 - **Unreadable results are a data contract problem.** A report the PTC can't read was sent in a form the
   receiving system doesn't accept: see
-  [Chapter 22: data contracts](22-InformaticsModels.md#data-contracts).
+  [Chapter 24: data contracts](24-InformaticsModels.md#data-contracts).
 
 The NW Genomics Implementation Guide describes this process as a FHIR workflow definition:
 [PlanDefinition: NW Children's Cancer](https://nw-gmsa.github.io/en/PlanDefinition-NWChildrensCancerBloodTest.html).
@@ -712,9 +712,9 @@ The as-is process, as far as the handbook describes it:
   automatically: see [one spell, many orders](#one-spell-many-orders).
 - **Gathering by hand is a missing query.** The reports are already persisted in the EPR. Finding them
   for the MDT is a query across repositories, the
-  [API Composition](11-APIImplementationPatterns.md#3-api-composition-one-call-many-systems-one-result)
+  [API Composition](12-APIImplementationPatterns.md#3-api-composition-one-call-many-systems-one-result)
   pattern, or a document search in a shared care record
-  ([Chapter 12](12-SharedCareRecordsAndSPR.md)).
+  ([Chapter 13](13-SharedCareRecordsAndSPR.md)).
 - **The outcome references the reports.** The MDT outcome is a new record, persisted by the MDT system. It
   should refer to the imaging and laboratory reports, not copy them: see
   [Chapter 4: the MDT outcome](04-CancerPathwaysAndStandards.md#worked-example-the-mdt-outcome).
@@ -738,7 +738,7 @@ Notebooks that work through this chapter's ideas, shown with their saved outputs
 ## Further reading
 
 - [Chapter 7: Core Data Model](07-CoreDataModel.md): what each message carries, and the identifiers that close the loops
-- [Chapter 24, 1.1 to 1.7](24-InformaticsIssues.md#11-the-closed-loop): the closed loop and each pathway identifier in detail
+- [Chapter 26, 1.1 to 1.7](26-InformaticsIssues.md#11-the-closed-loop): the closed loop and each pathway identifier in detail
 - [Order Hierarchy - ServiceRequest and Task](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/OrderHierarchyServiceRequestAndTask.md): parent and child orders
 - [Pathology to Genomics Reflex](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/PathologyToGenomicsReflex.md)
 

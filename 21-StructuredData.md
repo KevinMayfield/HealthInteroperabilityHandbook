@@ -75,8 +75,8 @@ England terminology server to translate SNOMED CT codes to HPO, live, and record
 So automatic translation helps only when the EPR already records the findings, not just the
 diagnosis. Otherwise a clinician has to choose the HPO terms. The same applies to the clinical
 indication: there is no automated route from a SNOMED CT diagnosis to a Test Directory code
-(see [Chapter 20: Terminology Patterns](20-TerminologyPatterns.md) and
-[Chapter 18](18-DataPipelines.md#reference-data-from-spreadsheets)).
+(see [Chapter 22: Terminology Patterns](22-TerminologyPatterns.md) and
+[Chapter 20](20-DataPipelines.md#reference-data-from-spreadsheets)).
 
 ## Closing the loop with a coded outcome
 
@@ -98,7 +98,7 @@ suspected Lynch syndrome as the example.
 This is the label doing its job twice. The coded outcome lets the EPR act on the result,
 updating its own problem list without a person retyping it. The same code is what a registry
 or an analyst needs later (see
-[Chapter 21: Monitoring Network Performance](21-MonitoringNetworkPerformance.md)).
+[Chapter 23: Monitoring Network Performance](23-MonitoringNetworkPerformance.md)).
 
 ## Who adds the label
 
@@ -115,7 +115,7 @@ That is why coded data is a shared problem, not a data engineering one:
   add them.
 - **Standards** have to exist for the findings, and for some, such as cytogenetics, they are
   still being agreed (see
-  [Chapter 24: Informatics Issues](24-InformaticsIssues.md#recommendations)).
+  [Chapter 26: Informatics Issues](26-InformaticsIssues.md#recommendations)).
 
 ## Summary
 
@@ -136,9 +136,9 @@ That is why coded data is a shared problem, not a data engineering one:
 
 ## Further reading
 
-- [Chapter 18: Data Pipelines](18-DataPipelines.md): pipelines from files to FHIR
-- [Chapter 20: Terminology Patterns](20-TerminologyPatterns.md): translating codes and units
-- [Chapter 22: Informatics Models](22-InformaticsModels.md): archetypes, templates and data
+- [Chapter 20: Data Pipelines](20-DataPipelines.md): pipelines from files to FHIR
+- [Chapter 22: Terminology Patterns](22-TerminologyPatterns.md): translating codes and units
+- [Chapter 24: Informatics Models](24-InformaticsModels.md): archetypes, templates and data
   contracts
 - [NW Genomics Haemato-Oncology Diagnostic Pathway](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/HaematoOncologyPathway.md)
 - [Genomics England terminology server](https://re-docs.genomicsengland.co.uk/terminology_server)

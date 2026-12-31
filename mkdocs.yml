@@ -82,7 +82,7 @@ nav:
   - Home: 00-Introduction.md
   - "Part 1: Foundations":
       - "1. Building a Diagnostic Rail Network": 01-DiagnosticRailNetwork.md
-      - "2. Distributed Systems/Organisations Integration Patterns": 02-DistributedIntegrationPatterns.md
+      - "2. Health Infrastructure / Distributed Software": 02-DistributedIntegrationPatterns.md
       - "3. Clinical Pathways: Where Processes Come From": 03-ClinicalPathways.md
       - "4. Cancer Pathways and a Standards Delivery Chain": 04-CancerPathwaysAndStandards.md
       - "5. Process Models": 05-ProcessModels.md
@@ -92,6 +92,7 @@ nav:
       - "8. Events and Message Patterns: Station Announcements": 08-EventNotifications.md
       - "9. Directory Services, Routing and Subscriptions: Which Station Takes Which Train": 09-DirectoryServicesAndRouting.md
       - "10. Specimen Tracking with GS1: Tracking the Wagons": 10-TrackingTheWagons.md
+      - "11. Enterprise Integration Infrastructure": 11-EnterpriseIntegrationInfrastructure.md
       - Worked examples:
           - "Notebook 02: Work orders with Task": notebooks/02-work-orders-worked-example.ipynb
           - "Notebook 04: HL7 v2 ORU_R01 to a FHIR Message": notebooks/04-laboratory-report-fhir-from-hl7v2.ipynb
@@ -99,31 +100,24 @@ nav:
           - "Notebook 09: GOMS: FHIR to HL7 v2 for a LIMS": notebooks/09-genomic-order-management-fhir-to-hl7v2-for-lims.ipynb
           - "Notebook 10: H&I: HL7 v2 NW standard": notebooks/10-histocompatibility-immunogenetics-hl7v2-nw-standard.ipynb
   - "Part 3: Data and document sharing":
-      - "11. API Implementation Patterns": 11-APIImplementationPatterns.md
-      - "12. Regional Shared Care Records and the Single Patient Record: Reports at the Depot": 12-SharedCareRecordsAndSPR.md
-      - "13. A Genomic Clinical Repository: The Rail Yard": 13-GenomicClinicalRepository.md
-      - "14. EU Reports and the NHS England Single Patient Record": 14-EUReportsAndSPR.md
-      - "15. Security Considerations": 15-SecurityConsiderations.md
-      - "Health Infrastructure Patterns":
-          - infrastructure/index.md
-          - "1. Trust Integration Engine": infrastructure/01-TrustIntegrationEngine.md
-          - "2. Enterprise Document Sharing": infrastructure/02-EnterpriseDocumentSharing.md
-          - "3. Cross-Community Document Sharing": infrastructure/03-CrossCommunityDocumentSharing.md
-          - "4. Message/Topic Broker": infrastructure/04-MessageTopicBroker.md
-          - "5. Health Information Exchange": infrastructure/05-HealthInformationExchange.md
-          - "6. Regional Orchestration Exchange": infrastructure/06-RegionalOrchestrationExchange.md
+      - "12. API Implementation Patterns": 12-APIImplementationPatterns.md
+      - "13. Regional Shared Care Records and the Single Patient Record: Reports at the Depot": 13-SharedCareRecordsAndSPR.md
+      - "14. A Genomic Clinical Repository: The Rail Yard": 14-GenomicClinicalRepository.md
+      - "15. EU Reports and the NHS England Single Patient Record": 15-EUReportsAndSPR.md
+      - "16. Security Considerations": 16-SecurityConsiderations.md
+      - "17. Document and Data Sharing Infrastructure": 17-DocumentAndDataSharingInfrastructure.md
       - Worked examples:
           - "Notebook 01: FHIR search basics": notebooks/01-fhir-search-basics.ipynb
           - "Notebook 16: PractitionerRole in five stacks": notebooks/16-practitionerrole-across-languages.ipynb
           - "Notebook 07: RESTful writes to a FHIR repository": notebooks/07-fhir-repository-events-and-aggregates.ipynb
           - "Notebook 06: EU Laboratory Report Document": notebooks/06-eu-laboratory-report-fhir-document.ipynb
   - "Part 4: Data engineering: from messages to data":
-      - "16. Data Engineering: Domains, Contracts and APIs on the Railway": 16-DataEngineering.md
-      - "17. Data Engineering Patterns: Domains, Products and Contracts": 17-DataEngineeringPatterns.md
-      - "18. Data Pipelines from Files to FHIR: Loading the Wagons": 18-DataPipelines.md
-      - "19. From Free Text to Coded Data: Labelling the Wagons": 19-StructuredData.md
-      - "20. Terminology Patterns: Translating Codes and Units": 20-TerminologyPatterns.md
-      - "21. Monitoring Network Performance: Data Engineering with NDRS, FDP and OMOP": 21-MonitoringNetworkPerformance.md
+      - "18. Data Engineering: Domains, Contracts and APIs on the Railway": 18-DataEngineering.md
+      - "19. Data Engineering Patterns: Domains, Products and Contracts": 19-DataEngineeringPatterns.md
+      - "20. Data Pipelines from Files to FHIR: Loading the Wagons": 20-DataPipelines.md
+      - "21. From Free Text to Coded Data: Labelling the Wagons": 21-StructuredData.md
+      - "22. Terminology Patterns: Translating Codes and Units": 22-TerminologyPatterns.md
+      - "23. Monitoring Network Performance: Data Engineering with NDRS, FDP and OMOP": 23-MonitoringNetworkPerformance.md
       - Worked examples:
           - "Notebook 03: An order from a CSV": notebooks/03-laboratory-order-from-csv.ipynb
           - "Notebook 05: Test results from a VCF": notebooks/05-test-results-from-vcf.ipynb
@@ -132,9 +126,9 @@ nav:
           - "Notebook 13: SNOMED CT to HPO": notebooks/13-snomed-to-hpo-genomic-clinical-indication.ipynb
           - "Notebook 15: Genomic results to the problem list": notebooks/15-genomic-results-to-epr-problem-list.ipynb
   - "Part 5: Informatics":
-      - "22. Informatics Models": 22-InformaticsModels.md
-      - "23. The Order Entry Form": 23-OrderEntryForm.md
-      - "24. Informatics Issues for NHS England": 24-InformaticsIssues.md
+      - "24. Informatics Models": 24-InformaticsModels.md
+      - "25. The Order Entry Form": 25-OrderEntryForm.md
+      - "26. Informatics Issues for NHS England": 26-InformaticsIssues.md
       - Worked examples:
           - "Notebook 11: Questionnaire to an O21 order": notebooks/11-order-entry-forms-questionnaire-to-fhir-o21.ipynb
   - Annexes:

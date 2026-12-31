@@ -220,7 +220,7 @@ the pathway that produced it. For example:
 Because the yard is open more widely, its access is controlled more tightly
 than a closed loop needs to be: OAuth2 authorisation, scopes, audit logging of
 every look-up, and patient consent, as described in
-[Chapter 15: Security Considerations](15-SecurityConsiderations.md).
+[Chapter 16: Security Considerations](16-SecurityConsiderations.md).
 
 ## Trains in, queries on the wagons
 
@@ -398,7 +398,7 @@ and the running system are the same document.
 
 The Genomic Clinical Repository is an **operational data repository**. It is
 part of running the railway, not of studying it afterwards
-([Chapter 21: Where operational ends and analytics begins](21-MonitoringNetworkPerformance.md#where-operational-ends-and-analytics-begins)).
+([Chapter 23: Where operational ends and analytics begins](23-MonitoringNetworkPerformance.md#where-operational-ends-and-analytics-begins)).
 
 | | Genomic Clinical Repository (operational) | Analytics platforms (the clearing house) |
 |---|---|---|

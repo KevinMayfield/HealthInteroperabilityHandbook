@@ -52,13 +52,13 @@ refactoring replaces each document message with two things:
 - an **event message**, saying what has happened, such as the order has been placed or the report has been
   issued, with little or no clinical content; and
 - a **FHIR RESTful query API**, where the receiver reads the order or the report when it needs it
-  ([REST API](11-APIImplementationPatterns.md#1-rest-api-share-persisted-data-as-resources)).
+  ([REST API](12-APIImplementationPatterns.md#1-rest-api-share-persisted-data-as-resources)).
 
 **FHIR REST APIs are the prerequisite.** An event saying "the report has been issued" is only useful if the
 receiver can then read the report. So the order has to be readable where the Order Placer holds it, and the
 report where the Order Filler holds it, or in a shared care record or FHIR Repository that holds it for them.
 Where a system has no FHIR API, one can be provided for it: the NW Genomics FHIR Repository provides the API for
-the NW LIMS ([Chapter 13](13-GenomicClinicalRepository.md)). Without the APIs, there is nothing for an event to
+the NW LIMS ([Chapter 14](14-GenomicClinicalRepository.md)). Without the APIs, there is nothing for an event to
 point to, and the document messages have to stay.
 
 [HL7 FHIR Clinical Order Workflows (CoW)](https://build.fhir.org/ig/HL7/fhir-cow-ig/en/index.html) describes
@@ -94,7 +94,7 @@ subscribed receives it, as with MNS or FHIR Subscriptions
 depend on the kind of channel.
 
 **REST doesn't replace messaging.** A REST API shares what a system has persisted: a consumer reads or searches
-it when it needs it ([Chapter 11: API Implementation Patterns](11-APIImplementationPatterns.md)). It does not
+it when it needs it ([Chapter 12: API Implementation Patterns](12-APIImplementationPatterns.md)). It does not
 move work from one organisation to another, or tell anyone that something has happened. The two work together:
 an event message says what has changed, and the REST API is where the receiver reads it. MNS and the NHS
 England Patient Data Manager (PDM) already work this way.
@@ -120,7 +120,7 @@ in several styles:
 Several of these travel over MESH, the national mailbox service. **MESH is the pipe, not the message**: it is
 a point-to-point channel, and what travels on it is mostly documents. Some of these styles are also expected to
 be the routes by which data reaches the
-[Single Patient Record](12-SharedCareRecordsAndSPR.md).
+[Single Patient Record](13-SharedCareRecordsAndSPR.md).
 
 Each of these changes the format, not the architecture: the whole order or report is still sent, and each
 system still keeps its own copy. For events, NHS England is building the
@@ -138,7 +138,7 @@ Regional and ICS-level organisations, and their suppliers, could start with even
 networks, genomic services, imaging networks and shared care records. They could:
 
 - **provide the APIs** on behalf of the organisations they serve, as the NW Genomics FHIR Repository does for
-  the NW LIMS ([Chapter 13](13-GenomicClinicalRepository.md));
+  the NW LIMS ([Chapter 14](14-GenomicClinicalRepository.md));
 - **exchange events** with each other, such as "the report has been issued";
 - **keep HL7 v2** for the Trusts and laboratories that aren't ready to change;
 - **keep document messaging at the boundary** with national services.
@@ -287,7 +287,7 @@ Points to note:
   publishes changes to the national PDS record, which is a different event
   with a different publisher.
 - **Document events are not on MNS.** `MDM^T01` and IHE DSUBm cover the
-  document trains of [Chapter 12](12-SharedCareRecordsAndSPR.md), but we found no
+  document trains of [Chapter 13](13-SharedCareRecordsAndSPR.md), but we found no
   MNS event for documents.
 
 ## Three kinds of announcement: anemic event, event message and full payload
@@ -314,8 +314,8 @@ whose arrival is treated as the event.
   such as `MSH` with `PID` and `PV1` in HL7 v2, or a `MessageHeader` with an `Encounter` in FHIR. The receiver
   has enough to act. This is the event message network found across the NHS today, in HL7 v2 ADT.
 - **Full payload** is what HL7 v2 has always done for orders and reports: the message is the event. These are
-  Command and Document Messages, particularly Document Messages. It's also what chapter 12 calls a
-  [message train](12-SharedCareRecordsAndSPR.md#messages-move-depots-keep).
+  Command and Document Messages, particularly Document Messages. It's also what chapter 13 calls a
+  [message train](13-SharedCareRecordsAndSPR.md#messages-move-depots-keep).
 
 The [Multicast Notification Service (MNS)](#the-national-public-address-system-mns) publishes anemic events.
 
@@ -446,7 +446,7 @@ happened.
 > document messages, such as orders and reports, with events, not for events in general. Orders and
 > reports are held once, where both parties can read them: in the regional shared care records, in the
 > NHS England Single Patient Record (UGR and PDM) or in the regional FHIR Repository. See
-> [Chapter 12](12-SharedCareRecordsAndSPR.md#diagnostic-reports-for-single-patient-record).
+> [Chapter 13](13-SharedCareRecordsAndSPR.md#diagnostic-reports-for-single-patient-record).
 
 - **Events, not documents.** The Order Placer writes the order to the shared record and sends **Order
   Created**. The Order Filler reads the order and replies **Order Accepted** or **Order Rejected**. When
@@ -664,7 +664,7 @@ possible too. GOMS points the same way. In the near term we do not see FHIR
 Workflow replacing IHE LTW and HL7 v2.5.1. We see them **working alongside**
 each other, over the same canonical model, the same identifiers and the same
 aggregate in the FHIR repository. Over time it gives a path to replacing
-HL7 v2 (see [Future: a delivery path](22-InformaticsModels.md#a-delivery-path)).
+HL7 v2 (see [Future: a delivery path](24-InformaticsModels.md#a-delivery-path)).
 
 Today every Trust works with us by **messaging**: the order and the report
 travel as `OML_O21` and `ORU_R01` following IHE LTW, or their direct

@@ -1,4 +1,4 @@
-"""Generate images/terminology_patterns.svg for Chapter 20 (Terminology Patterns): the two kinds of translation.
+"""Generate images/terminology_patterns.svg for Chapter 22 (Terminology Patterns): the two kinds of translation.
 
 - Local to standard, at the edge: a sender's local codes (a specimen type, an observation code, a unit spelling) get a
   SNOMED CT, LOINC or UCUM code next to them, from a small lookup table owned by the laboratory, used by the ROX's

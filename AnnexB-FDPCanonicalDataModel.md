@@ -5,8 +5,8 @@ This is for information and analysis purposes only and is not in active developm
 </div>
 
 *This annex is reference material for [Chapter 7: Core Data Model](07-CoreDataModel.md),
-[Chapter 16: Data Engineering](16-DataEngineering.md) and
-[Chapter 21: Monitoring Network Performance](21-MonitoringNetworkPerformance.md). It is taken from the research note
+[Chapter 18: Data Engineering](18-DataEngineering.md) and
+[Chapter 23: Monitoring Network Performance](23-MonitoringNetworkPerformance.md). It is taken from the research note
 [NHS FDP Canonical Data Model and the upstream operational models](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/FDPCanonicalDataModel.md).
 Its identifiers and codes sections are in [Annex A](AnnexA-IdentifiersAndCodes.md).*
 
@@ -66,7 +66,7 @@ flowchart TB
 ```
 
 - **Data engineering models**, such as OMOP and the FDP CDM, for analytics and data products
-  ([Chapter 16](16-DataEngineering.md)).
+  ([Chapter 18](18-DataEngineering.md)).
 - **Operational models**, such as the Yorkshire and Humber Care Record (YHCR, through the Interweave FHIR IG)
   and NW Genomics, for orders, reports, events and shared care records between organisations. These are the
   data contracts the data engineering models consume.
@@ -226,7 +226,7 @@ organisations across Yorkshire & Humberside, and now several in the North Midlan
 with the Trusts and laboratories of the North West genomics network.
 
 **That collaboration is the important part.** It is the core pattern for establishing a
-[data contract](17-DataEngineeringPatterns.md#data-contracts-fhir-profiles): the producers and consumers agree the structure, identifiers, codes and obligations
+[data contract](19-DataEngineeringPatterns.md#data-contracts-fhir-profiles): the producers and consumers agree the structure, identifiers, codes and obligations
 together, publish them once, and every system conforms to the same contract. A model written by one
 organisation, or inside one platform, is a schema; a model agreed and published by the parties that exchange
 the data is a contract.
@@ -234,7 +234,7 @@ the data is a contract.
 **The contracts are also openly published,** another good pattern. Both IGs are public web pages that any
 supplier, Trust or data platform, FDP included, can read and validate against without an account or an
 agreement. In data mesh terms the contract is discoverable, addressable and self-describing
-([data contracts](17-DataEngineeringPatterns.md#data-contracts-fhir-profiles)).
+([data contracts](19-DataEngineeringPatterns.md#data-contracts-fhir-profiles)).
 
 The two IGs are also close to each other: both are FHIR R4 on **UK Core**, both treat the **NHS Number** as
 the primary patient identifier, and the NW Genomics [`Hospital Spell`](https://nw-gmsa.github.io/en/StructureDefinition-HospitalSpell.html) and [`Visit`](https://nw-gmsa.github.io/en/StructureDefinition-Visit.html) profiles are aligned with

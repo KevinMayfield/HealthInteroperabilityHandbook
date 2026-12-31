@@ -1,51 +1,55 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" font-family="Helvetica, Arial, sans-serif">
 <title>The hidden infrastructure of the NHS, as an iceberg: above the waterline, the shared care record's name, supplier and viewer, which is what gets described; below it, the HIEs, XDS registries and repositories, XCA gateways, FHIR APIs, Master Patient Indexes, Trust Integration Engines, feeds and brokers that make it work and are rarely written down</title>
 <rect width="1000" height="720" fill="#fff"/>
-<text x="500" y="34" text-anchor="middle" font-size="22" fill="#1d2b36" font-weight="bold">The hidden infrastructure: projects describe products</text>
-<text x="500" y="57" text-anchor="middle" font-size="12" fill="#55636e">What is announced is the record and its supplier. What makes it work sits below the waterline, and is rarely written down.</text>
+<text x="500" y="34" text-anchor="middle" font-size="22" fill="#1d2b36" font-weight="bold">The hidden infrastructure: the tip is what gets named</text>
+<text x="500" y="57" text-anchor="middle" font-size="12" fill="#55636e">Most people can name the integration engine and XDS. The patterns that make them work together sit below the waterline.</text>
 <rect x="20" y="250" width="960" height="400" fill="#1f6fb2" fill-opacity="0.08"/>
 <line x1="20" y1="250" x2="980" y2="250" stroke="#1f6fb2" stroke-width="2.5" stroke-dasharray="10 6"/>
 <text x="970" y="242" text-anchor="end" font-size="11" fill="#1f6fb2" font-weight="bold">what is described</text>
 <text x="970" y="270" text-anchor="end" font-size="11" fill="#1f6fb2" font-weight="bold">what is built and run</text>
 <polygon points="500,96 600,180 640,250 360,250 410,170" fill="#fff" stroke="#007f3b" stroke-width="3"/>
 <polygon points="360,250 640,250 760,330 850,450 800,560 640,630 360,630 200,560 150,450 240,330" fill="#fff" fill-opacity="0.9" stroke="#007f3b" stroke-width="3" stroke-dasharray="8 5"/>
-<text x="500" y="160" text-anchor="middle" font-size="13" fill="#1d2b36" font-weight="bold">The shared care record</text>
-<text x="500" y="178" text-anchor="middle" font-size="13" fill="#1d2b36" font-weight="bold">and its supplier</text>
-<text x="500" y="200" text-anchor="middle" font-size="10" fill="#55636e">the record's name, the supplier,</text>
-<text x="500" y="214" text-anchor="middle" font-size="10" fill="#55636e">the viewer clinicians open</text>
-<text x="500" y="236" text-anchor="middle" font-size="10" fill="#007f3b" font-weight="bold">in strategies, business cases and books</text>
-<rect x="295.0" y="289" width="183.6" height="20" rx="10" fill="#4a535c"/>
-<text x="386.8" y="303" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">Health Information Exchanges</text>
-<rect x="502.5" y="289" width="202.2" height="20" rx="10" fill="#00857a"/>
-<text x="603.6" y="303" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">IHE XDS registry and repository</text>
-<rect x="269.8" y="349" width="84.4" height="20" rx="10" fill="#00857a"/>
-<text x="312.0" y="363" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">XCA gateways</text>
-<rect x="376.4" y="349" width="196.0" height="20" rx="10" fill="#00857a"/>
-<text x="474.40000000000003" y="363" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">FHIR APIs (MHD, IPA, supplier)</text>
-<rect x="595.4" y="349" width="134.0" height="20" rx="10" fill="#7c4dbe"/>
-<text x="662.4000000000001" y="363" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">Master Patient Index</text>
-<rect x="257.9" y="409" width="140.2" height="20" rx="10" fill="#4a535c"/>
-<text x="328.0" y="423" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">clinical repositories</text>
-<rect x="420.7" y="409" width="165.0" height="20" rx="10" fill="#0072ce"/>
-<text x="503.20000000000005" y="423" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">Trust Integration Engines</text>
-<rect x="608.2" y="409" width="134.0" height="20" rx="10" fill="#ed8b00"/>
-<text x="675.2" y="423" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">Message/Topic Broker</text>
-<rect x="280.6" y="469" width="158.8" height="20" rx="10" fill="#7c4dbe"/>
-<text x="360.0" y="483" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">MDM_T02 and ITI-41 feeds</text>
-<rect x="461.5" y="469" width="115.4" height="20" rx="10" fill="#7c4dbe"/>
-<text x="519.2" y="483" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">ADT and PIX feeds</text>
-<rect x="598.4" y="469" width="121.6" height="20" rx="10" fill="#d5281b"/>
-<text x="659.2" y="483" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">orders and results</text>
-<rect x="302.0" y="529" width="220.8" height="20" rx="10" fill="#00857a"/>
-<text x="412.4" y="543" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">links between regions (XDS to XDS)</text>
-<rect x="546.5" y="529" width="152.6" height="20" rx="10" fill="#007f3b"/>
-<text x="622.8000000000001" y="543" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">data sharing agreements</text>
+<text x="500" y="150" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Infrastructure people name</text>
+<rect x="420.6" y="161" width="158.8" height="20" rx="10" fill="#0072ce"/>
+<text x="500" y="175" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">Trust Integration Engine</text>
+<rect x="473.3" y="187" width="53.4" height="20" rx="10" fill="#00857a"/>
+<text x="500" y="201" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">IHE XDS</text>
+<text x="500" y="220" text-anchor="middle" font-size="10" fill="#55636e">and the shared care record</text>
+<text x="500" y="238" text-anchor="middle" font-size="10" fill="#007f3b" font-weight="bold">in strategies, business cases and books</text>
+<text x="500" y="280" text-anchor="middle" font-size="11" fill="#007f3b" font-weight="bold">the infrastructure patterns</text>
+<rect x="267.5" y="299" width="264.2" height="20" rx="10" fill="#0072ce"/>
+<text x="399.6" y="313" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">Trust Integration Engine (Message Broker)</text>
+<rect x="556.5" y="299" width="177.4" height="20" rx="10" fill="#00857a"/>
+<text x="645.1999999999999" y="313" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">Enterprise Document Sharing</text>
+<rect x="308.2" y="344" width="208.4" height="20" rx="10" fill="#00857a"/>
+<text x="412.4" y="358" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">Cross-Community Document Sharing</text>
+<rect x="540.1" y="344" width="152.6" height="20" rx="10" fill="#7c4dbe"/>
+<text x="616.4" y="358" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">Topics Broker (Pub/Sub)</text>
+<rect x="259.4" y="389" width="481.2" height="20" rx="10" fill="#4a535c"/>
+<text x="500.0" y="403" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">Health Information Exchange: federated, or a Centralised Clinical Repository</text>
+<rect x="257.8" y="434" width="134.0" height="20" rx="10" fill="#7c4dbe"/>
+<text x="324.8" y="448" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">Master Patient Index</text>
+<rect x="414.9" y="434" width="202.2" height="20" rx="10" fill="#ed8b00"/>
+<text x="516.0" y="448" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">Regional Orchestration Exchange</text>
+<rect x="639.7" y="434" width="103.0" height="20" rx="10" fill="#ed8b00"/>
+<text x="691.2" y="448" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">a mesh of ROXes</text>
+<rect x="233.2" y="489" width="196.0" height="20" rx="10" fill="#00857a"/>
+<text x="331.2" y="503" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">FHIR APIs (MHD, IPA, supplier)</text>
+<rect x="452.8" y="489" width="171.2" height="20" rx="10" fill="#7c4dbe"/>
+<text x="538.4" y="503" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">MDM_T02, ADT and PIX feeds</text>
+<rect x="646.4" y="489" width="121.6" height="20" rx="10" fill="#d5281b"/>
+<text x="707.2" y="503" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">orders and results</text>
+<rect x="342.3" y="534" width="140.2" height="20" rx="10" fill="#00857a"/>
+<text x="412.4" y="548" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">links between regions</text>
+<rect x="504.9" y="534" width="152.6" height="20" rx="10" fill="#007f3b"/>
+<text x="581.2" y="548" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">data sharing agreements</text>
+<text x="500" y="475" text-anchor="middle" font-size="10" fill="#007f3b" font-weight="bold">and what joins them</text>
 <text x="500" y="592" text-anchor="middle" font-size="11" fill="#007f3b" font-weight="bold">shared, long-lived and critical; rarely in the description</text>
 <text x="500" y="610" text-anchor="middle" font-size="11" fill="#55636e">so each new project risks building it again</text>
 <text x="130" y="120" text-anchor="middle" font-size="13" fill="#1d2b36" font-weight="bold">Described</text>
-<text x="130" y="140" text-anchor="middle" font-size="10" fill="#55636e">a product: its name,</text>
-<text x="130" y="154" text-anchor="middle" font-size="10" fill="#55636e">its supplier, and one</text>
-<text x="130" y="168" text-anchor="middle" font-size="10" fill="#55636e">standard, if any</text>
+<text x="130" y="140" text-anchor="middle" font-size="10" fill="#55636e">a product, an integration</text>
+<text x="130" y="154" text-anchor="middle" font-size="10" fill="#55636e">engine, perhaps one</text>
+<text x="130" y="168" text-anchor="middle" font-size="10" fill="#55636e">standard such as XDS</text>
 <text x="870" y="120" text-anchor="middle" font-size="13" fill="#1d2b36" font-weight="bold">Also there</text>
 <text x="870" y="140" text-anchor="middle" font-size="10" fill="#55636e">several patterns, side by</text>
 <text x="870" y="154" text-anchor="middle" font-size="10" fill="#55636e">side, each added when it</text>

@@ -1,4 +1,4 @@
-"""Generate images/terminology_ownership.svg for Chapter 20 (Terminology Patterns): who owns the translation.
+"""Generate images/terminology_ownership.svg for Chapter 22 (Terminology Patterns): who owns the translation.
 
 Two laboratories label the same FFPE tissue differently; a lookup table gives both the same SNOMED CT code. Below, the
 split in ownership: central (the standard), regional (the shared implementation) and local (the local codes and the

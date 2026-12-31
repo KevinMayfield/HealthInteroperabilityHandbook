@@ -1,7 +1,7 @@
 """Generate the Health Infrastructure Patterns diagram for the Regional Orchestration Exchange (ROX):
 
 - images/rox_hexagonal.svg: the ROX as a hexagonal architecture, an evolution of the Trust Integration Engine and
-  the Message/Topic Broker. Inputs: ADT and PIX, OML_O21 orders, and event notifications and streams. Outputs:
+  the Topics Broker (Pub/Sub). Inputs: ADT and PIX, OML_O21 orders, and event notifications and streams. Outputs:
   ORU_R01 results, event notifications, and topic event notifications. At the core: a Process Manager (order to
   result), a Router and Translator (the TIE, to the Core Data Model) and topics and subscriptions (the broker).
 
@@ -17,7 +17,7 @@ from data_mesh_planes import Svg, write, INK, MUTED, OPS, GOV, PIPE, PLAT, CMD, 
 from ehr_hexagonal import draw
 
 ROX = {
-    "alt": "The Regional Orchestration Exchange as a hexagonal architecture, an evolution of the Trust Integration Engine and the Message/Topic Broker: ADT and PIX, OML_O21 orders and event notifications and streams in; ORU_R01 results, event notifications and topic event notifications out",
+    "alt": "The Regional Orchestration Exchange as a hexagonal architecture, an evolution of the Trust Integration Engine and the Topics Broker (Pub/Sub): ADT and PIX, OML_O21 orders and event notifications and streams in; ORU_R01 results, event notifications and topic event notifications out",
     "title": "Regional Orchestration Exchange: a TIE and a topic broker, for a region",
     "subtitle": "Orders and events in; results, events and topic notifications out. It orchestrates the regional workflow, order to result.",
     "core": "ROX",
@@ -38,7 +38,7 @@ ROX = {
               ("Events", "out: to a recipient", 385, EVT, 0, "out"),
               ("Topic events", "out: subscribers", 480, PIPE, 2, "out")],
     "left_head": "In", "right_head": "Out",
-    "band": ("An evolution of the Trust Integration Engine and the Message/Topic Broker, at regional scale",
+    "band": ("An evolution of the Trust Integration Engine and the Topics Broker (Pub/Sub), at regional scale",
              "Stricter than a TIE: conformant HL7 v2, FHIR and IHE in; it translates between formats, not within them"),
     "legend": [("event", EVT), ("command (order)", CMD), ("document (result)", DOC), ("topic", PIPE), ("core", PLAT)],
     "legend_x": 250,

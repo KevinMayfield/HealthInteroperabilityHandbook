@@ -117,10 +117,11 @@ care record is announced by its name and its supplier, and perhaps one standard 
 repositories, exchanges, feeds and APIs underneath are rarely written down. Most regions also run several patterns
 side by side, each added when it was needed, and descriptions usually name only one of them, so each new project
 risks building again what already exists.
-[Health Infrastructure Patterns](infrastructure/index.md#the-hidden-infrastructure), at the end of Part 3, names
-these patterns and shows which regions use which.
+[Chapter 2](02-DistributedIntegrationPatterns.md#the-hidden-infrastructure) names these patterns and shows which
+regions use which, and Chapters [11](11-EnterpriseIntegrationInfrastructure.md) and
+[17](17-DocumentAndDataSharingInfrastructure.md), at the ends of Parts 2 and 3, describe each one.
 
-![The hidden infrastructure as an iceberg: above the waterline, the shared care record and its supplier, as described in strategies, business cases and books; below it, Health Information Exchanges, IHE XDS registries and repositories, XCA gateways, FHIR APIs, Master Patient Indexes, clinical repositories, Trust Integration Engines, brokers, feeds, links between regions and data sharing agreements](images/hidden_infrastructure.svg)
+![The hidden infrastructure as an iceberg: above the waterline, the infrastructure people name, the Trust Integration Engine, IHE XDS and the shared care record; below it, the infrastructure patterns (Trust Integration Engine, Enterprise Document Sharing, Cross-Community Document Sharing, Topics Broker (Pub/Sub), Health Information Exchange, Regional Orchestration Exchange and a mesh of ROXes) and what joins them: the Master Patient Index, FHIR APIs, feeds, orders and results, links between regions and data sharing agreements](images/hidden_infrastructure.svg)
 
 Pathology and imaging networks belong at this level too. As LIMS, RIS and PACS move out of individual Trusts to a
 network serving several, the network becomes another organisation on the HIE, and the orders and reports between it
@@ -154,7 +155,7 @@ Single Patient Record sit on one side, and registries such as NDRS on the other:
 ![Operational and analytical at every level: workflows and sharing supported by software engineering, analytics by data engineering, from NHS Trust to national](images/distribution_interop_split.svg)
 
 The two sides are joined only by copies, taken after the event. The
-[Federated Data Platform](21-MonitoringNetworkPerformance.md#where-the-federated-data-platform-blurs-the-line) can
+[Federated Data Platform](23-MonitoringNetworkPerformance.md#where-the-federated-data-platform-blurs-the-line) can
 appear to blur the line, because its tools help staff plan and coordinate care. But supporting operations isn't the same
 as running them: it works largely from copies, so it sits on the analytical side. EHR standards sit apart from both,
 inside each application. In summary:
@@ -172,11 +173,11 @@ inside each application. In summary:
 - **Data engineering** works on what has already happened. It reuses the same data, but copies it out of the
   operational systems for analysis, so it has different needs: completeness and consistency over time, rather than
   the next step in a patient's care. See [The great divide](#the-great-divide-operational-or-analytical)
-  and [Chapter 21](21-MonitoringNetworkPerformance.md#where-operational-ends-and-analytics-begins).
+  and [Chapter 23](23-MonitoringNetworkPerformance.md#where-operational-ends-and-analytics-begins).
 - **EHR standards** sit more naturally with applications than with interoperability. Templates and compositions
   usually define data capture: the forms, the record structure and what is stored. They can inform what an exchange
   carries, but they don't define the exchange itself: who sends what to whom, when, and how the loop is closed. See
-  [Chapter 22: Health informatics models](22-InformaticsModels.md#2-health-informatics-models-archetype-template-composition).
+  [Chapter 24: Health informatics models](24-InformaticsModels.md#2-health-informatics-models-archetype-template-composition).
 
 ## Where to start, by role
 
@@ -191,11 +192,11 @@ cancer pathway and a standards delivery chain) and [Chapter 5](05-ProcessModels.
 | --- | --- | --- |
 | An integration engineer, or a LIMS or EPR supplier | **Workflow**: orders, reports and closed loops | [Chapter 5: Process Models](05-ProcessModels.md), [Chapter 6: Health Enterprise Integration Patterns](06-ImplementationPatterns.md), [Chapter 7: Core Data Model](07-CoreDataModel.md) |
 | A laboratory or service manager | **Workflow**: where each order and specimen is | [Chapter 5: Process Models](05-ProcessModels.md), [Chapter 8: Events and Message Patterns](08-EventNotifications.md), [Chapter 10: Specimen Tracking](10-TrackingTheWagons.md) |
-| In a shared care record or HIE team, or an ICS or national architect | **Data and document sharing** | [Chapter 11: API Implementation Patterns](11-APIImplementationPatterns.md), [Chapter 12: Shared Care Records and the SPR](12-SharedCareRecordsAndSPR.md), [Chapter 13: A Genomic Clinical Repository](13-GenomicClinicalRepository.md), [Chapter 14: EU Reports and the SPR](14-EUReportsAndSPR.md), [Chapter 15: Security Considerations](15-SecurityConsiderations.md) |
-| A data engineer, analyst, or in performance, commissioning or research | **Data engineering and analytics** | [Chapter 16: Data Engineering](16-DataEngineering.md), [Chapter 17: Data Engineering Patterns](17-DataEngineeringPatterns.md), [Chapter 20: Terminology Patterns](20-TerminologyPatterns.md), then [Chapter 21: Monitoring Network Performance](21-MonitoringNetworkPerformance.md) |
-| A business analyst | **Clinical pathways and process**: from NICE and GIRFT to the process each system supports | [Chapter 3: Clinical Pathways](03-ClinicalPathways.md), [Chapter 4: Cancer Pathways and a Standards Delivery Chain](04-CancerPathwaysAndStandards.md), [Chapter 5: Process Models](05-ProcessModels.md), then [Chapter 22: Informatics Models](22-InformaticsModels.md) |
-| A clinical informatician or application developer | **EHR standards**: data capture in applications | [Chapter 22: Informatics Models](22-InformaticsModels.md), [Chapter 23: The Order Entry Form](23-OrderEntryForm.md) |
-| An architect, or at NHS England | **All four**, and how they fit together | [Chapter 6: Health Enterprise Integration Patterns](06-ImplementationPatterns.md), [Chapter 15: Security Considerations](15-SecurityConsiderations.md), [Chapter 24: Informatics Issues for NHS England](24-InformaticsIssues.md), [Chapter 20: Terminology Patterns](20-TerminologyPatterns.md) |
+| In a shared care record or HIE team, or an ICS or national architect | **Data and document sharing** | [Chapter 12: API Implementation Patterns](12-APIImplementationPatterns.md), [Chapter 13: Shared Care Records and the SPR](13-SharedCareRecordsAndSPR.md), [Chapter 14: A Genomic Clinical Repository](14-GenomicClinicalRepository.md), [Chapter 15: EU Reports and the SPR](15-EUReportsAndSPR.md), [Chapter 16: Security Considerations](16-SecurityConsiderations.md) |
+| A data engineer, analyst, or in performance, commissioning or research | **Data engineering and analytics** | [Chapter 18: Data Engineering](18-DataEngineering.md), [Chapter 19: Data Engineering Patterns](19-DataEngineeringPatterns.md), [Chapter 22: Terminology Patterns](22-TerminologyPatterns.md), then [Chapter 23: Monitoring Network Performance](23-MonitoringNetworkPerformance.md) |
+| A business analyst | **Clinical pathways and process**: from NICE and GIRFT to the process each system supports | [Chapter 3: Clinical Pathways](03-ClinicalPathways.md), [Chapter 4: Cancer Pathways and a Standards Delivery Chain](04-CancerPathwaysAndStandards.md), [Chapter 5: Process Models](05-ProcessModels.md), then [Chapter 24: Informatics Models](24-InformaticsModels.md) |
+| A clinical informatician or application developer | **EHR standards**: data capture in applications | [Chapter 24: Informatics Models](24-InformaticsModels.md), [Chapter 25: The Order Entry Form](25-OrderEntryForm.md) |
+| An architect, or at NHS England | **All four**, and how they fit together | [Chapter 6: Health Enterprise Integration Patterns](06-ImplementationPatterns.md), [Chapter 16: Security Considerations](16-SecurityConsiderations.md), [Chapter 26: Informatics Issues for NHS England](26-InformaticsIssues.md), [Chapter 22: Terminology Patterns](22-TerminologyPatterns.md) |
 {:.grid}
 
 ## Interoperability, the hard parts
@@ -251,18 +252,18 @@ NHSX, 30 September 2021).
 **This handbook's position is that, for diagnostics, those clear, open standards mostly don't exist, or are too weak to
 manage the garden.** There is no national standard for the diagnostic closed loop: no national service for pathology or
 radiology orders, and each national service covers a different part of the loop in a different way
-([Chapter 24, 2.2](24-InformaticsIssues.md#22-what-each-national-service-covers)). National services are designed
+([Chapter 26, 2.2](26-InformaticsIssues.md#22-what-each-national-service-covers)). National services are designed
 service by service, with no shared model across them
-([2.5](24-InformaticsIssues.md#25-national-services-are-designed-service-by-service)). There is no national content
+([2.5](26-InformaticsIssues.md#25-national-services-are-designed-service-by-service)). There is no national content
 standard for imaging or cellular pathology reports, and no area yet has a national, clinically assured report
-([4.2](24-InformaticsIssues.md#42-diagnostic-standards-along-the-pathway)). Even where a standard exists, such as HL7
+([4.2](26-InformaticsIssues.md#42-diagnostic-standards-along-the-pathway)). Even where a standard exists, such as HL7
 v2, the version a Trust's suppliers support limits what it can exchange
-([2.4](24-InformaticsIssues.md#24-hl7-v2-versions)).
+([2.4](26-InformaticsIssues.md#24-hl7-v2-versions)).
 
 So the flowers have bloomed, and the garden hasn't been managed. The patterns in this handbook are the acorns: the NW
 Genomics canonical model, built on IHE LTW and HL7 v2 and now extending beyond the North West
-([2.7](24-InformaticsIssues.md#27-case-study-nw-genomics-canonical-model)), is one, and the standards it needs are set
-out as recommendations to NHS England in [Chapter 24](24-InformaticsIssues.md).
+([2.7](26-InformaticsIssues.md#27-case-study-nw-genomics-canonical-model)), is one, and the standards it needs are set
+out as recommendations to NHS England in [Chapter 26](26-InformaticsIssues.md).
 
 An earlier acorn shows both how this can work and how it can stall. The author worked for NHS England, and with
 INTEROPen, on the [Care Connect API](https://nhsconnect.github.io/CareConnectAPI/), which was adopted by several
@@ -281,7 +282,7 @@ current version of the same idea, in two parts:
 In software applications, these two are the primary ways HL7 FHIR is implemented: for
 [software engineering](#types-of-interoperability), document exchange and resource access are **default FHIR**. Data
 engineering may take another view of FHIR, as profiles that act as
-[data contracts](22-InformaticsModels.md#data-contracts), but an application developer meets FHIR first as these APIs.
+[data contracts](24-InformaticsModels.md#data-contracts), but an application developer meets FHIR first as these APIs.
 
 Here the acorn exists, in Care Connect and in the regional shared care records that adopted it, and an international
 standard has grown from the same idea. What is missing is the gardening: a national decision to adopt it, so that it
@@ -328,7 +329,7 @@ EHR.
 
 The practical route is probably to improve the **clinical coding** as the data moves, which may mean where HL7 v2 is
 converted to FHIR. A conversion can map a local code to a standard one, but it can't add detail that was never recorded,
-and the maps need clinical assurance and an owner. See [Chapter 20: Terminology Patterns](20-TerminologyPatterns.md).
+and the maps need clinical assurance and an owner. See [Chapter 22: Terminology Patterns](22-TerminologyPatterns.md).
 
 <a id="operational-or-analytical"></a>
 
@@ -357,7 +358,7 @@ The **Federated Data Platform** should be read the same way: it is an analytical
 is the right place to ask "how has the network performed?" and "where are the blockages?", but not "where is this
 patient's specimen now?" or "has this report reached the requester?". Those questions belong to the operational side:
 the messages, events and APIs of this handbook, and the clinical repositories they feed.
-[Chapter 21: Where operational ends and analytics begins](21-MonitoringNetworkPerformance.md#where-operational-ends-and-analytics-begins)
+[Chapter 23: Where operational ends and analytics begins](23-MonitoringNetworkPerformance.md#where-operational-ends-and-analytics-begins)
 covers the distinction in detail.
 
 ### Why the divide matters
@@ -374,7 +375,7 @@ engineering leads the Single Patient Record without software engineering, four p
 - **Very small teams.** The work falls on Trust integration teams, which can be one or two people.
 
 Data mesh is potentially a way to bridge the divide: those who create the data own it, and share it through an agreed
-data contract. See [Chapter 17: The great divide of data](17-DataEngineeringPatterns.md#the-great-divide-of-data).
+data contract. See [Chapter 19: The great divide of data](19-DataEngineeringPatterns.md#the-great-divide-of-data).
 
 ## Pipes and filters, plus queues
 
@@ -424,8 +425,8 @@ NHS England's Multicast Notification Service (MNS) and FHIR topic-based subscrip
 IHE XDS was probably the first widely used API standard for sharing health records: a registry and repository from
 which any organisation can find and retrieve another's documents. FHIR RESTful extended this from documents to data,
 for example in US Core and the EU Health Data API. With an API, the data stays where it is held and is read when it is
-needed. See [Chapter 12: Shared Care Records and the SPR](12-SharedCareRecordsAndSPR.md) and
-[Chapter 13: A Genomic Clinical Repository](13-GenomicClinicalRepository.md).
+needed. See [Chapter 13: Shared Care Records and the SPR](13-SharedCareRecordsAndSPR.md) and
+[Chapter 14: A Genomic Clinical Repository](14-GenomicClinicalRepository.md).
 
 ## The Composition comes last
 
@@ -438,9 +439,9 @@ Each of the three patterns can feed a Composition:
 Events can also tell people that data has been shared.
 
 Saying that the answer is a Composition is putting the cart before the horse. The Composition is a valuable output,
-as the EU Laboratory and Imaging Reports in [Chapter 14](14-EUReportsAndSPR.md) show, but it is built from the
-workflow, the events and the APIs, not a substitute for them. [Chapter 22: Informatics
-Models](22-InformaticsModels.md) shows where each kind of model belongs.
+as the EU Laboratory and Imaging Reports in [Chapter 15](15-EUReportsAndSPR.md) show, but it is built from the
+workflow, the events and the APIs, not a substitute for them. [Chapter 24: Informatics
+Models](24-InformaticsModels.md) shows where each kind of model belongs.
 
 ### The hidden plumbing of the Single Patient Record
 
@@ -449,7 +450,7 @@ there are two common routes to the same FHIR Document:
 
 - **HL7 v2 messages.** Most Trust systems already send reports as `ORU_R01`. An integration engine maps the segments to
   FHIR, improves the coding and assembles the document
-  (see [Chapter 12](12-SharedCareRecordsAndSPR.md#assembling-the-document-from-the-wagons)). HL7 v2 is likely to remain a
+  (see [Chapter 13](13-SharedCareRecordsAndSPR.md#assembling-the-document-from-the-wagons)). HL7 v2 is likely to remain a
   major part of the infrastructure, especially in secondary care.
 - **A FHIR API direct from the EPR**, such as the EU Health Data API. The data is read when it is needed, rather than sent,
   and is then assembled into the same kind of document.
@@ -457,7 +458,7 @@ there are two common routes to the same FHIR Document:
 ![Two routes to the same document: HL7 v2 messages through an integration engine, or a FHIR API direct from the EPR, with events and shared data contracts](images/spr_two_routes.svg)
 
 Either way, someone has to do the work. For HL7 v2 it has mostly fallen on NHS Trusts, not suppliers
-([Chapter 24](24-InformaticsIssues.md#the-move-from-hl7-v2-to-fhir)). The API route would move more of it to EPR suppliers,
+([Chapter 26](26-InformaticsIssues.md#the-move-from-hl7-v2-to-fhir)). The API route would move more of it to EPR suppliers,
 and the coding would have to be right in the EPR or its API. National plans need to say who does this work, and who pays
 for it.
 
@@ -499,7 +500,7 @@ take a different role: they become the **data contracts** for the exchanges.
   and events as any other receiver, and queries the APIs, to build its Compositions.
 
 The contract is shared; the exchanges differ. openEHR and FHIR profiles define what is exchanged, not where it is
-stored. See [Chapter 22: Data Contracts](22-InformaticsModels.md#data-contracts) and
+stored. See [Chapter 24: Data Contracts](24-InformaticsModels.md#data-contracts) and
 [Chapter 7: The data contract](07-CoreDataModel.md#the-data-contract).
 
 ## Summary: avoiding snake oil and evangelism
@@ -538,7 +539,7 @@ There are, however, four high-level issues.
    NHS Trusts and their suppliers: HL7 v2 and the IHE profiles, and the implementation guides built on them, such as
    the NW Genomics canonical model. In effect we have two canonical data models, one for data engineering and one for
    software engineering. See
-   [Chapter 21: putting the contract in the wrong place](21-MonitoringNetworkPerformance.md#putting-the-contract-in-the-wrong-place).
+   [Chapter 23: putting the contract in the wrong place](23-MonitoringNetworkPerformance.md#putting-the-contract-in-the-wrong-place).
 2. **An architecture gap.** There is a gap between NHS Trusts, ICSs and regions on one side, and NHS England and
    primary care on the other. The former have gone down the route of **international open standards**: IHE, HL7 v2,
    FHIR and DICOM, with profiles that define whole interactions and workflows. The latter tend to focus on
@@ -558,7 +559,7 @@ There are, however, four high-level issues.
 
    - **Transfer of Care.** The theory behind it is sound, and very similar to the
      [HL7 Europe Hospital Discharge Report](https://build.fhir.org/ig/hl7-eu/hdr/en/) (see
-     [Chapter 14](14-EUReportsAndSPR.md#the-eu-hospital-discharge-report)). The problem was where it was placed: in a
+     [Chapter 15](15-EUReportsAndSPR.md#the-eu-hospital-discharge-report)). The problem was where it was placed: in a
      messaging exchange, which most NHS Trusts would solve with HL7 v2 `MDM_T02` or `ORU_R01`, probably with the
      report as a PDF. A messaging exchange has limited reuse, and Kettering XML was used instead. Had it been placed in
      the NRL, or in the regional shared care records, as a document every care setting can read, it would have had
@@ -569,8 +570,8 @@ There are, however, four high-level issues.
      (`OMG_O19`) and FHIR (Clinical Order Workflows) form of the same order is simple: a `ServiceRequest` (`ORC`) plus
      Ask At Order Entry questions (`OBX`; in FHIR, a `QuestionnaireResponse` and `Observation`s). In health
      informatics terms, the Ask At Order Entry questions are a
-     [template](22-InformaticsModels.md#2-health-informatics-models-archetype-template-composition), carried inside the
-     order (see [Chapter 23: The Order Entry Form](23-OrderEntryForm.md)).
+     [template](24-InformaticsModels.md#2-health-informatics-models-archetype-template-composition), carried inside the
+     order (see [Chapter 25: The Order Entry Form](25-OrderEntryForm.md)).
 
    This is the second law again: the archetype, template or Composition may be right, but where and why it is used
    decides whether it is adopted. A Composition belongs where documents are shared and read, such as the NRL and

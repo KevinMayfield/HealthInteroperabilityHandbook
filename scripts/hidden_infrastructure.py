@@ -12,8 +12,8 @@ from data_mesh_planes import Svg, write, INK, MUTED, OPS, GOV, PLAT, PIPE, EVT, 
 
 def iceberg():
     s = Svg(1000, 720, "The hidden infrastructure of the NHS, as an iceberg: above the waterline, the shared care record's name, supplier and viewer, which is what gets described; below it, the HIEs, XDS registries and repositories, XCA gateways, FHIR APIs, Master Patient Indexes, Trust Integration Engines, feeds and brokers that make it work and are rarely written down")
-    s.text(500, 34, "The hidden infrastructure: projects describe products", 22, INK, bold=True)
-    s.text(500, 57, "What is announced is the record and its supplier. What makes it work sits below the waterline, and is rarely written down.", 12, MUTED)
+    s.text(500, 34, "The hidden infrastructure: the tip is what gets named", 22, INK, bold=True)
+    s.text(500, 57, "Most people can name the integration engine and XDS. The patterns that make them work together sit below the waterline.", 12, MUTED)
 
     sea = "#1f6fb2"
     water_y = 250
@@ -28,20 +28,22 @@ def iceberg():
     s.a(f'<polygon points="{tip}" fill="#fff" stroke="{GOV}" stroke-width="3"/>')
     s.a(f'<polygon points="{body}" fill="#fff" fill-opacity="0.9" stroke="{GOV}" stroke-width="3" stroke-dasharray="8 5"/>')
 
-    # above the waterline
-    s.text(500, 160, "The shared care record", 13, INK, bold=True)
-    s.text(500, 178, "and its supplier", 13, INK, bold=True)
-    s.text(500, 200, "the record's name, the supplier,", 10, MUTED)
-    s.text(500, 214, "the viewer clinicians open", 10, MUTED)
-    s.text(500, 236, "in strategies, business cases and books", 10, GOV, bold=True)
+    # above the waterline: the infrastructure people already name
+    s.text(500, 150, "Infrastructure people name", 12, INK, bold=True)
+    s.chip(500, 172, "Trust Integration Engine", OPS)
+    s.chip(500, 198, "IHE XDS", DOC)
+    s.text(500, 220, "and the shared care record", 10, MUTED)
+    s.text(500, 238, "in strategies, business cases and books", 10, GOV, bold=True)
 
-    # below the waterline: patterns as chips, grouped in rows
+    # below the waterline: the infrastructure patterns, then what joins them
+    s.text(500, 280, "the infrastructure patterns", 11, GOV, bold=True)
     rows = [
-        (300, [("Health Information Exchanges", PLAT), ("IHE XDS registry and repository", DOC)]),
-        (360, [("XCA gateways", DOC), ("FHIR APIs (MHD, IPA, supplier)", DOC), ("Master Patient Index", EVT)]),
-        (420, [("clinical repositories", PLAT), ("Trust Integration Engines", OPS), ("Message/Topic Broker", PIPE)]),
-        (480, [("MDM_T02 and ITI-41 feeds", EVT), ("ADT and PIX feeds", EVT), ("orders and results", CMD)]),
-        (540, [("links between regions (XDS to XDS)", DOC), ("data sharing agreements", GOV)]),
+        (310, [("Trust Integration Engine (Message Broker)", OPS), ("Enterprise Document Sharing", DOC)]),
+        (355, [("Cross-Community Document Sharing", DOC), ("Topics Broker (Pub/Sub)", EVT)]),
+        (400, [("Health Information Exchange: federated, or a Centralised Clinical Repository", PLAT)]),
+        (445, [("Master Patient Index", EVT), ("Regional Orchestration Exchange", PIPE), ("a mesh of ROXes", PIPE)]),
+        (500, [("FHIR APIs (MHD, IPA, supplier)", DOC), ("MDM_T02, ADT and PIX feeds", EVT), ("orders and results", CMD)]),
+        (545, [("links between regions", DOC), ("data sharing agreements", GOV)]),
     ]
     for y, chips in rows:
         widths = [10 + 6.4 * len(t) for t, _ in chips]
@@ -51,14 +53,15 @@ def iceberg():
         for (t, col), w in zip(chips, widths):
             s.chip(x + w / 2, y, t, col)
             x += w + gap
+    s.text(500, 475, "and what joins them", 10, GOV, bold=True)
     s.text(500, 592, "shared, long-lived and critical; rarely in the description", 11, GOV, bold=True)
     s.text(500, 610, "so each new project risks building it again", 11, MUTED)
 
     # side notes
     s.text(130, 120, "Described", 13, INK, bold=True)
-    s.text(130, 140, "a product: its name,", 10, MUTED)
-    s.text(130, 154, "its supplier, and one", 10, MUTED)
-    s.text(130, 168, "standard, if any", 10, MUTED)
+    s.text(130, 140, "a product, an integration", 10, MUTED)
+    s.text(130, 154, "engine, perhaps one", 10, MUTED)
+    s.text(130, 168, "standard such as XDS", 10, MUTED)
     s.text(870, 120, "Also there", 13, INK, bold=True)
     s.text(870, 140, "several patterns, side by", 10, MUTED)
     s.text(870, 154, "side, each added when it", 10, MUTED)

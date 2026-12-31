@@ -66,7 +66,7 @@ different kinds of engineer:
 
 When openEHR is discussed as a repository, it is a clinical data repository:
 a depot, on the operational side, alongside the EPR. The depots of
-[Chapter 12](12-SharedCareRecordsAndSPR.md) are all on this side of the line.
+[Chapter 13](13-SharedCareRecordsAndSPR.md) are all on this side of the line.
 
 ```mermaid
 flowchart LR
@@ -185,7 +185,7 @@ wrong part of the network, and that causes real engineering problems:
   identifier and no order numbers. Used between organisations, they can't
   close the loops the running line needs.
 - **A message treated as the record.** A message is built for the journey,
-  not for keeping (see [Chapter 12](12-SharedCareRecordsAndSPR.md#messages-move-depots-keep)).
+  not for keeping (see [Chapter 13](13-SharedCareRecordsAndSPR.md#messages-move-depots-keep)).
   A depot or register that stores messages as they arrive, rather than the
   documents or data they carry, inherits every quirk of the journey.
 

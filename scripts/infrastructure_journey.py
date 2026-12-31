@@ -3,7 +3,7 @@
 - images/infrastructure_journey.svg: the patterns as a graph over time (Gall's law): each pattern grew from one or
   more simpler patterns that worked. Columns are eras, from HL7 v2 Trust Integration Engines to IHE XDS, then FHIR,
   then regional workflow and events. Arrows show which pattern each grew from: the ROX from the TIE and the broker;
-  the Message/Topic Broker from the TIE and/or XDS; a Centralised Clinical Repository from XDS; a federated HIE from
+  the Topics Broker (Pub/Sub) from the TIE and/or XDS; a Centralised Clinical Repository from XDS; a federated HIE from
   XCA and MHD; and so on.
 
 Reuses the drawing helpers in data_mesh_planes.py. Run: python3 scripts/infrastructure_journey.py
@@ -12,7 +12,7 @@ from data_mesh_planes import Svg, write, INK, MUTED, OPS, GOV, PLAT, PIPE, EVT, 
 
 
 def journey():
-    s = Svg(1100, 700, "The health infrastructure journey as a graph over time: the Trust Integration Engine first, then IHE XDS and XCA, then MHD, the Message/Topic Broker, the federated HIE and the Centralised Clinical Repository, then the Regional Orchestration Exchange and a mesh of ROXes, and next, events everywhere; arrows show which patterns each grew from")
+    s = Svg(1100, 700, "The health infrastructure journey as a graph over time: the Trust Integration Engine first, then IHE XDS and XCA, then MHD, the Topics Broker (Pub/Sub), the federated HIE and the Centralised Clinical Repository, then the Regional Orchestration Exchange and a mesh of ROXes, and next, events everywhere; arrows show which patterns each grew from")
     s.text(550, 34, "The journey: each pattern grew from simpler ones that worked", 22, INK, bold=True)
     s.text(550, 57, "Gall's law: a complex system that works grows from a simple system that worked. Arrows show what each pattern grew from.", 12, MUTED)
 
@@ -26,15 +26,15 @@ def journey():
 
     w, h = 170, 56
     nodes = {
-        "TIE": (110, 330, "Trust Integration Engine", "pattern 1", OPS),
-        "XDS": (330, 230, "Enterprise|Document Sharing", "pattern 2: IHE XDS", DOC),
-        "XCA": (330, 450, "Cross-Community|Document Sharing", "pattern 3: IHE XCA", DOC),
-        "MHD": (550, 175, "MHD: the same, in FHIR", "patterns 2 and 3", DOC),
-        "BRK": (550, 280, "Message/Topic Broker", "pattern 4", EVT),
-        "CCR": (550, 385, "Centralised Clinical Repository", "pattern 5", GOV),
-        "FED": (550, 500, "Federated HIE", "pattern 5", GOV),
-        "ROX": (770, 300, "Regional Orchestration Exchange", "pattern 6", PIPE),
-        "MESH": (770, 440, "A mesh of ROXes", "pattern 6", PIPE),
+        "TIE": (110, 330, "Trust Integration Engine", "Message Broker; Chapter 11", OPS),
+        "XDS": (330, 230, "Enterprise|Document Sharing", "IHE XDS; Chapter 17", DOC),
+        "XCA": (330, 450, "Cross-Community|Document Sharing", "IHE XCA; Chapter 17", DOC),
+        "MHD": (550, 175, "MHD: the same, in FHIR", "Chapter 17", DOC),
+        "BRK": (550, 280, "Topics Broker", "Pub/Sub; Chapter 11", EVT),
+        "CCR": (550, 385, "Centralised Clinical Repository", "Chapter 17", GOV),
+        "FED": (550, 500, "Federated HIE", "Chapter 17", GOV),
+        "ROX": (770, 300, "Regional Orchestration Exchange", "Chapter 11", PIPE),
+        "MESH": (770, 440, "A mesh of ROXes", "Chapter 11", PIPE),
         "NEXT": (990, 360, "Events everywhere", "operational data lakes", PLAT),
     }
     # (from, to, label, label x, label y)

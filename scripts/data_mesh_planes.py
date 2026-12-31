@@ -1,4 +1,4 @@
-"""Generate the Chapter 17 diagrams:
+"""Generate the Chapter 19 diagrams:
 
 - images/data_planes_overview.svg: the two planes at a glance: users and interfaces of each; FHIR REST alongside
   SQL when the analytical store is FHIR based; REST writes inside a system, events between systems.

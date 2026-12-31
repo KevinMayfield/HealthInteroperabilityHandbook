@@ -1,8 +1,8 @@
-"""Generate the handbook diagram images/document_from_wagons.svg (chapter 12): the reverse of the
-order entry form (chapter 23). The wagons that arrive on the report train are assembled into a
+"""Generate the handbook diagram images/document_from_wagons.svg (chapter 13): the reverse of the
+order entry form (chapter 25). The wagons that arrive on the report train are assembled into a
 document (a FHIR Composition, or CDA) for a shared care record or the Single Patient Record.
 
-Sections follow the proposed Genomic Test Report layout (chapter 24, 4.4 Clinical documents).
+Sections follow the proposed Genomic Test Report layout (chapter 26, 4.4 Clinical documents).
 """
 
 INK, MUTED = "#1d2b36", "#55636e"

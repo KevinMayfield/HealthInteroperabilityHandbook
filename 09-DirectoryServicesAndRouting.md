@@ -211,7 +211,7 @@ Widening the use case then means changing the filter, not the interface.
 A filter applied on an API is often used to implement role-based access restrictions. For example, it
 stops administrative staff from accessing clinical records: the same query returns the clinical
 resources to a clinician and leaves them out for an administrator, based on the role in the caller's
-access token. See [Chapter 15: access control and authorisation](15-SecurityConsiderations.md#access-control-and-authorisation).
+access token. See [Chapter 16: access control and authorisation](16-SecurityConsiderations.md#access-control-and-authorisation).
 
 Because filter rules decide who sees a patient's results, they should be agreed with the clinical
 safety and information governance leads, and changed with the same care.
@@ -731,7 +731,7 @@ code.
   by removing content before a copy is sent. With subscriptions it is
   applied when the subscriber reads the data, so access control has to be
   able to say "order and report details, but not results" (see
-  [Chapter 15](15-SecurityConsiderations.md#access-control-and-authorisation)).
+  [Chapter 16](16-SecurityConsiderations.md#access-control-and-authorisation)).
   Until it can, the ROX can keep removing content and send the permitted
   details in the notification itself.
 - **Not missing alerts.** A subscriber that was offline must be able to
