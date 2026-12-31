@@ -310,6 +310,7 @@ is why the infrastructure matters.
 | Yorkshire and Humber Care Record (YHCR) | Yorkshire and Humber | Interweave (NHS-built, FHIR; MHD) | ● |  | ● |  |  |  |
 | SIDeR | Somerset | MHD and data APIs | ● |  |  |  |  |  |
 | National Record Locator (NRL) | England | NHS England | ● |  |  |  |  |  |
+| [National Imaging Registry (NIR)](https://digital.nhs.uk/services/national-imaging-registry) | England (imaging networks) | NHS England (federated, XCA); moving towards private beta |  | ● |  |  |  |  |
 | Multicast Notification Service (MNS) | England | NHS England |  |  |  |  | ● |  |
 | NW Genomics ROX and Genomic Clinical Repository | North West (genomics) | InterSystems Health Connect |  |  |  | ● | ● | ● |
 {:.grid}
