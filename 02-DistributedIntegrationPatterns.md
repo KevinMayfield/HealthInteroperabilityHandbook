@@ -213,6 +213,26 @@ Other national services described in this handbook, such as the Multicast Notifi
 Genomic Order Management Service (GOMS), the National Imaging Registry (NIR) and the Single Patient Record (SPR),
 are covered in [Chapter 6: Use cases](06-ImplementationPatterns.md#use-cases).
 
+## Infrastructure products at each level
+
+Most people meet this infrastructure as **products**: the shared care record their ICS bought, the integration
+engine in their Trust, a national service. Behind each product is one or more infrastructure patterns, described
+for developers in [Health Infrastructure Patterns](infrastructure/index.md) at the end of Part 3. Knowing the pattern
+behind a product helps to see what it can and can't do, and what it can be joined to.
+
+| Level | Products you will hear about | The pattern underneath |
+| --- | --- | --- |
+| **1. Care settings** | The GP system, the Trust's EPR, and the Trust's integration engine | [EHR](infrastructure/03-HealthInformationExchange.md#part-1-the-ehr); [Trust Integration Engine](infrastructure/01-TrustIntegrationEngine.md) |
+| **2. ICS** | The ICS's shared care record, known by its own name; pathology and imaging networks | [IHE XDS](infrastructure/02-XDSDocumentSharing.md), a [Centralised Clinical Repository](infrastructure/03-HealthInformationExchange.md#centralised-a-centralised-clinical-repository) or a [federated HIE](infrastructure/03-HealthInformationExchange.md#federated-the-hie-version-of-xca), often more than one |
+| **3. Region** | Regional shared care records, and regional exchanges for orders and reports, such as the NW Genomics ROX | [XCA](infrastructure/02-XDSDocumentSharing.md#across-communities-xca-and-scatter-gather) between shared care records; the [Regional Orchestration Exchange](infrastructure/04-RegionalOrchestrationExchange.md) |
+| **4. National** | The National Record Locator (NRL), the Multicast Notification Service (MNS), the Personal Demographics Service (PDS), the Single Patient Record | A national document registry, [Message/Topic Broker](infrastructure/02-XDSDocumentSharing.md#notifications-a-messagetopic-broker), [Master Patient Index](infrastructure/03-HealthInformationExchange.md#every-hie-needs-a-master-patient-index) and Centralised Clinical Repository |
+{:.grid}
+
+The products are what is bought and announced; the patterns are what is built and run, and they often stay out of
+sight ([the hidden infrastructure](infrastructure/index.md#the-hidden-infrastructure)). These patterns are also
+called **Health Software Distribution Patterns**: the infrastructure across which health software and its data are
+distributed.
+
 ## Health standards at each level
 
 The standards build up with the levels. Within one organisation, base standards are enough. As systems are shared

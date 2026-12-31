@@ -113,13 +113,14 @@ Merseyside. The next generation adds **IHE MHD and data APIs**, such as the York
 and SIDeR in Somerset. Nationally, the National Record Locator (NRL) and IHE XCA play the same role.
 
 Much of this is **hidden infrastructure**. Managers and projects describe products, not infrastructure: a shared
-care record is announced by its name and its supplier, and the registries, repositories, exchanges, feeds and APIs
-underneath are rarely written down. Many regions also run more than one pattern side by side. London has extensive
-IHE XDS and XCA, and also Cerner Health Information Exchanges; Cheshire and Merseyside has a Graphnet repository and
-an XDS (Share2Care) linked to Lancashire and South Cumbria. Descriptions usually name only one of them, so each new
-project risks building again what already exists. The companion book,
-[Health Infrastructure Patterns](infrastructure/index.md#the-hidden-infrastructure), names these patterns, and shows
-which regions use which.
+care record is announced by its name and its supplier, and perhaps one standard it uses, while the registries,
+repositories, exchanges, feeds and APIs underneath are rarely written down. Most regions also run several patterns
+side by side, each added when it was needed, and descriptions usually name only one of them, so each new project
+risks building again what already exists.
+[Health Infrastructure Patterns](infrastructure/index.md#the-hidden-infrastructure), at the end of Part 3, names
+these patterns and shows which regions use which.
+
+![The hidden infrastructure as an iceberg: above the waterline, the shared care record and its supplier, as described in strategies, business cases and books; below it, Health Information Exchanges, IHE XDS registries and repositories, XCA gateways, FHIR APIs, Master Patient Indexes, clinical repositories, Trust Integration Engines, brokers, feeds, links between regions and data sharing agreements](images/hidden_infrastructure.svg)
 
 Pathology and imaging networks belong at this level too. As LIMS, RIS and PACS move out of individual Trusts to a
 network serving several, the network becomes another organisation on the HIE, and the orders and reports between it

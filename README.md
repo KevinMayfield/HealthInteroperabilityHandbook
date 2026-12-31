@@ -52,6 +52,14 @@ different reader. The [introduction](00-Introduction.md#where-to-start-by-role) 
 | 14 | [EU Reports and the NHS England Single Patient Record](14-EUReportsAndSPR.md) | An executive view of imaging (NIR), pathology (NHS Pathology) and genomic (UGR) reports sent to the SPR as FHIR Documents following the HL7 Europe Imaging and Laboratory Report standards. Part 1 covers the report as narrative: the sections of each Composition, and the narrative in HL7 v2 coded by section. Part 2 adds structured data: archetypes on each section, and pathology discrete results. The same patterns are then shown in the EU Hospital Discharge Report and the International Patient Summary |
 | 15 | [Security Considerations](15-SecurityConsiderations.md) | Encryption, authentication, OAuth2 authorisation (IHE IUA), scopes, audit logging (IHE BALP) and consent |
 
+**Health Infrastructure Patterns** (also called Health Software Distribution Patterns), at the end of Part 3, bring
+the earlier patterns together as the infrastructure the NHS builds, buys and runs, and show which shared care
+records use which: [the hidden infrastructure and the journey](infrastructure/index.md),
+[1. Trust Integration Engine](infrastructure/01-TrustIntegrationEngine.md),
+[2. IHE XDS: Cross-Enterprise Document Sharing](infrastructure/02-XDSDocumentSharing.md),
+[3. Health Information Exchange](infrastructure/03-HealthInformationExchange.md) and
+[4. Regional Orchestration Exchange](infrastructure/04-RegionalOrchestrationExchange.md).
+
 ### Part 4: Data engineering: from messages to data
 
 *For: Data engineers, analysts, performance and commissioning teams, researchers, and the software engineers whose systems feed them.*
@@ -85,14 +93,6 @@ Where software engineering hands over to data engineering: the data mesh pattern
 |---|---|---|
 | A | [Identifiers and Codes, the Links Between the Models](AnnexA-IdentifiersAndCodes.md) | How HL7 v2, the NW Genomics and Interweave FHIR IGs, GP Connect and the NHS FDP Canonical Data Model hold the key identifiers (NHS Number, MRN, spell, placer and filler, accession, UBRN, PPID, ODS) and national code systems: the join keys between operational and analytic models |
 | B | [The NHS FDP Canonical Data Model and the Upstream Operational Models](AnnexB-FDPCanonicalDataModel.md) | Which Canonical Data Model (the FDP CDM and NHS England's DAPB4121), the operational and data engineering models beneath a national standard, and a comparison of the NW Genomics and Interweave (YHCR) FHIR IGs, GP Connect and the FDP CDM by FHIR module |
-
-### Companion book: Health Infrastructure Patterns
-
-[Health Infrastructure Patterns](infrastructure/index.md) describes the infrastructure the handbook's messages move
-on, one type at a time: [1. Trust Integration Engine](infrastructure/01-TrustIntegrationEngine.md),
-[2. IHE XDS: Cross-Enterprise Document Sharing](infrastructure/02-XDSDocumentSharing.md),
-[3. Health Information Exchange](infrastructure/03-HealthInformationExchange.md) and
-[4. Regional Orchestration Exchange](infrastructure/04-RegionalOrchestrationExchange.md).
 
 ## Chapter outlines
 

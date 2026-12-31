@@ -3,7 +3,7 @@
 - images/hidden_infrastructure.svg: an iceberg. Above the waterline, what managers, projects and books describe:
   the shared care record's name, its supplier and its viewer. Below, the infrastructure that makes it work and is
   rarely written down: HIEs, XDS registries and repositories, XCA gateways, FHIR APIs, Master Patient Indexes,
-  Trust Integration Engines, document and event feeds, and brokers. London and Cheshire and Merseyside as examples.
+  Trust Integration Engines, document and event feeds, and brokers. Generic: true of most regions.
 
 Reuses the drawing helpers in data_mesh_planes.py. Run: python3 scripts/hidden_infrastructure.py
 """
@@ -29,17 +29,17 @@ def iceberg():
     s.a(f'<polygon points="{body}" fill="#fff" fill-opacity="0.9" stroke="{GOV}" stroke-width="3" stroke-dasharray="8 5"/>')
 
     # above the waterline
-    s.text(500, 160, "London Care Record", 13, INK, bold=True)
-    s.text(500, 178, "Share2Care", 13, INK, bold=True)
+    s.text(500, 160, "The shared care record", 13, INK, bold=True)
+    s.text(500, 178, "and its supplier", 13, INK, bold=True)
     s.text(500, 200, "the record's name, the supplier,", 10, MUTED)
     s.text(500, 214, "the viewer clinicians open", 10, MUTED)
     s.text(500, 236, "in strategies, business cases and books", 10, GOV, bold=True)
 
     # below the waterline: patterns as chips, grouped in rows
     rows = [
-        (300, [("Cerner HIEs, local and central", PLAT), ("IHE XDS registry and repository", DOC)]),
-        (360, [("XCA gateways", DOC), ("FHIR APIs (MHD, IPA, Cerner)", DOC), ("Master Patient Index", EVT)]),
-        (420, [("Graphnet repository", PLAT), ("Trust Integration Engines", OPS), ("Message/Topic Broker", PIPE)]),
+        (300, [("Health Information Exchanges", PLAT), ("IHE XDS registry and repository", DOC)]),
+        (360, [("XCA gateways", DOC), ("FHIR APIs (MHD, IPA, supplier)", DOC), ("Master Patient Index", EVT)]),
+        (420, [("clinical repositories", PLAT), ("Trust Integration Engines", OPS), ("Message/Topic Broker", PIPE)]),
         (480, [("MDM_T02 and ITI-41 feeds", EVT), ("ADT and PIX feeds", EVT), ("orders and results", CMD)]),
         (540, [("links between regions (XDS to XDS)", DOC), ("data sharing agreements", GOV)]),
     ]
@@ -56,17 +56,16 @@ def iceberg():
 
     # side notes
     s.text(130, 120, "Described", 13, INK, bold=True)
-    s.text(130, 140, "One London as IHE XDS", 10, MUTED)
-    s.text(130, 154, "Cheshire and Merseyside", 10, MUTED)
-    s.text(130, 168, "as Graphnet", 10, MUTED)
+    s.text(130, 140, "a product: its name,", 10, MUTED)
+    s.text(130, 154, "its supplier, and one", 10, MUTED)
+    s.text(130, 168, "standard, if any", 10, MUTED)
     s.text(870, 120, "Also there", 13, INK, bold=True)
-    s.text(870, 140, "Cerner HIEs (FHIR APIs)", 10, MUTED)
-    s.text(870, 154, "Share2Care XDS, linked", 10, MUTED)
-    s.text(870, 168, "to Lancashire and S. Cumbria", 10, MUTED)
+    s.text(870, 140, "several patterns, side by", 10, MUTED)
+    s.text(870, 154, "side, each added when it", 10, MUTED)
+    s.text(870, 168, "was needed", 10, MUTED)
 
     s.a(f'<rect x="40" y="664" width="920" height="30" rx="8" fill="{GOV}" fill-opacity="0.08" stroke="{GOV}" stroke-width="1.5"/>')
     s.text(500, 684, "Naming the infrastructure in patterns is the first step to seeing what already exists, and what can be reused or joined", 12, INK, bold=True)
-    s.text(500, 712, "Examples from the London and Cheshire and Merseyside shared care records", 10, MUTED)
     return s.svg()
 
 

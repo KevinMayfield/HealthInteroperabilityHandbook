@@ -104,6 +104,12 @@ nav:
       - "13. A Genomic Clinical Repository: The Rail Yard": 13-GenomicClinicalRepository.md
       - "14. EU Reports and the NHS England Single Patient Record": 14-EUReportsAndSPR.md
       - "15. Security Considerations": 15-SecurityConsiderations.md
+      - "Health Infrastructure Patterns":
+          - infrastructure/index.md
+          - "1. Trust Integration Engine": infrastructure/01-TrustIntegrationEngine.md
+          - "2. IHE XDS: Cross-Enterprise Document Sharing": infrastructure/02-XDSDocumentSharing.md
+          - "3. Health Information Exchange": infrastructure/03-HealthInformationExchange.md
+          - "4. Regional Orchestration Exchange": infrastructure/04-RegionalOrchestrationExchange.md
       - Worked examples:
           - "Notebook 01: FHIR search basics": notebooks/01-fhir-search-basics.ipynb
           - "Notebook 16: PractitionerRole in five stacks": notebooks/16-practitionerrole-across-languages.ipynb
@@ -132,12 +138,6 @@ nav:
   - Annexes:
       - "Annex A: Identifiers and Codes": AnnexA-IdentifiersAndCodes.md
       - "Annex B: FDP Canonical Data Model": AnnexB-FDPCanonicalDataModel.md
-  - "Health Infrastructure Patterns":
-      - infrastructure/index.md
-      - "1. Trust Integration Engine": infrastructure/01-TrustIntegrationEngine.md
-      - "2. IHE XDS: Cross-Enterprise Document Sharing": infrastructure/02-XDSDocumentSharing.md
-      - "3. Health Information Exchange": infrastructure/03-HealthInformationExchange.md
-      - "4. Regional Orchestration Exchange": infrastructure/04-RegionalOrchestrationExchange.md
   - About:
       - Contents: contents.md
       - All notebooks: notebooks/README.md
