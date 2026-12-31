@@ -65,7 +65,7 @@ regions also combine patterns, so read this as a guide, not a classification.
 | Shared care record | Region | Platform | Pattern |
 |---|---|---|---|
 | [Greater Manchester Care Record (GMCR)](https://graphnethealth.com/knowledge-hub/case-studies/the-greater-manchester-care-record-story) | Greater Manchester, about 2.8 million people | Graphnet CareCentric | Centralised Clinical Repository: data from each organisation combined into one record; also receives NW Genomics cancer reports as `MDM_T02` |
-| [Cheshire and Merseyside Shared Care Record](https://www.cheshireandmerseyside.nhs.uk/media/udnh2hsj/ics-dpia-shared-care-record-january-2024-v10.pdf) | Cheshire and Merseyside | Graphnet CareCentric, with the Cerner Wirral Health Information Exchange | Centralised Clinical Repository, alongside a local HIE |
+| [Cheshire and Merseyside Shared Care Record](https://www.cheshireandmerseyside.nhs.uk/media/udnh2hsj/ics-dpia-shared-care-record-january-2024-v10.pdf) and Share2Care | Cheshire and Merseyside | Graphnet CareCentric; Share2Care; the Cerner Wirral Health Information Exchange | Three side by side: a Centralised Clinical Repository (Graphnet), IHE XDS (Share2Care, linked to the Lancashire and South Cumbria XDS), and a local HIE |
 | [Thames Valley and Surrey Care Records](https://www.digitalhealth.net/2019/03/thames-valley-and-surrey-lhcre-picks-graphnet-for-regional-shared-record/) | Thames Valley and Surrey, about 3.8 million people (2019) | Graphnet CareCentric | Centralised Clinical Repository |
 | Kent and Medway Care Record; Shropshire; Staffordshire and Stoke-on-Trent ([Graphnet](https://en.wikipedia.org/wiki/Graphnet)) | Kent and Medway; West Midlands | Graphnet CareCentric | Centralised Clinical Repository |
 | [Dorset Care Record](https://news.dorsetcouncil.gov.uk/dorset-care-record/?p=1287) | Dorset (Wessex Care Records) | Orion Health Amadeus | Centralised Clinical Repository: Amadeus is built on a clinical data repository |
@@ -76,11 +76,11 @@ regions also combine patterns, so read this as a guide, not a classification.
 | [Devon and Cornwall Care Record](https://healthtechdigital.com/devon-and-cornwall-care-record-goes-live-on-orion-health-platform/) | Devon and Cornwall | Orion Health Amadeus | Centralised Clinical Repository |
 | [Collaborative Care Record](https://www.digitalhealth.net/2022/10/west-midlands-integrated-care-system-collaborates-with-intersystems/) | Birmingham and Solihull, Coventry and Warwickshire, Herefordshire and Worcestershire: about 3.2 million people | InterSystems HealthShare | Unified record across three ICSs; tested exchange with a neighbouring Graphnet record |
 | [Lincolnshire Care Record](https://lincolnshire.icb.nhs.uk/lcr-staff-hub/) | Lincolnshire | InterSystems HealthShare | Unified record for all ICS providers |
-| [London Care Record](https://onelondon.online/?p=1836) | London and some surrounding areas | Oracle Health (Cerner) Health Information Exchange | A network of HIEs: a central OneLondon HIE connected to local HIEs in each ICS |
+| [London Care Record](https://onelondon.online/?p=1836) (OneLondon) | London and some surrounding areas | Oracle Health (Cerner) Health Information Exchange; IHE XDS and XCA | Both: a network of HIEs (a central OneLondon HIE connected to local HIEs in each ICS), and extensive IHE XDS and XCA |
 | [Great North Care Record](https://www.digitalhealth.net/tag/great-north-care-record/) | North East and North Cumbria | Oracle Health (Cerner) Health Information Exchange | Health Information Exchange |
 | Yorkshire and Humber Care Record (YHCR) | Yorkshire and Humber | Interweave, an NHS-built FHIR exchange | Federated HIE, with MHD and data APIs: data providers publish `DocumentReference` metadata, and a regional FHIR Aggregator answers each query from all of them ([Handbook, Chapter 11](../11-APIImplementationPatterns.md)) |
 | SIDeR | Somerset | — | MHD and data APIs ([Handbook, Introduction](../00-Introduction.md)) |
-| Lancashire and South Cumbria Shared Care Record | Lancashire and South Cumbria | — | NW Genomics reports are planned to be shared through it by IHE XDS and XCA |
+| Lancashire and South Cumbria Shared Care Record | Lancashire and South Cumbria | IHE XDS (possibly also called Share2Care) | IHE XDS, linked to Cheshire and Merseyside's Share2Care; NW Genomics reports are planned to be shared through it by XDS and XCA |
 {:.grid}
 
 National services follow the same patterns: the **National Record Locator (NRL)** is a national document registry,
@@ -88,11 +88,13 @@ the **Multicast Notification Service (MNS)** is a national Message/Topic Broker,
 **Genomic Clinical Repository** are a Regional Orchestration Exchange and a Centralised Clinical Repository fed by
 events.
 
-Two things stand out:
+Three things stand out:
 
 - **The Centralised Clinical Repository is the most common pattern.** Most English shared care records copy data
   from each organisation into one record. Federated exchanges, which ask each source when the record is opened, are
   fewer: Interweave in Yorkshire and Humber, and the network of HIEs in London.
+- **Many regions run more than one pattern side by side.** Cheshire and Merseyside has a Graphnet repository and an
+  XDS (Share2Care); London has Cerner HIEs and XDS and XCA. Each was added as a need arose: Gall's law again.
 - **Regions are starting to join up.** London's local HIEs are linked through a central HIE, and the West Midlands
   has tested exchange between an InterSystems record and a Graphnet record. Joining regions is the step the
   [mesh of ROXes](04-RegionalOrchestrationExchange.md#a-mesh-of-roxes) describes for workflow.
@@ -100,6 +102,22 @@ Two things stand out:
 *Platforms and coverage are from ICB, supplier and trade press sources, some several years old, and suppliers'
 own figures; regions change supplier (Hampshire and Isle of Wight moved from Graphnet to Orion Health), so check
 before relying on any row.*
+
+### The hidden infrastructure
+
+One reason this table is hard to compile is that **managers and projects describe products, not infrastructure**.
+A shared care record is announced by the name of the record and the supplier of the viewer, and the registries,
+repositories, exchanges, feeds and APIs underneath are rarely written down.
+
+London shows how much can be missed. *An Introduction to Digital Healthcare in the NHS* (third edition) describes
+One London in terms of IHE XDS, and does not mention the Cerner Health Information Exchanges that clinicians across
+London use, which probably rely on Cerner's own FHIR APIs. Both are true, and both matter: one region, two patterns,
+and only one of them visible in the description.
+
+This is the **hidden infrastructure of the NHS**. It is shared, long-lived and critical, yet it appears in few
+strategies, business cases or books, so each new project risks building it again. Naming it in patterns, as this
+book does, is a first step to seeing what already exists, and what could be reused or joined.
+
 
 ### What is next
 
