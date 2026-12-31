@@ -130,3 +130,5 @@ delivered by ROX C; neither the Trust nor the laboratory needs to know the other
 - Melvin Conway, [Conway's Law](https://www.melconway.com/Home/Conways_Law.html)
 - Gregor Hohpe and Bobby Woolf, [Process Manager](https://www.enterpriseintegrationpatterns.com/patterns/messaging/ProcessManager.html)
 - Alistair Cockburn, [Hexagonal Architecture](https://alistair.cockburn.us/hexagonal-architecture/)
+
+See [the journey](index.md#the-journey-evolved-not-designed) for how this pattern fits with the others, and what comes next.

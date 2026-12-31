@@ -177,3 +177,5 @@ a system rather than between systems ([Handbook, Chapter 8: Messaging, REST and 
 - IHE, [Patient Master Identity Registry (PMIR)](https://profiles.ihe.net/ITI/PMIR/)
 - HL7, [International Patient Access (IPA)](https://hl7.org/fhir/uv/ipa/), and IHE, [QEDm](https://profiles.ihe.net/PCC/QEDm/)
 - NHS England, [GP Connect](https://digital.nhs.uk/services/gp-connect) and [IM1 pairing](https://digital.nhs.uk/services/gp-it-futures-systems/im1-pairing-integration)
+
+See [the journey](index.md#the-journey-evolved-not-designed) for how this pattern fits with the others, and what comes next.

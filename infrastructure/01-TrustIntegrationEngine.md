@@ -130,3 +130,5 @@ message, and the result and the document are document messages
 - Gregor Hohpe and Bobby Woolf, [Enterprise Integration Patterns](https://www.enterpriseintegrationpatterns.com/)
 - Alistair Cockburn, [Hexagonal Architecture](https://alistair.cockburn.us/hexagonal-architecture/)
 - IHE, [Patient Identifier Cross-referencing (PIX)](https://profiles.ihe.net/ITI/TF/Volume1/ch-5.html)
+
+See [the journey](index.md#the-journey-evolved-not-designed) for how this pattern fits with the others, and what comes next.

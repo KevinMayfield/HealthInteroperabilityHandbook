@@ -272,3 +272,5 @@ England's Multicast Notification Service (MNS) works the same way, with an event
 - IHE, [DSUB](https://profiles.ihe.net/ITI/TF/Volume1/ch-26.html) and [DSUBm](https://profiles.ihe.net/ITI/DSUBm/)
 - Gregor Hohpe and Bobby Woolf, [Scatter-Gather](https://www.enterpriseintegrationpatterns.com/patterns/messaging/BroadcastAggregate.html)
 - Alistair Cockburn, [Hexagonal Architecture](https://alistair.cockburn.us/hexagonal-architecture/)
+
+See [the journey](index.md#the-journey-evolved-not-designed) for how this pattern fits with the others, and what comes next.

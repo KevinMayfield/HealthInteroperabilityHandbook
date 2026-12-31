@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 760" font-family="Helvetica, Arial, sans-serif">
+<title>The health infrastructure journey: each pattern evolved from a simpler one that worked, from the Trust Integration Engine through XDS, MHD and XCA, the Message/Topic Broker, the Health Information Exchange and the Regional Orchestration Exchange, to a mesh of ROXes and what comes next</title>
+<rect width="1100" height="760" fill="#fff"/>
+<text x="550" y="34" text-anchor="middle" font-size="22" fill="#1d2b36" font-weight="bold">The journey: each pattern evolved from a simpler one that worked</text>
+<text x="550" y="57" text-anchor="middle" font-size="12" fill="#55636e">Gall's law: a complex system that works grows from a simple system that worked. Health infrastructure has grown this way.</text>
+<polygon points="197.2,263.0 140.0,296.0 82.8,263.0 82.8,197.0 140.0,164.0 197.2,197.0" fill="#0072ce" fill-opacity="0.07" stroke="#0072ce" stroke-width="3"/>
+<text x="140" y="196" text-anchor="middle" font-size="9" fill="#55636e" font-weight="bold">pattern 1</text>
+<text x="140" y="222" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Trust Integration</text>
+<text x="140" y="238" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Engine</text>
+<text x="140" y="256" text-anchor="middle" font-size="9" fill="#0072ce" font-weight="bold">adds:</text>
+<text x="140" y="314" text-anchor="middle" font-size="10" fill="#0072ce" font-weight="bold">one connection per system,</text>
+<text x="140" y="327" text-anchor="middle" font-size="10" fill="#0072ce" font-weight="bold">inside an organisation</text>
+<text x="140" y="346" text-anchor="middle" font-size="10" fill="#55636e">every NHS Trust</text>
+<polygon points="467.2,263.0 410.0,296.0 352.8,263.0 352.8,197.0 410.0,164.0 467.2,197.0" fill="#00857a" fill-opacity="0.07" stroke="#00857a" stroke-width="3"/>
+<text x="410" y="196" text-anchor="middle" font-size="9" fill="#55636e" font-weight="bold">pattern 2</text>
+<text x="410" y="230" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">IHE XDS</text>
+<text x="410" y="256" text-anchor="middle" font-size="9" fill="#00857a" font-weight="bold">adds:</text>
+<text x="410" y="314" text-anchor="middle" font-size="10" fill="#00857a" font-weight="bold">documents shared between</text>
+<text x="410" y="327" text-anchor="middle" font-size="10" fill="#00857a" font-weight="bold">organisations</text>
+<text x="410" y="346" text-anchor="middle" font-size="10" fill="#55636e">One London</text>
+<text x="410" y="359" text-anchor="middle" font-size="10" fill="#55636e">Lancashire and S. Cumbria</text>
+<text x="410" y="372" text-anchor="middle" font-size="10" fill="#55636e">Cheshire and Merseyside</text>
+<polygon points="737.2,263.0 680.0,296.0 622.8,263.0 622.8,197.0 680.0,164.0 737.2,197.0" fill="#00857a" fill-opacity="0.07" stroke="#00857a" stroke-width="3"/>
+<text x="680" y="196" text-anchor="middle" font-size="9" fill="#55636e" font-weight="bold">pattern 2</text>
+<text x="680" y="230" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">MHD and XCA</text>
+<text x="680" y="256" text-anchor="middle" font-size="9" fill="#00857a" font-weight="bold">adds:</text>
+<text x="680" y="314" text-anchor="middle" font-size="10" fill="#00857a" font-weight="bold">FHIR access;</text>
+<text x="680" y="327" text-anchor="middle" font-size="10" fill="#00857a" font-weight="bold">communities joined</text>
+<text x="680" y="346" text-anchor="middle" font-size="10" fill="#55636e">YHCR</text>
+<text x="680" y="359" text-anchor="middle" font-size="10" fill="#55636e">SIDeR (Somerset)</text>
+<text x="680" y="372" text-anchor="middle" font-size="10" fill="#55636e">NRL (registry)</text>
+<polygon points="1007.2,263.0 950.0,296.0 892.8,263.0 892.8,197.0 950.0,164.0 1007.2,197.0" fill="#7c4dbe" fill-opacity="0.07" stroke="#7c4dbe" stroke-width="3"/>
+<text x="950" y="196" text-anchor="middle" font-size="9" fill="#55636e" font-weight="bold">pattern 2</text>
+<text x="950" y="222" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Message/Topic</text>
+<text x="950" y="238" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Broker</text>
+<text x="950" y="256" text-anchor="middle" font-size="9" fill="#7c4dbe" font-weight="bold">adds:</text>
+<text x="950" y="314" text-anchor="middle" font-size="10" fill="#7c4dbe" font-weight="bold">notifications: a document</text>
+<text x="950" y="327" text-anchor="middle" font-size="10" fill="#7c4dbe" font-weight="bold">exists</text>
+<text x="950" y="346" text-anchor="middle" font-size="10" fill="#55636e">NHS England MNS</text>
+<polygon points="1007.2,553.0 950.0,586.0 892.8,553.0 892.8,487.0 950.0,454.0 1007.2,487.0" fill="#007f3b" fill-opacity="0.07" stroke="#007f3b" stroke-width="3"/>
+<text x="950" y="486" text-anchor="middle" font-size="9" fill="#55636e" font-weight="bold">pattern 3</text>
+<text x="950" y="512" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Health Information</text>
+<text x="950" y="528" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Exchange</text>
+<text x="950" y="546" text-anchor="middle" font-size="9" fill="#007f3b" font-weight="bold">adds:</text>
+<text x="950" y="604" text-anchor="middle" font-size="10" fill="#007f3b" font-weight="bold">data, not only documents:</text>
+<text x="950" y="617" text-anchor="middle" font-size="10" fill="#007f3b" font-weight="bold">federated, or a CCR</text>
+<text x="950" y="636" text-anchor="middle" font-size="10" fill="#55636e">YHCR FHIR Aggregator</text>
+<text x="950" y="649" text-anchor="middle" font-size="10" fill="#55636e">Genomic Clinical</text>
+<text x="950" y="662" text-anchor="middle" font-size="10" fill="#55636e">Repository (CCR)</text>
+<polygon points="737.2,553.0 680.0,586.0 622.8,553.0 622.8,487.0 680.0,454.0 737.2,487.0" fill="#ed8b00" fill-opacity="0.07" stroke="#ed8b00" stroke-width="3"/>
+<text x="680" y="486" text-anchor="middle" font-size="9" fill="#55636e" font-weight="bold">pattern 4</text>
+<text x="680" y="512" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Regional Orchestration</text>
+<text x="680" y="528" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Exchange</text>
+<text x="680" y="546" text-anchor="middle" font-size="9" fill="#ed8b00" font-weight="bold">adds:</text>
+<text x="680" y="604" text-anchor="middle" font-size="10" fill="#ed8b00" font-weight="bold">workflow between</text>
+<text x="680" y="617" text-anchor="middle" font-size="10" fill="#ed8b00" font-weight="bold">organisations, with events</text>
+<text x="680" y="636" text-anchor="middle" font-size="10" fill="#55636e">NW Genomics ROX</text>
+<text x="680" y="649" text-anchor="middle" font-size="10" fill="#55636e">NPEx (pathology)</text>
+<polygon points="467.2,553.0 410.0,586.0 352.8,553.0 352.8,487.0 410.0,454.0 467.2,487.0" fill="#ed8b00" fill-opacity="0.07" stroke="#ed8b00" stroke-width="3"/>
+<text x="410" y="486" text-anchor="middle" font-size="9" fill="#55636e" font-weight="bold">pattern 4</text>
+<text x="410" y="520" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">A mesh of ROXes</text>
+<text x="410" y="546" text-anchor="middle" font-size="9" fill="#ed8b00" font-weight="bold">adds:</text>
+<text x="410" y="604" text-anchor="middle" font-size="10" fill="#ed8b00" font-weight="bold">regions joined; each</text>
+<text x="410" y="617" text-anchor="middle" font-size="10" fill="#ed8b00" font-weight="bold">delivers locally</text>
+<text x="410" y="636" text-anchor="middle" font-size="10" fill="#55636e">not yet built</text>
+<polygon points="197.2,553.0 140.0,586.0 82.8,553.0 82.8,487.0 140.0,454.0 197.2,487.0" fill="#4a535c" fill-opacity="0.07" stroke="#4a535c" stroke-width="3" stroke-dasharray="7 5"/>
+<text x="140" y="520" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Next</text>
+<text x="140" y="546" text-anchor="middle" font-size="9" fill="#4a535c" font-weight="bold">adds:</text>
+<text x="140" y="604" text-anchor="middle" font-size="10" fill="#4a535c" font-weight="bold">events everywhere:</text>
+<text x="140" y="617" text-anchor="middle" font-size="10" fill="#4a535c" font-weight="bold">operational data lakes</text>
+<text x="140" y="636" text-anchor="middle" font-size="10" fill="#55636e">Chapter 17:</text>
+<text x="140" y="649" text-anchor="middle" font-size="10" fill="#55636e">data products</text>
+<line x1="206.0" y1="230.0" x2="335.0" y2="230.0" stroke="#55636e" stroke-width="3"/>
+<path d="M344.0 230.0 L334.1 234.8 L334.1 225.2 z" fill="#55636e"/>
+<line x1="476.0" y1="230.0" x2="605.0" y2="230.0" stroke="#55636e" stroke-width="3"/>
+<path d="M614.0 230.0 L604.1 234.8 L604.1 225.2 z" fill="#55636e"/>
+<line x1="746.0" y1="230.0" x2="875.0" y2="230.0" stroke="#55636e" stroke-width="3"/>
+<path d="M884.0 230.0 L874.1 234.8 L874.1 225.2 z" fill="#55636e"/>
+<line x1="950.0" y1="380.0" x2="950.0" y2="431.0" stroke="#55636e" stroke-width="3"/>
+<path d="M950.0 440.0 L945.2 430.1 L954.8 430.1 z" fill="#55636e"/>
+<line x1="884.0" y1="520.0" x2="755.0" y2="520.0" stroke="#55636e" stroke-width="3"/>
+<path d="M746.0 520.0 L755.9 515.2 L755.9 524.8 z" fill="#55636e"/>
+<line x1="614.0" y1="520.0" x2="485.0" y2="520.0" stroke="#55636e" stroke-width="3"/>
+<path d="M476.0 520.0 L485.9 515.2 L485.9 524.8 z" fill="#55636e"/>
+<line x1="344.0" y1="520.0" x2="215.0" y2="520.0" stroke="#55636e" stroke-width="3"/>
+<path d="M206.0 520.0 L215.9 515.2 L215.9 524.8 z" fill="#55636e"/>
+<rect x="60" y="690" width="980" height="44" rx="8" fill="#007f3b" fill-opacity="0.08" stroke="#007f3b" stroke-width="1.5"/>
+<text x="550" y="708" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">The infrastructure mirrors what health has done: messages inside organisations, then documents, data and workflow between them</text>
+<text x="550" y="725" text-anchor="middle" font-size="11" fill="#55636e">Examples are those named in the Handbook; many records combine more than one pattern</text>
+<text x="550" y="752" text-anchor="middle" font-size="10" fill="#55636e">After John Gall, Systemantics (1975): Gall's law</text>
+</svg>
