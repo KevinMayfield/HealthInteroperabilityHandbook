@@ -28,7 +28,7 @@ def journey():
         ("2", "IHE XDS", "", "documents shared between", "organisations", ["One London", "Lancashire and S. Cumbria", "Cheshire and Merseyside"], DOC),
         ("2", "MHD and XCA", "", "FHIR access;", "communities joined", ["YHCR", "SIDeR (Somerset)", "NRL (registry)"], DOC),
         ("2", "Message/Topic", "Broker", "notifications: a document", "exists", ["NHS England MNS"], EVT),
-        ("3", "Health Information", "Exchange", "data, not only documents:", "federated, or a CCR", ["YHCR FHIR Aggregator", "Genomic Clinical", "Repository (CCR)"], GOV),
+        ("3", "Health Information", "Exchange", "data, not only documents:", "federated, or a CCR", ["CCR: GMCR, Dorset, Essex", "federated: YHCR", "network: London"], GOV),
         ("4", "Regional Orchestration", "Exchange", "workflow between", "organisations, with events", ["NW Genomics ROX", "NPEx (pathology)"], PIPE),
         ("4", "A mesh of ROXes", "", "regions joined; each", "delivers locally", ["not yet built"], PIPE),
         ("", "Next", "", "events everywhere:", "operational data lakes", ["Chapter 17:", "data products"], PLAT),

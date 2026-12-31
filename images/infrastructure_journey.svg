@@ -44,9 +44,9 @@
 <text x="950" y="546" text-anchor="middle" font-size="9" fill="#007f3b" font-weight="bold">adds:</text>
 <text x="950" y="604" text-anchor="middle" font-size="10" fill="#007f3b" font-weight="bold">data, not only documents:</text>
 <text x="950" y="617" text-anchor="middle" font-size="10" fill="#007f3b" font-weight="bold">federated, or a CCR</text>
-<text x="950" y="636" text-anchor="middle" font-size="10" fill="#55636e">YHCR FHIR Aggregator</text>
-<text x="950" y="649" text-anchor="middle" font-size="10" fill="#55636e">Genomic Clinical</text>
-<text x="950" y="662" text-anchor="middle" font-size="10" fill="#55636e">Repository (CCR)</text>
+<text x="950" y="636" text-anchor="middle" font-size="10" fill="#55636e">CCR: GMCR, Dorset, Essex</text>
+<text x="950" y="649" text-anchor="middle" font-size="10" fill="#55636e">federated: YHCR</text>
+<text x="950" y="662" text-anchor="middle" font-size="10" fill="#55636e">network: London</text>
 <polygon points="737.2,553.0 680.0,586.0 622.8,553.0 622.8,487.0 680.0,454.0 737.2,487.0" fill="#ed8b00" fill-opacity="0.07" stroke="#ed8b00" stroke-width="3"/>
 <text x="680" y="486" text-anchor="middle" font-size="9" fill="#55636e" font-weight="bold">pattern 4</text>
 <text x="680" y="512" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Regional Orchestration</text>
