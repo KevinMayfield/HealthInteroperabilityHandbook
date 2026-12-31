@@ -37,6 +37,11 @@ for a region or a country, indexing documents held in many repositories, one per
 repository registers each document's metadata with the registry through
 [Register Document Set-b \[ITI-42\]](https://profiles.ihe.net/ITI/TF/Volume2/ITI-42.html).
 
+**XDS may itself be a facade.** The registry and repository are IHE actors, defined by what they do at their
+interfaces, not by how they store anything. Many EDMS products keep documents in their own store and index, and
+added XDS later as a **facade** in front of them, translating XDS transactions and metadata to and from their own.
+Others implement the actors natively. To the systems around it, the difference doesn't show.
+
 Around the core are two feeds in and a standard API out:
 
 - **Patient identity feed.** The registry needs to know the patient. The PAS sends it, usually through the TIE, as
@@ -93,7 +98,7 @@ that consumers **pull** from.
 |---|---|---|
 | Patient identity | PAS, through the TIE, to the registry | `ADT` as PIX ITI-8 |
 | Document in | EPR, LIMS or RIS, through the TIE, to the repository | `MDM_T02` (generally accepted), or `ORU_R01` with an embedded PDF |
-| Document in, IHE | XDS document source to the repository | ITI-41, or MHD ITI-65 ([below](#modernising-xds-mhd-adds-a-fhir-api)) |
+| Document in, IHE | XDS document source to the repository | ITI-41, or MHD ITI-65 or ITI-105 ([below](#modernising-xds-mhd-adds-a-fhir-api)) |
 | Register | Repository to registry | ITI-42 |
 | Find | Consumer to registry | ITI-18, or MHD ITI-67 |
 | Retrieve | Consumer to repository | ITI-43, or MHD ITI-68 |
@@ -108,22 +113,32 @@ submission sets and folders are `List` resources.
 
 | Interaction | XDS (SOAP) | MHD (FHIR REST) |
 |---|---|---|
-| Provide a document | [ITI-41](https://profiles.ihe.net/ITI/TF/Volume2/ITI-41.html) Provide and Register Document Set-b | [ITI-65](https://profiles.ihe.net/ITI/MHD/ITI-65.html) Provide Document Bundle: a FHIR transaction `POST` |
+| Provide a document | [ITI-41](https://profiles.ihe.net/ITI/TF/Volume2/ITI-41.html) Provide and Register Document Set-b | [ITI-65](https://profiles.ihe.net/ITI/MHD/ITI-65.html) Provide Document Bundle: a FHIR transaction `POST`; or [ITI-105](https://profiles.ihe.net/ITI/MHD/ITI-105.html) Simplified Publish: one `DocumentReference`, `POST`ed with the document in it |
 | Find documents | [ITI-18](https://profiles.ihe.net/ITI/TF/Volume2/ITI-18.html) Registry Stored Query | [ITI-67](https://profiles.ihe.net/ITI/MHD/ITI-67.html) Find Document References: `GET DocumentReference?patient=...`; and [ITI-66](https://profiles.ihe.net/ITI/MHD/ITI-66.html) Find Document Lists |
 | Retrieve a document | [ITI-43](https://profiles.ihe.net/ITI/TF/Volume2/ITI-43.html) Retrieve Document Set | [ITI-68](https://profiles.ihe.net/ITI/MHD/ITI-68.html) Retrieve Document: `GET` the document's URL |
 {:.grid}
 
-**Modernising doesn't mean replacing.** An existing XDS registry and repository can be given MHD interfaces by
-adding an **MHD facade** in front of them: the MHD Document Recipient grouped with an XDS Document Source, so an
-ITI-65 arrives and is passed on as ITI-41, and the MHD Document Responder grouped with an XDS Document Consumer, so
-ITI-67 and ITI-68 are answered with ITI-18 and ITI-43. The facade is a
-[Message Translator](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageTranslator.html), mapping
-FHIR `DocumentReference` to and from XDS metadata.
+**Modernising doesn't mean replacing.** There are several ways to add MHD:
 
-![XDS modernised with IHE MHD: the same Document Registry and Document Repository; an MHD facade adds FHIR ports; one Document Source actor can now provide the same document as HL7 v2 MDM_T02, XDS ITI-41 or MHD ITI-65, and one Document Consumer actor can find and retrieve with XDS (ITI-18, ITI-43) or MHD (ITI-67, ITI-68)](../images/xds_mhd_hexagonal.svg)
+- **MHD directly on the registry and repository**, shown below. ITI-65, or the simpler ITI-105, goes straight to
+  the Document Repository, which also acts as the MHD Document Recipient and registers the document with ITI-42,
+  just as it does for ITI-41. The registry answers ITI-67 and the repository ITI-68.
+- **An MHD facade in front of XDS.** The MHD Document Recipient is grouped with an XDS Document Source, so an ITI-65
+  is passed on as ITI-41, and the MHD Document Responder with an XDS Document Consumer, so ITI-67 and ITI-68 are
+  answered with ITI-18 and ITI-43. The facade is a
+  [Message Translator](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageTranslator.html),
+  mapping FHIR `DocumentReference` to and from XDS metadata. Where XDS is itself a facade over an EDMS, this adds a
+  second layer of translation.
+- **MHD added to the EDMS directly**, alongside its XDS interface, so both translate to and from the EDMS's own
+  store and index.
+- **A native FHIR document server**, holding `DocumentReference` and `Binary` resources, with an XDS facade kept for
+  the systems that still need it.
 
-This is where the hexagonal architecture pays off. The core, the registry and the repository, doesn't change. MHD
-adds **new ports**: an ITI-65 port in, and ITI-67 and ITI-68 ports out. The actors don't change either: the same
+![XDS modernised with IHE MHD: the same Document Registry and Document Repository over the EDMS's store and index; MHD ports go straight to them, ITI-65 or ITI-105 to the repository (which registers with ITI-42), ITI-67 to the registry and ITI-68 to the repository; one Document Source actor can now provide the same document as HL7 v2 MDM_T02, XDS ITI-41 or MHD ITI-65, and one Document Consumer actor can find and retrieve with XDS (ITI-18, ITI-43) or MHD (ITI-67, ITI-68)](../images/xds_mhd_hexagonal.svg)
+
+This is where the hexagonal architecture pays off. The core is the document store and index, whether they are XDS
+actors or an EDMS's own; XDS and MHD are **ports and adapters** on it, and a facade is simply an adapter. However MHD
+is added, the core doesn't change. MHD adds **new ports**: an ITI-65 and ITI-105 port in, and ITI-67 and ITI-68 ports out. The actors don't change either: the same
 Document Source gains a third format, and the same Document Consumer a second. The XDS ports stay, so existing EPRs and the TIE carry on
 as before, and systems move to FHIR one at a time. The patient identity feed can modernise the same way, with
 [PIXm](https://profiles.ihe.net/ITI/PIXm/) or [PMIR](https://profiles.ihe.net/ITI/PMIR/) in FHIR alongside the HL7 v2
@@ -194,7 +209,7 @@ counterpart of the PIX feed.
 - [Trust Integration Engine](01-TrustIntegrationEngine.md): the usual source of the patient identity feed and
   the `MDM_T02` document feed.
 - [MHD](#modernising-xds-mhd-adds-a-fhir-api): the same pattern with a FHIR REST API (`DocumentReference`,
-  `Binary`), added to XDS as a facade.
+  `Binary`), added as a facade over XDS, directly to an EDMS, or natively.
 - [XCA](#across-communities-xca-and-scatter-gather): XDS across communities, using the EIP Scatter-Gather.
 
 ## Further reading

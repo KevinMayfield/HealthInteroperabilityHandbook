@@ -6,7 +6,7 @@
   generally accepted, or the official ITI-41, or MHD ITI-65). Outbound ports: the standard API for document
   consumers, find (ITI-18 or MHD ITI-67) and retrieve (ITI-43 or MHD ITI-68).
 
-- images/xds_mhd_hexagonal.svg: XDS modernised: the same core, with an MHD facade adding FHIR ports (ITI-65 in;
+- images/xds_mhd_hexagonal.svg: XDS modernised: the same core, with MHD ports added directly to the registry and repository (ITI-65, ITI-105 in;
   ITI-67 and ITI-68 out) alongside the XDS ports.
 - images/xca_hexagonal.svg: IHE XCA: community A's Initiating Gateway scatters ITI-38 queries and ITI-39
   retrieves to the Responding Gateways of communities B and C and gathers the answers (EIP Scatter-Gather).
@@ -22,9 +22,9 @@ from data_mesh_planes import Svg, write, INK, MUTED, OPS, GOV, PLAT, PIPE, EVT, 
 def hexagonal(mhd=False):
     """XDS as a hexagon. With mhd=True, the same core with IHE MHD (FHIR) ports and a facade added."""
     if mhd:
-        s = Svg(1000, 764, "XDS modernised with IHE MHD: the same Document Registry and Document Repository, with an MHD facade adding FHIR ports: Provide Document Bundle in, and Find Document References and Retrieve Document out, alongside the XDS ports")
+        s = Svg(1000, 764, "XDS modernised with IHE MHD: the same Document Registry and Document Repository, with MHD ports added directly to them: Provide Document Bundle in, and Find Document References and Retrieve Document out, alongside the XDS ports")
         s.text(500, 34, "XDS modernised: MHD adds FHIR ports to the same core", 22, INK, bold=True)
-        s.text(500, 57, "The registry and repository don't change. An MHD facade maps FHIR DocumentReference to and from XDS metadata.", 12, MUTED)
+        s.text(500, 57, "The core doesn't change. MHD's ports reach the registry and repository directly, natively or through a facade.", 12, MUTED)
     else:
         s = Svg(1000, 764, "IHE XDS as a hexagonal architecture: an EDMS split into a Document Registry and a Document Repository, fed by a patient identity feed and a document feed, and read through a standard find and retrieve API")
         s.text(500, 34, "IHE XDS: an EDMS split into a registry and a repository", 22, INK, bold=True)
@@ -35,17 +35,21 @@ def hexagonal(mhd=False):
     s.a('<polygon points="' + " ".join(f"{x:.1f},{y:.1f}" for x, y in pts) +
         f'" fill="{GOV}" fill-opacity="0.06" stroke="{GOV}" stroke-width="3"/>')
     s.text(cx, 196, "EDMS: XDS" + (" with MHD" if mhd else ""), 15, GOV, bold=True)
-    s.text(cx, 212, "logically two actors; may be physically split", 11, MUTED)
+    s.text(cx, 212, "XDS actors: native, or a facade on the EDMS", 11, MUTED)
 
     REG, REP = (400, 236, 200, 66), (400, 396, 200, 66)
-    s.box(*REG, "Document Registry", ["metadata: which documents", "exist, for which patient"], PLAT)
-    s.box(*REP, "Document Repository", ["the documents themselves"], PLAT)
+    s.box(*REG, "Document Registry", ["the index: which documents", "exist, for which patient"], PLAT)
+    s.box(*REP, "Document Repository", ["the store: the documents"], PLAT)
     s.a(f'<line x1="410" y1="349" x2="590" y2="349" stroke="{MUTED}" stroke-width="1.5" stroke-dasharray="5 5"/>')
     s.arrow(500, 396, 500, 302, PLAT, 2.5)
     s.chip(546, 326, "ITI-42", PLAT)
+    s.text(436, 343, "may be split", 9, MUTED)
     if mhd:
-        s.box(400, 482, 200, 50, "MHD facade", ["FHIR DocumentReference", "to and from XDS metadata"], PIPE)
-        s.arrow(500, 482, 500, 462, PIPE, 2)
+        s.text(cx, 492, "MHD ports go straight to the registry", 10, PIPE, bold=True)
+        s.text(cx, 506, "and repository: native, or a facade", 10, PIPE, bold=True)
+        s.text(cx, 524, "ITI-65 or ITI-105 to the repository, which", 10, MUTED)
+        s.text(cx, 538, "registers with ITI-42; ITI-67 to the registry;", 10, MUTED)
+        s.text(cx, 552, "ITI-68 to the repository", 10, MUTED)
     else:
         s.text(cx, 500, "ITI-42: the repository registers", 10, MUTED)
         s.text(cx, 514, "each document's metadata", 10, MUTED)
@@ -84,7 +88,7 @@ def hexagonal(mhd=False):
     if mhd:
         feeds = [("HL7 v2 MDM_T02", "via the TIE", 330, (400, 420), DOC),
                  ("XDS ITI-41", "SOAP", 430, (400, 440), DOC),
-                 ("MHD ITI-65", "FHIR REST", 530, (400, 507), PIPE)]
+                 ("MHD ITI-65, ITI-105", "FHIR REST", 530, (400, 450), PIPE)]
         top, bottom = 280, 580
     else:
         feeds = [("HL7 v2 MDM_T02", "via the TIE", 350, (400, 420), DOC),
@@ -106,8 +110,8 @@ def hexagonal(mhd=False):
     if mhd:
         outs = [("XDS ITI-18", 265, (600, 262), "find (SOAP)", OPS),
                 ("XDS ITI-43", 320, (600, 430), "retrieve (SOAP)", OPS),
-                ("MHD ITI-67", 430, (600, 507), "find (FHIR)", PIPE),
-                ("MHD ITI-68", 490, (600, 507), "retrieve (FHIR)", PIPE)]
+                ("MHD ITI-67", 430, (600, 290), "find (FHIR)", PIPE),
+                ("MHD ITI-68", 490, (600, 450), "retrieve (FHIR)", PIPE)]
         top, bottom = 225, 540
     else:
         outs = [("XDS ITI-18", 290, (600, 262), "find", OPS),

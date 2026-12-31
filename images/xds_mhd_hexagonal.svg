@@ -1,29 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 764" font-family="Helvetica, Arial, sans-serif">
-<title>XDS modernised with IHE MHD: the same Document Registry and Document Repository, with an MHD facade adding FHIR ports: Provide Document Bundle in, and Find Document References and Retrieve Document out, alongside the XDS ports</title>
+<title>XDS modernised with IHE MHD: the same Document Registry and Document Repository, with MHD ports added directly to them: Provide Document Bundle in, and Find Document References and Retrieve Document out, alongside the XDS ports</title>
 <rect width="1000" height="764" fill="#fff"/>
 <text x="500" y="34" text-anchor="middle" font-size="22" fill="#1d2b36" font-weight="bold">XDS modernised: MHD adds FHIR ports to the same core</text>
-<text x="500" y="57" text-anchor="middle" font-size="12" fill="#55636e">The registry and repository don't change. An MHD facade maps FHIR DocumentReference to and from XDS metadata.</text>
+<text x="500" y="57" text-anchor="middle" font-size="12" fill="#55636e">The core doesn't change. MHD's ports reach the registry and repository directly, natively or through a facade.</text>
 <polygon points="712.2,497.5 500.0,620.0 287.8,497.5 287.8,252.5 500.0,130.0 712.2,252.5" fill="#007f3b" fill-opacity="0.06" stroke="#007f3b" stroke-width="3"/>
 <text x="500" y="196" text-anchor="middle" font-size="15" fill="#007f3b" font-weight="bold">EDMS: XDS with MHD</text>
-<text x="500" y="212" text-anchor="middle" font-size="11" fill="#55636e">logically two actors; may be physically split</text>
+<text x="500" y="212" text-anchor="middle" font-size="11" fill="#55636e">XDS actors: native, or a facade on the EDMS</text>
 <rect x="400" y="236" width="200" height="66" rx="8" fill="#fff" stroke="#4a535c" stroke-width="2.5"/>
 <text x="500.0" y="259.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Document Registry</text>
-<text x="500.0" y="275.0" text-anchor="middle" font-size="10" fill="#55636e">metadata: which documents</text>
+<text x="500.0" y="275.0" text-anchor="middle" font-size="10" fill="#55636e">the index: which documents</text>
 <text x="500.0" y="288.0" text-anchor="middle" font-size="10" fill="#55636e">exist, for which patient</text>
 <rect x="400" y="396" width="200" height="66" rx="8" fill="#fff" stroke="#4a535c" stroke-width="2.5"/>
 <text x="500.0" y="426.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Document Repository</text>
-<text x="500.0" y="442.0" text-anchor="middle" font-size="10" fill="#55636e">the documents themselves</text>
+<text x="500.0" y="442.0" text-anchor="middle" font-size="10" fill="#55636e">the store: the documents</text>
 <line x1="410" y1="349" x2="590" y2="349" stroke="#55636e" stroke-width="1.5" stroke-dasharray="5 5"/>
 <line x1="500.0" y1="396.0" x2="500.0" y2="311.0" stroke="#4a535c" stroke-width="2.5"/>
 <path d="M500.0 302.0 L504.8 311.9 L495.2 311.9 z" fill="#4a535c"/>
 <rect x="522.4" y="315" width="47.2" height="20" rx="10" fill="#4a535c"/>
 <text x="546" y="329" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">ITI-42</text>
-<rect x="400" y="482" width="200" height="50" rx="8" fill="#fff" stroke="#ed8b00" stroke-width="2.5"/>
-<text x="500.0" y="497.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">MHD facade</text>
-<text x="500.0" y="513.0" text-anchor="middle" font-size="10" fill="#55636e">FHIR DocumentReference</text>
-<text x="500.0" y="526.0" text-anchor="middle" font-size="10" fill="#55636e">to and from XDS metadata</text>
-<line x1="500.0" y1="482.0" x2="500.0" y2="471.0" stroke="#ed8b00" stroke-width="2"/>
-<path d="M500.0 462.0 L504.8 471.9 L495.2 471.9 z" fill="#ed8b00"/>
+<text x="436" y="343" text-anchor="middle" font-size="9" fill="#55636e">may be split</text>
+<text x="500" y="492" text-anchor="middle" font-size="10" fill="#ed8b00" font-weight="bold">MHD ports go straight to the registry</text>
+<text x="500" y="506" text-anchor="middle" font-size="10" fill="#ed8b00" font-weight="bold">and repository: native, or a facade</text>
+<text x="500" y="524" text-anchor="middle" font-size="10" fill="#55636e">ITI-65 or ITI-105 to the repository, which</text>
+<text x="500" y="538" text-anchor="middle" font-size="10" fill="#55636e">registers with ITI-42; ITI-67 to the registry;</text>
+<text x="500" y="552" text-anchor="middle" font-size="10" fill="#55636e">ITI-68 to the repository</text>
 <rect x="30" y="180" width="150" height="66" rx="8" fill="#fff" stroke="#7c4dbe" stroke-width="2.5"/>
 <text x="105.0" y="210.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Patient Identity Source</text>
 <text x="105.0" y="226.0" text-anchor="middle" font-size="10" fill="#55636e">PAS, via the TIE</text>
@@ -58,10 +58,10 @@
 <rect x="336.1" y="520" width="16" height="20" rx="3" fill="#fff" stroke="#ed8b00" stroke-width="2.5"/>
 <line x1="180.0" y1="530.0" x2="327.1" y2="530.0" stroke="#ed8b00" stroke-width="2.5"/>
 <path d="M336.1 530.0 L326.2 534.8 L326.2 525.2 z" fill="#ed8b00"/>
-<rect x="222.1" y="505" width="72.0" height="20" rx="10" fill="#ed8b00"/>
-<text x="258.0577136594005" y="519" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">MHD ITI-65</text>
+<rect x="194.2" y="505" width="127.8" height="20" rx="10" fill="#ed8b00"/>
+<text x="258.0577136594005" y="519" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">MHD ITI-65, ITI-105</text>
 <text x="258.0577136594005" y="546" text-anchor="middle" font-size="10" fill="#ed8b00" font-weight="bold">FHIR REST</text>
-<line x1="352.1" y1="530" x2="400" y2="507" stroke="#55636e" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="352.1" y1="530" x2="400" y2="450" stroke="#55636e" stroke-width="1" stroke-dasharray="3 4"/>
 <rect x="850" y="225" width="120" height="315" rx="8" fill="#fff" stroke="#0072ce" stroke-width="2.5"/>
 <text x="910.0" y="249" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Document</text>
 <text x="910.0" y="263" text-anchor="middle" font-size="9" fill="#0072ce" font-weight="bold">IHE actor</text>
@@ -94,7 +94,7 @@
 <rect x="749.1" y="405" width="72.0" height="20" rx="10" fill="#ed8b00"/>
 <text x="785.0881119635937" y="419" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">MHD ITI-67</text>
 <text x="785.0881119635937" y="446" text-anchor="middle" font-size="10" fill="#ed8b00" font-weight="bold">find (FHIR)</text>
-<line x1="600.0" y1="507" x2="704.1762239271875" y2="430" stroke="#55636e" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="600.0" y1="290" x2="704.1762239271875" y2="430" stroke="#55636e" stroke-width="1" stroke-dasharray="3 4"/>
 <rect x="704.2" y="480" width="16" height="20" rx="3" fill="#fff" stroke="#ed8b00" stroke-width="2.5"/>
 <line x1="729.2" y1="490.0" x2="841.0" y2="490.0" stroke="#ed8b00" stroke-width="2.5"/>
 <path d="M850.0 490.0 L840.1 494.8 L840.1 485.2 z" fill="#ed8b00"/>
@@ -102,7 +102,7 @@
 <rect x="749.1" y="465" width="72.0" height="20" rx="10" fill="#ed8b00"/>
 <text x="785.0881119635937" y="479" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">MHD ITI-68</text>
 <text x="785.0881119635937" y="506" text-anchor="middle" font-size="10" fill="#ed8b00" font-weight="bold">retrieve (FHIR)</text>
-<line x1="600.0" y1="507" x2="704.1762239271875" y2="490" stroke="#55636e" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="600.0" y1="450" x2="704.1762239271875" y2="490" stroke="#55636e" stroke-width="1" stroke-dasharray="3 4"/>
 <text x="105" y="165" text-anchor="middle" font-size="13" fill="#1d2b36" font-weight="bold">Feeds in</text>
 <text x="910" y="180" text-anchor="middle" font-size="13" fill="#1d2b36" font-weight="bold">Standard API</text>
 <text x="910" y="198" text-anchor="middle" font-size="10" fill="#55636e">XDS (SOAP) and MHD (FHIR)</text>

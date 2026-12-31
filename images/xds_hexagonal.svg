@@ -5,19 +5,20 @@
 <text x="500" y="57" text-anchor="middle" font-size="12" fill="#55636e">Documents are registered once and fetched when needed, instead of pushed as copies to every system.</text>
 <polygon points="712.2,497.5 500.0,620.0 287.8,497.5 287.8,252.5 500.0,130.0 712.2,252.5" fill="#007f3b" fill-opacity="0.06" stroke="#007f3b" stroke-width="3"/>
 <text x="500" y="196" text-anchor="middle" font-size="15" fill="#007f3b" font-weight="bold">EDMS: XDS</text>
-<text x="500" y="212" text-anchor="middle" font-size="11" fill="#55636e">logically two actors; may be physically split</text>
+<text x="500" y="212" text-anchor="middle" font-size="11" fill="#55636e">XDS actors: native, or a facade on the EDMS</text>
 <rect x="400" y="236" width="200" height="66" rx="8" fill="#fff" stroke="#4a535c" stroke-width="2.5"/>
 <text x="500.0" y="259.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Document Registry</text>
-<text x="500.0" y="275.0" text-anchor="middle" font-size="10" fill="#55636e">metadata: which documents</text>
+<text x="500.0" y="275.0" text-anchor="middle" font-size="10" fill="#55636e">the index: which documents</text>
 <text x="500.0" y="288.0" text-anchor="middle" font-size="10" fill="#55636e">exist, for which patient</text>
 <rect x="400" y="396" width="200" height="66" rx="8" fill="#fff" stroke="#4a535c" stroke-width="2.5"/>
 <text x="500.0" y="426.0" text-anchor="middle" font-size="12" fill="#1d2b36" font-weight="bold">Document Repository</text>
-<text x="500.0" y="442.0" text-anchor="middle" font-size="10" fill="#55636e">the documents themselves</text>
+<text x="500.0" y="442.0" text-anchor="middle" font-size="10" fill="#55636e">the store: the documents</text>
 <line x1="410" y1="349" x2="590" y2="349" stroke="#55636e" stroke-width="1.5" stroke-dasharray="5 5"/>
 <line x1="500.0" y1="396.0" x2="500.0" y2="311.0" stroke="#4a535c" stroke-width="2.5"/>
 <path d="M500.0 302.0 L504.8 311.9 L495.2 311.9 z" fill="#4a535c"/>
 <rect x="522.4" y="315" width="47.2" height="20" rx="10" fill="#4a535c"/>
 <text x="546" y="329" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">ITI-42</text>
+<text x="436" y="343" text-anchor="middle" font-size="9" fill="#55636e">may be split</text>
 <text x="500" y="500" text-anchor="middle" font-size="10" fill="#55636e">ITI-42: the repository registers</text>
 <text x="500" y="514" text-anchor="middle" font-size="10" fill="#55636e">each document's metadata</text>
 <rect x="30" y="180" width="150" height="66" rx="8" fill="#fff" stroke="#7c4dbe" stroke-width="2.5"/>
