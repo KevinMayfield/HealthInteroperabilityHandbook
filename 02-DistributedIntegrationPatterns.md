@@ -329,9 +329,23 @@ Three things stand out:
 own figures; regions change supplier (Hampshire and Isle of Wight moved from Graphnet to Orion Health), so check
 before relying on any row.*
 
+## Which services use which messaging and workflow pattern
+
+The table above is mostly about sharing documents and data. This one covers the messaging and workflow patterns.
+
+● the pattern is in use.
+
+| Organisation or service | Where | [TIE / Message Broker](11-EnterpriseIntegrationInfrastructure.md#trust-integration-engine-message-broker) | [Topics Broker (Pub/Sub)](11-EnterpriseIntegrationInfrastructure.md#topics-broker-pubsub) | [Regional Orchestration Exchange](11-EnterpriseIntegrationInfrastructure.md#regional-orchestration-exchange) | Notes |
+|---|---|:-:|:-:|:-:|---|
+| NHS secondary care Trusts | Within each Trust | ● |  |  | Each Trust runs its own TIE, joining its EPR, LIMS, RIS and other systems |
+| [Message Exchange for Social Care and Health (MESH)](https://digital.nhs.uk/services/message-exchange-for-social-care-and-health-mesh) | England | ● |  |  | Fewer features than a TIE: it delivers messages and files between mailboxes, but doesn't translate them |
+| Multicast Notification Service (MNS) | England |  | ● |  | Tells subscribers that something has happened |
+| NW Genomics | North West (genomics) | ● | ● | ● | Combines the broker and topics, and adds workflow from order to result |
+{:.grid}
+
 ## What is next
 
-Reading the table against the journey shows where each region is, and what its next step could be:
+Reading the tables against the journey shows where each region is, and what its next step could be:
 
 - **A region on XDS** can add MHD in front of its registry and repository, then a Topics Broker (Pub/Sub), without
   replacing what works.
