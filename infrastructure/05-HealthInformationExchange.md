@@ -1,11 +1,11 @@
-# 3. Health Information Exchange
+# 5. Health Information Exchange
 
-*Health Infrastructure Patterns, pattern 3*
+*Health Infrastructure Patterns, pattern 5*
 
 **A Health Information Exchange (HIE) joins the records of many organisations, so that a clinician in one can see
-and use what is held in the others.** It builds on the previous two patterns: the
+and use what is held in the others.** It builds on the earlier patterns: the
 [Trust Integration Engine](01-TrustIntegrationEngine.md) moves messages inside an organisation, and
-[XDS](02-XDSDocumentSharing.md) shares documents between them. The pattern is related to IHE
+the [Document Registry and Repository](02-DocumentRegistryAndRepository.md) shares documents between them. The pattern is related to IHE
 [Mobile Health Document Sharing (MHDS)](https://profiles.ihe.net/ITI/MHDS/), but differs from it in places.
 
 This pattern is built up in parts. The first part is the system every exchange starts from: the EHR.
@@ -64,7 +64,7 @@ offers for its data:
 | [Resource access](https://hl7.eu/fhir/health-data-api/1.0.0-ballot/en/resource-access.html) | HL7 [International Patient Access (IPA)](https://hl7.org/fhir/uv/ipa/) and IHE [QEDm](https://profiles.ihe.net/PCC/QEDm/) | The EHR as a Resource Access Provider: search and read individual resources, such as conditions, medications, allergies and results |
 {:.grid}
 
-These are the same document APIs as in [XDS modernised with MHD](02-XDSDocumentSharing.md#modernising-xds-mhd-adds-a-fhir-api):
+These are the same document APIs as in [XDS modernised with MHD](02-DocumentRegistryAndRepository.md#modernising-xds-mhd-adds-a-fhir-api):
 an EHR can be a document source for a shared registry, or answer ITI-67 and ITI-68 itself.
 
 **In NHS primary care** the equivalents are national and supplier APIs:
@@ -108,7 +108,7 @@ so the HIE can ask each EHR for the patient by the identifier that EHR uses
 
 ![A federated Health Information Exchange: a consumer asks once with MHD ITI-67/68 or IPA and QEDm; the HIE matches the patient in its Master Patient Index (PMIR), finds which EHRs hold records, scatters the request to each EHR's API (MHD and IPA, US Core, or GP Connect) and gathers one answer](../images/hie_federated_hexagonal.svg)
 
-This is [XCA](02-XDSDocumentSharing.md#across-communities-xca-and-scatter-gather) with the EHRs' own APIs in place of
+This is [XCA](03-CrossCommunityDocumentSharing.md) with the EHRs' own APIs in place of
 Responding Gateways. The Enterprise Integration Pattern is the same,
 [Scatter-Gather](https://www.enterpriseintegrationpatterns.com/patterns/messaging/BroadcastAggregate.html):
 
@@ -129,7 +129,7 @@ while the clinician waits, and matched to the patient; and the HIE has to speak 
 ![A Centralised Clinical Repository: a Data Producer feeds it with HL7 v2 MDM_T02, XDS ITI-41, MHD ITI-65 or ITI-105, or FHIR RESTful writes (shown with a caution); a registry and MPI, a document repository and a clinical data store at the core; consumers find and retrieve with XDS ITI-18/43, MHD ITI-67/68, or IPA and QEDm](../images/hie_ccr_hexagonal.svg)
 
 A Centralised Clinical Repository (CCR) is an **evolution of the
-[XDS Document Repository](02-XDSDocumentSharing.md#solution)**: as well as documents, it holds the structured
+[XDS Document Repository](02-DocumentRegistryAndRepository.md#solution)**: as well as documents, it holds the structured
 resources inside them, such as results, conditions and medications, so consumers can search the data and not only
 read the documents. It keeps a copy of the record, kept current by feeds from each data producer:
 
@@ -167,8 +167,12 @@ a system rather than between systems ([Handbook, Chapter 8: Messaging, REST and 
 ## Related patterns
 
 - [Trust Integration Engine](01-TrustIntegrationEngine.md): the other end of the EHR's messages.
-- [IHE XDS](02-XDSDocumentSharing.md): sharing documents between organisations, with MHD for FHIR access; the CCR
-  is its evolution, and the federated HIE its XCA.
+- [Document Registry and Repository](02-DocumentRegistryAndRepository.md): sharing documents between organisations,
+  with XDS or MHD; the CCR is its evolution.
+- [Cross-Community Document Sharing](03-CrossCommunityDocumentSharing.md): the federated HIE applies its
+  Scatter-Gather to each EHR's API.
+
+- **Next: [Regional Orchestration Exchange](06-RegionalOrchestrationExchange.md).**
 
 ## Further reading
 

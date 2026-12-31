@@ -1,10 +1,12 @@
-# 2. IHE XDS: Cross-Enterprise Document Sharing
+# 2. Document Registry and Repository
 
 *Health Infrastructure Patterns, pattern 2*
 
-**IHE [Cross-Enterprise Document Sharing (XDS)](https://profiles.ihe.net/ITI/TF/Volume1/ch-10.html) can be thought
-of as an electronic document management system (EDMS), logically split into a Document Registry and a Document
-Repository, with a document feed in and a standard API out.** Documents are registered once and fetched when they
+**A Document Registry and Repository is an electronic document management system (EDMS), logically split into a
+Document Registry and a Document Repository, with a document feed in and a standard API out.** It is how documents
+are shared across enterprises. IHE defines it twice: [Cross-Enterprise Document Sharing (XDS)](https://profiles.ihe.net/ITI/TF/Volume1/ch-10.html)
+with SOAP, and [Mobile access to Health Documents (MHD)](https://profiles.ihe.net/ITI/MHD/) with FHIR, and a region
+may use either or both. The NHS England Interoperability Handbook (2015) calls it the *Registry repository* pattern. Documents are registered once and fetched when they
 are needed, instead of being pushed as a copy to every system.
 
 ## Context
@@ -144,82 +146,6 @@ as before, and systems move to FHIR one at a time. The patient identity feed can
 [PIXm](https://profiles.ihe.net/ITI/PIXm/) or [PMIR](https://profiles.ihe.net/ITI/PMIR/) in FHIR alongside the HL7 v2
 `ADT` feed.
 
-## Across communities: XCA and Scatter-Gather
-
-An XDS registry serves one **community**: a Trust, a region or a country, with one patient identity domain. To find
-documents held in other communities, IHE adds
-[Cross-Community Access (XCA)](https://profiles.ihe.net/ITI/TF/Volume1/ch-18.html). Each community gets two gateways:
-
-| Actor | Role | Transactions |
-|---|---|---|
-| **Initiating Gateway** | Takes a local consumer's query or retrieve, sends it to every other community, and combines the answers | Receives ITI-18 and ITI-43 locally; sends ITI-38 and ITI-39 |
-| **Responding Gateway** | Answers other communities' queries and retrieves from its own registry and repositories | Receives [Cross Gateway Query \[ITI-38\]](https://profiles.ihe.net/ITI/TF/Volume2/ITI-38.html) and [Cross Gateway Retrieve \[ITI-39\]](https://profiles.ihe.net/ITI/TF/Volume2/ITI-39.html) |
-{:.grid}
-
-**The Enterprise Integration Pattern is [Scatter-Gather](https://www.enterpriseintegrationpatterns.com/patterns/messaging/BroadcastAggregate.html).**
-The Initiating Gateway broadcasts each query to every Responding Gateway (the scatter), then an
-[Aggregator](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Aggregator.html) combines the replies into
-one answer for the consumer (the gather). Each gateway is also a
-[Messaging Gateway](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessagingGateway.html): it hides
-the other communities behind the interface the consumer already uses, so the consumer asks once, with ITI-18 and
-ITI-43, for local and remote documents alike.
-
-![IHE XCA as a hexagonal architecture: in community A, a document consumer asks once through ITI-18 and ITI-43; the Initiating Gateway scatters ITI-38 queries and ITI-39 retrieves to the Responding Gateways of communities B and C and gathers the answers](../images/xca_hexagonal.svg)
-
-In the hexagon, XCA adds a port on each side of the community: an outbound port for the Initiating Gateway, and an
-inbound port for the Responding Gateway, which other communities' Initiating Gateways call. The core, the registry and
-the repository, doesn't change.
-
-Each community has its own patient identifiers, so the gateways must also agree which patient is meant. That is
-[Cross-Community Patient Discovery (XCPD)](https://profiles.ihe.net/ITI/TF/Volume1/ch-27.html), the cross-community
-counterpart of the PIX feed.
-
-### XCA with MHD: SOAP and RESTful side by side
-
-The same Scatter-Gather works with FHIR, and it isn't a choice between SOAP and REST. Each party decides for itself:
-
-- **The document consumer** can find and retrieve with ITI-18 and ITI-43 (SOAP), or with MHD
-  [ITI-67](https://profiles.ihe.net/ITI/MHD/ITI-67.html) and [ITI-68](https://profiles.ihe.net/ITI/MHD/ITI-68.html)
-  (RESTful). The Initiating Gateway can offer both, so an EPR can keep its SOAP interface while a new app uses FHIR.
-- **The Initiating Gateway** scatters each request to every community in the interface that community offers, and
-  gathers the answers into one reply, whichever interface the consumer used.
-- **Each Responding Gateway** chooses too. An existing one can stick with SOAP (ITI-38 and ITI-39), one can offer
-  both, and a new one may decide to offer only RESTful MHD (ITI-67 and ITI-68).
-
-MHD's [Target Communities Option](https://profiles.ihe.net/ITI/MHD/1332_actor_options.html) adds the
-`homeCommunityId`, so each RESTful result says which community holds the document, as XCA's results do.
-
-![XCA with SOAP and RESTful side by side: the Document Consumer can use ITI-18/43 (SOAP) or ITI-67/68 (RESTful); the Initiating Gateway scatters to community B, which stays with SOAP (ITI-38, ITI-39), community C, which offers both, and community D, a new Responding Gateway that is RESTful only (ITI-67, ITI-68), and gathers the answers](../images/xca_mhd_hexagonal.svg)
-
-As with the document feed, the actors stay the same and the format varies: one consumer, one Initiating Gateway,
-one Responding Gateway per community, each with SOAP ports, RESTful ports or both. This is how XCA can modernise one
-community at a time.
-
-## Notifications: a Message/Topic Broker
-
-XDS is pull: consumers fetch what they know to look for. To know that a new document exists, they need a
-notification, and that needs a **Message/Topic Broker**: a
-[Message Broker](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageBroker.html) with a
-[Publish-Subscribe Channel](https://www.enterpriseintegrationpatterns.com/patterns/messaging/PublishSubscribeChannel.html).
-A publisher announces each document once, and every subscriber interested in it is told. The broker is often
-implemented as an **extension of the [Trust Integration Engine](01-TrustIntegrationEngine.md)**, which already sees
-every `MDM_T02` and already routes to every system.
-
-| Style | Subscribe | Notify | Publish to the broker |
-|---|---|---|---|
-| **Topics, SOAP:** IHE [Document Metadata Subscription (DSUB)](https://profiles.ihe.net/ITI/TF/Volume1/ch-26.html) | [ITI-52](https://profiles.ihe.net/ITI/TF/Volume2/ITI-52.html) Document Metadata Subscribe | [ITI-53](https://profiles.ihe.net/ITI/TF/Volume2/ITI-53.html) Document Metadata Notify | [ITI-54](https://profiles.ihe.net/ITI/TF/Volume2/ITI-54.html) Document Metadata Publish |
-| **Topics, FHIR:** IHE [Document Subscription for Mobile (DSUBm)](https://profiles.ihe.net/ITI/DSUBm/) | [ITI-110](https://profiles.ihe.net/ITI/DSUBm/ITI-110.html) Resource Subscription | [ITI-112](https://profiles.ihe.net/ITI/DSUBm/ITI-112.html) Resource Notify | [ITI-111](https://profiles.ihe.net/ITI/DSUBm/ITI-111.html) Resource Publish |
-| **Messages:** HL7 v2 | Configured as a route in the TIE | `MDM_T01`, the document notification without the document | `MDM_T02`, the document feed itself |
-{:.grid}
-
-![A Message/Topic Broker for document notifications, often an extension of the TIE: a Publisher actor publishes with DSUB ITI-54, DSUBm ITI-111 or HL7 v2 MDM_T02; a Subscriber and Notification Recipient actor subscribes with DSUB ITI-52 or DSUBm ITI-110, is notified with DSUB ITI-53, DSUBm ITI-112 or HL7 v2 MDM_T01, then fetches with ITI-18/43 or ITI-67/68](../images/broker_hexagonal.svg)
-
-As with the document feed, the actors stay the same and the format varies: one publisher, one subscriber, and topics
-in SOAP or FHIR or messages in HL7 v2. Every style sends an **anemic event**: it says a document exists, and the
-recipient then fetches it from the registry and repository with ITI-18 and ITI-43, or ITI-67 and ITI-68. NHS
-England's Multicast Notification Service (MNS) works the same way, with an event much like `MDM_T01`
-([Handbook, Chapter 8: anemic events](../08-EventNotifications.md#three-kinds-of-announcement-anemic-event-event-message-and-full-payload)).
-
 ## Consequences
 
 **Benefits:**
@@ -229,7 +155,8 @@ England's Multicast Notification Service (MNS) works the same way, with an event
   indexes.
 - **Consumers choose.** Systems fetch what they need when they need it, instead of receiving everything in advance.
 - **It scales out.** With a physical split, each organisation keeps its own repository and a shared registry joins
-  them; [XCA](#across-communities-xca-and-scatter-gather) joins communities, each with its own registry.
+  them; [Cross-Community Document Sharing](03-CrossCommunityDocumentSharing.md) joins communities, each with its
+  own registry.
 
 **Costs:**
 
@@ -239,7 +166,7 @@ England's Multicast Notification Service (MNS) works the same way, with an event
 - **Documents, not data.** A document is read by a person. Structured results still need messages or APIs
   ([Handbook, Chapter 8: three kinds of message](../08-EventNotifications.md#three-kinds-of-message-command-event-and-document)).
 - **Pull needs a prompt.** Consumers only fetch what they know to look for, so XDS is often paired with a
-  [Message/Topic Broker](#notifications-a-messagetopic-broker): in England, the Multicast Notification Service (MNS) sends an anemic event, much like `MDM_T01`,
+  [Message/Topic Broker](04-MessageTopicBroker.md): in England, the Multicast Notification Service (MNS) sends an anemic event, much like `MDM_T01`,
   saying a document exists ([Handbook, Chapter 8: anemic events](../08-EventNotifications.md#three-kinds-of-announcement-anemic-event-event-message-and-full-payload)).
 
 ## Known uses
@@ -256,12 +183,12 @@ England's Multicast Notification Service (MNS) works the same way, with an event
   the `MDM_T02` document feed.
 - [MHD](#modernising-xds-mhd-adds-a-fhir-api): the same pattern with a FHIR REST API (`DocumentReference`,
   `Binary`), added as a facade over XDS, directly to an EDMS, or natively.
-- [XCA](#across-communities-xca-and-scatter-gather): XDS across communities, using the EIP Scatter-Gather, with
-  ITI-38 and ITI-39 or MHD's ITI-67 and ITI-68.
-- [Message/Topic Broker](#notifications-a-messagetopic-broker): notifications with DSUB, DSUBm or `MDM_T01`, often
-  an extension of the TIE.
+- [Cross-Community Document Sharing](03-CrossCommunityDocumentSharing.md): registries and repositories across
+  communities, using the EIP Scatter-Gather, with XCA or MHD.
+- [Message/Topic Broker](04-MessageTopicBroker.md): notifications with DSUB, DSUBm or `MDM_T01`, often an extension
+  of the TIE.
 
-- **Next: [Health Information Exchange](03-HealthInformationExchange.md).**
+- **Next: [Cross-Community Document Sharing](03-CrossCommunityDocumentSharing.md).**
 
 ## Further reading
 
@@ -269,9 +196,6 @@ England's Multicast Notification Service (MNS) works the same way, with an event
 - IHE, [Cross-Enterprise Document Sharing (XDS.b)](https://profiles.ihe.net/ITI/TF/Volume1/ch-10.html)
 - IHE, [Mobile access to Health Documents (MHD)](https://profiles.ihe.net/ITI/MHD/)
 - IHE, [PIXm](https://profiles.ihe.net/ITI/PIXm/) and [PMIR](https://profiles.ihe.net/ITI/PMIR/)
-- IHE, [Cross-Community Access (XCA)](https://profiles.ihe.net/ITI/TF/Volume1/ch-18.html)
-- IHE, [DSUB](https://profiles.ihe.net/ITI/TF/Volume1/ch-26.html) and [DSUBm](https://profiles.ihe.net/ITI/DSUBm/)
-- Gregor Hohpe and Bobby Woolf, [Scatter-Gather](https://www.enterpriseintegrationpatterns.com/patterns/messaging/BroadcastAggregate.html)
 - Alistair Cockburn, [Hexagonal Architecture](https://alistair.cockburn.us/hexagonal-architecture/)
 
 See [the journey](index.md#the-journey-evolved-not-designed) for how this pattern fits with the others, and what comes next.

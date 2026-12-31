@@ -56,9 +56,11 @@ different reader. The [introduction](00-Introduction.md#where-to-start-by-role) 
 the earlier patterns together as the infrastructure the NHS builds, buys and runs, and show which shared care
 records use which: [the hidden infrastructure and the journey](infrastructure/index.md),
 [1. Trust Integration Engine](infrastructure/01-TrustIntegrationEngine.md),
-[2. IHE XDS: Cross-Enterprise Document Sharing](infrastructure/02-XDSDocumentSharing.md),
-[3. Health Information Exchange](infrastructure/03-HealthInformationExchange.md) and
-[4. Regional Orchestration Exchange](infrastructure/04-RegionalOrchestrationExchange.md).
+[2. Document Registry and Repository](infrastructure/02-DocumentRegistryAndRepository.md),
+[3. Cross-Community Document Sharing](infrastructure/03-CrossCommunityDocumentSharing.md),
+[4. Message/Topic Broker](infrastructure/04-MessageTopicBroker.md),
+[5. Health Information Exchange](infrastructure/05-HealthInformationExchange.md) and
+[6. Regional Orchestration Exchange](infrastructure/06-RegionalOrchestrationExchange.md).
 
 ### Part 4: Data engineering: from messages to data
 

@@ -107,9 +107,11 @@ nav:
       - "Health Infrastructure Patterns":
           - infrastructure/index.md
           - "1. Trust Integration Engine": infrastructure/01-TrustIntegrationEngine.md
-          - "2. IHE XDS: Cross-Enterprise Document Sharing": infrastructure/02-XDSDocumentSharing.md
-          - "3. Health Information Exchange": infrastructure/03-HealthInformationExchange.md
-          - "4. Regional Orchestration Exchange": infrastructure/04-RegionalOrchestrationExchange.md
+          - "2. Document Registry and Repository": infrastructure/02-DocumentRegistryAndRepository.md
+          - "3. Cross-Community Document Sharing": infrastructure/03-CrossCommunityDocumentSharing.md
+          - "4. Message/Topic Broker": infrastructure/04-MessageTopicBroker.md
+          - "5. Health Information Exchange": infrastructure/05-HealthInformationExchange.md
+          - "6. Regional Orchestration Exchange": infrastructure/06-RegionalOrchestrationExchange.md
       - Worked examples:
           - "Notebook 01: FHIR search basics": notebooks/01-fhir-search-basics.ipynb
           - "Notebook 16: PractitionerRole in five stacks": notebooks/16-practitionerrole-across-languages.ipynb

@@ -24,17 +24,17 @@ def journey():
         if sub:
             s.text(x, 119, sub, 10, MUTED)
 
-    w, h = 170, 50
+    w, h = 170, 56
     nodes = {
         "TIE": (110, 330, "Trust Integration Engine", "pattern 1", OPS),
-        "XDS": (330, 230, "IHE XDS", "pattern 2", DOC),
-        "XCA": (330, 450, "IHE XCA", "pattern 2", DOC),
-        "MHD": (550, 175, "MHD (FHIR documents)", "pattern 2", DOC),
-        "BRK": (550, 280, "Message/Topic Broker", "pattern 2", EVT),
-        "CCR": (550, 385, "Centralised Clinical Repository", "pattern 3", GOV),
-        "FED": (550, 500, "Federated HIE", "pattern 3", GOV),
-        "ROX": (770, 300, "Regional Orchestration Exchange", "pattern 4", PIPE),
-        "MESH": (770, 440, "A mesh of ROXes", "pattern 4", PIPE),
+        "XDS": (330, 230, "Document Registry|and Repository", "pattern 2: IHE XDS", DOC),
+        "XCA": (330, 450, "Cross-Community|Document Sharing", "pattern 3: IHE XCA", DOC),
+        "MHD": (550, 175, "MHD: the same, in FHIR", "patterns 2 and 3", DOC),
+        "BRK": (550, 280, "Message/Topic Broker", "pattern 4", EVT),
+        "CCR": (550, 385, "Centralised Clinical Repository", "pattern 5", GOV),
+        "FED": (550, 500, "Federated HIE", "pattern 5", GOV),
+        "ROX": (770, 300, "Regional Orchestration Exchange", "pattern 6", PIPE),
+        "MESH": (770, 440, "A mesh of ROXes", "pattern 6", PIPE),
         "NEXT": (990, 360, "Events everywhere", "operational data lakes", PLAT),
     }
     # (from, to, label, label x, label y)
@@ -74,8 +74,14 @@ def journey():
     for k, (x, y, title, sub, col) in nodes.items():
         dash = ' stroke-dasharray="7 5"' if k == "NEXT" else ""
         s.a(f'<rect x="{x - w / 2}" y="{y - h / 2}" width="{w}" height="{h}" rx="10" fill="#fff" stroke="{col}" stroke-width="2.5"{dash}/>')
-        s.text(x, y - 3, title, 11, INK, bold=True)
-        s.text(x, y + 13, sub, 9, col, bold=True)
+        if "|" in title:
+            t1, t2 = title.split("|")
+            s.text(x, y - 9, t1, 11, INK, bold=True)
+            s.text(x, y + 5, t2, 11, INK, bold=True)
+            s.text(x, y + 19, sub, 9, col, bold=True)
+        else:
+            s.text(x, y - 3, title, 11, INK, bold=True)
+            s.text(x, y + 13, sub, 9, col, bold=True)
 
     s.a(f'<rect x="60" y="620" width="980" height="44" rx="8" fill="{GOV}" fill-opacity="0.08" stroke="{GOV}" stroke-width="1.5"/>')
     s.text(550, 638, "Nothing is replaced: each region adds the next pattern alongside the ones that already work", 12, INK, bold=True)

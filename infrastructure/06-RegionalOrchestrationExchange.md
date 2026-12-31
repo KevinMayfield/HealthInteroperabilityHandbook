@@ -1,9 +1,9 @@
-# 4. Regional Orchestration Exchange
+# 6. Regional Orchestration Exchange
 
-*Health Infrastructure Patterns, pattern 4*
+*Health Infrastructure Patterns, pattern 6*
 
 **A Regional Orchestration Exchange (ROX) is an evolution of the [Trust Integration Engine](01-TrustIntegrationEngine.md)
-and the [Message/Topic Broker](02-XDSDocumentSharing.md#notifications-a-messagetopic-broker), at regional scale.**
+and the [Message/Topic Broker](04-MessageTopicBroker.md), at regional scale.**
 Trusts, GP practices, laboratories and national services each connect to it once; it orchestrates the regional
 workflow from order to result, and tells every interested party what has happened.
 
@@ -118,12 +118,12 @@ delivered by ROX C; neither the Trust nor the laboratory needs to know the other
 
 - [Trust Integration Engine](01-TrustIntegrationEngine.md): the ROX is its regional evolution, and each Trust's TIE
   is how it connects.
-- [Message/Topic Broker](02-XDSDocumentSharing.md#notifications-a-messagetopic-broker): the source of its topics and
+- [Message/Topic Broker](04-MessageTopicBroker.md): the source of its topics and
   subscriptions.
-- [XCA](02-XDSDocumentSharing.md#across-communities-xca-and-scatter-gather): another way of joining communities, for
+- [Cross-Community Document Sharing](03-CrossCommunityDocumentSharing.md): another way of joining communities, for
   queries rather than workflow.
-- [Health Information Exchange](03-HealthInformationExchange.md): the ROX's events can feed a
-  [Centralised Clinical Repository](03-HealthInformationExchange.md#centralised-a-centralised-clinical-repository).
+- [Health Information Exchange](05-HealthInformationExchange.md): the ROX's events can feed a
+  [Centralised Clinical Repository](05-HealthInformationExchange.md#centralised-a-centralised-clinical-repository).
 
 ## Further reading
 
