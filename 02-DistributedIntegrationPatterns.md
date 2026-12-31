@@ -290,29 +290,28 @@ is why the infrastructure matters.
 
 ● the pattern is in use; ◐ in use, but how it is built is not confirmed; ○ planned.
 
-| Shared care record or service | Region | Platform | [Enterprise Document Sharing](17-DocumentAndDataSharingInfrastructure.md#enterprise-document-sharing) | [Cross-Community Document Sharing](17-DocumentAndDataSharingInfrastructure.md#cross-community-document-sharing) | [Federated HIE](17-DocumentAndDataSharingInfrastructure.md#federated-the-hie-version-of-xca) | [Centralised Clinical Repository](17-DocumentAndDataSharingInfrastructure.md#centralised-a-centralised-clinical-repository) | [Topics Broker (Pub/Sub)](11-EnterpriseIntegrationInfrastructure.md#topics-broker-pubsub) | [ROX](11-EnterpriseIntegrationInfrastructure.md#regional-orchestration-exchange) |
-|---|---|---|:-:|:-:|:-:|:-:|:-:|:-:|
-| [Greater Manchester Care Record](https://graphnethealth.com/knowledge-hub/case-studies/the-greater-manchester-care-record-story) | Greater Manchester | Graphnet |  |  |  | ● |  |  |
-| [Cheshire and Merseyside Shared Care Record](https://www.cheshireandmerseyside.nhs.uk/media/udnh2hsj/ics-dpia-shared-care-record-january-2024-v10.pdf); Share2Care | Cheshire and Merseyside | Graphnet; Share2Care (XDS); Cerner Wirral HIE | ● | ● | ◐ | ● |  |  |
-| Lancashire and South Cumbria Shared Care Record | Lancashire and South Cumbria | XDS, linked to Share2Care | ● | ● |  |  |  |  |
-| [Thames Valley and Surrey Care Records](https://www.digitalhealth.net/2019/03/thames-valley-and-surrey-lhcre-picks-graphnet-for-regional-shared-record/) | Thames Valley and Surrey | Graphnet |  |  |  | ● |  |  |
-| Kent and Medway; Shropshire; Staffordshire and Stoke-on-Trent ([Graphnet](https://en.wikipedia.org/wiki/Graphnet)) | South East; West Midlands | Graphnet |  |  |  | ● |  |  |
-| [Dorset Care Record](https://news.dorsetcouncil.gov.uk/dorset-care-record/?p=1287) | Dorset | Orion Health |  |  |  | ● |  |  |
-| [Care and Health Information Exchange (CHIE)](https://orionhealth.com/uk/media-releases/hampshire-and-the-isle-of-wights-care-and-health-information-exchange-completes-move-to-orion-health-platform/) | Hampshire and Isle of Wight | Orion Health (moved from Graphnet) |  |  |  | ● |  |  |
-| [Connecting Care](https://bnssg.icb.nhs.uk/wp-content/uploads/2023/11/FOI.ICB-2223_017-Final-Response.pdf) | Bristol, North Somerset and South Gloucestershire | Orion Health |  |  |  | ● |  |  |
-| [Mid and South Essex Shared Care Record](https://www.midandsouthessex.ics.nhs.uk/news/mid-and-south-essex-integrated-care-system-building-new-shared-care-record-with-orion-health/) | Mid and South Essex | Orion Health |  |  |  | ● |  |  |
-| [Cambridgeshire and Peterborough Shared Care Record](https://orionhealth.com/global/knowledge-hub/press-releases/cambridgeshire-and-peterborough-to-build-shared-care-record-with-orion-health/) | Cambridgeshire and Peterborough | Orion Health |  |  |  | ● |  |  |
-| [Devon and Cornwall Care Record](https://healthtechdigital.com/devon-and-cornwall-care-record-goes-live-on-orion-health-platform/) | Devon and Cornwall | Orion Health |  |  |  | ● |  |  |
-| [Collaborative Care Record](https://www.digitalhealth.net/2022/10/west-midlands-integrated-care-system-collaborates-with-intersystems/) | Birmingham and Solihull, Coventry and Warwickshire, Herefordshire and Worcestershire | InterSystems HealthShare |  |  |  | ◐ |  |  |
-| [Lincolnshire Care Record](https://lincolnshire.icb.nhs.uk/lcr-staff-hub/) | Lincolnshire | InterSystems HealthShare |  |  |  | ◐ |  |  |
-| [London Care Record](https://onelondon.online/?p=1836) (OneLondon) | London | XDS and XCA; Oracle Health (Cerner) HIEs | ● | ● | ◐ |  |  |  |
-| [Great North Care Record](https://www.digitalhealth.net/tag/great-north-care-record/) | North East and North Cumbria | Oracle Health (Cerner) HIE |  |  | ◐ |  |  |  |
-| Yorkshire and Humber Care Record (YHCR) | Yorkshire and Humber | Interweave (NHS-built, FHIR; MHD) | ● |  | ● |  |  |  |
-| SIDeR | Somerset | MHD and data APIs | ● |  |  |  |  |  |
-| National Record Locator (NRL) | England | NHS England | ● |  |  |  |  |  |
-| [National Imaging Registry (NIR)](https://digital.nhs.uk/services/national-imaging-registry) | England (imaging networks) | NHS England (federated, XCA); moving towards private beta |  | ● |  |  |  |  |
-| Multicast Notification Service (MNS) | England | NHS England |  |  |  |  | ● |  |
-| NW Genomics ROX and Genomic Clinical Repository | North West (genomics) | InterSystems Health Connect | ○ | ○ |  | ● | ● | ● |
+| Shared care record or service | Region | Platform | [Enterprise Document Sharing](17-DocumentAndDataSharingInfrastructure.md#enterprise-document-sharing) | [Cross-Community Document Sharing](17-DocumentAndDataSharingInfrastructure.md#cross-community-document-sharing) | [Federated HIE](17-DocumentAndDataSharingInfrastructure.md#federated-the-hie-version-of-xca) | [Centralised Clinical Repository](17-DocumentAndDataSharingInfrastructure.md#centralised-a-centralised-clinical-repository) |
+|---|---|---|:-:|:-:|:-:|:-:|
+| [Greater Manchester Care Record](https://graphnethealth.com/knowledge-hub/case-studies/the-greater-manchester-care-record-story) | Greater Manchester | Graphnet |  |  |  | ● |
+| [Cheshire and Merseyside Shared Care Record](https://www.cheshireandmerseyside.nhs.uk/media/udnh2hsj/ics-dpia-shared-care-record-january-2024-v10.pdf); Share2Care | Cheshire and Merseyside | Graphnet; Share2Care (XDS); Cerner Wirral HIE | ● | ● | ◐ | ● |
+| Lancashire and South Cumbria Shared Care Record | Lancashire and South Cumbria | XDS, linked to Share2Care | ● | ● |  |  |
+| [Thames Valley and Surrey Care Records](https://www.digitalhealth.net/2019/03/thames-valley-and-surrey-lhcre-picks-graphnet-for-regional-shared-record/) | Thames Valley and Surrey | Graphnet |  |  |  | ● |
+| Kent and Medway; Shropshire; Staffordshire and Stoke-on-Trent ([Graphnet](https://en.wikipedia.org/wiki/Graphnet)) | South East; West Midlands | Graphnet |  |  |  | ● |
+| [Dorset Care Record](https://news.dorsetcouncil.gov.uk/dorset-care-record/?p=1287) | Dorset | Orion Health |  |  |  | ● |
+| [Care and Health Information Exchange (CHIE)](https://orionhealth.com/uk/media-releases/hampshire-and-the-isle-of-wights-care-and-health-information-exchange-completes-move-to-orion-health-platform/) | Hampshire and Isle of Wight | Orion Health (moved from Graphnet) |  |  |  | ● |
+| [Connecting Care](https://bnssg.icb.nhs.uk/wp-content/uploads/2023/11/FOI.ICB-2223_017-Final-Response.pdf) | Bristol, North Somerset and South Gloucestershire | Orion Health |  |  |  | ● |
+| [Mid and South Essex Shared Care Record](https://www.midandsouthessex.ics.nhs.uk/news/mid-and-south-essex-integrated-care-system-building-new-shared-care-record-with-orion-health/) | Mid and South Essex | Orion Health |  |  |  | ● |
+| [Cambridgeshire and Peterborough Shared Care Record](https://orionhealth.com/global/knowledge-hub/press-releases/cambridgeshire-and-peterborough-to-build-shared-care-record-with-orion-health/) | Cambridgeshire and Peterborough | Orion Health |  |  |  | ● |
+| [Devon and Cornwall Care Record](https://healthtechdigital.com/devon-and-cornwall-care-record-goes-live-on-orion-health-platform/) | Devon and Cornwall | Orion Health |  |  |  | ● |
+| [Collaborative Care Record](https://www.digitalhealth.net/2022/10/west-midlands-integrated-care-system-collaborates-with-intersystems/) | Birmingham and Solihull, Coventry and Warwickshire, Herefordshire and Worcestershire | InterSystems HealthShare |  |  |  | ◐ |
+| [Lincolnshire Care Record](https://lincolnshire.icb.nhs.uk/lcr-staff-hub/) | Lincolnshire | InterSystems HealthShare |  |  |  | ◐ |
+| [London Care Record](https://onelondon.online/?p=1836) (OneLondon) | London | XDS and XCA; Oracle Health (Cerner) HIEs | ● | ● | ◐ |  |
+| [Great North Care Record](https://www.digitalhealth.net/tag/great-north-care-record/) | North East and North Cumbria | Oracle Health (Cerner) HIE |  |  | ◐ |  |
+| Yorkshire and Humber Care Record (YHCR) | Yorkshire and Humber | Interweave (NHS-built, FHIR; MHD) | ● |  | ● |  |
+| SIDeR | Somerset | MHD and data APIs | ● |  |  |  |
+| National Record Locator (NRL) | England | NHS England | ● |  |  |  |
+| [National Imaging Registry (NIR)](https://digital.nhs.uk/services/national-imaging-registry) | England (imaging networks) | NHS England (federated, XCA); moving towards private beta |  | ● |  |  |
+| NW Genomics (Genomic Clinical Repository) | North West (genomics) | InterSystems Health Connect | ○ | ○ |  | ● |
 {:.grid}
 
 Three things stand out:
@@ -331,7 +330,7 @@ before relying on any row.*
 
 ## Which services use which messaging and workflow pattern
 
-The table above is mostly about sharing documents and data. This one covers the messaging and workflow patterns.
+The table above is about sharing documents and data. This one covers the messaging and workflow patterns.
 
 ● the pattern is in use.
 
