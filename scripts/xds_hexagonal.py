@@ -1,4 +1,4 @@
-"""Generate the Health Infrastructure Patterns diagrams for the Document Registry and Repository (IHE XDS, MHD) and
+"""Generate the Health Infrastructure Patterns diagrams for Enterprise Document Sharing (IHE XDS, MHD) and
 Cross-Community Document Sharing (IHE XCA):
 
 - images/xds_hexagonal.svg: XDS drawn as a hexagonal architecture (ports and adapters). At the core an EDMS,

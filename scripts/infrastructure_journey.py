@@ -27,7 +27,7 @@ def journey():
     w, h = 170, 56
     nodes = {
         "TIE": (110, 330, "Trust Integration Engine", "pattern 1", OPS),
-        "XDS": (330, 230, "Document Registry|and Repository", "pattern 2: IHE XDS", DOC),
+        "XDS": (330, 230, "Enterprise|Document Sharing", "pattern 2: IHE XDS", DOC),
         "XCA": (330, 450, "Cross-Community|Document Sharing", "pattern 3: IHE XCA", DOC),
         "MHD": (550, 175, "MHD: the same, in FHIR", "patterns 2 and 3", DOC),
         "BRK": (550, 280, "Message/Topic Broker", "pattern 4", EVT),

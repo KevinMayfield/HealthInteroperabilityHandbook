@@ -52,7 +52,7 @@ Each pattern names a type of infrastructure and describes it in the same way:
 | # | Pattern | Summary |
 |---|---|---|
 | 1 | [Trust Integration Engine](01-TrustIntegrationEngine.md) | A Message Broker with a Message Store, routing and translation, joining a Trust's systems over HL7 v2 point-to-point channels |
-| 2 | [Document Registry and Repository](02-DocumentRegistryAndRepository.md) | An EDMS logically split into a Document Registry and a Document Repository, with a document feed in (`MDM_T02`, ITI-41 or ITI-65) and a standard API out: documents registered once and fetched when needed. Implemented with IHE XDS (SOAP), MHD (FHIR), or both |
+| 2 | [Enterprise Document Sharing](02-EnterpriseDocumentSharing.md) | An EDMS logically split into a Document Registry and a Document Repository, with a document feed in (`MDM_T02`, ITI-41 or ITI-65) and a standard API out: documents registered once and fetched when needed. Implemented with IHE XDS (SOAP), MHD (FHIR), or both |
 | 3 | [Cross-Community Document Sharing](03-CrossCommunityDocumentSharing.md) | Registries and repositories in different communities joined with Scatter-Gather, so a consumer asks once: IHE XCA (SOAP), MHD (FHIR), or both |
 | 4 | [Message/Topic Broker](04-MessageTopicBroker.md) | Tells every interested system that something has happened: topics (DSUB, DSUBm) or messages (`MDM_T01`); often an extension of the TIE |
 | 5 | [Health Information Exchange](05-HealthInformationExchange.md) | Joining many organisations' records. Part 1: the EHR as a hexagon, in secondary care (HL7 v2 messages; MHD, IPA and QEDm APIs) and NHS primary care (national interfaces; GP Connect and IM1). Part 2: a Master Patient Index; federated (Scatter-Gather over EHR APIs) or a Centralised Clinical Repository |
@@ -76,9 +76,9 @@ a far better chance.
 | Pattern | Grows from | What it adds |
 |---|---|---|
 | 1. [Trust Integration Engine](01-TrustIntegrationEngine.md) | — | One connection per system, inside an organisation |
-| 2. [Document Registry and Repository](02-DocumentRegistryAndRepository.md) | The TIE's `MDM_T02` feed, as the document feed | Documents shared between organisations: a registry and a repository; first with XDS, then with MHD's FHIR API |
-| 3. [Cross-Community Document Sharing](03-CrossCommunityDocumentSharing.md) | Document Registries and Repositories, one per community | Communities joined, with Scatter-Gather |
-| 4. [Message/Topic Broker](04-MessageTopicBroker.md) | The TIE, the Document Registry and Repository, or both | Notifications: telling subscribers that something exists or has happened |
+| 2. [Enterprise Document Sharing](02-EnterpriseDocumentSharing.md) | The TIE's `MDM_T02` feed, as the document feed | Documents shared between organisations: a registry and a repository; first with XDS, then with MHD's FHIR API |
+| 3. [Cross-Community Document Sharing](03-CrossCommunityDocumentSharing.md) | Enterprise Document Sharing, one per community | Communities joined, with Scatter-Gather |
+| 4. [Message/Topic Broker](04-MessageTopicBroker.md) | The TIE, Enterprise Document Sharing, or both | Notifications: telling subscribers that something exists or has happened |
 | 5. [Health Information Exchange](05-HealthInformationExchange.md) | Cross-community Scatter-Gather (federated), or the document repository (centralised) | Data, not only documents |
 | 6. [Regional Orchestration Exchange](06-RegionalOrchestrationExchange.md) | The TIE and the Message/Topic Broker | Workflow between organisations, with a Process Manager and events |
 | 6. [A mesh of ROXes](06-RegionalOrchestrationExchange.md#a-mesh-of-roxes) | Each region's own ROX | Regions joined, each delivering locally |
@@ -94,7 +94,7 @@ is why the infrastructure matters.
 
 ● the pattern is in use; ◐ in use, but how it is built is not confirmed.
 
-| Shared care record or service | Region | Platform | [Document Registry and Repository](02-DocumentRegistryAndRepository.md) | [Cross-Community Document Sharing](03-CrossCommunityDocumentSharing.md) | [Federated HIE](05-HealthInformationExchange.md#federated-the-hie-version-of-xca) | [Centralised Clinical Repository](05-HealthInformationExchange.md#centralised-a-centralised-clinical-repository) | [Message/Topic Broker](04-MessageTopicBroker.md) | [ROX](06-RegionalOrchestrationExchange.md) |
+| Shared care record or service | Region | Platform | [Enterprise Document Sharing](02-EnterpriseDocumentSharing.md) | [Cross-Community Document Sharing](03-CrossCommunityDocumentSharing.md) | [Federated HIE](05-HealthInformationExchange.md#federated-the-hie-version-of-xca) | [Centralised Clinical Repository](05-HealthInformationExchange.md#centralised-a-centralised-clinical-repository) | [Message/Topic Broker](04-MessageTopicBroker.md) | [ROX](06-RegionalOrchestrationExchange.md) |
 |---|---|---|:-:|:-:|:-:|:-:|:-:|:-:|
 | [Greater Manchester Care Record](https://graphnethealth.com/knowledge-hub/case-studies/the-greater-manchester-care-record-story) | Greater Manchester | Graphnet |  |  |  | ● |  |  |
 | [Cheshire and Merseyside Shared Care Record](https://www.cheshireandmerseyside.nhs.uk/media/udnh2hsj/ics-dpia-shared-care-record-january-2024-v10.pdf); Share2Care | Cheshire and Merseyside | Graphnet; Share2Care (XDS); Cerner Wirral HIE | ● | ● | ◐ | ● |  |  |
@@ -155,7 +155,7 @@ architecture patterns for application sharing, document exchange and data sharin
 | NHS England Interoperability Handbook (2015) | Pattern in this book |
 |---|---|
 | Hub and spoke (2.4); Message broker (4.2, 4.3) | [Trust Integration Engine](01-TrustIntegrationEngine.md); at regional scale, the [Regional Orchestration Exchange](06-RegionalOrchestrationExchange.md) |
-| Shared repository; Registry repository, "an evolution of the shared repository pattern" (4.2) | [Document Registry and Repository](02-DocumentRegistryAndRepository.md), with IHE XDS or MHD |
+| Shared repository; Registry repository, "an evolution of the shared repository pattern" (4.2) | [Enterprise Document Sharing](02-EnterpriseDocumentSharing.md), with IHE XDS or MHD |
 | Store and notify (4.2) | [Message/Topic Broker](04-MessageTopicBroker.md): a notification with a pointer to the document |
 | Point-to-point portal, federated (4.3); Click-through (4.1) | [Federated Health Information Exchange](05-HealthInformationExchange.md#federated-the-hie-version-of-xca) |
 | Shared repository (4.3) | [Centralised Clinical Repository](05-HealthInformationExchange.md#centralised-a-centralised-clinical-repository) |

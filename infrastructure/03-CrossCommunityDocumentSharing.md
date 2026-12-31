@@ -2,15 +2,15 @@
 
 *Health Infrastructure Patterns, pattern 3*
 
-**Cross-Community Document Sharing joins [Document Registries and Repositories](02-DocumentRegistryAndRepository.md)
-in different communities, so a consumer asks once and finds documents held anywhere.** It uses the Enterprise
+**Cross-Community Document Sharing joins [Enterprise Document Sharing](02-EnterpriseDocumentSharing.md) in
+different communities, so a consumer asks once and finds documents held anywhere.** It uses the Enterprise
 Integration Pattern Scatter-Gather. IHE defines it with SOAP, as
 [Cross-Community Access (XCA)](https://profiles.ihe.net/ITI/TF/Volume1/ch-18.html), and with FHIR, as MHD across
 communities; each community can use either or both.
 
 ## Context
 
-A Document Registry and Repository serves one **community**: a Trust, an ICS, a region or a country, with one
+Enterprise Document Sharing serves one **community**: a Trust, an ICS, a region or a country, with one
 patient identity domain. Patients are treated in more than one, so the documents a clinician needs may be held in a
 neighbouring community's registry.
 
@@ -95,7 +95,7 @@ community at a time.
 
 ## Related patterns
 
-- [Document Registry and Repository](02-DocumentRegistryAndRepository.md): what each community runs.
+- [Enterprise Document Sharing](02-EnterpriseDocumentSharing.md): what each community runs.
 - [Health Information Exchange](05-HealthInformationExchange.md): the federated HIE applies the same Scatter-Gather
   to each EHR's API.
 

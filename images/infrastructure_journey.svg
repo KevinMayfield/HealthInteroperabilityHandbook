@@ -55,8 +55,8 @@
 <text x="110" y="327" text-anchor="middle" font-size="11" fill="#1d2b36" font-weight="bold">Trust Integration Engine</text>
 <text x="110" y="343" text-anchor="middle" font-size="9" fill="#0072ce" font-weight="bold">pattern 1</text>
 <rect x="245.0" y="202.0" width="170" height="56" rx="10" fill="#fff" stroke="#00857a" stroke-width="2.5"/>
-<text x="330" y="221" text-anchor="middle" font-size="11" fill="#1d2b36" font-weight="bold">Document Registry</text>
-<text x="330" y="235" text-anchor="middle" font-size="11" fill="#1d2b36" font-weight="bold">and Repository</text>
+<text x="330" y="221" text-anchor="middle" font-size="11" fill="#1d2b36" font-weight="bold">Enterprise</text>
+<text x="330" y="235" text-anchor="middle" font-size="11" fill="#1d2b36" font-weight="bold">Document Sharing</text>
 <text x="330" y="249" text-anchor="middle" font-size="9" fill="#00857a" font-weight="bold">pattern 2: IHE XDS</text>
 <rect x="245.0" y="422.0" width="170" height="56" rx="10" fill="#fff" stroke="#00857a" stroke-width="2.5"/>
 <text x="330" y="441" text-anchor="middle" font-size="11" fill="#1d2b36" font-weight="bold">Cross-Community</text>

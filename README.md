@@ -28,7 +28,7 @@ different reader. The [introduction](00-Introduction.md#where-to-start-by-role) 
 | 4 | [Cancer Pathways and a Standards Delivery Chain](04-CancerPathwaysAndStandards.md) | How the network scales to a complex pathway, where diagnostic testing fits in a cancer pathway, and how the pathway could be standardised end to end |
 | 5 | [Process Models](05-ProcessModels.md) | The process: who orders, who accepts, who reports, and how each report finds its way back. IHE LTW loops, order types, reflex orders, tests ordered together, unsolicited reports, the aggregate, national services and FHIR Workflow |
 
-### Part 2: Workflow: orders, reports and closed loops
+### Part 2: Workflow / Enterprise Integration: orders, reports and closed loops
 
 *For: Integration engineers, LIMS and EPR suppliers, laboratory and service managers.*
 
@@ -56,7 +56,7 @@ different reader. The [introduction](00-Introduction.md#where-to-start-by-role) 
 the earlier patterns together as the infrastructure the NHS builds, buys and runs, and show which shared care
 records use which: [the hidden infrastructure and the journey](infrastructure/index.md),
 [1. Trust Integration Engine](infrastructure/01-TrustIntegrationEngine.md),
-[2. Document Registry and Repository](infrastructure/02-DocumentRegistryAndRepository.md),
+[2. Enterprise Document Sharing](infrastructure/02-EnterpriseDocumentSharing.md),
 [3. Cross-Community Document Sharing](infrastructure/03-CrossCommunityDocumentSharing.md),
 [4. Message/Topic Broker](infrastructure/04-MessageTopicBroker.md),
 [5. Health Information Exchange](infrastructure/05-HealthInformationExchange.md) and

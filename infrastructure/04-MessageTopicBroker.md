@@ -5,18 +5,18 @@
 **A Message/Topic Broker tells every interested system that something has happened: a publisher announces each
 event once, and every subscriber is told.** It is often implemented as an extension of the
 [Trust Integration Engine](01-TrustIntegrationEngine.md), and is most often first used for document notifications
-alongside a [Document Registry and Repository](02-DocumentRegistryAndRepository.md). The NHS England
+alongside [Enterprise Document Sharing](02-EnterpriseDocumentSharing.md). The NHS England
 Interoperability Handbook (2015) calls this *Store and notify*.
 
 ## Context
 
 Systems that share documents and data need to know when something new exists: a new report, a changed record, a
-patient admitted. A TIE routes messages to the systems it knows about; a Document Registry and Repository waits to be
+patient admitted. A TIE routes messages to the systems it knows about; Enterprise Document Sharing waits to be
 asked.
 
 ## Problem
 
-A Document Registry and Repository is pull: consumers fetch only what they know to look for. Without a prompt, a new
+Enterprise Document Sharing is pull: consumers fetch only what they know to look for. Without a prompt, a new
 report can sit unseen, and pushing a copy to everyone brings back the problems of copying.
 
 ## Solution
@@ -64,7 +64,7 @@ England's Multicast Notification Service (MNS) works the same way, with an event
 ## Related patterns
 
 - [Trust Integration Engine](01-TrustIntegrationEngine.md): the broker is often an extension of it.
-- [Document Registry and Repository](02-DocumentRegistryAndRepository.md): where the recipient fetches the document.
+- [Enterprise Document Sharing](02-EnterpriseDocumentSharing.md): where the recipient fetches the document.
 - [Regional Orchestration Exchange](06-RegionalOrchestrationExchange.md): grows from the TIE and the broker.
 - Handbook: [Chapter 8, Publish-Subscribe Channel](../08-EventNotifications.md#11-publish-subscribe-channel-every-subscriber-gets-the-event)
   and [Chapter 9, Subscriptions](../09-DirectoryServicesAndRouting.md#subscriptions-the-receiver-decides).

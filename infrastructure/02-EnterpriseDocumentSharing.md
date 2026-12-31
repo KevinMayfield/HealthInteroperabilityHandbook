@@ -1,10 +1,10 @@
-# 2. Document Registry and Repository
+# 2. Enterprise Document Sharing
 
 *Health Infrastructure Patterns, pattern 2*
 
-**A Document Registry and Repository is an electronic document management system (EDMS), logically split into a
-Document Registry and a Document Repository, with a document feed in and a standard API out.** It is how documents
-are shared across enterprises. IHE defines it twice: [Cross-Enterprise Document Sharing (XDS)](https://profiles.ihe.net/ITI/TF/Volume1/ch-10.html)
+**Enterprise Document Sharing shares documents across enterprises through an electronic document management system
+(EDMS), logically split into a Document Registry and a Document Repository, with a document feed in and a standard
+API out.** IHE defines it twice: [Cross-Enterprise Document Sharing (XDS)](https://profiles.ihe.net/ITI/TF/Volume1/ch-10.html)
 with SOAP, and [Mobile access to Health Documents (MHD)](https://profiles.ihe.net/ITI/MHD/) with FHIR, and a region
 may use either or both. The NHS England Interoperability Handbook (2015) calls it the *Registry repository* pattern. Documents are registered once and fetched when they
 are needed, instead of being pushed as a copy to every system.

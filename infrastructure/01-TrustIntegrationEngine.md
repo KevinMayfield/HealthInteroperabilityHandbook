@@ -122,7 +122,7 @@ message, and the result and the document are document messages
   for document notifications (DSUB, DSUBm or `MDM_T01`).
 - The [Regional Orchestration Exchange](06-RegionalOrchestrationExchange.md) is the TIE's regional evolution.
 - Two TIEs are joined with a [Messaging Bridge](../09-DirectoryServicesAndRouting.md#9-messaging-bridge-joining-two-integration-engines).
-- **Next: [Document Registry and Repository](02-DocumentRegistryAndRepository.md).** Instead of pushing a copy of
+- **Next: [Enterprise Document Sharing](02-EnterpriseDocumentSharing.md).** Instead of pushing a copy of
   every document to every system, documents are registered once and fetched when needed.
 
 ## Further reading
