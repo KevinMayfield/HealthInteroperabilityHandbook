@@ -119,8 +119,8 @@ message, and the result and the document are document messages
 ## Related patterns
 
 - Two TIEs are joined with a [Messaging Bridge](../09-DirectoryServicesAndRouting.md#9-messaging-bridge-joining-two-integration-engines).
-- **Next: IHE XDS, Cross-Enterprise Document Sharing** (to follow). Instead of pushing a copy of every document to
-  every system, documents are registered once and fetched when needed.
+- **Next: [IHE XDS, Cross-Enterprise Document Sharing](02-XDSDocumentSharing.md).** Instead of pushing a copy of
+  every document to every system, documents are registered once and fetched when needed.
 
 ## Further reading
 

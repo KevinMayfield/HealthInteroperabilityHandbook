@@ -89,8 +89,8 @@ Where software engineering hands over to data engineering: the data mesh pattern
 ### Companion book: Health Infrastructure Patterns
 
 [Health Infrastructure Patterns](infrastructure/index.md) describes the infrastructure the handbook's messages move
-on, one type at a time: [1. Trust Integration Engine](infrastructure/01-TrustIntegrationEngine.md); next, IHE XDS
-(Cross-Enterprise Document Sharing).
+on, one type at a time: [1. Trust Integration Engine](infrastructure/01-TrustIntegrationEngine.md) and
+[2. IHE XDS: Cross-Enterprise Document Sharing](infrastructure/02-XDSDocumentSharing.md).
 
 ## Chapter outlines
 
