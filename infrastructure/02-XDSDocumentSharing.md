@@ -174,17 +174,26 @@ Each community has its own patient identifiers, so the gateways must also agree 
 [Cross-Community Patient Discovery (XCPD)](https://profiles.ihe.net/ITI/TF/Volume1/ch-27.html), the cross-community
 counterpart of the PIX feed.
 
-### XCA with MHD: ITI-67 and ITI-68 outside and inside
+### XCA with MHD: SOAP and RESTful side by side
 
-The same Scatter-Gather works with FHIR. The document consumer finds and retrieves with MHD
-[ITI-67](https://profiles.ihe.net/ITI/MHD/ITI-67.html) and [ITI-68](https://profiles.ihe.net/ITI/MHD/ITI-68.html),
-so the Initiating Gateway's external interface is an MHD Document Responder. Inside, the Initiating Gateway can use
-ITI-67 and ITI-68 too: it scatters each search and retrieve to every community's MHD Document Responder and gathers
-the answers, just as it does with ITI-38 and ITI-39. MHD's
-[Target Communities Option](https://profiles.ihe.net/ITI/MHD/1332_actor_options.html) adds the `homeCommunityId`, so
-each result says which community holds the document.
+The same Scatter-Gather works with FHIR, and it isn't a choice between SOAP and REST. Each party decides for itself:
 
-![XCA with MHD: in community A, the document consumer finds and retrieves with ITI-67 and ITI-68; the Initiating Gateway scatters ITI-67 and ITI-68 to the MHD Document Responders of communities B and C and gathers the answers](../images/xca_mhd_hexagonal.svg)
+- **The document consumer** can find and retrieve with ITI-18 and ITI-43 (SOAP), or with MHD
+  [ITI-67](https://profiles.ihe.net/ITI/MHD/ITI-67.html) and [ITI-68](https://profiles.ihe.net/ITI/MHD/ITI-68.html)
+  (RESTful). The Initiating Gateway can offer both, so an EPR can keep its SOAP interface while a new app uses FHIR.
+- **The Initiating Gateway** scatters each request to every community in the interface that community offers, and
+  gathers the answers into one reply, whichever interface the consumer used.
+- **Each Responding Gateway** chooses too. An existing one can stick with SOAP (ITI-38 and ITI-39), one can offer
+  both, and a new one may decide to offer only RESTful MHD (ITI-67 and ITI-68).
+
+MHD's [Target Communities Option](https://profiles.ihe.net/ITI/MHD/1332_actor_options.html) adds the
+`homeCommunityId`, so each RESTful result says which community holds the document, as XCA's results do.
+
+![XCA with SOAP and RESTful side by side: the Document Consumer can use ITI-18/43 (SOAP) or ITI-67/68 (RESTful); the Initiating Gateway scatters to community B, which stays with SOAP (ITI-38, ITI-39), community C, which offers both, and community D, a new Responding Gateway that is RESTful only (ITI-67, ITI-68), and gathers the answers](../images/xca_mhd_hexagonal.svg)
+
+As with the document feed, the actors stay the same and the format varies: one consumer, one Initiating Gateway,
+one Responding Gateway per community, each with SOAP ports, RESTful ports or both. This is how XCA can modernise one
+community at a time.
 
 ## Notifications: a Message/Topic Broker
 

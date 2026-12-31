@@ -10,8 +10,8 @@
   ITI-67 and ITI-68 out) alongside the XDS ports.
 - images/xca_hexagonal.svg: IHE XCA: community A's Initiating Gateway scatters ITI-38 queries and ITI-39
   retrieves to the Responding Gateways of communities B and C and gathers the answers (EIP Scatter-Gather).
-- images/xca_mhd_hexagonal.svg: XCA with MHD: ITI-67 and ITI-68 used by the document consumer and, in the same
-  Scatter-Gather, by the Initiating Gateway to every community.
+- images/xca_mhd_hexagonal.svg: XCA with SOAP and RESTful side by side: the consumer may use ITI-18/43 or ITI-67/68;
+  Responding Gateways that stay with SOAP, offer both, or are RESTful only; the same Scatter-Gather.
 
 After Alistair Cockburn, Hexagonal Architecture, and IHE ITI XDS.b, MHD and XCA.
 Reuses the drawing helpers in data_mesh_planes.py. Run: python3 scripts/xds_hexagonal.py
@@ -227,8 +227,87 @@ def xca(mhd=False):
     return s.svg()
 
 
+def xca_mixed():
+    """XCA with SOAP and RESTful side by side: each party chooses its own interface; the Scatter-Gather is the same."""
+    s = Svg(1100, 790, "XCA with SOAP and RESTful side by side: the document consumer may use ITI-18/43 or ITI-67/68; the Initiating Gateway scatters to a Responding Gateway that stays with SOAP, one that offers both, and a new one that is RESTful only, and gathers the answers")
+    s.text(550, 34, "XCA with MHD: SOAP and RESTful side by side (Scatter-Gather)", 22, INK, bold=True)
+    s.text(550, 57, "Each party chooses its own interface. The consumer, the Initiating Gateway and each Responding Gateway can differ.", 12, MUTED)
+
+    def hexagon(cx, cy, r, colour, width=3):
+        pts = [(cx + r * math.cos(math.radians(a)), cy + r * math.sin(math.radians(a))) for a in (30, 90, 150, 210, 270, 330)]
+        s.a('<polygon points="' + " ".join(f"{x:.1f},{y:.1f}" for x, y in pts) +
+            f'" fill="{colour}" fill-opacity="0.06" stroke="{colour}" stroke-width="{width}"/>')
+
+    def port(px, yc, col):
+        s.a(f'<rect x="{px - 8:.1f}" y="{yc - 10}" width="16" height="20" rx="3" fill="#fff" stroke="{col}" stroke-width="2.5"/>')
+
+    def wire(x1, y1, x2, y2):
+        s.a(f'<line x1="{x1:.1f}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{MUTED}" stroke-width="1" stroke-dasharray="3 4"/>')
+
+    SOAP, REST, BOTH = OPS, PIPE, GOV
+    cx, cy, r = 470, 380, 250
+    half = r * math.cos(math.radians(30))
+    lx, rx = cx - half, cx + half
+    hexagon(cx, cy, r, GOV)
+    s.text(cx, 186, "Community A", 15, GOV, bold=True)
+    s.text(cx, 202, "XDS, with or without MHD", 11, MUTED)
+    s.box(290, 246, 170, 56, "Document Registry", ["metadata"], PLAT)
+    s.box(290, 456, 170, 56, "Document Repository", ["documents"], PLAT)
+    s.arrow(375, 456, 375, 302, PLAT, 2.5)
+    s.chip(375, 340, "ITI-42", PLAT)
+    s.box(505, 325, 165, 110, "Initiating Gateway", ["Scatter-Gather:", "to each community", "in the interface", "it offers"], PLAT)
+    s.text(cx, 558, "A also has a Responding Gateway,", 10, MUTED)
+    s.text(cx, 572, "SOAP, RESTful or both", 10, MUTED)
+
+    # one Document Consumer actor, two interfaces
+    s.a(f'<rect x="20" y="290" width="150" height="190" rx="8" fill="#fff" stroke="{OPS}" stroke-width="2.5"/>')
+    s.text(95, 314, "Document Consumer", 12, INK, bold=True)
+    s.text(95, 328, "IHE actor", 9, OPS, bold=True)
+    for i, t in enumerate(["EPR, viewer, shared", "care record, apps"]):
+        s.text(95, 348 + i * 13, t, 10, MUTED)
+    for i, t in enumerate(["asks once, for local", "and remote documents"]):
+        s.text(95, 452 + i * 13, t, 10, OPS, bold=True)
+    for msg, how, yc, col in (("ITI-18/43", "SOAP", 345, SOAP), ("ITI-67/68", "RESTful", 425, REST)):
+        port(lx, yc, col)
+        s.arrow(170, yc, lx - 8, yc, col, 2.5, both=True)
+        s.chip((170 + lx - 8) / 2, yc - 14, msg, col)
+        s.text((170 + lx - 8) / 2, yc + 16, how, 10, col, bold=True)
+        wire(lx + 8, yc, 290, 274)
+        wire(lx + 8, yc, 290, 484)
+        wire(lx + 8, yc, 505, 380)
+
+    # three Responding Gateways, three choices
+    comms = [("Community B", "stays with SOAP", "ITI-38, ITI-39", SOAP, 300, 170),
+             ("Community C", "SOAP and RESTful", "ITI-38/39 or ITI-67/68", BOTH, 380, 380),
+             ("Community D", "new: RESTful only", "ITI-67, ITI-68", REST, 460, 590)]
+    for name, choice, msg, col, py, ry in comms:
+        bx, br = 975, 85
+        hexagon(bx, ry, br, GOV, 2.5)
+        ex = bx - br * math.cos(math.radians(30))
+        port(rx, py, col)
+        wire(670, 380, rx - 8, py)
+        port(ex, ry, col)
+        s.text(bx + 6, ry - 18, name, 13, GOV, bold=True)
+        s.text(bx + 6, ry + 0, "Responding Gateway", 10, INK, bold=True)
+        s.text(bx + 6, ry + 16, choice, 10, col, bold=True)
+        s.arrow(rx + 8, py, ex - 8, ry, col, 3, both=True)
+        s.chip((rx + 8 + ex - 8) / 2, (py + ry) / 2 - 14, msg, col)
+
+    s.a(f'<rect x="60" y="690" width="980" height="44" rx="8" fill="{GOV}" fill-opacity="0.08" stroke="{GOV}" stroke-width="1.5"/>')
+    s.text(550, 708, "Not a choice between SOAP and REST: each party decides, and the Scatter-Gather is the same", 12, INK, bold=True)
+    s.text(550, 725, "A consumer may keep SOAP; a Responding Gateway may stick with SOAP; a new one may offer only RESTful MHD", 11, MUTED)
+
+    lgx = 330
+    for t, col in (("SOAP (XDS, XCA)", SOAP), ("RESTful (MHD)", REST), ("both", BOTH), ("core actor", PLAT)):
+        s.a(f'<rect x="{lgx}" y="748" width="14" height="14" rx="3" fill="{col}"/>')
+        s.text(lgx + 20, 760, t, 11, INK, "start")
+        lgx += 20 + 6.3 * len(t) + 30
+    s.text(550, 782, "After IHE ITI XCA and MHD, and Hohpe and Woolf, Enterprise Integration Patterns: Scatter-Gather", 10, MUTED)
+    return s.svg()
+
+
 if __name__ == "__main__":
     write(hexagonal(), "xds_hexagonal")
     write(hexagonal(mhd=True), "xds_mhd_hexagonal")
     write(xca(), "xca_hexagonal")
-    write(xca(mhd=True), "xca_mhd_hexagonal")
+    write(xca_mixed(), "xca_mhd_hexagonal")
