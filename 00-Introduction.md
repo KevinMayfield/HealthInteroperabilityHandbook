@@ -112,6 +112,15 @@ a shared care record run at ICS or regional level. It defines how documents and 
 Merseyside. The next generation adds **IHE MHD and data APIs**, such as the Yorkshire and Humber Care Record (YHCR)
 and SIDeR in Somerset. Nationally, the National Record Locator (NRL) and IHE XCA play the same role.
 
+Much of this is **hidden infrastructure**. Managers and projects describe products, not infrastructure: a shared
+care record is announced by its name and its supplier, and the registries, repositories, exchanges, feeds and APIs
+underneath are rarely written down. Many regions also run more than one pattern side by side. London has extensive
+IHE XDS and XCA, and also Cerner Health Information Exchanges; Cheshire and Merseyside has a Graphnet repository and
+an XDS (Share2Care) linked to Lancashire and South Cumbria. Descriptions usually name only one of them, so each new
+project risks building again what already exists. The companion book,
+[Health Infrastructure Patterns](infrastructure/index.md#the-hidden-infrastructure), names these patterns, and shows
+which regions use which.
+
 Pathology and imaging networks belong at this level too. As LIMS, RIS and PACS move out of individual Trusts to a
 network serving several, the network becomes another organisation on the HIE, and the orders and reports between it
 and each Trust become exchanges between organisations.
