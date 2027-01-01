@@ -4,9 +4,9 @@
 This is for information and analysis purposes only and is not in active development. It is a discussion paper.
 </div>
 
-*This annex is reference material for [Chapter 7: Core Data Model](07-CoreDataModel.md),
-[Chapter 18: Data Engineering](18-DataEngineering.md) and
-[Chapter 23: Monitoring Network Performance](23-MonitoringNetworkPerformance.md). It is taken from the research note
+*This annex is reference material for [Chapter 8: Core Data Model](08-CoreDataModel.md),
+[Chapter 19: Data Engineering](19-DataEngineering.md) and
+[Chapter 24: Monitoring Network Performance](24-MonitoringNetworkPerformance.md). It is taken from the research note
 [NHS FDP Canonical Data Model and the upstream operational models](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/FDPCanonicalDataModel.md).
 Its identifiers and codes sections are in [Annex A](AnnexA-IdentifiersAndCodes.md).*
 
@@ -44,7 +44,7 @@ names no exchange standard: FHIR, UK Core, OMOP and the NHS Data Dictionary are 
 
 So "the CDM" can mean the FDP's model, the national logical model, or the information standard. It is not yet
 clear whether they are one model at different stages or different models. This handbook avoids the name for
-its own operational model and says **Core Data Model** instead ([Chapter 7](07-CoreDataModel.md)).
+its own operational model and says **Core Data Model** instead ([Chapter 8](08-CoreDataModel.md)).
 
 **What we would logically expect.** An NHS England standard would be the high level model, and the more
 specific models would sit beneath it, in two kinds:
@@ -66,7 +66,7 @@ flowchart TB
 ```
 
 - **Data engineering models**, such as OMOP and the FDP CDM, for analytics and data products
-  ([Chapter 18](18-DataEngineering.md)).
+  ([Chapter 19](19-DataEngineering.md)).
 - **Operational models**, such as the Yorkshire and Humber Care Record (YHCR, through the Interweave FHIR IG)
   and NW Genomics, for orders, reports, events and shared care records between organisations. These are the
   data contracts the data engineering models consume.
@@ -226,7 +226,7 @@ organisations across Yorkshire & Humberside, and now several in the North Midlan
 with the Trusts and laboratories of the North West genomics network.
 
 **That collaboration is the important part.** It is the core pattern for establishing a
-[data contract](19-DataEngineeringPatterns.md#data-contracts-fhir-profiles): the producers and consumers agree the structure, identifiers, codes and obligations
+[data contract](20-DataEngineeringPatterns.md#data-contracts-fhir-profiles): the producers and consumers agree the structure, identifiers, codes and obligations
 together, publish them once, and every system conforms to the same contract. A model written by one
 organisation, or inside one platform, is a schema; a model agreed and published by the parties that exchange
 the data is a contract.
@@ -234,7 +234,7 @@ the data is a contract.
 **The contracts are also openly published,** another good pattern. Both IGs are public web pages that any
 supplier, Trust or data platform, FDP included, can read and validate against without an account or an
 agreement. In data mesh terms the contract is discoverable, addressable and self-describing
-([data contracts](19-DataEngineeringPatterns.md#data-contracts-fhir-profiles)).
+([data contracts](20-DataEngineeringPatterns.md#data-contracts-fhir-profiles)).
 
 The two IGs are also close to each other: both are FHIR R4 on **UK Core**, both treat the **NHS Number** as
 the primary patient identifier, and the NW Genomics [`Hospital Spell`](https://nw-gmsa.github.io/en/StructureDefinition-HospitalSpell.html) and [`Visit`](https://nw-gmsa.github.io/en/StructureDefinition-Visit.html) profiles are aligned with

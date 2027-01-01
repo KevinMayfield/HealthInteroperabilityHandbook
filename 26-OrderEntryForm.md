@@ -14,9 +14,9 @@ For a diagnostic test, the consignment note is the **order entry form**
 clinician fills it in, and everything in the order, the patient, the test,
 the specimen and the reason for testing, comes from it. This chapter is about
 the form, and how its answers are loaded into the wagons described in
-[Chapter 7: Core Data Model](07-CoreDataModel.md).
+[Chapter 8: Core Data Model](08-CoreDataModel.md).
 
-> **Railway analogy:** [Chapter 7: Core Data Model](07-CoreDataModel.md) (the consignment note and the wagons)
+> **Railway analogy:** [Chapter 8: Core Data Model](08-CoreDataModel.md) (the consignment note and the wagons)
 
 ## The form travels with the specimen
 
@@ -74,7 +74,7 @@ are sent. From one definition, an EPR or order comms system can build its
 electronic form, and the laboratory can still produce the PDF or Word version
 for paper ordering. The definition is the **data contract** between the
 hospital and the laboratory (see
-[Chapter 7: the data contract](07-CoreDataModel.md#the-data-contract)).
+[Chapter 8: the data contract](08-CoreDataModel.md#the-data-contract)).
 
 The NW Genomics Implementation Guide defines the form in two layers:
 
@@ -131,7 +131,7 @@ the same answers go into the matching segments instead.
 
 The reverse happens when the report reaches a shared care record: the wagons
 are assembled back into one document. See
-[Chapter 13: assembling the document from the wagons](13-SharedCareRecordsAndSPR.md#assembling-the-document-from-the-wagons).
+[Chapter 14: assembling the document from the wagons](14-SharedCareRecordsAndSPR.md#assembling-the-document-from-the-wagons).
 
 | Section of the form | Wagon (FHIR) | HL7 v2 | Owned by |
 |---|---|---|---|
@@ -184,5 +184,5 @@ Notebooks that work through this chapter's ideas, shown with their saved outputs
 - NW Genomics Implementation Guide: [Genomic Test Order](https://nw-gmsa.github.io/en/StructureDefinition-GenomicTestOrder.html) (the logical model, its [diagnostic order](https://nw-gmsa.github.io/en/StructureDefinition-GenomicTestOrder.html#diagnostic-order) extraction, [order entry questions](https://nw-gmsa.github.io/en/StructureDefinition-GenomicTestOrder.html#order-entry-questions) and the [paper test request forms](https://nw-gmsa.github.io/en/StructureDefinition-GenomicTestOrder.html#nw-glh-paper-test-request-forms)), and the [Genomic Test Order questionnaire](https://nw-gmsa.github.io/en/Questionnaire-GenomicTestOrder.html)
 - HL7 FHIR Structured Data Capture: [form population](https://build.fhir.org/ig/HL7/sdc/en/populate.html) and [form data extraction](https://build.fhir.org/ig/HL7/sdc/en/extraction.html)
 - [EU Health Data API](https://build.fhir.org/ig/euridice-org/eu-health-data-api/en/index.html)
-- [Chapter 7: Core Data Model](07-CoreDataModel.md): the wagons the form is loaded into
+- [Chapter 8: Core Data Model](08-CoreDataModel.md): the wagons the form is loaded into
 - [Chapter 5: Analysis Patterns](05-ProcessModels.md): where the order goes next

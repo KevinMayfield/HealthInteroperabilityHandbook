@@ -73,7 +73,7 @@ used by the router.
 ## Routing: the signal box
 
 The Regional Orchestration Exchange already routes every order and report through
-a [Content-Based Router](09-DirectoryServicesAndRouting.md#3-content-based-router-one-inbound-channel-many-destinations).
+a [Content-Based Router](10-DirectoryServicesAndRouting.md#3-content-based-router-one-inbound-channel-many-destinations).
 A directory gives that router its rules. For an order arriving at the North
 West hub, the proposed logic, roughly following mCSD, is:
 
@@ -105,7 +105,7 @@ sends the order to the hub, and the hub sets the route.
 
 The directory says where each destination is. These integration patterns do the routing in the Regional
 Orchestration Exchange. They are numbered as in the
-[pattern list in Chapter 6](06-ImplementationPatterns.md#how-it-works-fifteen-proven-patterns).
+[pattern list in Chapter 7](07-ImplementationPatterns.md#how-it-works-fifteen-proven-patterns).
 
 ### 3. Content-Based Router: one inbound channel, many destinations
 
@@ -123,7 +123,7 @@ laboratory means adding a routing rule. Existing interfaces do not change.
 The rules are held as data where possible. Each destination is a FHIR `Endpoint`, and the tests it takes
 are a `ValueSet` (for example, StarLIMS takes the tests in `StarLIMSOrders` for requesters in one ICB).
 The router is generated from these resources, so people can read the same rules the router uses. See
-[Chapter 9: directory services and routing](09-DirectoryServicesAndRouting.md).
+[Chapter 10: directory services and routing](10-DirectoryServicesAndRouting.md).
 
 **One report, several recipients: the Recipient List.** A report often goes to more than one place: the
 NHS Trust that ordered it, and also, when the content calls for it, a partner GLH, the haemato-oncology
@@ -139,7 +139,7 @@ recipient tells the router which messages it wants, over a control channel, and 
 as recipients come and go. The ROX's rules are changed by the integration team instead. FHIR Subscription
 would add the Dynamic Router: a system registers a `Subscription` (for example, order status updates for
 its own ODS code), and that registration is its routing rule. See
-[Publish-Subscribe Channel](08-EventNotifications.md#11-publish-subscribe-channel-every-subscriber-gets-the-event).
+[Publish-Subscribe Channel](09-EventNotifications.md#11-publish-subscribe-channel-every-subscriber-gets-the-event).
 
 > **Railway analogy:** [Chapter 1: Which station takes which train](01-DiagnosticRailNetwork.md#which-station-takes-which-train)
 
@@ -162,8 +162,8 @@ TIE pairs the dispatcher with a
 [Recipient List](https://www.enterpriseintegrationpatterns.com/patterns/messaging/RecipientList.html).
 
 Joined this way, the EPR, the EDMS and the TIE form a small
-[system of systems](09-DirectoryServicesAndRouting.md#8-system-of-systems-systems-built-from-systems). The ROX builds on the same idea.
-A [Publish-Subscribe Channel](08-EventNotifications.md#11-publish-subscribe-channel-every-subscriber-gets-the-event), such as
+[system of systems](10-DirectoryServicesAndRouting.md#8-system-of-systems-systems-built-from-systems). The ROX builds on the same idea.
+A [Publish-Subscribe Channel](09-EventNotifications.md#11-publish-subscribe-channel-every-subscriber-gets-the-event), such as
 FHIR Subscription, can enhance it: recipients subscribe to what they need, rather than being listed in
 the dispatcher.
 
@@ -201,9 +201,9 @@ postcode, or a GP practice registered with GMCR), and the report must carry a ca
 With NHS England services, filters are often used to elaborate a smaller use case before general
 adoption:
 
-- **[Single Patient Record (UGR)](06-ImplementationPatterns.md#single-patient-record-ugr):** only the report types the UGR takes,
+- **[Single Patient Record (UGR)](07-ImplementationPatterns.md#single-patient-record-ugr):** only the report types the UGR takes,
   ctDNA reports at first.
-- **[NHS England Pathology API](06-ImplementationPatterns.md#nhs-england-pathology-api):** only discrete results, for tests
+- **[NHS England Pathology API](07-ImplementationPatterns.md#nhs-england-pathology-api):** only discrete results, for tests
   requested by general practice.
 
 Widening the use case then means changing the filter, not the interface.
@@ -211,7 +211,7 @@ Widening the use case then means changing the filter, not the interface.
 A filter applied on an API is often used to implement role-based access restrictions. For example, it
 stops administrative staff from accessing clinical records: the same query returns the clinical
 resources to a clinician and leaves them out for an administrator, based on the role in the caller's
-access token. See [Chapter 16: access control and authorisation](16-SecurityConsiderations.md#access-control-and-authorisation).
+access token. See [Chapter 17: access control and authorisation](17-SecurityConsiderations.md#access-control-and-authorisation).
 
 Because filter rules decide who sees a patient's results, they should be agreed with the clinical
 safety and information governance leads, and changed with the same care.
@@ -225,16 +225,16 @@ deliver something none of them can deliver alone. Integration engines build syst
 ![System of Systems: systems built from systems](images/rie-system-of-systems.svg)
 
 The diagram joins the three
-[Message Dispatcher](09-DirectoryServicesAndRouting.md#7-message-dispatcher-one-message-many-systems) diagrams. It uses the same layout as the
+[Message Dispatcher](10-DirectoryServicesAndRouting.md#7-message-dispatcher-one-message-many-systems) diagrams. It uses the same layout as the
 [North West network map](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/TestDirectory.md#network-map): orders go out on the right and reports come back
 on the left.
 
 - **A Trust integration engine (TIE).** A TIE takes a laboratory report and files it in the EPR and in
   the electronic document management system (EDMS), each a system in its own right. Joined by the TIE's
   Message Dispatcher, they form a small system of systems: the NHS Trust.
-- **The [Order Switch](06-ImplementationPatterns.md#inside-the-rox-the-order-switch-and-the-results-switch).** The Trust's TIE sends each order (`OML_O21`) to the ROX's Order Message
+- **The [Order Switch](07-ImplementationPatterns.md#inside-the-rox-the-order-switch-and-the-results-switch).** The Trust's TIE sends each order (`OML_O21`) to the ROX's Order Message
   Dispatcher, which places it in the laboratory LIMS and files a copy in the FHIR Repository. A
-  [Content-Based Router](09-DirectoryServicesAndRouting.md#3-content-based-router-one-inbound-channel-many-destinations) picks the LIMS that does the
+  [Content-Based Router](10-DirectoryServicesAndRouting.md#3-content-based-router-one-inbound-channel-many-destinations) picks the LIMS that does the
   test (the Primary LIMS or a Secondary LIMS). On the network map this is the **Order Switch**.
 - **The Results Switch.** The LIMS sends each report (`ORU_R01`) to the ROX's Report Message Dispatcher,
   which returns it to the Trust's TIE, files it in the FHIR Repository and publishes it to the shared care
@@ -245,12 +245,12 @@ them through its two dispatchers, is a system of systems too: the
 [North West Diagnostic Network](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/TestDirectory.md#network-map). The network map draws the whole
 network this way, with more Order Placers, more laboratories and more shared care records.
 
-The [Messaging Bridge](09-DirectoryServicesAndRouting.md#9-messaging-bridge-joining-two-integration-engines) takes this a scale further,
+The [Messaging Bridge](10-DirectoryServicesAndRouting.md#9-messaging-bridge-joining-two-integration-engines) takes this a scale further,
 joining one system of systems to another.
 
 ### 9. Messaging Bridge: joining two integration engines
 
-The Messaging Bridge is how one [system of systems](09-DirectoryServicesAndRouting.md#8-system-of-systems-systems-built-from-systems) joins another. The link between two ROXs is a
+The Messaging Bridge is how one [system of systems](10-DirectoryServicesAndRouting.md#8-system-of-systems-systems-built-from-systems) joins another. The link between two ROXs is a
 [Messaging Bridge](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessagingBridge.html):
 it connects two separate messaging systems, each with its own channels and routing, so that a
 message on one carries on as a message on the other. Neither engine sees inside the other. Each
@@ -260,7 +260,7 @@ the canonical model.
 ![Messaging Bridge: the NW and NE&Y ROXs](images/rie-bridge.svg)
 
 Inside each region, the links to NHS Trusts and to the GLH LIMS are HL7 v2. Each ROX has a
-[Message Translator](06-ImplementationPatterns.md#2-message-translator-any-format-in-the-regional-standard-out) that converts
+[Message Translator](07-ImplementationPatterns.md#2-message-translator-any-format-in-the-regional-standard-out) that converts
 HL7 v2 to and from FHIR, so only the bridge itself carries FHIR. We chose FHIR for the bridge because
 its data model is wider than HL7 v2's, leaving room to grow. At present, though, only data items
 modelled in both HL7 v2 and FHIR are used, so a message converted from HL7 v2, sent over the bridge
@@ -297,7 +297,7 @@ regions add a ROX and a bridge, it grows again.
 The systems need not all be ROXs. NHS England GOMS is a national system with its own workflow (FHIR
 RESTful `Task`s), used by North Thames GLH and the NHS Trusts that order through it. Each ROX joins
 it in the same way as it joins another ROX: through a bridge, here the ROX's
-[Messaging Gateway](06-ImplementationPatterns.md#4-messaging-gateway-one-way-to-reach-every-external-api) to GOMS. To the routing
+[Messaging Gateway](07-ImplementationPatterns.md#4-messaging-gateway-one-way-to-reach-every-external-api) to GOMS. To the routing
 rules, GOMS is one more system that can be reached over a bridge.
 
 The usual characteristics of a System of Systems (Maier) apply to the network of ROXs:
@@ -472,11 +472,11 @@ regional one.
 
 The integration adaptor is a micro version of the ROX for NHS Trusts. It does two jobs the Trust's own
 systems can't: it translates the Trust's HL7 v2 to and from FHIR, and it handles the
-[MNS](08-EventNotifications.md#mns-push-the-notification-pull-the-data) pattern, taking the notification and pulling the event
+[MNS](09-EventNotifications.md#mns-push-the-notification-pull-the-data) pattern, taking the notification and pulling the event
 and the data. The Trust's EPR, EDMS and TIE carry on with HL7 v2.
 
 In Domain Driven Design terms the adaptor is the Trust's
-[Anti-Corruption Layer](06-ImplementationPatterns.md#2-message-translator-any-format-in-the-regional-standard-out): the Trust's
+[Anti-Corruption Layer](07-ImplementationPatterns.md#2-message-translator-any-format-in-the-regional-standard-out): the Trust's
 systems keep their own model, and the adaptor alone translates between it and the network's.
 
 ![Integration adaptor use case](images/rie-uc-trust.svg)
@@ -486,7 +486,7 @@ systems keep their own model, and the adaptor alone translates between it and th
 2. The adaptor converts NW standard HL7 v2 to and from FHIR. It sends orders as FHIR Messages to NW
    Genomics, or to GOMS.
 3. For reports, it takes the MNS notification, retrieves the `Task` from GOMS and pulls the report from
-   the Single Patient Record (UGR), then converts it to HL7 v2 for the TIE (see [MNS](08-EventNotifications.md#mns-push-the-notification-pull-the-data)).
+   the Single Patient Record (UGR), then converts it to HL7 v2 for the TIE (see [MNS](09-EventNotifications.md#mns-push-the-notification-pull-the-data)).
 
 The adaptor can sit in the NHS Trust or in the region, serving several Trusts. In a Trust that already
 runs Health Connect, it is one more production on the existing TIE. Trusts without Health Connect could
@@ -502,14 +502,14 @@ A directory makes change cheaper:
 - **A test moves to another lab.** The directory entry is updated once, and new
   orders follow the new route without any hospital changing its systems.
 - **A lab can't take work for a while.** The entry is suspended, and orders are
-  diverted. Combined with [event notifications](08-EventNotifications.md), the
+  diverted. Combined with [event notifications](09-EventNotifications.md), the
   requesting hospital can be told that its order has been diverted, rather
   than finding out by phone.
 - **A new hospital or lab joins.** It is added to the directory, and the
   existing routes don't change.
 - **The change is in another region.** Each region's hub publishes its own
   entries, and the hubs pass them on to each other by
-  [gossip](09-DirectoryServicesAndRouting.md#15-gossip-every-engine-learns-every-route),
+  [gossip](10-DirectoryServicesAndRouting.md#15-gossip-every-engine-learns-every-route),
   so a change in NE&Y, or in North Thames through NHS England's directory,
   reaches the North West within minutes, with no central register.
 
@@ -523,7 +523,7 @@ catching, and it texts you if it is delayed, changes platform or is
 cancelled. You chose the train, you chose how to be told, and the railway
 sends the same alert to everyone who asked about that train.
 
-[Chapter 8: Events and Message Patterns](08-EventNotifications.md) set out the
+[Chapter 9: Events and Message Patterns](09-EventNotifications.md) set out the
 events the diagnostic network should announce, and the words to use for
 them. The routing above decides where each message goes. This section is
 about the other way round: the receiver chooses what it hears, and how.
@@ -541,7 +541,7 @@ who did.
 Today the Regional Orchestration Exchange (ROX) doesn't raise events from the
 FHIR Repository. It distributes the **messages** that pass through it: each
 message is stored on the way, and then routed in one of two ways, using the
-patterns from [Chapter 9](09-DirectoryServicesAndRouting.md#3-content-based-router-one-inbound-channel-many-destinations).
+patterns from [Chapter 10](10-DirectoryServicesAndRouting.md#3-content-based-router-one-inbound-channel-many-destinations).
 
 **Orders and order status: a Content-Based Router.** Each order or order
 status update goes to **one** destination, which the ROX picks from what the
@@ -635,7 +635,7 @@ to the online shopping updates everyone knows:
 | Order processed | Specimen accepted, and DNA extracted |
 {:.grid}
 
-[Chapter 10: Specimen Tracking](10-TrackingTheWagons.md) describes where
+[Chapter 11: Specimen Tracking](11-TrackingTheWagons.md) describes where
 these events come from: a barcode scan at each handover, recorded as an IHE
 Specimen Event Tracking (SET) event. Telling people about them takes three
 steps.
@@ -652,7 +652,7 @@ sends today for an order complete.
 ![The two example topics and the updates in each](images/alerts-topics.svg)
 
 The full set of events is in
-[Chapter 8: Existing events, and who triggers them](08-EventNotifications.md#existing-events-and-who-triggers-them).
+[Chapter 9: Existing events, and who triggers them](09-EventNotifications.md#existing-events-and-who-triggers-them).
 
 #### Step 2: subscribe
 
@@ -731,7 +731,7 @@ code.
   by removing content before a copy is sent. With subscriptions it is
   applied when the subscriber reads the data, so access control has to be
   able to say "order and report details, but not results" (see
-  [Chapter 16](16-SecurityConsiderations.md#access-control-and-authorisation)).
+  [Chapter 17](17-SecurityConsiderations.md#access-control-and-authorisation)).
   Until it can, the ROX can keep removing content and send the permitted
   details in the notification itself.
 - **Not missing alerts.** A subscriber that was offline must be able to
@@ -747,7 +747,7 @@ code.
 - **Who provides the subscriptions.** Whether the FHIR Repository can
   support topic-based subscriptions itself, or the ROX has to provide them.
 - **How it fits with MNS.** NHS England's
-  [Multicast Notification Service](08-EventNotifications.md#the-national-public-address-system-mns)
+  [Multicast Notification Service](09-EventNotifications.md#the-national-public-address-system-mns)
   is the national equivalent. The network could publish to MNS as one more
   subscriber, and consume MNS events from GOMS as one more source.
 
@@ -771,4 +771,4 @@ code.
 - [Enterprise Integration Patterns](https://www.enterpriseintegrationpatterns.com/): [Publish-Subscribe Channel](https://www.enterpriseintegrationpatterns.com/patterns/messaging/PublishSubscribeChannel.html), [Dynamic Router](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DynamicRouter.html), [Durable Subscriber](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DurableSubscription.html)
 - HL7 FHIR [SubscriptionTopic (R4B)](https://hl7.org/fhir/R4B/subscriptiontopic.html) and the [Subscriptions R5 Backport IG](https://build.fhir.org/ig/HL7/fhir-subscription-backport-ig/)
 - [LIMS Synchronisation](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/LIMSSynchronisation.md): a use case for getting LIMS changes into the FHIR Repository, and raising events from it
-- [Chapter 8: Events and Message Patterns](08-EventNotifications.md) and [Chapter 10: Specimen Tracking](10-TrackingTheWagons.md)
+- [Chapter 9: Events and Message Patterns](09-EventNotifications.md) and [Chapter 11: Specimen Tracking](11-TrackingTheWagons.md)

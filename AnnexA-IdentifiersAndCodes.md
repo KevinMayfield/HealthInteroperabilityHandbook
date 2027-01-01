@@ -4,8 +4,8 @@
 This is for information and analysis purposes only and is not in active development. It is a discussion paper.
 </div>
 
-*This annex is reference material for [Chapter 18: Data Engineering](18-DataEngineering.md#some-good-news-a-common-root)
-and [Chapter 23: Monitoring Network Performance](23-MonitoringNetworkPerformance.md#putting-the-contract-in-the-wrong-place).*
+*This annex is reference material for [Chapter 19: Data Engineering](19-DataEngineering.md#some-good-news-a-common-root)
+and [Chapter 24: Monitoring Network Performance](24-MonitoringNetworkPerformance.md#putting-the-contract-in-the-wrong-place).*
 
 It compares how identifiers and codes are held in the operational models used **between**
 organisations and in the analytic model used **downstream**:
@@ -37,7 +37,7 @@ The three models are shaped differently, but **identifiers and codes pass throug
 transformation unchanged**. They are the values that NHS Trust EPRs, HL7 v2 feeds, the FHIR IGs
 and the FDP CDM all hold. They are the join keys between the models. If they are carried
 consistently, data from all three can be linked. If they are not, records cannot be joined or,
-worse, are falsely merged (see [Chapter 7: The patient wagon](07-CoreDataModel.md#the-patient-wagon)).
+worse, are falsely merged (see [Chapter 8: The patient wagon](08-CoreDataModel.md#the-patient-wagon)).
 
 Most of these identifiers are defined in the **NHS Data Dictionary**. That is the shared
 reference point for all three models and for HL7 v2.

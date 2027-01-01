@@ -3,9 +3,9 @@
 *Health infrastructure patterns for workflow: moving messages, events and orders between systems and organisations.*
 
 The earlier chapters of Part 2 describe the patterns of enterprise integration: the Enterprise Integration Patterns
-([Chapter 6](06-ImplementationPatterns.md)), the Core Data Model ([Chapter 7](07-CoreDataModel.md)), events and
-messages ([Chapter 8](08-EventNotifications.md)), and directories, routing and subscriptions
-([Chapter 9](09-DirectoryServicesAndRouting.md)). This chapter brings them together as the infrastructure the NHS
+([Chapter 7](07-ImplementationPatterns.md)), the Core Data Model ([Chapter 8](08-CoreDataModel.md)), events and
+messages ([Chapter 9](09-EventNotifications.md)), and directories, routing and subscriptions
+([Chapter 10](10-DirectoryServicesAndRouting.md)). This chapter brings them together as the infrastructure the NHS
 builds, buys and runs to carry the workflow:
 
 | Pattern | What it is |
@@ -18,7 +18,7 @@ builds, buys and runs to carry the workflow:
 These are three of the six health infrastructure patterns introduced in
 [Chapter 2](02-DistributedIntegrationPatterns.md#the-hidden-infrastructure), which also shows how each grew from the
 others ([the journey](02-DistributedIntegrationPatterns.md#the-journey-evolved-not-designed)). The other three, for
-sharing documents and data, are in [Chapter 17](17-DocumentAndDataSharingInfrastructure.md).
+sharing documents and data, are in [Chapter 18](18-DocumentAndDataSharingInfrastructure.md).
 
 Each pattern is described in the same way: **context** (where it is found), **problem** (what it solves),
 **solution** (what it is, in terms of the [Enterprise Integration Patterns](https://www.enterpriseintegrationpatterns.com/)
@@ -58,8 +58,8 @@ where each message goes and what it must look like when it gets there. Inside, t
 |---|---|
 | [Message Broker](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageBroker.html) | The hub: senders and receivers know only the TIE, not each other |
 | [Message Store](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageStore.html) | Every message is kept, as received and as sent. In a TIE the store also works as the **message queue**: a message waits there until its recipient accepts it, so a system that is down misses nothing, and any message can be viewed, audited and resent |
-| [Message Router](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageRouter.html) | Decides who receives each message, usually by its type and content ([Handbook: Content-Based Router](09-DirectoryServicesAndRouting.md#3-content-based-router-one-inbound-channel-many-destinations)) |
-| [Message Translator](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageTranslator.html) | Transforms each message into the recipient's variant: version, segments, code sets and identifiers ([Handbook: Message Translator](06-ImplementationPatterns.md#2-message-translator-any-format-in-the-regional-standard-out)) |
+| [Message Router](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageRouter.html) | Decides who receives each message, usually by its type and content ([Handbook: Content-Based Router](10-DirectoryServicesAndRouting.md#3-content-based-router-one-inbound-channel-many-destinations)) |
+| [Message Translator](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageTranslator.html) | Transforms each message into the recipient's variant: version, segments, code sets and identifiers ([Handbook: Message Translator](07-ImplementationPatterns.md#2-message-translator-any-format-in-the-regional-standard-out)) |
 {:.grid}
 
 The channels are [Point-to-Point Channels](https://www.enterpriseintegrationpatterns.com/patterns/messaging/PointToPointChannel.html),
@@ -110,7 +110,7 @@ Replacing a system means replacing its adapter. The core, and every other system
 
 These are the same three kinds of message as in the handbook: `ADT` is an event message, the order is a command
 message, and the result and the document are document messages
-([Handbook, Chapter 8: three kinds of message](08-EventNotifications.md#three-kinds-of-message-command-event-and-document)).
+([Handbook, Chapter 9: three kinds of message](09-EventNotifications.md#three-kinds-of-message-command-event-and-document)).
 
 ### Consequences
 
@@ -119,7 +119,7 @@ message, and the result and the document are document messages
 - **Each system connects once.** A new system needs one interface, to the TIE, not one to every partner.
 - **Variants stay at the edge.** Each system keeps its own variant of HL7 v2; the TIE translates.
 - **Nothing is lost.** The Message Store queues messages for systems that are down, and keeps a record of every
-  exchange for audit, support and resending ([Handbook: Wire Tap](06-ImplementationPatterns.md#12-wire-tap-an-audit-record-of-every-exchange)).
+  exchange for audit, support and resending ([Handbook: Wire Tap](07-ImplementationPatterns.md#12-wire-tap-an-audit-record-of-every-exchange)).
 - **Routing is configuration.** A new recipient for results is a new route, not a new project.
 
 **Costs:**
@@ -129,7 +129,7 @@ message, and the result and the document are document messages
 - **Logic collects in the middle.** Business rules creep into routes and translations, where they are hard to see and
   to test.
 - **Translations multiply.** Without a common model, each sender and receiver pair needs its own mapping. A Trust
-  standard, or a regional one such as the [Core Data Model](07-CoreDataModel.md), reduces this to one mapping per
+  standard, or a regional one such as the [Core Data Model](08-CoreDataModel.md), reduces this to one mapping per
   system.
 - **Copies everywhere.** A TIE pushes messages. Every result and document is copied into every system that receives
   it, and there is no single place to ask what exists for a patient. That is the problem the next pattern solves.
@@ -140,14 +140,14 @@ message, and the result and the document are document messages
   ([Handbook, Introduction](00-Introduction.md)).
 - The same middleware is used at regional level: the NW Genomics Regional Orchestration Exchange (ROX) runs on
   InterSystems Health Connect, and can run as one more production on a Trust's TIE
-  ([Handbook, Chapter 6](06-ImplementationPatterns.md#the-rox-is-an-intermediary)).
+  ([Handbook, Chapter 7](07-ImplementationPatterns.md#the-rox-is-an-intermediary)).
 
 ### Related patterns
 
-- A TIE is often extended into a [Topics Broker (Pub/Sub)](11-EnterpriseIntegrationInfrastructure.md#topics-broker-pubsub)
+- A TIE is often extended into a [Topics Broker (Pub/Sub)](12-EnterpriseIntegrationInfrastructure.md#topics-broker-pubsub)
   for document notifications (DSUB, DSUBm or `MDM_T01`).
-- The [Regional Orchestration Exchange](11-EnterpriseIntegrationInfrastructure.md#regional-orchestration-exchange) is the TIE's regional evolution.
-- Two TIEs are joined with a [Messaging Bridge](09-DirectoryServicesAndRouting.md#9-messaging-bridge-joining-two-integration-engines).
+- The [Regional Orchestration Exchange](12-EnterpriseIntegrationInfrastructure.md#regional-orchestration-exchange) is the TIE's regional evolution.
+- Two TIEs are joined with a [Messaging Bridge](10-DirectoryServicesAndRouting.md#9-messaging-bridge-joining-two-integration-engines).
 
 ### Further reading
 
@@ -160,8 +160,8 @@ message, and the result and the document are document messages
 
 **A Topics Broker (Pub/Sub) tells every interested system that something has happened: a publisher announces each
 event once, and every subscriber is told.** It is often implemented as an extension of the
-[Trust Integration Engine](11-EnterpriseIntegrationInfrastructure.md#trust-integration-engine-message-broker), and is most often first used for document notifications
-alongside [Enterprise Document Sharing](17-DocumentAndDataSharingInfrastructure.md#enterprise-document-sharing). The NHS England
+[Trust Integration Engine](12-EnterpriseIntegrationInfrastructure.md#trust-integration-engine-message-broker), and is most often first used for document notifications
+alongside [Enterprise Document Sharing](18-DocumentAndDataSharingInfrastructure.md#enterprise-document-sharing). The NHS England
 Interoperability Handbook (2015) calls this *Store and notify*.
 
 ### Context
@@ -181,7 +181,7 @@ Use a **Topics Broker (Pub/Sub)**: a
 [Message Broker](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageBroker.html) with a
 [Publish-Subscribe Channel](https://www.enterpriseintegrationpatterns.com/patterns/messaging/PublishSubscribeChannel.html).
 A publisher announces each document once, and every subscriber interested in it is told. The broker is often
-implemented as an **extension of the [Trust Integration Engine](11-EnterpriseIntegrationInfrastructure.md#trust-integration-engine-message-broker)**, which already sees
+implemented as an **extension of the [Trust Integration Engine](12-EnterpriseIntegrationInfrastructure.md#trust-integration-engine-message-broker)**, which already sees
 every `MDM_T02` and already routes to every system.
 
 | Style | Subscribe | Notify | Publish to the broker |
@@ -195,7 +195,7 @@ As with the document feed, the actors stay the same and the format varies: one p
 in SOAP or FHIR or messages in HL7 v2. Every style sends an **anemic event**: it says a document exists, and the
 recipient then fetches it from the registry and repository with ITI-18 and ITI-43, or ITI-67 and ITI-68. NHS
 England's Multicast Notification Service (MNS) works the same way, with an event much like `MDM_T01`
-([Handbook, Chapter 8: anemic events](08-EventNotifications.md#three-kinds-of-announcement-anemic-event-event-message-and-full-payload)).
+([Handbook, Chapter 9: anemic events](09-EventNotifications.md#three-kinds-of-announcement-anemic-event-event-message-and-full-payload)).
 
 ### Consequences
 
@@ -215,15 +215,15 @@ England's Multicast Notification Service (MNS) works the same way, with an event
 - NHS England's Multicast Notification Service (MNS), a national broker for events such as new documents and
   patient changes.
 - TIEs extended to send `MDM_T01` notifications to EPRs and shared care records.
-- The topics and subscriptions of the [Regional Orchestration Exchange](11-EnterpriseIntegrationInfrastructure.md#regional-orchestration-exchange).
+- The topics and subscriptions of the [Regional Orchestration Exchange](12-EnterpriseIntegrationInfrastructure.md#regional-orchestration-exchange).
 
 ### Related patterns
 
-- [Trust Integration Engine](11-EnterpriseIntegrationInfrastructure.md#trust-integration-engine-message-broker): the broker is often an extension of it.
-- [Enterprise Document Sharing](17-DocumentAndDataSharingInfrastructure.md#enterprise-document-sharing): where the recipient fetches the document.
-- [Regional Orchestration Exchange](11-EnterpriseIntegrationInfrastructure.md#regional-orchestration-exchange): grows from the TIE and the broker.
-- Handbook: [Chapter 8, Publish-Subscribe Channel](08-EventNotifications.md#11-publish-subscribe-channel-every-subscriber-gets-the-event)
-  and [Chapter 9, Subscriptions](09-DirectoryServicesAndRouting.md#subscriptions-the-receiver-decides).
+- [Trust Integration Engine](12-EnterpriseIntegrationInfrastructure.md#trust-integration-engine-message-broker): the broker is often an extension of it.
+- [Enterprise Document Sharing](18-DocumentAndDataSharingInfrastructure.md#enterprise-document-sharing): where the recipient fetches the document.
+- [Regional Orchestration Exchange](12-EnterpriseIntegrationInfrastructure.md#regional-orchestration-exchange): grows from the TIE and the broker.
+- Handbook: [Chapter 9, Publish-Subscribe Channel](09-EventNotifications.md#11-publish-subscribe-channel-every-subscriber-gets-the-event)
+  and [Chapter 10, Subscriptions](10-DirectoryServicesAndRouting.md#subscriptions-the-receiver-decides).
 
 ### Further reading
 
@@ -234,8 +234,8 @@ England's Multicast Notification Service (MNS) works the same way, with an event
 
 ## Regional Orchestration Exchange
 
-**A Regional Orchestration Exchange (ROX) is an evolution of the [Trust Integration Engine](11-EnterpriseIntegrationInfrastructure.md#trust-integration-engine-message-broker)
-and the [Topics Broker (Pub/Sub)](11-EnterpriseIntegrationInfrastructure.md#topics-broker-pubsub), at regional scale.**
+**A Regional Orchestration Exchange (ROX) is an evolution of the [Trust Integration Engine](12-EnterpriseIntegrationInfrastructure.md#trust-integration-engine-message-broker)
+and the [Topics Broker (Pub/Sub)](12-EnterpriseIntegrationInfrastructure.md#topics-broker-pubsub), at regional scale.**
 Trusts, GP practices, laboratories and national services each connect to it once; it orchestrates the regional
 workflow from order to result, and tells every interested party what has happened.
 
@@ -244,7 +244,7 @@ workflow from order to result, and tells every interested party what has happene
 A region has many organisations, each with its own TIE or EHR, and shared services such as laboratories, imaging
 networks and national services. Orders cross organisational boundaries: a Trust orders a test from a laboratory in
 another organisation, and the result must come back to whoever asked, and to anyone else caring for the patient
-([Handbook, Chapter 6](06-ImplementationPatterns.md)).
+([Handbook, Chapter 7](07-ImplementationPatterns.md)).
 
 ### Problem
 
@@ -258,8 +258,8 @@ Combine the two earlier patterns, and add orchestration:
 
 | From | Enterprise Integration Patterns | In the ROX |
 |---|---|---|
-| **The Trust Integration Engine** | [Message Broker](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageBroker.html), [Message Store](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageStore.html), [Message Router](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageRouter.html), [Message Translator](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageTranslator.html) | Each participant connects once; orders and results are routed, and translated between formats (HL7 v2 and FHIR) on one regional [Core Data Model](07-CoreDataModel.md) |
-| **The Topics Broker (Pub/Sub)** | [Publish-Subscribe Channel](https://www.enterpriseintegrationpatterns.com/patterns/messaging/PublishSubscribeChannel.html) | Topics and subscriptions: every interested party is told about each event ([Handbook: Publish-Subscribe Channel](08-EventNotifications.md#11-publish-subscribe-channel-every-subscriber-gets-the-event)) |
+| **The Trust Integration Engine** | [Message Broker](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageBroker.html), [Message Store](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageStore.html), [Message Router](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageRouter.html), [Message Translator](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageTranslator.html) | Each participant connects once; orders and results are routed, and translated between formats (HL7 v2 and FHIR) on one regional [Core Data Model](08-CoreDataModel.md) |
+| **The Topics Broker (Pub/Sub)** | [Publish-Subscribe Channel](https://www.enterpriseintegrationpatterns.com/patterns/messaging/PublishSubscribeChannel.html) | Topics and subscriptions: every interested party is told about each event ([Handbook: Publish-Subscribe Channel](09-EventNotifications.md#11-publish-subscribe-channel-every-subscriber-gets-the-event)) |
 | **New** | [Process Manager](https://www.enterpriseintegrationpatterns.com/patterns/messaging/ProcessManager.html) | Follows each order to its result: routes the order on to the laboratory, tracks its status, and returns the result to the order placer |
 {:.grid}
 
@@ -291,10 +291,10 @@ translations to one per format, rather than one per system.
 |---|---|---|
 | In | Patients | `ADT`, as the PIX [Patient Identity Feed \[ITI-8\]](https://profiles.ihe.net/ITI/TF/Volume2/ITI-8.html) |
 | In | Orders | `OML_O21`, from each Trust's order communications, through its TIE |
-| In | Event notifications and streams | Order status, specimen events and other events raised by participants ([Handbook, Chapter 8](08-EventNotifications.md)) |
+| In | Event notifications and streams | Order status, specimen events and other events raised by participants ([Handbook, Chapter 9](09-EventNotifications.md)) |
 | Out | Results | `ORU_R01`, or its FHIR equivalent, to the order placer |
-| Out | Event notifications | To a named recipient: an [Event Message](08-EventNotifications.md#10-event-message-notify-dont-send-the-document), such as an order status change |
-| Out | Topic event notifications | To every subscriber to a topic ([Handbook, Chapter 9: Subscriptions](09-DirectoryServicesAndRouting.md#subscriptions-the-receiver-decides)) |
+| Out | Event notifications | To a named recipient: an [Event Message](09-EventNotifications.md#10-event-message-notify-dont-send-the-document), such as an order status change |
+| Out | Topic event notifications | To every subscriber to a topic ([Handbook, Chapter 10: Subscriptions](10-DirectoryServicesAndRouting.md#subscriptions-the-receiver-decides)) |
 {:.grid}
 
 ### A mesh of ROXes
@@ -306,14 +306,14 @@ delivered by ROX C; neither the Trust nor the laboratory needs to know the other
 ![A mesh of Regional Orchestration Exchanges: four ROXes joined by Messaging Bridges, each delivering locally to its own Trusts, laboratories and GP practices inside its own information governance boundary; an order from Trust A1 reaches Laboratory C1 through ROX A and ROX C](images/rox_mesh_hexagonal.svg)
 
 - **Joining ROXes.** Each pair is joined by a
-  [Messaging Bridge](09-DirectoryServicesAndRouting.md#9-messaging-bridge-joining-two-integration-engines), and
+  [Messaging Bridge](10-DirectoryServicesAndRouting.md#9-messaging-bridge-joining-two-integration-engines), and
   each ROX learns where every destination is by
-  [Dynamic Discovery](09-DirectoryServicesAndRouting.md#14-dynamic-discovery-find-each-destination-when-it-is-needed)
-  or [Gossip](09-DirectoryServicesAndRouting.md#15-gossip-every-engine-learns-every-route). The mesh is a
-  [System of Systems](09-DirectoryServicesAndRouting.md#8-system-of-systems-systems-built-from-systems).
+  [Dynamic Discovery](10-DirectoryServicesAndRouting.md#14-dynamic-discovery-find-each-destination-when-it-is-needed)
+  or [Gossip](10-DirectoryServicesAndRouting.md#15-gossip-every-engine-learns-every-route). The mesh is a
+  [System of Systems](10-DirectoryServicesAndRouting.md#8-system-of-systems-systems-built-from-systems).
 - **Conway's law, to a certain extent.** [Conway's law](https://www.melconway.com/Home/Conways_Law.html) says
   systems mirror the communication structures of the organisations that build them
-  ([Handbook, Chapter 7](07-CoreDataModel.md#from-a-local-standard-to-a-shared-one)). A mesh uses this rather than
+  ([Handbook, Chapter 8](08-CoreDataModel.md#from-a-local-standard-to-a-shared-one)). A mesh uses this rather than
   fighting it: each region owns and runs its own ROX, and regions agree only how their ROXes talk to each other.
 - **Information governance and data sharing.** Each ROX sits inside its own information governance (IG) boundary,
   under its own region's data sharing agreements. Local traffic stays local; only what must cross a boundary
@@ -342,20 +342,20 @@ delivered by ROX C; neither the Trust nor the laboratory needs to know the other
 
 - The NW Genomics ROX, built on InterSystems Health Connect, which connects laboratories, NHS Trusts, other Genomic
   Laboratory Hubs, NHS England national services and shared care records
-  ([Handbook, Chapter 6](06-ImplementationPatterns.md)). Every order and result that passes through it is also
-  copied into a [Genomic Clinical Repository](14-GenomicClinicalRepository.md), a Centralised Clinical Repository
+  ([Handbook, Chapter 7](07-ImplementationPatterns.md)). Every order and result that passes through it is also
+  copied into a [Genomic Clinical Repository](15-GenomicClinicalRepository.md), a Centralised Clinical Repository
   fed by events.
 
 ### Related patterns
 
-- [Trust Integration Engine](11-EnterpriseIntegrationInfrastructure.md#trust-integration-engine-message-broker): the ROX is its regional evolution, and each Trust's TIE
+- [Trust Integration Engine](12-EnterpriseIntegrationInfrastructure.md#trust-integration-engine-message-broker): the ROX is its regional evolution, and each Trust's TIE
   is how it connects.
-- [Topics Broker (Pub/Sub)](11-EnterpriseIntegrationInfrastructure.md#topics-broker-pubsub): the source of its topics and
+- [Topics Broker (Pub/Sub)](12-EnterpriseIntegrationInfrastructure.md#topics-broker-pubsub): the source of its topics and
   subscriptions.
-- [Cross-Community Document Sharing](17-DocumentAndDataSharingInfrastructure.md#cross-community-document-sharing): another way of joining communities, for
+- [Cross-Community Document Sharing](18-DocumentAndDataSharingInfrastructure.md#cross-community-document-sharing): another way of joining communities, for
   queries rather than workflow.
-- [Health Information Exchange](17-DocumentAndDataSharingInfrastructure.md#health-information-exchange): the ROX's events can feed a
-  [Centralised Clinical Repository](17-DocumentAndDataSharingInfrastructure.md#centralised-a-centralised-clinical-repository).
+- [Health Information Exchange](18-DocumentAndDataSharingInfrastructure.md#health-information-exchange): the ROX's events can feed a
+  [Centralised Clinical Repository](18-DocumentAndDataSharingInfrastructure.md#centralised-a-centralised-clinical-repository).
 
 ### Further reading
 

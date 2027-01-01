@@ -1,6 +1,6 @@
 # Health Enterprise Integration Patterns
 
-> **Acknowledgement.** The patterns in this chapter, and in chapters 7 to 9, are taken from
+> **Acknowledgement.** The patterns in this chapter, and in chapters 8 to 10, are taken from
 > [Enterprise Integration Patterns](https://www.enterpriseintegrationpatterns.com/index.html) by Gregor Hohpe
 > and Bobby Woolf (Addison-Wesley, 2003). Their names, and the pattern links throughout, are theirs; this
 > handbook applies them to health and diagnostics, which is where the chapter title comes from.
@@ -48,16 +48,16 @@ parties into kinds, and the ROX is an
 sits in the message stream, so the orders, reports and events between NHS Trusts, laboratories, other
 regions and national services pass through it. That sets it apart from a **connector**, such as a
 directory, which helps the parties find each other and then steps aside
-([Chapter 9: Dynamic Discovery](09-DirectoryServicesAndRouting.md#14-dynamic-discovery-find-each-destination-when-it-is-needed)).
+([Chapter 10: Dynamic Discovery](10-DirectoryServicesAndRouting.md#14-dynamic-discovery-find-each-destination-when-it-is-needed)).
 
 The pattern names four reasons to put an intermediary in the stream, and the ROX has all four:
 
 | Reason | In the ROX |
 |---|---|
 | **Communication restrictions** | Not every system can reach every other: a LIMS inside a laboratory network, or a national service that only some systems are onboarded to. The ROX connects to each, and connects them to each other |
-| **Control** | Audit and policy on every exchange: the [Wire Tap](#12-wire-tap-an-audit-record-of-every-exchange) records each one, and the [Message Filter](09-DirectoryServicesAndRouting.md#13-message-filter-only-what-each-recipient-should-receive) sends each recipient only what it should receive |
+| **Control** | Audit and policy on every exchange: the [Wire Tap](#12-wire-tap-an-audit-record-of-every-exchange) records each one, and the [Message Filter](10-DirectoryServicesAndRouting.md#13-message-filter-only-what-each-recipient-should-receive) sends each recipient only what it should receive |
 | **Convenience** | Each system connects once, to the ROX, and needs to know only the ROX, not every partner it exchanges with |
-| **Value added** | Translation to the [Core Data Model](07-CoreDataModel.md#the-integration-pattern-why-the-other-patterns-stay-simple), [enrichment](#5-message-enrichment-narrative-and-structured-results-in-one-report) of reports with structured results, and routing |
+| **Value added** | Translation to the [Core Data Model](08-CoreDataModel.md#the-integration-pattern-why-the-other-patterns-stay-simple), [enrichment](#5-message-enrichment-narrative-and-structured-results-in-one-report) of reports with structured results, and routing |
 {:.grid}
 
 The name says what it does: it **orchestrates** the regional workflow, orders out and reports back, and it is
@@ -75,29 +75,29 @@ Pattern 15, Gossip, comes from distributed systems, and keeps the engines' knowl
 destinations in step.
 
 This chapter describes the engine itself. The patterns for **what kind** of message it carries, and for
-events, are in [Chapter 8: Events and Message Patterns](08-EventNotifications.md#event-patterns), and the
+events, are in [Chapter 9: Events and Message Patterns](09-EventNotifications.md#event-patterns), and the
 patterns that decide **where** a message goes are in
-[Chapter 9: Directory Services, Routing and Subscriptions](09-DirectoryServicesAndRouting.md#routing-patterns). The patterns for sharing data
+[Chapter 10: Directory Services, Routing and Subscriptions](10-DirectoryServicesAndRouting.md#routing-patterns). The patterns for sharing data
 and documents through APIs, REST API, API Gateway and API Composition, are in
-[Chapter 12: API Implementation Patterns](12-APIImplementationPatterns.md).
+[Chapter 13: API Implementation Patterns](13-APIImplementationPatterns.md).
 
 | # | Pattern | What it does | Where |
 |---|---|---|---|
 | 1 | [Message Channel](#1-message-channel-the-pipe-between-two-systems) | The pipe between two systems | This chapter |
 | 2 | [Message Translator](#2-message-translator-any-format-in-the-regional-standard-out) | Any format in, the regional standard out | This chapter |
-| 3 | [Content-Based Router](09-DirectoryServicesAndRouting.md#3-content-based-router-one-inbound-channel-many-destinations) | One inbound channel, many destinations | Chapter 9 |
+| 3 | [Content-Based Router](10-DirectoryServicesAndRouting.md#3-content-based-router-one-inbound-channel-many-destinations) | One inbound channel, many destinations | Chapter 10 |
 | 4 | [Messaging Gateway](#4-messaging-gateway-one-way-to-reach-every-external-api) | One way to reach every external API | This chapter |
 | 5 | [Message enrichment](#5-message-enrichment-narrative-and-structured-results-in-one-report) | Narrative and structured results in one report | This chapter |
-| 6 | [Canonical Data Model](07-CoreDataModel.md#the-integration-pattern-why-the-other-patterns-stay-simple): in this handbook, the **Core Data Model** | One model, so the other patterns stay simple | Chapter 7 |
-| 7 | [Message Dispatcher](09-DirectoryServicesAndRouting.md#7-message-dispatcher-one-message-many-systems) | One message, many systems | Chapter 9 |
-| 8 | [System of Systems](09-DirectoryServicesAndRouting.md#8-system-of-systems-systems-built-from-systems) | Systems built from systems | Chapter 9 |
-| 9 | [Messaging Bridge](09-DirectoryServicesAndRouting.md#9-messaging-bridge-joining-two-integration-engines) | Joining two integration engines | Chapter 9 |
-| 10 | [Event Message](08-EventNotifications.md#10-event-message-notify-dont-send-the-document) | Notify, don't send the document | Chapter 8 |
-| 11 | [Publish-Subscribe Channel](08-EventNotifications.md#11-publish-subscribe-channel-every-subscriber-gets-the-event) | Every subscriber gets the event | Chapter 8 |
+| 6 | [Canonical Data Model](08-CoreDataModel.md#the-integration-pattern-why-the-other-patterns-stay-simple): in this handbook, the **Core Data Model** | One model, so the other patterns stay simple | Chapter 8 |
+| 7 | [Message Dispatcher](10-DirectoryServicesAndRouting.md#7-message-dispatcher-one-message-many-systems) | One message, many systems | Chapter 10 |
+| 8 | [System of Systems](10-DirectoryServicesAndRouting.md#8-system-of-systems-systems-built-from-systems) | Systems built from systems | Chapter 10 |
+| 9 | [Messaging Bridge](10-DirectoryServicesAndRouting.md#9-messaging-bridge-joining-two-integration-engines) | Joining two integration engines | Chapter 10 |
+| 10 | [Event Message](09-EventNotifications.md#10-event-message-notify-dont-send-the-document) | Notify, don't send the document | Chapter 9 |
+| 11 | [Publish-Subscribe Channel](09-EventNotifications.md#11-publish-subscribe-channel-every-subscriber-gets-the-event) | Every subscriber gets the event | Chapter 9 |
 | 12 | [Wire Tap](#12-wire-tap-an-audit-record-of-every-exchange) | An audit record of every exchange | This chapter |
-| 13 | [Message Filter](09-DirectoryServicesAndRouting.md#13-message-filter-only-what-each-recipient-should-receive) | Only what each recipient should receive | Chapter 9 |
-| 14 | [Dynamic Discovery](09-DirectoryServicesAndRouting.md#14-dynamic-discovery-find-each-destination-when-it-is-needed) | Find each destination when it is needed, ideally from a central IHE mCSD directory | Chapter 9 |
-| 15 | [Gossip](09-DirectoryServicesAndRouting.md#15-gossip-every-engine-learns-every-route) | Every engine learns every route | Chapter 9 |
+| 13 | [Message Filter](10-DirectoryServicesAndRouting.md#13-message-filter-only-what-each-recipient-should-receive) | Only what each recipient should receive | Chapter 10 |
+| 14 | [Dynamic Discovery](10-DirectoryServicesAndRouting.md#14-dynamic-discovery-find-each-destination-when-it-is-needed) | Find each destination when it is needed, ideally from a central IHE mCSD directory | Chapter 10 |
+| 15 | [Gossip](10-DirectoryServicesAndRouting.md#15-gossip-every-engine-learns-every-route) | Every engine learns every route | Chapter 10 |
 {:.grid}
 
 ### The general pattern
@@ -105,7 +105,7 @@ and documents through APIs, REST API, API Gateway and API Composition, are in
 Across the use cases one pattern emerged:
 
 - **Source to destination** following the canonical model, in practice the NW standard HL7 v2.
-- A [Message Dispatcher](09-DirectoryServicesAndRouting.md#7-message-dispatcher-one-message-many-systems) also sends a copy of each message to an **aggregate in a FHIR repository**.
+- A [Message Dispatcher](10-DirectoryServicesAndRouting.md#7-message-dispatcher-one-message-many-systems) also sends a copy of each message to an **aggregate in a FHIR repository**.
 
 ```mermaid
 flowchart LR
@@ -138,7 +138,7 @@ ROX itself, built from the patterns below:
 
 - **The Order Switch.** Each Trust's TIE sends its orders (`OML_O21`) to the ROX's Order Message Dispatcher,
   which places each one in the laboratory LIMS and files a copy in the FHIR Repository. A
-  [Content-Based Router](09-DirectoryServicesAndRouting.md#3-content-based-router-one-inbound-channel-many-destinations)
+  [Content-Based Router](10-DirectoryServicesAndRouting.md#3-content-based-router-one-inbound-channel-many-destinations)
   picks the LIMS that does the test: the Primary LIMS or a Secondary LIMS.
 - **The Results Switch.** Each LIMS sends its reports (`ORU_R01`) to the ROX's Report Message Dispatcher,
   which returns each one to the Trust's TIE, files it in the FHIR Repository and publishes it to the shared
@@ -146,8 +146,8 @@ ROX itself, built from the patterns below:
   [enriched](#5-message-enrichment-narrative-and-structured-results-in-one-report) with stored results.
 
 How the switches join the Trusts, laboratories and shared care records into one network is the
-[System of Systems](09-DirectoryServicesAndRouting.md#8-system-of-systems-systems-built-from-systems)
-pattern in Chapter 9.
+[System of Systems](10-DirectoryServicesAndRouting.md#8-system-of-systems-systems-built-from-systems)
+pattern in Chapter 10.
 
 ### 1. Message Channel: the pipe between two systems
 
@@ -190,7 +190,7 @@ In Domain Driven Design terms a Message Translator is an
 a translating layer at the boundary between two systems, which stops one system's model leaking into
 the other's. Each LIMS keeps its own model, the network keeps the canonical model, and only the
 translator knows both. See
-[Chapter 24: a ubiquitous language problem](24-InformaticsModels.md#a-ubiquitous-language-problem).
+[Chapter 25: a ubiquitous language problem](25-InformaticsModels.md#a-ubiquitous-language-problem).
 
 > **Railway analogy:** [Chapter 1: Steam, diesel and electric](01-DiagnosticRailNetwork.md#steam-diesel-and-electric)
 
@@ -225,7 +225,7 @@ two messages about the same order become one report.
 **Every message that passes a switch leaves a copy in the yard.** The ROX appears on the network
 twice, as the Order Switch and the Results Switch (see the
 [network map](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/TestDirectory.md#network-map)). Each switch's
-[Message Dispatcher](09-DirectoryServicesAndRouting.md#7-message-dispatcher-one-message-many-systems) writes a copy of every message passing
+[Message Dispatcher](10-DirectoryServicesAndRouting.md#7-message-dispatcher-one-message-many-systems) writes a copy of every message passing
 it into the FHIR Repository: orders, sub-orders and work orders from the
 Order Switch, and reports and results from the Results Switch. The FHIR Repository is the rail
 yard beside the line. Wagons from earlier trains wait in its sidings.
@@ -233,10 +233,10 @@ yard beside the line. Wagons from earlier trains wait in its sidings.
 **The patient's genomic record is assembled during the pathway.** No single message carries the whole
 test request, so the repository builds it up as each message passes, correlated on the patient,
 order and specimen identifiers (the aggregate of
-[Chapter 24](24-InformaticsModels.md#assembling-the-aggregate-from-many-messages)). Enrichment reads
+[Chapter 25](25-InformaticsModels.md#assembling-the-aggregate-from-many-messages)). Enrichment reads
 from that assembled genomic record: by the time the report arrives, the order, sub-orders, work orders,
 specimens and structured results for the same request are already there. See
-[Chapter 14: A Genomic Clinical Repository](14-GenomicClinicalRepository.md) for the repository itself.
+[Chapter 15: A Genomic Clinical Repository](15-GenomicClinicalRepository.md) for the repository itself.
 
 **When a report passes the Results Switch, the ROX picks up wagons from the yard.** It looks in
 the FHIR Repository for structured results that belong to the same order, matching on the
@@ -323,7 +323,7 @@ add results that weren't part of the reviewed report. This keeps the rules simpl
 
 The recipient gets one report with both the attested narrative and the structured results, in
 HL7 v2 or FHIR. That is what the HTML + structured document train for shared care records and the
-Single Patient Record (UGR) needs ([Chapter 13](13-SharedCareRecordsAndSPR.md#marshalling-the-document-train)). Most LIMS
+Single Patient Record (UGR) needs ([Chapter 14](14-SharedCareRecordsAndSPR.md#marshalling-the-document-train)). Most LIMS
 cannot produce this kind of report on their own, and none of them have to: the analyser and the
 LIMS each send what they already have.
 
@@ -341,7 +341,7 @@ order on as it arrived. See [Pathology to Genomics Reflex, option
 ![Content Enricher: order enriched with the pathology report](images/rie-enricher-order.svg)
 
 For a less technical version, see
-[Chapter 14: A Genomic Clinical Repository](14-GenomicClinicalRepository.md#picking-up-wagons-message-enrichment).
+[Chapter 15: A Genomic Clinical Repository](15-GenomicClinicalRepository.md#picking-up-wagons-message-enrichment).
 
 > **Railway analogy:** [Chapter 1: Depots and yards: where the UGR fits](01-DiagnosticRailNetwork.md#depots-and-yards-where-the-ugr-fits)
 
@@ -362,22 +362,22 @@ carries on to its destination unchanged.
 
 | What is tapped | Where | What the audit record says |
 |---|---|---|
-| Message exchanges: orders, reports, status updates and events (HL7 v2 and FHIR Messages) | The Order Switch and Results Switch, the [Messaging Bridge](09-DirectoryServicesAndRouting.md#9-messaging-bridge-joining-two-integration-engines) and the [Messaging Gateway](#4-messaging-gateway-one-way-to-reach-every-external-api) (for example to NHS England GOMS) | Who sent it, who received it, when, the message type (for example `OML_O21`, `ORU_R01`) and the patient it concerns |
-| API queries: FHIR RESTful reads and searches | The ROX's FHIR server and the regional FHIR APIs in front of the FHIR Repository ([Chapter 14](14-GenomicClinicalRepository.md)) | Which client (and user, where known) asked, when, what was asked for, and the patient it concerns |
+| Message exchanges: orders, reports, status updates and events (HL7 v2 and FHIR Messages) | The Order Switch and Results Switch, the [Messaging Bridge](10-DirectoryServicesAndRouting.md#9-messaging-bridge-joining-two-integration-engines) and the [Messaging Gateway](#4-messaging-gateway-one-way-to-reach-every-external-api) (for example to NHS England GOMS) | Who sent it, who received it, when, the message type (for example `OML_O21`, `ORU_R01`) and the patient it concerns |
+| API queries: FHIR RESTful reads and searches | The ROX's FHIR server and the regional FHIR APIs in front of the FHIR Repository ([Chapter 15](15-GenomicClinicalRepository.md)) | Which client (and user, where known) asked, when, what was asked for, and the patient it concerns |
 
 Audit consumers, such as information governance, search the repository with IHE Retrieve ATNA Audit
 Event [ITI-81] (`GET /AuditEvent`). They can answer the questions that matter for accountability: who sent
 which patient's order or report, to whom, and when; and who looked at which patient's data. See
-[Chapter 16: Audit logging](16-SecurityConsiderations.md#audit-logging).
+[Chapter 17: Audit logging](17-SecurityConsiderations.md#audit-logging).
 
 The clinical content itself reaches the
 [FHIR Repository](#5-message-enrichment-narrative-and-structured-results-in-one-report) and the
 [shared care records](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/RegionalSharedCareRecords.md) through the
-[Message Dispatcher](09-DirectoryServicesAndRouting.md#7-message-dispatcher-one-message-many-systems). The Wire Tap records only that the
+[Message Dispatcher](10-DirectoryServicesAndRouting.md#7-message-dispatcher-one-message-many-systems). The Wire Tap records only that the
 exchange happened.
 
 **Beyond the ROX.** At present only the ROX taps its exchanges this way. The same approach could extend to
-the other systems in the [system of systems](09-DirectoryServicesAndRouting.md#8-system-of-systems-systems-built-from-systems):
+the other systems in the [system of systems](10-DirectoryServicesAndRouting.md#8-system-of-systems-systems-built-from-systems):
 
 - **NHS Trust TIEs** could tap the orders and reports they exchange with the ROX, and with their own EPR and
   EDMS.
@@ -404,7 +404,7 @@ patients, Leeds GLH is the RGL and NW Genomics is the SGL.
    NW ROX.
 2. A [Message Translator](#2-message-translator-any-format-in-the-regional-standard-out) converts each
    row into the canonical order, a FHIR Message `O21`.
-3. A [Content-Based Router](09-DirectoryServicesAndRouting.md#3-content-based-router-one-inbound-channel-many-destinations) sends it to the SGL as a
+3. A [Content-Based Router](10-DirectoryServicesAndRouting.md#3-content-based-router-one-inbound-channel-many-destinations) sends it to the SGL as a
    sub-order (`LAB-35`).
 4. A second Message Translator converts it to HL7 v2 for the SGL's LIMS: first to the NW canonical
    `OML^O21`, then to the `ORM^O01` that the NW Genomics LIMS takes. Here it is the Secondary LIMS,
@@ -414,8 +414,8 @@ Leeds doesn't need an interface to the NW Genomics LIMS, and that LIMS doesn't n
 [dWGS](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/dWGS.md) for the field mapping and the proposed design.
 
 Ideally, the first Translator would run in the NE&Y region, in the NE&Y ROX at Leeds GLH. This could
-also be a micro ROX, like the [integration adaptor](09-DirectoryServicesAndRouting.md#integration-adaptor-a-micro-rox). The sub-order would
-then cross the [Messaging Bridge](09-DirectoryServicesAndRouting.md#9-messaging-bridge-joining-two-integration-engines) as a FHIR Message,
+also be a micro ROX, like the [integration adaptor](10-DirectoryServicesAndRouting.md#integration-adaptor-a-micro-rox). The sub-order would
+then cross the [Messaging Bridge](10-DirectoryServicesAndRouting.md#9-messaging-bridge-joining-two-integration-engines) as a FHIR Message,
 the canonical model, and each region would translate only its own formats. The diagram above shows the
 NW ROX doing both translations; the one below shows the first translation in the NE&Y region.
 
@@ -450,7 +450,7 @@ with GOMS yet.
 To the Primary LIMS, an order from GOMS looks the same as one from a Trust EPR, so adding GOMS needs no change to
 the LIMS. Polling could later be replaced by NHS England's
 [MNS Genomic Order Event](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/MNSGenomicOrderEvent.md), an
-[Event Message](08-EventNotifications.md#10-event-message-notify-dont-send-the-document). At present, orders taken from GOMS are
+[Event Message](09-EventNotifications.md#10-event-message-notify-dont-send-the-document). At present, orders taken from GOMS are
 for the proband only. See [GOMS](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/GenomicOrderManagementService.md) for the detail.
 
 ### Single Patient Record (UGR)
@@ -461,7 +461,7 @@ sends it reports in the same way it sends them to the regional
 [shared care records](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/RegionalSharedCareRecords.md). This is planned; there is no integration with the Single Patient Record (UGR) yet. Both phases start the same way:
 
 1. The NW Genomics LIMS (the Primary LIMS and the Secondary LIMS) send each final report (`ORU_R01`) to the ROX.
-   Its [Message Dispatcher](09-DirectoryServicesAndRouting.md#7-message-dispatcher-one-message-many-systems) sends the report to the
+   Its [Message Dispatcher](10-DirectoryServicesAndRouting.md#7-message-dispatcher-one-message-many-systems) sends the report to the
    regional shared care records, as a document (a `DocumentReference` with the PDF, the content of an
    IHE ITI-105), and to the Single Patient Record (UGR) route.
 2. A [Message Filter](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Filter.html) passes on only the report types the Single Patient Record (UGR) takes: ctDNA reports at
@@ -499,7 +499,7 @@ NHS England's
 [Pathology and Laboratory Medicine Reporting FHIR API](https://digital.nhs.uk/developer/api-catalogue/pathology-laboratory-reporting)
 sends structured pathology test results to the general practice that requested the test. It will replace
 the Pathology Messaging EDIFACT API, and is in private beta, with onboarding by invite. It uses the same
-push and pull as [MNS](08-EventNotifications.md#mns-push-the-notification-pull-the-data): the results are stored in the Patient
+push and pull as [MNS](09-EventNotifications.md#mns-push-the-notification-pull-the-data): the results are stored in the Patient
 Data Manager (PDM), MNS tells the GP system, and the GP system pulls them.
 
 The API takes discrete results, not reports, and may only be for results to general practice. So, as
@@ -516,12 +516,12 @@ what goes to it.
 > the order comms software, which created the order and gets the report back from the LIMS. The actual
 > laboratory middleware is the ROX described in this chapter, which sits between the LIMS and every other
 > system. See
-> [Chapter 26, Appendix E](26-InformaticsIssues.md#how-it-works-from-an-nhs-trust-or-regional-diagnostic-service).
+> [Chapter 27, Appendix E](27-InformaticsIssues.md#how-it-works-from-an-nhs-trust-or-regional-diagnostic-service).
 
 Sending the results (the numbered steps):
 
 1. The LIMS sends its results (`ORU_R01`) to the
-   [integration adaptor](09-DirectoryServicesAndRouting.md#integration-adaptor-a-micro-rox). A Message Filter passes on only discrete results
+   [integration adaptor](10-DirectoryServicesAndRouting.md#integration-adaptor-a-micro-rox). A Message Filter passes on only discrete results
    for tests requested by general practice. The Messaging Gateway converts them to a FHIR document
    `Bundle`, one patient and one `DiagnosticReport` each, following the NHS England Pathology FHIR
    Implementation Guide on UK Core, and sends it to the Pathology API.
@@ -551,7 +551,7 @@ LIMS sends its results once, as it already does, and the gateway adds the NHS En
 | Use NHS England GOMS, FHIR repositories, IHE XDS | Messaging Gateway, so the choice is configuration |
 | Deliver outside the region | Forward to a partner ROX over a Messaging Bridge, using routing rules |
 | Reports with narrative and structured results | Message enrichment: stored results from the FHIR Repository added to the attested report as it passes the Results Switch |
-| Standards compliance (NHS, EU, international) | One shared model (the Canonical Data Model pattern), which this handbook calls the [Core Data Model](07-CoreDataModel.md): the NW Genomics FHIR IG |
+| Standards compliance (NHS, EU, international) | One shared model (the Canonical Data Model pattern), which this handbook calls the [Core Data Model](08-CoreDataModel.md): the NW Genomics FHIR IG |
 | Placer and Filler kept in step without copying documents | Event Messages (Order Created, Accepted, Rejected, Completed), once orders and reports are held in a shared record |
 | Accountability: who sent, received or viewed which patient's data | Wire Tap on every message exchange and API query, recorded as IHE BALP `AuditEvent`s in the Audit Record Repository |
 | Each recipient gets only what it should (information governance, clinical safety) | Message Filter, for example only cancer reports for patients in the GMCR catchment |
@@ -574,7 +574,7 @@ Notebooks that work through this chapter's ideas, shown with their saved outputs
 ## Further reading
 
 - Gregor Hohpe and Bobby Woolf, [Enterprise Integration Patterns](https://www.enterpriseintegrationpatterns.com/index.html) (Addison-Wesley, 2003): the source of the patterns in this chapter
-- [Chapter 12: API Implementation Patterns](12-APIImplementationPatterns.md): REST API, API Gateway and API Composition
+- [Chapter 13: API Implementation Patterns](13-APIImplementationPatterns.md): REST API, API Gateway and API Composition
 - [Regional Orchestration Exchange (ROX)](https://nw-gmsa.github.io/en/overview.html)
 - [Genomic Order Management Service](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/GenomicOrderManagementService.md)
 - [dWGS](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/dWGS.md) and [BCR-ABL1 Monitoring (Cepheid)](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/BCRABLMonitoring.md)

@@ -31,7 +31,8 @@ near the end of this chapter, is drawn that way, and leads into Parts 2, 3 and
 
 The chapter starts with three patterns from Domain Driven Design that frame all
 the others, **Ubiquitous Language**, **Subdomain** and **Bounded Context**, and
-the anti-pattern they guard against, the **Big Ball of Mud**. Five subdomains
+the two anti-patterns they guard against, the **Big Ball of Mud** and
+**Boil the Ocean**. Five subdomains
 then show the strategic patterns at work, each standardised by a family of IHE
 or HL7 profiles: **orders and reports**, **patient administration**,
 **cross-enterprise document sharing**, **cross-enterprise data access** and
@@ -40,7 +41,7 @@ reports, such as reflex and sub-contracted orders, sit inside the first. That
 process is modelled by **IHE Laboratory Testing Workflow (LTW)**, for
 pathology and genomics, and its radiology equivalent. What travels in each
 message, the patient, the encounter, the order and the report, is the
-subject of [Chapter 7: Core Data Model](07-CoreDataModel.md).
+subject of [Chapter 8: Core Data Model](08-CoreDataModel.md).
 
 > **Railway analogy:** [Chapter 1: One line, or a network?](01-DiagnosticRailNetwork.md#one-line-or-a-network)
 
@@ -48,7 +49,7 @@ The chapter draws on our article *Standardising HL7 v2 for a Regional Genomic
 Diagnostic Service* (draft, for HL7 Netherlands), which describes how NW
 Genomics built one model for order and report exchange with around 30
 hospitals and several laboratory systems. Its process sections are here; its
-data sections are in chapter 7.
+data sections are in chapter 8.
 
 > **Before the patterns: two up and one up.** This chapter is our own task.
 > [Chapter 3: The Clinical Process](03-ClinicalProcess.md) is two up, the patient
@@ -63,6 +64,7 @@ data sections are in chapter 7.
 | **Subdomain** | Health is too big to analyse as one problem | [Subdomain](#subdomain) |
 | **Bounded Context** | One model can't cover the whole of health | [Bounded Context](#bounded-context) |
 | **Big Ball of Mud** (anti-pattern) | Nobody can see the wood for the trees | [Big Ball of Mud](#anti-pattern-big-ball-of-mud) |
+| **Boil the Ocean** (anti-pattern) | One team tries to solve everything at once | [Boil the Ocean](#anti-pattern-boil-the-ocean) |
 | | ***Orders and reports*** | [IHE LTW, ILW, SET and RAD SWF](#orders-and-reports-ihe-ltw-ilw-set-and-rad-scheduled-workflow) |
 | **Closed loop** | How does a report find its way back to the order? | [The closed loop](#the-closed-loop) |
 | **Several related loops** | Work passes from laboratory to laboratory and to analysers | [Several closed, related loops](#several-closed-related-loops) |
@@ -83,7 +85,7 @@ data sections are in chapter 7.
 | | ***Care plan coordination*** | [IHE DCP and DCTM](#care-plan-coordination-ihe-dcp-and-dctm) |
 | **Shared care plan and care team** | Many practitioners plan one patient's care, each in their own system | [One plan, one team](#one-plan-one-team) |
 | **Process and data branches** | Workflow and information requirements pull towards different standards | [Process and data: two branches](#process-and-data-two-branches) |
-| **Follow the IHE process** | How the analysis becomes tested, working systems | [Recommendation: follow the IHE process](#recommendation-follow-the-ihe-process) |
+| **Follow the IHE process** | How the analysis becomes tested, working systems | [Recommendation: follow the IHE process](06-Delivery.md#recommendation-follow-the-ihe-process) |
 {:.grid}
 
 ## Background
@@ -124,8 +126,9 @@ and several LIMS.
 Before any order or report, three patterns from Eric Evans's *Domain-Driven
 Design* (2003) decide how the analysis is divided up and how it is written
 down. They are **strategic** patterns: they apply to the whole network, not to
-one message. Together they guard against the most common anti-pattern in
-health software, the [Big Ball of Mud](#anti-pattern-big-ball-of-mud).
+one message. Together they guard against the two most common anti-patterns in
+health software, the [Big Ball of Mud](#anti-pattern-big-ball-of-mud) and
+[Boil the Ocean](#anti-pattern-boil-the-ocean).
 
 ### Ubiquitous Language
 
@@ -152,11 +155,11 @@ ambiguous, the team agrees one meaning, or two words.
   [Chapter 4: FIT, one test in two pathways](04-ClinicalPathways.md#step-1-fit-one-test-in-two-pathways)).
 - **Template, archetype and composition** mean something different to each
   informatics and engineering group (see
-  [Chapter 24: a ubiquitous language problem](24-InformaticsModels.md#a-ubiquitous-language-problem)).
+  [Chapter 25: a ubiquitous language problem](25-InformaticsModels.md#a-ubiquitous-language-problem)).
 
 **In practice.** The canonical data model names each data item in words people
 already use, and maps it to HL7 v2 and FHIR (see
-[Chapter 7](07-CoreDataModel.md)). A ubiquitous language holds only **inside**
+[Chapter 8](08-CoreDataModel.md)). A ubiquitous language holds only **inside**
 a bounded context: across a whole region, one meaning per word is not
 achievable.
 
@@ -184,8 +187,8 @@ laboratory service:
 |---|---|---|
 | Genomic testing and interpretation | Core | Variant analysis and the genomic report |
 | Order management | Supporting | [Closed loops](#the-closed-loop), [order types](#who-raises-the-order-order-types), [reflex orders](#orders-the-laboratory-raises-reflex-orders) |
-| Specimen tracking | Supporting | [IHE SET](#following-the-specimen-ihe-specimen-event-tracking) and [GS1](10-TrackingTheWagons.md) |
-| Directory and routing | Supporting | [Which station takes which train](09-DirectoryServicesAndRouting.md) |
+| Specimen tracking | Supporting | [IHE SET](#following-the-specimen-ihe-specimen-event-tracking) and [GS1](11-TrackingTheWagons.md) |
+| Directory and routing | Supporting | [Which station takes which train](10-DirectoryServicesAndRouting.md) |
 | Patient identity | Generic | NHS Number, PDS, [IHE PIX](#patient-demographics-ihe-pix) |
 | Terminology | Generic | SNOMED CT, LOINC |
 | Messaging and document sharing | Generic | The [infrastructure](02-DistributedIntegrationPatterns.md) of Chapter 2 |
@@ -232,12 +235,12 @@ a translation at each edge (an **Anti-Corruption Layer**).
   LTW (see [several closed, related loops](#several-closed-related-loops)).
 
 **In practice.** In this handbook the translation at each boundary is the
-ROX's [Message Translator](06-ImplementationPatterns.md#2-message-translator-any-format-in-the-regional-standard-out).
+ROX's [Message Translator](07-ImplementationPatterns.md#2-message-translator-any-format-in-the-regional-standard-out).
 The rest of the Domain Driven Design vocabulary, aggregates, commands, domain
 events and read models, is in
-[Chapter 24: Domain Driven Design, the hidden bridge](24-InformaticsModels.md#3-domain-driven-design-the-hidden-bridge),
+[Chapter 25: Domain Driven Design, the hidden bridge](25-InformaticsModels.md#3-domain-driven-design-the-hidden-bridge),
 and bounded contexts as data domains in
-[Chapter 19](19-DataEngineeringPatterns.md#1-domain-ownership-the-source-owns-the-data).
+[Chapter 20](20-DataEngineeringPatterns.md#1-domain-ownership-the-source-owns-the-data).
 
 ### Anti-pattern: Big Ball of Mud
 
@@ -277,6 +280,28 @@ patterns keep it that way: [subdomains](#subdomain) to divide the problem,
 [ubiquitous language](#ubiquitous-language) within each. See
 [Chapter 3: own task, one up, two up](03-ClinicalProcess.md#own-task-one-up-two-up).
 
+### Anti-pattern: Boil the Ocean
+
+**Problem.** The opposite failure to the Big Ball of Mud. Instead of growing
+without boundaries, a team tries to cover everything before it delivers
+anything: every pathway, every practitioner's need, one model for the whole of
+health. The work never finishes. An application team that tries it stalls;
+one that doesn't is blamed for what it left out.
+
+**In health.** Each team should solve its own problem well, inside its own
+[bounded context](#bounded-context). The screening FIT result is an example:
+designed for the screening programme and the patient letter, it is a coded
+outcome, the right answer in that context. The laboratory value and the
+practitioner's need to reinterpret it belong to other contexts (see
+[Chapter 6: why not go straight to the technology?](06-Delivery.md#why-not-go-straight-to-the-technology)).
+
+**The way out.** Don't ask one team to boil the ocean; divide it. The analysis
+one up and two up finds the [subdomains](#subdomain) and the boundaries once,
+across the pathway, so that each team can deliver its own part and trust that
+the parts fit. Health standards already work this way: IHE and HL7 split
+health into domains rather than modelling it all at once (see
+[Chapter 25: bounded contexts](25-InformaticsModels.md#bounded-contexts)).
+
 ### Five subdomains, standardised by IHE and HL7
 
 The rest of this chapter is five worked examples of the strategic patterns.
@@ -290,10 +315,10 @@ between them.
 
 | Subdomain | Type | Bounded contexts (IHE actors) | Published Language (IHE profiles) | Built in |
 |---|---|---|---|---|
-| [Orders and reports](#orders-and-reports-ihe-ltw-ilw-set-and-rad-scheduled-workflow) | Supporting | Order Placer, Order Filler, Automation Manager, Specimen Event Tracker | LTW, ILW, SET (PaLM); Scheduled Workflow (RAD) | [Part 2](06-ImplementationPatterns.md) |
-| [Patient administration](#patient-administration-ihe-pix-pdq-and-pam) | Generic | Patient Identity Source, PIX Manager, PIX Consumer, Patient Encounter Supplier and Consumer | PIX, PDQ, PAM (ITI) | [Chapter 7: the patient wagon](07-CoreDataModel.md#the-patient-wagon) |
-| [Cross-enterprise document sharing](#cross-enterprise-document-sharing-ihe-xds-xca-and-mhd) | Generic | Document Source, Document Registry, Document Repository, Document Consumer | XDS, XCA, MHD (ITI); XDS-I, XCA-I (RAD) | [Chapter 17](17-DocumentAndDataSharingInfrastructure.md) |
-| [Cross-enterprise data access](#cross-enterprise-data-access-ihe-qedm-ihe-mxde-and-hl7-ipa) | Generic | Clinical Data Source, Clinical Data Consumer, Data Element Extractor | QEDm (PCC), mXDE (ITI); HL7 IPA | [Chapter 12](12-APIImplementationPatterns.md) |
+| [Orders and reports](#orders-and-reports-ihe-ltw-ilw-set-and-rad-scheduled-workflow) | Supporting | Order Placer, Order Filler, Automation Manager, Specimen Event Tracker | LTW, ILW, SET (PaLM); Scheduled Workflow (RAD) | [Part 2](07-ImplementationPatterns.md) |
+| [Patient administration](#patient-administration-ihe-pix-pdq-and-pam) | Generic | Patient Identity Source, PIX Manager, PIX Consumer, Patient Encounter Supplier and Consumer | PIX, PDQ, PAM (ITI) | [Chapter 8: the patient wagon](08-CoreDataModel.md#the-patient-wagon) |
+| [Cross-enterprise document sharing](#cross-enterprise-document-sharing-ihe-xds-xca-and-mhd) | Generic | Document Source, Document Registry, Document Repository, Document Consumer | XDS, XCA, MHD (ITI); XDS-I, XCA-I (RAD) | [Chapter 18](18-DocumentAndDataSharingInfrastructure.md) |
+| [Cross-enterprise data access](#cross-enterprise-data-access-ihe-qedm-ihe-mxde-and-hl7-ipa) | Generic | Clinical Data Source, Clinical Data Consumer, Data Element Extractor | QEDm (PCC), mXDE (ITI); HL7 IPA | [Chapter 13](13-APIImplementationPatterns.md) |
 | [Care plan coordination](#care-plan-coordination-ihe-dcp-and-dctm) | Supporting | Care Plan Contributor, Care Plan Service, Care Team Contributor, Care Team Service | DCP, DCTM (PCC) | [Chapter 4: linking the loops](04-ClinicalPathways.md#same-principles-wider-scope) |
 {:.grid}
 
@@ -337,7 +362,7 @@ The wagon names are the FHIR resource names, but the wagons are the same
 whichever locomotive pulls them: HL7 v2 `OML_O21` and `ORU_R01`, or FHIR.
 Between the two trains, the laboratory also announces that it has accepted
 or rejected the order, quoting the same number: see
-[Chapter 8: event notifications](08-EventNotifications.md).
+[Chapter 9: event notifications](09-EventNotifications.md).
 
 The NW Genomics Implementation Guide describes this loop, IHE LTW LAB-1 and LAB-3, as a FHIR
 workflow definition:
@@ -380,7 +405,7 @@ report (`R01`), whose payload is the point. **Signals** mark the points where th
 collected (`S39`), dispatched (`S41`), arrived (`S42`), accepted (`S43`) or rejected (`S44`). A signal
 carries little beyond the fact that it happened, and anyone interested, such as a Specimen Event Tracker,
 can wait for it; see
-[Chapter 8: signals, when events are emitted](08-EventNotifications.md#signals-when-events-are-emitted).
+[Chapter 9: signals, when events are emitted](09-EventNotifications.md#signals-when-events-are-emitted).
 The PlanDefinitions and BPMN diagrams in this chapter show both: a BPMN message event is an envelope, and a
 signal event a triangle, filled where it is sent and hollow where it is waited for.
 
@@ -400,7 +425,7 @@ status, as `O51` with the FHIR `Task` status:
   The BPMN diagrams in this chapter have one report per order, so the completion signal is drawn on the
   report step.
 
-See [Chapter 8: Order acceptance uses O51](08-EventNotifications.md#existing-events-and-who-triggers-them).
+See [Chapter 9: Order acceptance uses O51](09-EventNotifications.md#existing-events-and-who-triggers-them).
 
 **Messages persist, at both ends.** A message is a document, and both ends keep its content in their own
 local repository. For the laboratory order (LAB-1, or LAB-35 between laboratories), the Order Placer
@@ -408,7 +433,7 @@ persists the **Order** it sends, and the Order Filler persists the Order it rece
 report (LAB-3, or LAB-36), the laboratory persists the **Report** when it creates it, alongside the order
 it received, and the receiver persists the Report it receives. An Order Placer generally writes its
 orders and reports to a single **Electronic Patient Record (EPR)**, and an Order Filler to a single
-**Laboratory Information Management System (LIMS)**; see [Chapter 24: aggregates](24-InformaticsModels.md#aggregates).
+**Laboratory Information Management System (LIMS)**; see [Chapter 25: aggregates](25-InformaticsModels.md#aggregates).
 In the BPMN diagrams a data store (a cylinder) under a task shows the system the Order or Report is
 written to, and what it keeps.
 
@@ -444,7 +469,7 @@ through the Filler Order Number.
 Laboratories also raise orders of their own, and IHE LTW gives each kind its
 own transaction. In FHIR we tell them apart with `ServiceRequest.intent`; each
 child order points back to its parent through the parent's Filler Order
-Number (see [Chapter 7: the service request wagon](07-CoreDataModel.md#the-service-request-wagon)).
+Number (see [Chapter 8: the service request wagon](08-CoreDataModel.md#the-service-request-wagon)).
 
 | Order type | FHIR intent | IHE transaction | Based on |
 | --- | --- | --- | --- |
@@ -469,7 +494,7 @@ knows its own Order Placer Number, but every report it receives quotes the
 laboratory's Filler Order Number, and so does every order the laboratory
 raises from it. In IHE terms the reflex to another laboratory is sent as an
 ILW sub-order (`LAB-35`), like a [sub-contracted order](#work-sent-to-another-laboratory-sub-contracted-orders); see
-[Chapter 7: closing the loop](07-CoreDataModel.md#closing-the-loop-identifiers)
+[Chapter 8: closing the loop](08-CoreDataModel.md#closing-the-loop-identifiers)
 for the order types and how the parent is carried in HL7 v2 and FHIR, and
 [Pathology to Genomics Reflex](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/PathologyToGenomicsReflex.md) for the use
 case. The NW Genomics Implementation Guide describes the process as a FHIR workflow definition:
@@ -503,7 +528,7 @@ the sub-order's placer number**. Laboratory B adds its own filler number, and
 quotes both on its results, so they come back to the right piece of work. In
 FHIR the sub-order is a `ServiceRequest` with `intent` = `filler-order`,
 based on the original order (see
-[Chapter 7: the service request wagon](07-CoreDataModel.md#the-service-request-wagon)). The NW
+[Chapter 8: the service request wagon](08-CoreDataModel.md#the-service-request-wagon)). The NW
 Genomics Implementation Guide describes the process as a FHIR workflow definition:
 [PlanDefinition: Sub-contracted Order](https://nw-gmsa.github.io/en/PlanDefinition-SubContractedOrder.html).
 
@@ -524,9 +549,9 @@ Sub-contracting is everyday work in NW Genomics. Some orders received in iGene
 are sub-contracted to StarLIMS in Liverpool, cytogenetic results come back
 from another laboratory system as sub-order results, and dWGS sub-orders from
 North East and Yorkshire Genomics are being added. See
-[Chapter 26, Appendix C](26-InformaticsIssues.md#appendix-c-how-organisations-connect-to-the-canonical-model)
+[Chapter 27, Appendix C](27-InformaticsIssues.md#appendix-c-how-organisations-connect-to-the-canonical-model)
 for the current flows, and
-[Chapter 26: the same pathway at local level](26-InformaticsIssues.md#the-same-pathway-at-local-level)
+[Chapter 27: the same pathway at local level](27-InformaticsIssues.md#the-same-pathway-at-local-level)
 for where ILW sits alongside LTW.
 
 #### Following the specimen: IHE Specimen Event Tracking
@@ -540,9 +565,9 @@ from the specimen and its paperwork. Today this is generally a manual process.
 Informer** at each step sends a specimen event (Track Specimen Information, `LAB-40`) to a **Specimen Event Tracker**: collected
 (`S39`), departed (`S41`), arrived (`S42`), accepted (`S43`) or rejected (`S44`), and on through
 processing, storage and disposal. See
-[Chapter 8: existing events, and who triggers them](08-EventNotifications.md#existing-events-and-who-triggers-them)
+[Chapter 9: existing events, and who triggers them](09-EventNotifications.md#existing-events-and-who-triggers-them)
 for the full set of specimen events, and
-[Chapter 10: tracking the wagons](10-TrackingTheWagons.md) for the GS1 barcodes that identify the specimen
+[Chapter 11: tracking the wagons](11-TrackingTheWagons.md) for the GS1 barcodes that identify the specimen
 and its package at each step.
 
 The NW Genomics Implementation Guide describes the process on its
@@ -562,7 +587,7 @@ blood count, urea and electrolytes, liver function) is requested together,
 from one request form and often one sample. Each test is still its own order
 with its own Order Placer Number, because each is reported separately, often
 hours apart. What says they belong together is the **Placer Group Number**
-(`ORC-4`; [chapter 26](26-InformaticsIssues.md#16-order-group-number) calls
+(`ORC-4`; [chapter 27](27-InformaticsIssues.md#16-order-group-number) calls
 it the Order Group Number).
 
 ![Tests ordered together](images/placer_group_trains.svg)
@@ -576,7 +601,7 @@ The group number lets the hospital:
 - **know when the request is complete**: all the tests in the group have
   reported, or the remaining ones are outstanding. The laboratory can announce
   this with a single event for the group: see
-  [Chapter 8: the request is complete](08-EventNotifications.md#example-the-request-is-complete);
+  [Chapter 9: the request is complete](09-EventNotifications.md#example-the-request-is-complete);
 - **handle the request as one** when it is cancelled or the sample is
   rejected.
 
@@ -585,7 +610,7 @@ The same idea appears in genomics, in both directions. A family test (a
 family member, grouped by the referral. And one genomic order can produce
 several reports, such as an early report on a targetable variant and a later
 full panel report, which the group number keeps together. See
-[Chapter 26, 1.6: Order Group Number](26-InformaticsIssues.md#16-order-group-number).
+[Chapter 27, 1.6: Order Group Number](27-InformaticsIssues.md#16-order-group-number).
 
 #### One spell, many orders
 
@@ -602,7 +627,7 @@ unrelated one.
 *Three orders leave the hospital for radiology, pathology and genomics. Each carries an **Encounter** wagon with the same spell number, and so does each report train that comes back. Each order still closes its own loop with its Order Placer Number; the spell number ties the loops together.*
 
 The spell number itself, and how it is carried in HL7 v2 and FHIR, is in
-[Chapter 7: the encounter wagon](07-CoreDataModel.md#the-encounter-wagon).
+[Chapter 8: the encounter wagon](08-CoreDataModel.md#the-encounter-wagon).
 
 #### Reports nobody ordered: unsolicited reports
 
@@ -645,7 +670,7 @@ Filler). They differ inside the department, and in how the results are held and 
 | Order from the department | LAB-2 Filler Order Management | RAD-3 Filler Order Management | **Same pattern**: the department creates or changes the order on its side, with the Order Filler Number |
 | Work inside the department | LAB-4 Work Order Management, LAB-5 Test Results Management (analysers, pipelines) | RAD-4 Procedure Scheduled, RAD-13 Procedure Update, RAD-5 Query Modality Worklist (modalities, DICOM) | Different: specific to each department |
 | Report back | LAB-3 Order Results Management (`ORU_R01`) | RAD-128 Send Imaging Result (Results Distribution, a trial implementation supplement); RAD-28 Structured Report Export (`ORU^R01` from the Report Manager to an Enterprise Report Repository) | Similar purpose, but radiology's report transactions sit outside the SWF.b order loop |
-| Sharing beyond the organisation | IHE XDS and XCA documents, or MHD | IHE XDS-I.b and XCA-I, for example RAD-75 Cross Gateway Retrieve Imaging Document Set, used by the [National Imaging Registry](12-APIImplementationPatterns.md#radiology-national-imaging-registry) | Both build on IHE ITI document sharing |
+| Sharing beyond the organisation | IHE XDS and XCA documents, or MHD | IHE XDS-I.b and XCA-I, for example RAD-75 Cross Gateway Retrieve Imaging Document Set, used by the [National Imaging Registry](13-APIImplementationPatterns.md#radiology-national-imaging-registry) | Both build on IHE ITI document sharing |
 
 **What this means.** The part the two profiles share is the **order lifecycle** between requester and
 department: create, accept or reject, cancel, complete and report, matched on the Order Placer and Order
@@ -672,7 +697,7 @@ Both are recorded centrally, on the hospital PAS or EPR, and every other system 
 needs to hear when they change. Unlike an order or a report, these changes are **signals**: a patient
 registered or updated, a patient admitted, transferred or discharged. Each system that receives one keeps
 its own copy in its local repository. See
-[Chapter 8: existing events, and who triggers them](08-EventNotifications.md#existing-events-and-who-triggers-them).
+[Chapter 9: existing events, and who triggers them](09-EventNotifications.md#existing-events-and-who-triggers-them).
 
 ### Patient demographics: IHE PIX
 
@@ -712,7 +737,7 @@ Each **Patient Encounter Consumer** keeps the encounter in its own repository:
 Outside the hospital the events go through a regional or national service rather than `ITI-31` itself;
 which one is still to be confirmed. The encounter's identifier, the spell number, is what ties a patient's
 orders and reports to the episode: see [one spell, many orders](#one-spell-many-orders) and
-[Chapter 7: the encounter wagon](07-CoreDataModel.md#the-encounter-wagon).
+[Chapter 8: the encounter wagon](08-CoreDataModel.md#the-encounter-wagon).
 
 The NW Genomics Implementation Guide describes this as a FHIR workflow definition:
 [PlanDefinition: Admissions, Transfers and Discharges (IHE PAM)](https://nw-gmsa.github.io/en/PlanDefinition-PatientEncounterManagement.html).
@@ -763,7 +788,7 @@ and organisation, the date and the clinical event.
 - **Bounded Context.** Each Document Source keeps its own model; only the
   document and its metadata cross the boundary. The content can be a PDF or a
   structured document, such as an HL7 Europe Laboratory Report
-  ([Chapter 15](15-EUReportsAndSPR.md)).
+  ([Chapter 16](16-EUReportsAndSPR.md)).
 - **Subdomain.** One registry per community, joined across communities by XCA,
   rather than a new index for each pathway.
 
@@ -775,8 +800,8 @@ the same split.
 
 The infrastructure that implements it, Enterprise Document Sharing,
 Cross-Community Document Sharing and the Health Information Exchange, is in
-[Chapter 17](17-DocumentAndDataSharingInfrastructure.md#enterprise-document-sharing), and
-how shared care records use it in [Chapter 13](13-SharedCareRecordsAndSPR.md).
+[Chapter 18](18-DocumentAndDataSharingInfrastructure.md#enterprise-document-sharing), and
+how shared care records use it in [Chapter 14](14-SharedCareRecordsAndSPR.md).
 
 ## Cross-enterprise data access: IHE QEDm, IHE mXDE and HL7 IPA
 
@@ -815,7 +840,7 @@ exists, and the consumer asks for it.
   UK Core nationally) are that shared vocabulary.
 - **Bounded Context.** Each source keeps its own model and exposes a FHIR API
   over it, an **Open Host Service** in Domain Driven Design terms (see
-  [Chapter 24](24-InformaticsModels.md#3-domain-driven-design-the-hidden-bridge)).
+  [Chapter 25](25-InformaticsModels.md#3-domain-driven-design-the-hidden-bridge)).
 - **Subdomain.** Data access and document sharing are separate subdomains that
   meet at the document. mXDE is the bridge: data extracted from a document keeps
   a link to the document it came from, so a consumer can check the source.
@@ -824,9 +849,9 @@ exists, and the consumer asks for it.
 signed and kept: a composition, or read model. The data is the items inside it,
 at the level of an archetype. A patient record needs both, which is why the EU
 Health Data API offers **document access** and **resource access** side by side
-(see [Chapter 12: REST API](12-APIImplementationPatterns.md#1-rest-api-share-persisted-data-as-resources)).
+(see [Chapter 13: REST API](13-APIImplementationPatterns.md#1-rest-api-share-persisted-data-as-resources)).
 The infrastructure is in
-[Chapter 17: centralised clinical repository](17-DocumentAndDataSharingInfrastructure.md#centralised-a-centralised-clinical-repository).
+[Chapter 18: centralised clinical repository](18-DocumentAndDataSharingInfrastructure.md#centralised-a-centralised-clinical-repository).
 
 ## Care plan coordination: IHE DCP and DCTM
 
@@ -865,7 +890,7 @@ carry out, so the loops of a pathway can be seen together.
   to tie each loop to the plan it belongs to: in FHIR, a request `basedOn` a
   `CarePlan` (see
   [Chapter 4: same principles, wider scope](04-ClinicalPathways.md#same-principles-wider-scope)
-  and [Chapter 26: pathway identifiers](26-InformaticsIssues.md#12-pathway-identifiers)).
+  and [Chapter 27: pathway identifiers](27-InformaticsIssues.md#12-pathway-identifiers)).
 
 The NW Genomics process models use the same FHIR workflow resources to define
 each process, as a `PlanDefinition` (see [the closed loop](#the-closed-loop)).
@@ -935,19 +960,19 @@ bounded context: its own system, its own model, and its own words.*
 
 | Pathway step | From → to | Exchange | Analysis pattern | Where in this handbook |
 |---|---|---|---|---|
-| FIT ordered and reported | GP → pathology → GP | Laboratory order and report | [Closed loop](#the-closed-loop) | [Chapter 7: Core Data Model](07-CoreDataModel.md) |
+| FIT ordered and reported | GP → pathology → GP | Laboratory order and report | [Closed loop](#the-closed-loop) | [Chapter 8: Core Data Model](08-CoreDataModel.md) |
 | Urgent referral | GP → hospital, via eRS | Referral with a minimum dataset | Closed loop; [Ubiquitous Language](#ubiquitous-language): the minimum dataset must mean the same on both sides | [Chapter 4: national ticket offices](04-ClinicalPathways.md#national-ticket-offices) |
 | Triage to straight to test | Triage → endoscopy or CT | Procedure or imaging order | [Order types](#who-raises-the-order-order-types) | [Chapter 5: imaging](#imaging-where-ihe-rad-overlaps-with-ihe-ltw) |
-| Biopsy to histopathology | Endoscopy → histopathology | Order, specimen and report | Closed loop; [specimen tracking](#following-the-specimen-ihe-specimen-event-tracking) | [Chapter 10: Tracking the Wagons](10-TrackingTheWagons.md) |
+| Biopsy to histopathology | Endoscopy → histopathology | Order, specimen and report | Closed loop; [specimen tracking](#following-the-specimen-ihe-specimen-event-tracking) | [Chapter 11: Tracking the Wagons](11-TrackingTheWagons.md) |
 | Tumour tested for Lynch syndrome | Histopathology → Genomic Laboratory Hub | Reflex order | [Reflex order](#orders-the-laboratory-raises-reflex-orders) | [Chapter 4: the DG27 example](04-ClinicalPathways.md#step-3-nice-dg27-the-laboratory-raises-a-reflex-order) |
 | Reports brought together for the MDT | Several laboratories → MDT | Reports from several loops | [Several related loops](#several-closed-related-loops) | [Chapter 5: Cancer MDT](#cancer-mdt-imaging-pathology-and-genomic-reports-together) |
-| Patient told, Faster Diagnosis Standard recorded | Hospital → national | Pathway event | [Bounded Context](#bounded-context): a national measure fed from local events | [Chapter 8: Events](08-EventNotifications.md) |
+| Patient told, Faster Diagnosis Standard recorded | Hospital → national | Pathway event | [Bounded Context](#bounded-context): a national measure fed from local events | [Chapter 9: Events](09-EventNotifications.md) |
 {:.grid}
 
 Read this way, the architecture is not a product choice. The boxes are fixed by who does the
 work, the lines by the pathway's hand-offs, and the [infrastructure](02-DistributedIntegrationPatterns.md)
 of Chapter 2 carries the lines. What the architect chooses is how each line is built: which
-[integration pattern](06-ImplementationPatterns.md), which standard, and which translation at
+[integration pattern](07-ImplementationPatterns.md), which standard, and which translation at
 each boundary. [Chapter 4](04-ClinicalPathways.md#a-bowel-cancer-pathway-one-step-at-a-time) follows the same pathway one up, through treatment and after treatment, and [Chapter 3](03-ClinicalProcess.md) two up, the patient and the practitioners.
 
 ## Process and data: two branches
@@ -989,7 +1014,7 @@ This split helped us recognise four common ways projects go wrong:
 - **Modelling in one standard only.** Discarding a working Base, Core and Specialty stack in one standard to rebuild it in another.
 
 The data branch, and the canonical model where the two meet, are in
-[Chapter 7: Core Data Model](07-CoreDataModel.md).
+[Chapter 8: Core Data Model](08-CoreDataModel.md).
 
 ## Use case examples
 
@@ -1047,7 +1072,7 @@ analysis:
 - **The PTC should be a recipient in its own right.** As an Order Result Tracker it would receive the
   report directly, rather than by forwarding.
 - **The phone calls are missing events.** "Results sent" and "results received" are exactly the workflow
-  events in [Chapter 8: event notifications](08-EventNotifications.md). A prescription change is an
+  events in [Chapter 9: event notifications](09-EventNotifications.md). A prescription change is an
   event too, outside the laboratory workflow.
 - **The PTC has no copy of its own.** The data stores show who keeps the order and the report: the
   Community Nurse or POSCU and the laboratory each keep both. But the report reaches the PTC by email, so
@@ -1055,7 +1080,7 @@ analysis:
   receive the report as a message and keep it.
 - **Unreadable results are a data contract problem.** A report the PTC can't read was sent in a form the
   receiving system doesn't accept: see
-  [Chapter 24: data contracts](24-InformaticsModels.md#data-contracts).
+  [Chapter 25: data contracts](25-InformaticsModels.md#data-contracts).
 
 The NW Genomics Implementation Guide describes this process as a FHIR workflow definition:
 [PlanDefinition: NW Children's Cancer](https://nw-gmsa.github.io/en/PlanDefinition-NWChildrensCancerBloodTest.html).
@@ -1195,12 +1220,12 @@ The as-is process, as far as the handbook describes it:
   automatically: see [one spell, many orders](#one-spell-many-orders).
 - **Gathering by hand is a missing query.** The reports are already persisted in the EPR. Finding them
   for the MDT is a query across repositories, the
-  [API Composition](12-APIImplementationPatterns.md#3-api-composition-one-call-many-systems-one-result)
+  [API Composition](13-APIImplementationPatterns.md#3-api-composition-one-call-many-systems-one-result)
   pattern, or a document search in a shared care record
-  ([Chapter 13](13-SharedCareRecordsAndSPR.md)).
+  ([Chapter 14](14-SharedCareRecordsAndSPR.md)).
 - **The outcome references the reports.** The MDT outcome is a new record, persisted by the MDT system. It
   should refer to the imaging and laboratory reports, not copy them: see
-  [Chapter 4: the MDT outcome](04-ClinicalPathways.md#worked-example-the-mdt-outcome).
+  [Chapter 6: the MDT outcome](06-Delivery.md#worked-example-the-mdt-outcome).
 
 The NW Genomics Implementation Guide describes this process as a draft FHIR workflow definition, to be
 confirmed with an MDT:
@@ -1212,49 +1237,11 @@ confirmed with an MDT:
 the Implementation Guide yet, but is still drawn as a message. The BPMN 2.0 file,
 [PlanDefinition-CancerMDT.bpmn](images/PlanDefinition-CancerMDT.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-CancerMDT&from=05-ProcessModels.html) to view and edit it in your browser.*
 
-## Recommendation: follow the IHE process
+## Next: delivery
 
-This chapter has used cancer pathway examples to get here, but the conclusion
-is not about cancer. Every subdomain above was analysed the same way: start
-from the pathway, find the actors and the hand-offs, reuse a published
-language, and test that it works. That is the **IHE process**, and we
-recommend following it for every health interoperability problem, not only
-this one.
-
-IHE describes it as an annually recurring four-step process
-([IHE Process](https://www.ihe.net/about_ihe/ihe_process/)):
-
-| Step | Who | In this handbook |
-|---|---|---|
-| 1. Clinical and technical experts **define the use cases** for sharing information | Clinicians, business analysts, technical experts | [Chapter 3: the clinical process](03-ClinicalProcess.md), [Chapter 4: clinical pathways](04-ClinicalPathways.md), and the [strategic patterns](#strategic-patterns) of this chapter |
-| 2. Technical experts **write the specifications**, selecting and constraining established standards: IHE Profiles, compiled into the Technical Frameworks | Standards and informatics teams | The [five subdomains](#five-subdomains-standardised-by-ihe-and-hl7), and [Chapter 7: Core Data Model](07-CoreDataModel.md) |
-| 3. Industry **implements** the specifications in its products | Suppliers | Parts 2, 3 and 4 |
-| 4. IHE **tests** the products at supervised **Connectathons**; suppliers publish Integration Statements | Suppliers, with independent monitors | [Chapter 23: Monitoring Network Performance](23-MonitoringNetworkPerformance.md) covers the live network; conformance is tested before it |
-{:.grid}
-
-The cycle repeats each year: what is learnt in testing and deployment becomes
-the next year's use cases. That is [Gall's law](02-DistributedIntegrationPatterns.md#the-journey-evolved-not-designed)
-again: a working system evolved from a simpler working system.
-
-**It needs an owner.** The IHE process works because someone convenes it:
-IHE's domain committees bring users and suppliers together every year. In the
-NHS, the pathways and the subdomains above cross organisations (GP practices,
-Trusts, pathology networks, Genomic Laboratory Hubs, national services), so
-the owner has to be an **NHS cross-organisation owner**. At present there
-isn't one. NHS England's national services are each delivered by their own
-team, to their own scope, and the parts of the model that no single service
-needs for itself, such as the pathway identifiers, fall between them (see
-[Chapter 26: no cross-service owner of the pathway model](26-InformaticsIssues.md#no-cross-service-owner-of-the-pathway-model)).
-
-Until there is one, the same process can be followed at a smaller scale: a
-group of NHS organisations that agree their use cases, write down how they
-use the standards they already have, and ask their suppliers to build and test
-to it together ([Chapter 1: who forms the clearing house?](01-DiagnosticRailNetwork.md#who-forms-the-clearing-house)).
-[Chapter 4: a standards delivery chain](04-ClinicalPathways.md#a-standards-delivery-chain-for-cancer-care)
-shows what that could look like for cancer, with the UK standards groups
-(PRSB, openEHR UK, HL7 UK and IHE UK) each owning one link, and
-[Chapter 26: recommendations](26-InformaticsIssues.md#recommendations) sets out
-what we ask of NHS England.
+The patterns in this chapter are the end of the analysis. [Chapter 6: Delivery](06-Delivery.md)
+turns them into delivery: the split into software engineering, data engineering and health
+informatics that Parts 2 to 5 follow, and why we recommend the IHE process to run it.
 
 ## Worked examples
 
@@ -1264,8 +1251,8 @@ Notebooks that work through this chapter's ideas, shown with their saved outputs
 
 ## Further reading
 
-- [Chapter 7: Core Data Model](07-CoreDataModel.md): what each message carries, and the identifiers that close the loops
-- [Chapter 26, 1.1 to 1.7](26-InformaticsIssues.md#11-the-closed-loop): the closed loop and each pathway identifier in detail
+- [Chapter 8: Core Data Model](08-CoreDataModel.md): what each message carries, and the identifiers that close the loops
+- [Chapter 27, 1.1 to 1.7](27-InformaticsIssues.md#11-the-closed-loop): the closed loop and each pathway identifier in detail
 - [Order Hierarchy - ServiceRequest and Task](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/OrderHierarchyServiceRequestAndTask.md): parent and child orders
 - [Pathology to Genomics Reflex](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/PathologyToGenomicsReflex.md)
 

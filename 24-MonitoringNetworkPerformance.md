@@ -66,7 +66,7 @@ different kinds of engineer:
 
 When openEHR is discussed as a repository, it is a clinical data repository:
 a depot, on the operational side, alongside the EPR. The depots of
-[Chapter 13](13-SharedCareRecordsAndSPR.md) are all on this side of the line.
+[Chapter 14](14-SharedCareRecordsAndSPR.md) are all on this side of the line.
 
 ```mermaid
 flowchart LR
@@ -105,7 +105,7 @@ The two sides answer different questions, so they need different views.
   question. A signal box has a track diagram showing every train on its
   section, updated as each one passes a signal. A live operational dashboard
   of the patient journey works the same way: it is fed by the
-  [events](08-EventNotifications.md#signals-when-events-are-emitted) on the
+  [events](09-EventNotifications.md#signals-when-events-are-emitted) on the
   running line and by the clinical repositories, which are kept up to date as
   care happens. For that, we would use **regional shared care records** and
   the NHS England **Single Patient Record**, not the Federated Data Platform.
@@ -185,7 +185,7 @@ wrong part of the network, and that causes real engineering problems:
   identifier and no order numbers. Used between organisations, they can't
   close the loops the running line needs.
 - **A message treated as the record.** A message is built for the journey,
-  not for keeping (see [Chapter 13](13-SharedCareRecordsAndSPR.md#messages-move-depots-keep)).
+  not for keeping (see [Chapter 14](14-SharedCareRecordsAndSPR.md#messages-move-depots-keep)).
   A depot or register that stores messages as they arrive, rather than the
   documents or data they carry, inherits every quirk of the journey.
 
@@ -223,7 +223,7 @@ one:
   hospital spell identifier and the order numbers are what join a record in a
   trust's system to its messages and to downstream data. Identifier problems
   upstream, such as a false merge, carry straight into every downstream copy
-  (see [Chapter 7](07-CoreDataModel.md#the-patient-wagon)).
+  (see [Chapter 8](08-CoreDataModel.md#the-patient-wagon)).
 - **Genomics needs to be modelled.** The FDP Canonical Data Model has no
   objects for genomic orders, specimens, variants or genomic reports. Genomic
   results would appear only as a generic test result or a document. The HL7
@@ -252,7 +252,7 @@ most likely to cause mapping errors.
 ### The wagons at the clearing house
 
 The same wagons that travel on the running line
-([Chapter 7](07-CoreDataModel.md)) arrive at the clearing house as copies,
+([Chapter 8](08-CoreDataModel.md)) arrive at the clearing house as copies,
 usually through overnight ETL, and are flattened into analytic tables. Most of
 them have somewhere to go, but not every label survives the journey:
 
@@ -302,4 +302,4 @@ The FDP mappings are from
 - [Annex B: the NHS FDP Canonical Data Model and the upstream operational models](AnnexB-FDPCanonicalDataModel.md): the full comparison, including OMOP
 - [NE&Y Management Information (ctDNA)](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/NEYManagementInformation.md): the monitoring feed to NE&Y
 - [Data Security: upstream of registries and data lakes](https://nw-gmsa.github.io/en/DataSecurity.html#upstream-of-registries-and-data-lakes)
-- [Chapter 4, Part 2: Making it work](04-ClinicalPathways.md#making-it-work) (secondary uses: NDRS mapping COSD, Cancer Waiting Times and SACT)
+- [Chapter 6, Part 2: Making it work](06-Delivery.md#making-it-work) (secondary uses: NDRS mapping COSD, Cancer Waiting Times and SACT)

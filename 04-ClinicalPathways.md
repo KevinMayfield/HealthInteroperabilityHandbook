@@ -57,15 +57,15 @@ Each part of a pathway points to a typical analysis output:
 |---|---|---|---|
 | Steps, in order | What happens, and what triggers each step? | Current and future process narrative; **BPMN** process diagrams | [Chapter 5](05-ProcessModels.md) |
 | Roles and services | Who does each step, and in which organisation? | Swimlanes per organisation or role; actor and transaction diagrams | [Chapter 5](05-ProcessModels.md#a-process-model-mapped-to-ihe-ltw) |
-| Hand-offs between organisations | Where does work or information pass to someone else? | The exchanges between systems: orders, reports, notifications | [Chapter 6](06-ImplementationPatterns.md) |
+| Hand-offs between organisations | Where does work or information pass to someone else? | The exchanges between systems: orders, reports, notifications | [Chapter 7](07-ImplementationPatterns.md) |
 | Decisions and rules | Which criteria choose the next step? | **DMN** decision tables, such as reflex testing rules | [Chapter 5: reflex orders](05-ProcessModels.md#orders-the-laboratory-raises-reflex-orders) |
-| Target timings | How quickly must each step happen, and who is told when it doesn't? | Task and state models; event notifications and alerts | [Chapter 8](08-EventNotifications.md), [Chapter 9](09-DirectoryServicesAndRouting.md#subscriptions-the-receiver-decides) |
-| Information needed at each step | What must the next person know to act? | Information requirements, then a data model | [Chapter 7](07-CoreDataModel.md) |
-| Outcomes | How do we know the pathway worked? | Use case narratives and user stories, with testable statements | [Below](#process-modelling-in-parallel-with-the-information-path) |
+| Target timings | How quickly must each step happen, and who is told when it doesn't? | Task and state models; event notifications and alerts | [Chapter 9](09-EventNotifications.md), [Chapter 10](10-DirectoryServicesAndRouting.md#subscriptions-the-receiver-decides) |
+| Information needed at each step | What must the next person know to act? | Information requirements, then a data model | [Chapter 8](08-CoreDataModel.md) |
+| Outcomes | How do we know the pathway worked? | Use case narratives and user stories, with testable statements | [Chapter 6](06-Delivery.md#process-modelling-in-parallel-with-the-information-path) |
 {:.grid}
 
-[Process modelling, in parallel with the information path](#process-modelling-in-parallel-with-the-information-path),
-later in this chapter, lists these business analysis products in full, with cancer care examples.
+[Chapter 6: process modelling, in parallel with the information path](06-Delivery.md#process-modelling-in-parallel-with-the-information-path)
+lists these business analysis products in full, with cancer care examples.
 
 ## A bowel cancer pathway, one step at a time
 
@@ -476,7 +476,7 @@ recurs on any pathway, which [Chapter 5](05-ProcessModels.md) describes as a reu
 | [3. DG27](#step-3-nice-dg27-the-laboratory-raises-a-reflex-order) | The laboratory raises an order itself | [Reflex order](05-ProcessModels.md#orders-the-laboratory-raises-reflex-orders), [order types](05-ProcessModels.md#who-raises-the-order-order-types) |
 | [4. Genetic counselling](#step-4-genetic-counselling-across-regions) | A referral with no national booking service; relatives in other regions | Referral; [patient administration](05-ProcessModels.md#patient-administration-ihe-pix-pdq-and-pam) across regions |
 | [5. MDT](#step-5-the-mdt-evaluation-and-a-new-plan) | Reports from several loops brought together; one plan | [Several related loops](05-ProcessModels.md#several-closed-related-loops); [document sharing](05-ProcessModels.md#cross-enterprise-document-sharing-ihe-xds-xca-and-mhd); [care plan coordination](05-ProcessModels.md#care-plan-coordination-ihe-dcp-and-dctm) |
-| [6. Treatment and after](#step-6-treatment-and-after-treatment-loops-in-parallel) | Loops in parallel over months, each result to several people | [Data access](05-ProcessModels.md#cross-enterprise-data-access-ihe-qedm-ihe-mxde-and-hl7-ipa); [care plan coordination](05-ProcessModels.md#care-plan-coordination-ihe-dcp-and-dctm); [events](08-EventNotifications.md) |
+| [6. Treatment and after](#step-6-treatment-and-after-treatment-loops-in-parallel) | Loops in parallel over months, each result to several people | [Data access](05-ProcessModels.md#cross-enterprise-data-access-ihe-qedm-ihe-mxde-and-hl7-ipa); [care plan coordination](05-ProcessModels.md#care-plan-coordination-ihe-dcp-and-dctm); [events](09-EventNotifications.md) |
 {:.grid}
 
 ## The same bricks, a bigger build
@@ -555,15 +555,15 @@ flowchart LR
 ```
 
 Most of these are the **closed-loop referrals** described in
-[chapter 7](07-CoreDataModel.md#closing-the-loop-identifiers)
-and [chapter 26](26-InformaticsIssues.md#11-the-closed-loop): a request goes
+[chapter 8](08-CoreDataModel.md#closing-the-loop-identifiers)
+and [chapter 27](27-InformaticsIssues.md#11-the-closed-loop): a request goes
 out, it is accepted or rejected, and an outcome comes back to whoever made the
 request. A blood test, a dietetic referral and a falls referral differ in
 their content, not in their shape.
 
 | Loop | Triggered by | Request | Outcome | Same brick as |
 |---|---|---|---|---|
-| Pathology and genomics | Referral, reflex from pathology | Laboratory order (`LAB-1`, `OML_O21`) | Laboratory report (`LAB-3`, `ORU_R01`) | IHE LTW and ILW ([chapter 7](07-CoreDataModel.md)) |
+| Pathology and genomics | Referral, reflex from pathology | Laboratory order (`LAB-1`, `OML_O21`) | Laboratory report (`LAB-3`, `ORU_R01`) | IHE LTW and ILW ([chapter 8](08-CoreDataModel.md)) |
 | Staging imaging | Diagnosis, MDT | Imaging order (`RAD-2`, `OMG_O19`) | Imaging report (`ORU_R01`) | IHE RAD, same order and report pattern |
 | Dietetics | Diagnosis, planned surgery | Referral (`ServiceRequest`, `REF_I12`) | Clinic letter (Transfer of Care, `MDM_T02`) | IHE 360X closed-loop referral |
 | Genetic counselling | Genomic result | Referral | Clinic letter, family letter | IHE 360X closed-loop referral |
@@ -601,9 +601,9 @@ That has two consequences for the network:
 
 - **Connect to each ticket office once.** A Trust shouldn't build a separate
   connection to eRS, EPS and GOMS, each in its own style
-  ([chapter 26, 2.1](26-InformaticsIssues.md#21-one-cancer-pathway-many-national-services)).
+  ([chapter 27, 2.1](27-InformaticsIssues.md#21-one-cancer-pathway-many-national-services)).
   The regional integration engine's
-  [Messaging Gateway](06-ImplementationPatterns.md#4-messaging-gateway-one-way-to-reach-every-external-api)
+  [Messaging Gateway](07-ImplementationPatterns.md#4-messaging-gateway-one-way-to-reach-every-external-api)
   can do it once for everyone, and translate to the same wagons.
 - **Not every journey has a ticket office.** eRS is only available to GPs, so
   a hospital-to-hospital referral, such as genomics to genetic counselling, or
@@ -617,14 +617,14 @@ the principles of Parts 2 and 3 still apply:
 
 | Principle | Chapter | On a cancer pathway |
 |---|---|---|
-| **Agree the gauge**, standard wagons | [7](07-CoreDataModel.md) | Every loop uses the same order and report shape. Only the content changes: TNM staging and synoptic pathology are new cargo in standard wagons |
-| **One engine per region**, connected as a mesh | [6](06-ImplementationPatterns.md) | Loops cross Trusts, community services, GLHs and regions without a new connection for each |
-| **Directory and routing** | [9](09-DirectoryServicesAndRouting.md) | Which dietetic or falls service covers this patient's address, as well as which lab takes which test |
-| **Identify the patient**, NHS Number and MRN | [7](07-CoreDataModel.md#the-patient-wagon) | The same patient, matched in every organisation the pathway touches |
-| **Station announcements** | [8](08-EventNotifications.md) | Pathway events as well as test events: diagnosis communicated, MDT outcome agreed, deterioration flagged. One event model, several carriers |
-| **Depots and yards**: shared care records, NRL, UGR | [13](13-SharedCareRecordsAndSPR.md) | Each loop only shares its report between two parties. The yards are where every loop's reports become visible to the whole care team |
-| **The telegraph** | [23](23-MonitoringNetworkPerformance.md) | Cancer Waiting Times and the Faster Diagnosis Standard measured from the same events, not re-keyed |
-| **Tracking the wagons** | [10](10-TrackingTheWagons.md) | Biopsies and blood samples followed from collection to the lab |
+| **Agree the gauge**, standard wagons | [7](08-CoreDataModel.md) | Every loop uses the same order and report shape. Only the content changes: TNM staging and synoptic pathology are new cargo in standard wagons |
+| **One engine per region**, connected as a mesh | [6](07-ImplementationPatterns.md) | Loops cross Trusts, community services, GLHs and regions without a new connection for each |
+| **Directory and routing** | [9](10-DirectoryServicesAndRouting.md) | Which dietetic or falls service covers this patient's address, as well as which lab takes which test |
+| **Identify the patient**, NHS Number and MRN | [7](08-CoreDataModel.md#the-patient-wagon) | The same patient, matched in every organisation the pathway touches |
+| **Station announcements** | [8](09-EventNotifications.md) | Pathway events as well as test events: diagnosis communicated, MDT outcome agreed, deterioration flagged. One event model, several carriers |
+| **Depots and yards**: shared care records, NRL, UGR | [13](14-SharedCareRecordsAndSPR.md) | Each loop only shares its report between two parties. The yards are where every loop's reports become visible to the whole care team |
+| **The telegraph** | [23](24-MonitoringNetworkPerformance.md) | Cancer Waiting Times and the Faster Diagnosis Standard measured from the same events, not re-keyed |
+| **Tracking the wagons** | [10](11-TrackingTheWagons.md) | Biopsies and blood samples followed from collection to the lab |
 
 The one thing the pathway adds is a way of **linking the loops together**. A
 single loop is held together by its order numbers. A pathway needs an
@@ -633,7 +633,7 @@ plan each loop belongs to, so the MDT can see all of them together. In FHIR,
 each request can point to the care plan it fulfils (`basedOn` a `CarePlan`,
 or an `EpisodeOfCare`). HL7 v2 has the spell number and the order group
 number, but nothing that spans a whole cancer pathway. See
-[chapter 26, 1.2: pathway identifiers](26-InformaticsIssues.md#12-pathway-identifiers)
+[chapter 27, 1.2: pathway identifiers](27-InformaticsIssues.md#12-pathway-identifiers)
 and the
 [executive summary on pathway identifiers](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/handbook-archive/OlderDocuments/NHSEnglandChangeRequest-ExecutiveSummary.md).
 
@@ -642,21 +642,21 @@ and the
 Because the bricks are standard, adding a new loop to the pathway is assembly.
 A dietetic referral or a falls referral needs its content agreed (what the
 dietitian or the falls team needs to know, captured as a
-[data requirements model](07-CoreDataModel.md#the-data-contract)),
+[data requirements model](08-CoreDataModel.md#the-data-contract)),
 but it reuses the same order and report shape, the same identifiers, the same
 announcements, the same engine and the same yards. Nothing new has to be
 built underneath it.
 
 What the pathway does need is the instructions: which loops run when, what
 triggers them and who must be told. That is the process model in
-[the standards delivery chain](#a-standards-delivery-chain-for-cancer-care), the BPMN
+[the standards delivery chain](06-Delivery.md#a-standards-delivery-chain-for-cancer-care), the BPMN
 diagrams and DMN decision tables. In Lego terms it is the instruction booklet;
 in railway terms it is the timetable, with connecting trains, some running at
 the same time. Either way, it is written against bricks and rolling stock that
 already exist.
 
 It also explains the pitfall
-[the delivery chain warns about](#pitfalls): **over-specialising**. If cancer work builds
+[the delivery chain warns about](06-Delivery.md#pitfalls): **over-specialising**. If cancer work builds
 its own bricks, the next complex pathway (heart failure, frailty, maternity)
 has to build them again. If it strengthens the shared ones, the next pathway
 gets them for free.
@@ -670,316 +670,6 @@ exists because a step in a pathway hands work or information to someone else. An
 designed without a pathway behind it, "send the data and someone will use it", is often an
 anti-pattern: the data arrives with no process to act on it, no one responsible for it, and no
 loop to close (see [Chapter 5: The closed loop](05-ProcessModels.md#the-closed-loop)).
-
-## From pathway to technical patterns
-
-The delivery approach this handbook follows is, in effect, the **IHE methodology**: analysis
-first (use cases, actors and process flows, as in IHE Volume 1), then the transactions and
-content that implement them (Volumes 2 and 3). That is closer to waterfall than to agile. In our
-view, agile delivery across the whole NHS would be difficult: a pathway crosses many
-organisations, each with its own suppliers, procurement and timelines, and the agreement between
-them has to come before the build.
-
-```mermaid
-flowchart LR
-    P["Clinical pathway<br/>NICE, GIRFT, screening<br/>Chapter 4<br/><i>why</i>"] --> M["Analysis patterns<br/>BPMN, DMN<br/>Chapter 5<br/><i>what</i>"]
-    M --> T["Technical patterns<br/>Parts 2 and 3<br/><i>how</i>"]
-```
-
-[A standards delivery chain](#a-standards-delivery-chain-for-cancer-care), below,
-shows the whole chain for cancer care, with who leads each link.
-
-## A standards delivery chain for cancer care
-
-> **The general recommendation** is in
-> [Chapter 5: follow the IHE process](05-ProcessModels.md#recommendation-follow-the-ihe-process),
-> which applies to any pathway and notes that it needs an NHS
-> cross-organisation owner, which the NHS does not have at present. This section
-> is one example of it, worked through for cancer with the UK standards groups.
-
-How a cancer pathway could be standardised end to end by joining up the UK
-groups that already exist: **PRSB**, **openEHR UK**, **HL7 UK** and **IHE UK**.
-Each organisation owns one link in a delivery chain, and each link ends in a
-named artefact that becomes the input to the next. **Process** (workflow) and
-**information** (content) are modelled in parallel lanes and reconciled in a
-single interoperability model, following the pattern in
-[How To Engineer Interoperability](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/handbook-archive/OlderDocuments/HowToEngineerInteroperability.md). It
-also shows where the European **Laboratory**, **Hospital Discharge** and
-**Imaging Reports** fit.
-
-![A standards delivery chain for UK cancer care](images/cancer-standards-chain.svg)
-
-### The principle: one link, one owner, one artefact
-
-Interoperability rarely fails because the standards don't exist. It fails
-because the people who define *what* information matters, *how* it is
-structured, *how* it moves and *how* systems coordinate work on separate
-timelines with separate backlogs, and their outputs drift apart. Typical
-examples are clinical headings that drift away from the FHIR profiles meant
-to carry them, and openEHR templates and FHIR logical models that end up
-competing.
-
-### The chain
-
-| Link | Lead | Question answered | Artefact handed on | Cancer example |
-|---|---|---|---|---|
-| **Need and scope** | NHS England cancer programme, Cancer Alliances, NDRS | Which problem are we solving, and for whom? | Clinical pathway, use cases, outcome measures | "The MDT outcome isn't reliably available to the GP and the treating trust within 24 hours" |
-| *Process lane:* **Workflow requirements** | Clinicians and business analysts (Cancer Alliances, trusts) | How does the work actually happen today, and how should it happen? | Current and future process, actors, user stories | Who prepares the MDT list, who records the decision, who must be told and by when |
-| *Process lane:* **Process model** | **IHE UK** (Volume 1, analysis and design) | Which actors, tasks, decisions and hand-offs make up the workflow? | BPMN, DMN, actor/transaction and sequence diagrams, task state models | MDT preparation → discussion → outcome → notification, as BPMN; referral triage rules as DMN |
-| *Information lane:* **Information requirements** | **PRSB** | What do clinicians and patients need, in their own words? | Clinically endorsed headings, definitions and cardinality | MDT outcome, cancer referral, care plan / end-of-treatment summary, aligned with COSD and RCPath datasets |
-| *Information lane:* **Data model** | **openEHR UK** | How exactly is each concept structured and coded? | Archetypes and templates in CKM, SNOMED CT bindings | TNM staging, histopathology synoptic, MDT decision, SACT regimen, performance status |
-| **Interoperability model** (lanes rejoin) | **HL7 UK** (with NHS England for UK Core) and **IHE UK** (Volumes 2 and 3) | How do the workflow and the content travel between systems? | FHIR IG on UK Core, HL7 v2 where needed, IHE transactions and content mapping, UK national extensions, openEHR ↔ FHIR mapping | Condition, Observation (stage, biomarkers), CarePlan, DiagnosticReport, Task; XTB-WD, MHD / XDS, PIXm / PDQm, IUA / ATNA; mCODE as an international reference |
-| **Test and assure** | IHE UK Connectathons, HL7 UK FHIR events, NHS England conformance | Does it work across vendors? | Test scripts, reference implementations, integration statements | Multi-vendor MDT scenario: PAS → MDT system → EPR → GP → shared care record |
-| **Approve and adopt** | NHS England / DAPB, Cancer Alliances, techUK | Is it mandated, funded and procured? | Information standard notice, procurement clauses, rollout plan | MDT outcome exchange written into Cancer Alliance and ICS procurement |
-
-```mermaid
-flowchart LR
-    N[Need and scope<br/>NHSE, Cancer Alliances, NDRS]
-    subgraph PL [Process lane]
-        W[Workflow requirements<br/>Clinicians, BAs] --> PM[Process model<br/>IHE UK Volume 1<br/>BPMN, DMN, actors]
-    end
-    subgraph IL [Information lane]
-        P[Information requirements<br/>PRSB] --> O[Data model<br/>openEHR UK]
-    end
-    N --> W
-    N --> P
-    PM -. inform each other .- O
-    PM --> IM[Interoperability model<br/>HL7 UK + IHE UK Vol 2/3]
-    O --> IM
-    IM --> T[Test and assure<br/>Connectathons, conformance]
-    T --> A[Approve and adopt<br/>NHSE / DAPB, techUK]
-    T -. defects return to the owning link .-> PM
-    T -. defects return to the owning link .-> P
-    EU[EU references<br/>Xt-EHR, HL7 Europe, IHE Europe] -. align, don't copy .-> IM
-```
-
-### Process modelling, in parallel with the information path
-
-Data models alone don't tell an implementer *when* information is created,
-*who* is responsible for it, or *what happens next*. A technically correct
-FHIR exchange can still fail clinically if the workflow it supports was
-never agreed. So the process lane runs **alongside** the information lane,
-not after it, both starting from the same clinical pathway.
-
-This is IHE **Volume 1** (analysis and design) work, carried out with
-clinicians and business analysts. IHE UK owns it, but it is not limited to
-re-using published IHE profiles: for a new pathway it produces the business
-analysis products first, then looks for existing profiles that fit.
-
-**Business analysis products**
-
-| Product | Purpose | Cancer example |
-|---|---|---|
-| Current and future process narrative | What happens today, including workarounds, and what will change | MDT lists compiled by hand from several PAS and LIMS sources |
-| **BPMN** collaboration / process diagrams | Tasks, hand-offs and responsibilities across organisations (swimlanes per organisation or role) | Referral → triage → diagnostics → MDT → treatment decision → GP notification |
-| **DMN** decision tables | Business rules kept separate from the process | Faster Diagnosis Standard triage, reflex testing rules, who must be notified of an MDT outcome |
-| Actor / transaction diagrams | Which systems take which roles, mapped to IHE actors | MDT system as XTB-WD Workflow Manager; EPR as Document Source; shared care record as Document Repository |
-| Sequence diagrams | Order and timing of interactions | MDT outcome published, notification sent, GP retrieves document |
-| Task / state models | Lifecycle of the work item | MDT case: requested → scheduled → discussed → outcome agreed → patient informed |
-| Use case narratives and user stories | Testable statements for each actor | "As a GP, I receive the MDT outcome within 24 hours of the meeting" |
-
-The process model then selects or defines IHE **Volume 2** transactions, and
-the information lane supplies **Volume 3** content. Where an existing IHE or
-regional Volume 1 pattern fits, such as XDW / XTB-WD for tumour boards or
-the regional [Laboratory Testing Workflow](https://nw-gmsa.github.io/en/LTW.html)
-and [Inter Laboratory Workflow](https://nw-gmsa.github.io/en/ILW.html), it is
-reused rather than redrawn. BPMN models can also become executable, for
-example through FHIR `Task` and `PlanDefinition`, or IHE XDW workflow
-documents.
-
-**The lanes inform each other.** The process model shows which information is
-needed at each step, which often adds or removes PRSB headings. The data model
-shows which states and identifiers the workflow must carry. They are
-reconciled formally in the **interoperability model**, the step most likely
-to surface genuine disagreements, so the joint board should expect and plan
-for them rather than assume they will resolve themselves.
-
-### Practicalities: what each stage adds
-
-The chain rarely starts from a blank sheet. Each stage adds a different kind
-of value on top of what is already running, and each is worth having on its
-own.
-
-| Stage | What it usually looks like in practice | What it adds | Limits |
-|---|---|---|---|
-| **Process lane** (workflow) | Often **already delivered**: HL7 v2 orders and results (`OML`/`ORM`, `ORU_R01`) and **PDF reports** sent as `MDM_T02`, point to point through trust and regional integration engines | Writes down the workflow that already works, then standardises the actors, triggers, routing and identifiers, and closes the order-to-report loop | Content is mostly narrative or PDF, every sender does it slightly differently, and messages only go to recipients known in advance |
-| **Information lane** (content) | **Structured, coded data**: SNOMED CT, LOINC, TNM staging, synoptic pathology | Data can be used for MDT preparation, decision support, COSD and research rather than only read. It can often be carried in the existing HL7 v2 messages as coded `OBX` segments, so it adds value without changing the transport (see [Narrative Reports and Discrete Results](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/proposals/NarrativeAndDiscreteResults.md)) | Still messaging: the sender decides who receives the data, and each recipient keeps its own copy |
-| **FHIR + IHE** (interoperability model) | **Data sharing** through the [HL7 Europe Health Data API](https://hl7.eu/fhir/health-data-api/1.0.0-ballot/en/): document access (IHE MHD ITI-67 / ITI-68, publication via ITI-105), resource access (IPA, IHE QEDm), patient lookup (PDQm) and authorisation (IUA, SMART Backend Services) | Any authorised consumer, such as the MDT, the treating trust, the GP, a shared care record or the patient, can **find and retrieve** data when they need it. Reports are available as documents (Patient Summary, Laboratory Report, Hospital Discharge Report, Imaging Report, found by LOINC document type) or as individual resources (`DiagnosticReport`, `Observation`, `Condition`). See [FHIR Resource Access and FHIR Document Access](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/FHIRResourceAndDocumentAccess.md) | Needs a FHIR repository or API and authorisation infrastructure in place |
-
-**Why HL7 v2 can't solve data sharing.** HL7 v2 is messaging: when an event
-happens, the sender decides who receives the data. It has no standard way
-for a consumer to search for a patient's records, find documents or
-retrieve them later, and no standard authorisation model. Sharing across
-organisations and regions, and cross-border exchange under EHDS, needs that
-find-and-retrieve model, which is what the Health Data API provides.
-
-**The practical route is to build on HL7 v2, not replace it.**
-
-1. Keep HL7 v2 messaging for the workflow that already works.
-2. Enrich those messages with coded data from the information lane.
-3. Build a FHIR repository from the same messages and expose it through the Health Data API.
-
-This gives data sharing without changing every sending system. See
-[HL7 v2 Standardisation](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/handbook-archive/OlderDocuments/HL7v2StandardisationArticle-Short.md) for how
-this has been done for North West genomics.
-
-**Cancer example**
-
-- *Today:* the MDT outcome is a PDF sent to the GP as an `MDM_T02` message.
-- *With the information lane:* diagnosis, stage and treatment intent travel as coded data in the same message.
-- *With FHIR + IHE:* the MDT outcome and the laboratory and imaging reports behind it are available through the Health Data API. The treating trust, the GP and the shared care record can each retrieve the current version when they need it, rather than relying on whatever copy was sent to them.
-
-**The Single Patient Record is heading the same way.** The internals of
-NHS England's Single Patient Record (SPR) are starting to look similar to the
-EU Health Data API, with the same split between documents and data:
-
-| EU Health Data API | SPR building block | What it provides |
-|---|---|---|
-| **Document access** (Document Access Provider, IHE MHD ITI-67 / ITI-68) | **National Record Locator (NRL)**, with documents held in a national store or by the provider | A Document API: find and retrieve a patient's reports and letters, such as PDFs and FHIR Documents |
-| **Resource access** (Resource Access Provider, IPA / IHE QEDm) | **Patient Data Manager (PDM)** | A Data API: structured, coded results and other clinical data held nationally, for example from the Pathology FHIR API and UGR Phase 2 |
-
-So the FHIR + IHE stage of this chain is not only about EHDS alignment. A
-service built to the Health Data API patterns, offering both document access
-and resource access, should fit the national SPR as well. For the cancer
-pathway, the MDT outcome and the laboratory and imaging reports would be found
-through the NRL as documents, while the coded diagnosis, stage and results
-would come from PDM as data. See
-[Informatics Issues - 2.5 National services are designed service by service](26-InformaticsIssues.md#25-national-services-are-designed-service-by-service),
-the EU Health Data API
-[EHR System Composition Patterns](https://build.fhir.org/ig/euridice-org/eu-health-data-api/en/ehr-system-composition.html)
-and [Document Sharing Options](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/DocumentSharingXDSXCAMHD.md) for more detail.
-
-The Health Data API is a ballot version (1.0.0-ballot, STU1) and may change
-before publication. The SPR design is also still developing.
-
-### Where NHS Trusts and diagnostic services fit
-
-The standards bodies own the links of the chain, but they don't deliver
-care or run the systems. **NHS Trusts** and **diagnostic services**
-(pathology networks, imaging networks, Community Diagnostic Centres and
-Genomic Laboratory Hubs) take part at every link. They are the source of the
-requirements, the experts who check the models, the producers and consumers
-of the reports, and in the end the organisations that deploy the standard.
-
-| Link | NHS Trusts | Diagnostic services |
-|---|---|---|
-| **Need and scope** | Cancer managers, MDT coordinators and clinical leads raise the problem and help set priorities with the Cancer Alliance | Pathology and imaging network leads raise turnaround, requesting and reporting problems |
-| **Workflow requirements** (process lane) | Clinical and business analyst staff describe today's process, including manual steps and workarounds, and test the future process | Laboratory and radiology staff describe requesting, specimen and image handling, reporting and result routing |
-| **Process model** (process lane) | CCIOs and clinical informaticians review the BPMN and DMN models | Laboratory and imaging informaticians check that the actors and transactions match their LIMS, RIS and PACS |
-| **Information requirements** (information lane) | Clinicians take part in PRSB consultations | Pathologists and radiologists bring the RCPath and RCR dataset requirements |
-| **Data model** (information lane) | Clinical informaticians review archetypes and templates in CKM | Domain experts review laboratory and imaging archetypes |
-| **Interoperability model** | Integration teams and regional integration engines check the specs can be built; EPR suppliers comment on profiles | LIMS, RIS and PACS suppliers comment on profiles and transactions |
-| **Test and assure** | Pilot sites; trusts and their suppliers take part in Connectathons | Pilot networks; LIMS, RIS and PACS suppliers take part in Connectathons |
-| **Approve and adopt** | Deploy and configure, carry out DCB0160 clinical safety assessment, collect benefits evidence, add the standard to procurement | Deploy in LIMS, RIS and PACS, carry out DCB0160, report on turnaround and completeness |
-
-**Producers and consumers of the shared reports**
-
-| Report | Produced by | Consumed by |
-|---|---|---|
-| Laboratory Report | Pathology networks and GLHs (LIMS) | Requesting clinician, MDT, GP, shared care record |
-| Hospital Discharge Report | Trusts (EPR) | GP, community services, treating trust, shared care record |
-| Imaging Report | Imaging networks and CDCs (RIS / PACS) | Requesting clinician, MDT, treating trust, shared care record |
-
-**The regional layer.** Trusts and diagnostic services rarely meet the
-national standards directly. Integrated Care Systems, Cancer Alliances,
-pathology and imaging networks, regional integration engines and shared care
-records sit between them. They turn the national standards into regional
-implementation guidance and integration (as this IG does for North West
-genomics). They also feed what they learn from deployment back up the chain.
-
-Manufacturers carry out DCB0129 clinical safety assessment for their
-products. The deploying trusts and diagnostic services carry out DCB0160, so
-both need to be involved before go-live, not only at the end.
-
-### Worked example: the MDT outcome
-
-The two lanes run at the same time:
-
-**Process lane**
-
-1. **Clinicians and business analysts** map how MDTs run today across the trusts in scope: how cases are listed, who prepares imaging and pathology, how the decision is recorded and who is told.
-2. **IHE UK** turns this into a BPMN model of MDT preparation → discussion → outcome → notification, DMN tables for who must be notified, a task state model for the MDT case, and an actor/transaction diagram that maps the systems onto XTB-WD and MHD actors.
-
-**Information lane**
-
-1. **PRSB** brings together oncologists, clinical nurse specialists, pathologists, GPs and patients to agree the MDT outcome headings: diagnosis, stage, performance status, treatment intent, recommended plan, key worker, and whether the patient has been informed.
-2. **openEHR UK** models each heading, reusing international archetypes such as TNM staging and Problem/Diagnosis, specialising only where the UK needs to, and publishes an *MDT Outcome* template.
-
-**Lanes rejoin**
-
-1. **HL7 UK and IHE UK** produce the interoperability model: FHIR profiles built on UK Core for the content and the MDT case `Task`, IHE transactions for the workflow (XTB-WD, MHD, PDQm, IUA/ATNA), and the published template-to-FHIR mapping. Conflicts between the lanes, for example a "patient informed" heading with no step in the process that captures it, are resolved here.
-2. **Connectathon**: MDT system vendors, EPR suppliers, GP systems and shared care record platforms test the workflow and the content together, end to end. Each defect goes back to the link that owns it.
-
-The same pattern repeats for the rest of the pathway: referral and the
-Faster Diagnosis Standard, diagnostics, treatment (SACT, radiotherapy,
-surgery) and personalised stratified follow-up.
-
-### Shared report layer: Laboratory, Discharge and Imaging Reports
-
-The EHDS sets out priority categories for the European EHR Exchange Format:
-the **Patient Summary** and **ePrescription/eDispensation**, followed by the
-**Laboratory Report**, **Hospital Discharge Report** and **Imaging Report**.
-The UK is not bound by EHDS, but vendors sell into both markets, cross-border
-care (Northern Ireland and Ireland) and research need it, and aligning now
-costs far less than retrofitting later. See also
-[Data Security - EHDS](https://nw-gmsa.github.io/en/DataSecurity.html#european-health-data-space-ehds).
-
-These reports are **not cancer-specific work**. A cancer pathway uses them
-heavily, but so does every other pathway, so they are built once through the
-same chain and reused everywhere.
-
-| | **Laboratory Report** | **Hospital Discharge Report** | **Imaging Report** |
-|---|---|---|---|
-| **Use in cancer care** | Histopathology and cytology, tumour markers, genomics, SACT pre-treatment bloods | Surgical admissions, acute oncology, end-of-life care | Staging CT, MRI and PET-CT, response assessment, surveillance |
-| **PRSB** | Diagnostic report headings aligned to the European sections | Start from the existing eDischarge / Transfer of Care standard; gap analysis against the European headings | Report headings (indication, technique, findings, impression, recommendation) plus cancer staging elements |
-| **openEHR UK** | International laboratory archetypes; RCPath cancer synoptic templates as specialisations | Discharge template from existing archetypes (problems, procedures, medications, follow-up) | Imaging archetypes; TNM, response criteria and lesion measurements for cancer |
-| **HL7 UK** | UK Core-derived profiles checked against HL7 Europe Laboratory; aligned with NHS pathology FHIR and terminology (SNOMED CT, LOINC, PaLM) | Composition conformant with both UK Core and HL7 Europe HDR | DiagnosticReport / ImagingStudy aligned to HL7 Europe Imaging; decide the FHIR ↔ DICOM SR relationship |
-| **IHE UK** | IHE Laboratory / PaLM workflow; sharing via MHD or XDS | MHD / XDS, PDQm / PIXm, IUA / ATNA | XDS-I / MADO so the report links to the images; IHE Radiology workflow |
-| **Testing focus** | Results reaching requester, GP and MDT | Trust to GP and community, shared care record | Report and images reaching the MDT and treating trust |
-
-For each report, a gap analysis against Xt-EHR and HL7 Europe leads to one
-of three recorded decisions: **adopt as-is**, **adopt with a UK extension**,
-or **deliberately differ** (with the reason).
-
-Suggested order: Laboratory first (highest volume, feeds everything else),
-Imaging next (critical for staging, most complex image linkage), Discharge
-last (the UK starting point is strongest).
-
-The cancer pathway then only adds what is genuinely cancer-specific:
-synoptic pathology, TNM staging and response assessment. The MDT outcome
-*references* the same laboratory and imaging report instances rather than
-modelling them again.
-
-> **Railway analogy:** [Chapter 1: The Channel Tunnel](01-DiagnosticRailNetwork.md#the-channel-tunnel)
-
-### Making it work
-
-1. **A joint pathway board** - one named lead per organisation, a clinical lead and a Cancer Alliance sponsor, owning **one prioritised backlog, not four**.
-2. **Agree early where each model lives** - PRSB owns *meaning*, openEHR owns *detailed structure and terminology binding*, IHE Volume 1 owns *process*, FHIR owns *exchange shape*, IHE Volumes 2 and 3 own *interaction*.
-3. **Traceability** - every FHIR element traces back to a clinical heading and an openEHR path, and every IHE transaction traces back to a BPMN task or hand-off, held in a shared repository so the impact of a change is visible downstream.
-4. **One shared calendar** - process modelling workshops, PRSB consultation, CKM review, HL7 UK ballot and IHE UK Connectathon timed so each output lands just before the next link needs it, with both lanes reaching the interoperability model together.
-5. **Named European liaisons** - HL7 UK with HL7 Europe, IHE UK with IHE Europe, openEHR UK with the international archetype community, PRSB giving clinical sign-off on any divergence.
-6. **Secondary uses** - NDRS maps COSD, Cancer Waiting Times and the SACT dataset to the same models, so direct-care data feeds national datasets without re-keying.
-
-> **Railway analogy:** [Chapter 1: How the railways fixed it](01-DiagnosticRailNetwork.md#how-the-railways-fixed-it)
-
-### Pitfalls
-
-- **Starting at FHIR** - without the clinical content and models, the profiles encode one vendor's view.
-- **Modelling data without the workflow** - the exchange is technically correct but doesn't match how the work is done, so the information arrives at the wrong time or to the wrong person.
-- **Bringing IHE in late** - process, identity, consent and transport decisions often force changes to the content model.
-- **No conformance test or procurement hook** - the standard won't be adopted.
-- **Over-specialising** - cancer work should strengthen the shared core, not fork it.
-
-### Start small
-
-Take **one step, the MDT outcome**, through both lanes with a small number
-of pilot trusts and diagnostic services: a BPMN process model alongside PRSB
-headings and an openEHR template, reconciled into FHIR profiles and IHE
-transactions, and tested at a multi-vendor Connectathon. A three-to-six-month pilot shows whether the governance model
-works before it is scaled to the whole pathway.
-
-> **Railway analogy:** [Chapter 1: Who forms the clearing house?](01-DiagnosticRailNetwork.md#who-forms-the-clearing-house)
 
 ## Summary
 
@@ -996,8 +686,9 @@ works before it is scaled to the whole pathway.
   parallel, shows each new thing a pathway adds: a chain of closed loops, a reflex order, a
   referral across regions, an MDT bringing reports together. Each is a reusable pattern,
   described in Chapter 5.
-- A cancer pathway is many closed loops running in parallel, built from the same bricks, and it
-  can be standardised end to end by a delivery chain with one owner per link.
+- A cancer pathway is many closed loops running in parallel, built from the same bricks. How it
+  could be standardised end to end, with one owner per link, is in
+  [Chapter 6: Delivery](06-Delivery.md#a-standards-delivery-chain-for-cancer-care).
 
 ## Further reading
 

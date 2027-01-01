@@ -3,9 +3,9 @@
 *Health infrastructure patterns for sharing: documents and data between organisations and communities.*
 
 The earlier chapters of Part 3 describe how documents and data are shared: document and data APIs
-([Chapter 12](12-APIImplementationPatterns.md)), regional shared care records and the Single Patient Record
-([Chapter 13](13-SharedCareRecordsAndSPR.md)), a clinical repository ([Chapter 14](14-GenomicClinicalRepository.md)),
-and security ([Chapter 16](16-SecurityConsiderations.md)). This chapter brings them together as the infrastructure the
+([Chapter 13](13-APIImplementationPatterns.md)), regional shared care records and the Single Patient Record
+([Chapter 14](14-SharedCareRecordsAndSPR.md)), a clinical repository ([Chapter 15](15-GenomicClinicalRepository.md)),
+and security ([Chapter 17](17-SecurityConsiderations.md)). This chapter brings them together as the infrastructure the
 NHS builds, buys and runs to share them:
 
 | Pattern | What it is |
@@ -19,7 +19,7 @@ These are three of the six health infrastructure patterns introduced in
 [Chapter 2](02-DistributedIntegrationPatterns.md#the-hidden-infrastructure), which also shows how each grew from the
 others ([the journey](02-DistributedIntegrationPatterns.md#the-journey-evolved-not-designed)) and which shared care
 records adopted which. The other three, for workflow, are in
-[Chapter 11](11-EnterpriseIntegrationInfrastructure.md).
+[Chapter 12](12-EnterpriseIntegrationInfrastructure.md).
 
 Each pattern is described in the same way: **context** (where it is found), **problem** (what it solves),
 **solution** (what it is, in terms of the [Enterprise Integration Patterns](https://www.enterpriseintegrationpatterns.com/)
@@ -39,7 +39,7 @@ are needed, instead of being pushed as a copy to every system.
 ### Context
 
 A Trust's systems produce documents: letters, discharge summaries, clinic notes, and laboratory and radiology
-reports. A [Trust Integration Engine](11-EnterpriseIntegrationInfrastructure.md#trust-integration-engine-message-broker) delivers them as messages, usually `MDM_T02`
+reports. A [Trust Integration Engine](12-EnterpriseIntegrationInfrastructure.md#trust-integration-engine-message-broker) delivers them as messages, usually `MDM_T02`
 or `ORU_R01` with an embedded PDF, and most Trusts keep them in an EDMS. Clinicians in other organisations, such as
 GP practices, other Trusts and the ICS shared care record, need to see them too.
 
@@ -117,7 +117,7 @@ So a producer can start with the format it already has, usually `MDM_T02`, and m
 it says. The same holds for the Document Consumer: one actor, the same query and the same metadata, in SOAP or, with
 [MHD](#modernising-xds-mhd-adds-a-fhir-api), in FHIR.
 
-Compared with the [Trust Integration Engine](11-EnterpriseIntegrationInfrastructure.md#structure-a-hexagonal-architecture), the
+Compared with the [Trust Integration Engine](12-EnterpriseIntegrationInfrastructure.md#structure-a-hexagonal-architecture), the
 hexagon has turned around. The TIE's outbound ports **push** messages to systems; the XDS outbound ports are an API
 that consumers **pull** from.
 
@@ -182,7 +182,7 @@ as before, and systems move to FHIR one at a time. The patient identity feed can
   indexes.
 - **Consumers choose.** Systems fetch what they need when they need it, instead of receiving everything in advance.
 - **It scales out.** With a physical split, each organisation keeps its own repository and a shared registry joins
-  them; [Cross-Community Document Sharing](17-DocumentAndDataSharingInfrastructure.md#cross-community-document-sharing) joins communities, each with its
+  them; [Cross-Community Document Sharing](18-DocumentAndDataSharingInfrastructure.md#cross-community-document-sharing) joins communities, each with its
   own registry.
 
 **Costs:**
@@ -191,10 +191,10 @@ as before, and systems move to FHIR one at a time. The patient identity feed can
 - **Metadata must be agreed.** Document types, classes and codes have to be agreed between organisations, or
   consumers can't find what they need.
 - **Documents, not data.** A document is read by a person. Structured results still need messages or APIs
-  ([Handbook, Chapter 8: three kinds of message](08-EventNotifications.md#three-kinds-of-message-command-event-and-document)).
+  ([Handbook, Chapter 9: three kinds of message](09-EventNotifications.md#three-kinds-of-message-command-event-and-document)).
 - **Pull needs a prompt.** Consumers only fetch what they know to look for, so XDS is often paired with a
-  [Topics Broker (Pub/Sub)](11-EnterpriseIntegrationInfrastructure.md#topics-broker-pubsub): in England, the Multicast Notification Service (MNS) sends an anemic event, much like `MDM_T01`,
-  saying a document exists ([Handbook, Chapter 8: anemic events](08-EventNotifications.md#three-kinds-of-announcement-anemic-event-event-message-and-full-payload)).
+  [Topics Broker (Pub/Sub)](12-EnterpriseIntegrationInfrastructure.md#topics-broker-pubsub): in England, the Multicast Notification Service (MNS) sends an anemic event, much like `MDM_T01`,
+  saying a document exists ([Handbook, Chapter 9: anemic events](09-EventNotifications.md#three-kinds-of-announcement-anemic-event-event-message-and-full-payload)).
 
 ### Known uses
 
@@ -202,17 +202,17 @@ as before, and systems move to FHIR one at a time. The patient identity feed can
 - England's [National Record Locator](https://digital.nhs.uk/services/national-record-locator) follows the registry
   half of the pattern: it holds pointers to records, which stay with the organisations that hold them.
 - Regional shared care records, which index or hold documents from many organisations
-  ([Handbook, Chapter 13](13-SharedCareRecordsAndSPR.md)).
+  ([Handbook, Chapter 14](14-SharedCareRecordsAndSPR.md)).
 
 ### Related patterns
 
-- [Trust Integration Engine](11-EnterpriseIntegrationInfrastructure.md#trust-integration-engine-message-broker): the usual source of the patient identity feed and
+- [Trust Integration Engine](12-EnterpriseIntegrationInfrastructure.md#trust-integration-engine-message-broker): the usual source of the patient identity feed and
   the `MDM_T02` document feed.
 - [MHD](#modernising-xds-mhd-adds-a-fhir-api): the same pattern with a FHIR REST API (`DocumentReference`,
   `Binary`), added as a facade over XDS, directly to an EDMS, or natively.
-- [Cross-Community Document Sharing](17-DocumentAndDataSharingInfrastructure.md#cross-community-document-sharing): registries and repositories across
+- [Cross-Community Document Sharing](18-DocumentAndDataSharingInfrastructure.md#cross-community-document-sharing): registries and repositories across
   communities, using the EIP Scatter-Gather, with XCA or MHD.
-- [Topics Broker (Pub/Sub)](11-EnterpriseIntegrationInfrastructure.md#topics-broker-pubsub): notifications with DSUB, DSUBm or `MDM_T01`, often an extension
+- [Topics Broker (Pub/Sub)](12-EnterpriseIntegrationInfrastructure.md#topics-broker-pubsub): notifications with DSUB, DSUBm or `MDM_T01`, often an extension
   of the TIE.
 
 ### Further reading
@@ -225,7 +225,7 @@ as before, and systems move to FHIR one at a time. The patient identity feed can
 
 ## Cross-Community Document Sharing
 
-**Cross-Community Document Sharing joins [Enterprise Document Sharing](17-DocumentAndDataSharingInfrastructure.md#enterprise-document-sharing) in
+**Cross-Community Document Sharing joins [Enterprise Document Sharing](18-DocumentAndDataSharingInfrastructure.md#enterprise-document-sharing) in
 different communities, so a consumer asks once and finds documents held anywhere.** It uses the Enterprise
 Integration Pattern Scatter-Gather. IHE defines it with SOAP, as
 [Cross-Community Access (XCA)](https://profiles.ihe.net/ITI/TF/Volume1/ch-18.html), and with FHIR, as MHD across
@@ -311,15 +311,15 @@ community at a time.
 
 ### Known uses
 
-- The [National Imaging Registry](12-APIImplementationPatterns.md#radiology-national-imaging-registry): one query
+- The [National Imaging Registry](13-APIImplementationPatterns.md#radiology-national-imaging-registry): one query
   is forwarded to each imaging network, and the results come back as one list.
 - Regional shared care records joined to each other, such as London's, and the IHE XDS in Cheshire and Merseyside
   linked to Lancashire and South Cumbria's ([which shared care records adopted which pattern](02-DistributedIntegrationPatterns.md#which-shared-care-records-adopted-which-pattern)).
 
 ### Related patterns
 
-- [Enterprise Document Sharing](17-DocumentAndDataSharingInfrastructure.md#enterprise-document-sharing): what each community runs.
-- [Health Information Exchange](17-DocumentAndDataSharingInfrastructure.md#health-information-exchange): the federated HIE applies the same Scatter-Gather
+- [Enterprise Document Sharing](18-DocumentAndDataSharingInfrastructure.md#enterprise-document-sharing): what each community runs.
+- [Health Information Exchange](18-DocumentAndDataSharingInfrastructure.md#health-information-exchange): the federated HIE applies the same Scatter-Gather
   to each EHR's API.
 
 ### Further reading
@@ -334,8 +334,8 @@ community at a time.
 
 **A Health Information Exchange (HIE) joins the records of many organisations, so that a clinician in one can see
 and use what is held in the others.** It builds on the earlier patterns: the
-[Trust Integration Engine](11-EnterpriseIntegrationInfrastructure.md#trust-integration-engine-message-broker) moves messages inside an organisation, and
-[Enterprise Document Sharing](17-DocumentAndDataSharingInfrastructure.md#enterprise-document-sharing) shares documents between them. The pattern is related to IHE
+[Trust Integration Engine](12-EnterpriseIntegrationInfrastructure.md#trust-integration-engine-message-broker) moves messages inside an organisation, and
+[Enterprise Document Sharing](18-DocumentAndDataSharingInfrastructure.md#enterprise-document-sharing) shares documents between them. The pattern is related to IHE
 [Mobile Health Document Sharing (MHDS)](https://profiles.ihe.net/ITI/MHDS/), but differs from it in places.
 
 This pattern is built up in parts. The first part is the system every exchange starts from: the EHR.
@@ -346,7 +346,7 @@ An electronic health record (EHR) system holds the patient record for one organi
 [hexagonal architecture](https://alistair.cockburn.us/hexagonal-architecture/), it has two kinds of port:
 
 - **Messages**, which move the workflow: patients arrive, orders go out, results come back. These are much the same
-  messages as a [Trust Integration Engine's](11-EnterpriseIntegrationInfrastructure.md#typical-flows), seen from the other end.
+  messages as a [Trust Integration Engine's](12-EnterpriseIntegrationInfrastructure.md#typical-flows), seen from the other end.
 - **APIs for data**, which expose the record to other organisations, to a shared care record and to apps.
 
 Actual implementations differ by product, so the diagrams show the typical shape rather than any one system.
@@ -379,8 +379,8 @@ and MESH, and are a little bespoke:
 |---|---|
 | `ADT` out to the TIE | Registration and demographic updates, **to NHS England only** (PDS, through the Spine), not to local systems |
 | `ORM_O01` or `OML_O21` out | Referrals through the [NHS e-Referral Service (eRS)](https://digital.nhs.uk/services/e-referral-service); test orders through external order communications systems |
-| `ORU_R01` in | Pathology results through MESH, in an NHS England specified message ([Handbook: NHS England Pathology API](06-ImplementationPatterns.md#nhs-england-pathology-api)) |
-| `MDM_T02` in | Documents through MESH, in NHS England specified formats: Transfer of Care discharge summaries and letters, and [GP Connect Send Document](https://digital.nhs.uk/developer/api-catalogue/gp-connect-send-document-fhir) ([Handbook, Chapter 8](08-EventNotifications.md)) |
+| `ORU_R01` in | Pathology results through MESH, in an NHS England specified message ([Handbook: NHS England Pathology API](07-ImplementationPatterns.md#nhs-england-pathology-api)) |
+| `MDM_T02` in | Documents through MESH, in NHS England specified formats: Transfer of Care discharge summaries and letters, and [GP Connect Send Document](https://digital.nhs.uk/developer/api-catalogue/gp-connect-send-document-fhir) ([Handbook, Chapter 9](09-EventNotifications.md)) |
 {:.grid}
 
 #### APIs for data
@@ -394,7 +394,7 @@ offers for its data:
 | [Resource access](https://hl7.eu/fhir/health-data-api/1.0.0-ballot/en/resource-access.html) | HL7 [International Patient Access (IPA)](https://hl7.org/fhir/uv/ipa/) and IHE [QEDm](https://profiles.ihe.net/PCC/QEDm/) | The EHR as a Resource Access Provider: search and read individual resources, such as conditions, medications, allergies and results |
 {:.grid}
 
-These are the same document APIs as in [XDS modernised with MHD](17-DocumentAndDataSharingInfrastructure.md#modernising-xds-mhd-adds-a-fhir-api):
+These are the same document APIs as in [XDS modernised with MHD](18-DocumentAndDataSharingInfrastructure.md#modernising-xds-mhd-adds-a-fhir-api):
 an EHR can be a document source for a shared registry, or answer ITI-67 and ITI-68 itself.
 
 **In NHS primary care** the equivalents are national and supplier APIs:
@@ -438,7 +438,7 @@ so the HIE can ask each EHR for the patient by the identifier that EHR uses
 
 ![A federated Health Information Exchange: a consumer asks once with MHD ITI-67/68 or IPA and QEDm; the HIE matches the patient in its Master Patient Index (PMIR), finds which EHRs hold records, scatters the request to each EHR's API (MHD and IPA, US Core, or GP Connect) and gathers one answer](images/hie_federated_hexagonal.svg)
 
-This is [XCA](17-DocumentAndDataSharingInfrastructure.md#cross-community-document-sharing) with the EHRs' own APIs in place of
+This is [XCA](18-DocumentAndDataSharingInfrastructure.md#cross-community-document-sharing) with the EHRs' own APIs in place of
 Responding Gateways. The Enterprise Integration Pattern is the same,
 [Scatter-Gather](https://www.enterpriseintegrationpatterns.com/patterns/messaging/BroadcastAggregate.html):
 
@@ -459,7 +459,7 @@ while the clinician waits, and matched to the patient; and the HIE has to speak 
 ![A Centralised Clinical Repository: a Data Producer feeds it with HL7 v2 MDM_T02, XDS ITI-41, MHD ITI-65 or ITI-105, or FHIR RESTful writes (shown with a caution); a registry and MPI, a document repository and a clinical data store at the core; consumers find and retrieve with XDS ITI-18/43, MHD ITI-67/68, or IPA and QEDm](images/hie_ccr_hexagonal.svg)
 
 A Centralised Clinical Repository (CCR) is an **evolution of the
-[XDS Document Repository](17-DocumentAndDataSharingInfrastructure.md#enterprise-document-sharing)**: as well as documents, it holds the structured
+[XDS Document Repository](18-DocumentAndDataSharingInfrastructure.md#enterprise-document-sharing)**: as well as documents, it holds the structured
 resources inside them, such as results, conditions and medications, so consumers can search the data and not only
 read the documents. It keeps a copy of the record, kept current by feeds from each data producer:
 
@@ -473,15 +473,15 @@ read the documents. It keeps a copy of the record, kept current by feeds from ea
 
 Consumers find and retrieve with XDS ITI-18 and ITI-43, MHD ITI-67 and ITI-68, or IPA and QEDm: one place to ask,
 which answers even when the producer's own system is offline. The
-[Genomic Clinical Repository](14-GenomicClinicalRepository.md) is built this way, from the network's event feeds.
+[Genomic Clinical Repository](15-GenomicClinicalRepository.md) is built this way, from the network's event feeds.
 
 **Caution: prefer event feeds to RESTful writes in enterprise systems.** A FHIR RESTful interface looks simpler, but
 it is more complicated for a data producer. With an event feed, such as `MDM_T02`, an XDS or MHD document feed, or a
 FHIR Message, the producer sends what happened and the repository works out what to store. With RESTful writes the
 producer must keep the repository's copy of every resource right: create or update each one, in the right order,
 with the right references, and repair it when a write fails. That is a system's internal job, and it belongs inside
-a system rather than between systems ([Handbook, Chapter 8: Messaging, REST and FHIR](08-EventNotifications.md#messaging-rest-and-fhir-what-replaces-what),
-[Chapter 19: SQL and FHIR REST](19-DataEngineeringPatterns.md#the-great-divide-of-data)).
+a system rather than between systems ([Handbook, Chapter 9: Messaging, REST and FHIR](09-EventNotifications.md#messaging-rest-and-fhir-what-replaces-what),
+[Chapter 20: SQL and FHIR REST](20-DataEngineeringPatterns.md#the-great-divide-of-data)).
 
 #### Federated or centralised?
 
@@ -496,10 +496,10 @@ a system rather than between systems ([Handbook, Chapter 8: Messaging, REST and 
 
 ### Related patterns
 
-- [Trust Integration Engine](11-EnterpriseIntegrationInfrastructure.md#trust-integration-engine-message-broker): the other end of the EHR's messages.
-- [Enterprise Document Sharing](17-DocumentAndDataSharingInfrastructure.md#enterprise-document-sharing): sharing documents between organisations,
+- [Trust Integration Engine](12-EnterpriseIntegrationInfrastructure.md#trust-integration-engine-message-broker): the other end of the EHR's messages.
+- [Enterprise Document Sharing](18-DocumentAndDataSharingInfrastructure.md#enterprise-document-sharing): sharing documents between organisations,
   with XDS or MHD; the CCR is its evolution.
-- [Cross-Community Document Sharing](17-DocumentAndDataSharingInfrastructure.md#cross-community-document-sharing): the federated HIE applies its
+- [Cross-Community Document Sharing](18-DocumentAndDataSharingInfrastructure.md#cross-community-document-sharing): the federated HIE applies its
   Scatter-Gather to each EHR's API.
 
 ### Further reading

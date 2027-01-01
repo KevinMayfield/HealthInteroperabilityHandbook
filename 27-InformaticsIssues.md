@@ -76,7 +76,7 @@ See [Recommendations](#recommendations).
 
 1. [Diagnostic Model Overview](https://nw-gmsa.github.io/en/diagnostic-core.html)
 2. [Health Interoperability Standards](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/HealthInteroperabilityStandards.html)
-3. [HL7 v2 Standardisation Article](07-CoreDataModel.md)
+3. [HL7 v2 Standardisation Article](08-CoreDataModel.md)
 4. [Order Hierarchy - ServiceRequest and Task](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/OrderHierarchyServiceRequestAndTask.md)
 5. [Pathology to Genomics Reflex Testing](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/PathologyToGenomicsReflex.md)
 6. [IHE Laboratory Testing Workflow (LTW)](https://nw-gmsa.github.io/en/LTW.html)
@@ -1035,7 +1035,7 @@ Data standards for the diagnostic pathway should be **defined in FHIR and backpo
 - **It is a stepping stone to FHIR.** If HL7 v2 and FHIR follow the same model, moving between them later is a mapping exercise, not a redesign ([2.7](#27-case-study-nw-genomics-canonical-model)).
 - **It corrects data at source.** Fixing coding and identifiers where the data is created (the EPR, or the Trust integration engine) is more logical than correcting it in every downstream service. For example, NW Genomics asks Trusts to adopt its HL7 v2 and FHIR data model in their integration engine or EPR.
 
-HL7 v2 is often criticised as semantically weak, with a wide mix of implementation standards. In our experience this need not be the case: standardising v2 and backporting coding standards has been relatively easy (see the [HL7 v2 Standardisation Article](07-CoreDataModel.md)). With IHE LTW and RAD, one pattern covers pathology, genomics and radiology.
+HL7 v2 is often criticised as semantically weak, with a wide mix of implementation standards. In our experience this need not be the case: standardising v2 and backporting coding standards has been relatively easy (see the [HL7 v2 Standardisation Article](08-CoreDataModel.md)). With IHE LTW and RAD, one pattern covers pathology, genomics and radiology.
 
 In comparison, FHIR in the NHS is becoming **more varied than HL7 v2**: each national service uses a different FHIR or IHE interaction ([2.2](#22-what-each-national-service-covers)). The criticism usually made of HL7 v2 could now apply to FHIR. HL7 v2, once standardised, has proved more consistent than expected, which shows that a common model matters more than the choice of standard.
 

@@ -25,8 +25,9 @@ different reader. The [introduction](00-Introduction.md#where-to-start-by-role) 
 | 1 | [Building a Diagnostic Rail Network](01-DiagnosticRailNetwork.md) | The rail network analogy used throughout the handbook: track gauge, locomotives and wagons, station announcements, depots and yards |
 | 2 | [Health Infrastructure / Distributed Software](02-DistributedIntegrationPatterns.md) | Draft. The hidden infrastructure, the journey from one infrastructure pattern to the next (Gall's law), and which shared care records adopted which pattern. Follows on from the introduction: inside each level NHS systems are distributed across: care settings (GP practice, NHS Trust), the Integrated Care System (shared care records, and shared RIS, PACS and LIMS as an emerging structure), the region (genomics), and national NHS England services (care directory services, e-RS and EPS). The health standards at each level: HL7 v2 and FHIR APIs, then IHE XDS and LTW, then IHE XCA and mCSD |
 | 3 | [The Clinical Process (ADPIE)](03-ClinicalProcess.md) | Two up: the patient and the practitioner. For business analysts and developers: own task, one up, two up (and the discharge notification example); the clinical process every practitioner follows (Assessment, Diagnosis, Plan, Implement, Evaluate, from the nursing process); a cancer journey (Macmillan's Diagnosis, Treatment and After Treatment) as a patient and carer focused example; diagnostic testing as a supporting workflow inside it; referral; and what is shared when a patient is in many practitioners' cycles |
-| 4 | [Clinical Pathways](04-ClinicalPathways.md) | One up: pathways join practitioners into a health system. Clinical pathways from NICE, GIRFT and the national screening programmes as source material; reading a pathway into actors, hand-offs, decisions and timings; a bowel cancer pathway built up one step at a time (FIT, the diagnostic pathway, a NICE DG27 reflex order, genetic counselling across regions, the MDT, treatment and after treatment), ending in the reusable patterns it reveals; the same bricks at scale; why software supports pathways rather than data exchanges; a standards delivery chain |
-| 5 | [Analysis Patterns](05-ProcessModels.md) | Our own task: the software and data architecture. Recurring shapes in the analysis of diagnostic testing. Ubiquitous Language, Subdomain and Bounded Context, and the Big Ball of Mud anti-pattern; five subdomains standardised by IHE and HL7 (orders and reports, patient administration, document sharing, data access, care plan coordination); the 28-day colorectal pathway drawn as an architecture; a recommendation to follow the IHE process, which needs an NHS cross-organisation owner; then orders and reports: who orders, who accepts, who reports, and how each report finds its way back. IHE LTW loops, order types, reflex orders, tests ordered together, unsolicited reports, the aggregate, national services and FHIR Workflow |
+| 4 | [Clinical Pathways](04-ClinicalPathways.md) | One up: pathways join practitioners into a health system. Clinical pathways from NICE, GIRFT and the national screening programmes as source material; reading a pathway into actors, hand-offs, decisions and timings; a bowel cancer pathway built up one step at a time (FIT, the diagnostic pathway, a NICE DG27 reflex order, genetic counselling across regions, the MDT, treatment and after treatment), ending in the reusable patterns it reveals; the same bricks at scale; why software supports pathways rather than data exchanges |
+| 5 | [Analysis Patterns](05-ProcessModels.md) | Our own task: the software and data architecture. Recurring shapes in the analysis of diagnostic testing. Ubiquitous Language, Subdomain and Bounded Context, and the Big Ball of Mud and Boil the Ocean anti-patterns; five subdomains standardised by IHE and HL7 (orders and reports, patient administration, document sharing, data access, care plan coordination); the 28-day colorectal pathway drawn as an architecture;  then orders and reports: who orders, who accepts, who reports, and how each report finds its way back. IHE LTW loops, order types, reflex orders, tests ordered together, unsolicited reports, the aggregate, national services and FHIR Workflow |
+| 6 | [Delivery](06-Delivery.md) | How the analysis in chapters 3 to 5 becomes delivery: preparation as battle procedure and waterfall's analysis stages, so projects don't jump straight to technology; the split into software engineering (Parts 2 and 3), data engineering (Part 4) and health informatics (Part 5); why we recommend the IHE process; NHS delivery as a Big Ball of Mud with no cross-organisation owner; and a standards delivery chain for cancer as a worked example |
 
 ### Part 2: Workflow / Enterprise Integration: orders, reports and closed loops
 
@@ -34,12 +35,12 @@ different reader. The [introduction](00-Introduction.md#where-to-start-by-role) 
 
 | Chapter | Title | What it covers |
 |---|---|---|
-| 6 | [Health Enterprise Integration Patterns](06-ImplementationPatterns.md) | One exchange for regional diagnostics, the Regional Orchestration Exchange (ROX): connect each system once, then reach every partner. The ROX as an intermediary, its Order Switch and Results Switch, its own patterns (channel, translator, gateway, enrichment, wire tap) and its use cases, with a list of all fifteen patterns |
-| 7 | [Core Data Model](07-CoreDataModel.md) | What each message carries: the Patient (`PID`), Encounter (`PV1`), Service Request (`ORC`, `OBR`) and Diagnostic Report (`OBR`, `OBX`) wagons in HL7 v2 and FHIR, the data contract, the canonical model, and back- and forward porting |
-| 8 | [Events and Message Patterns: Station Announcements](08-EventNotifications.md) | Three kinds of message (command, event, document); refactoring document messages into events and FHIR REST APIs; what NHS England is doing, and whether regions could go first; agreed workflow events (accepted, received, cancelled, final); the Event Message and Publish-Subscribe patterns; MNS; one event model carried several ways |
-| 9 | [Directory Services, Routing and Subscriptions: Which Station Takes Which Train](09-DirectoryServicesAndRouting.md) | A directory of which lab accepts which test, and routing that uses it to send each order to the right lab automatically: the Content-Based Router, Message Dispatcher, Message Filter, System of Systems, Messaging Bridge, Dynamic Discovery and Gossip patterns, and the integration adaptor (a micro ROX in a Trust). Then topic-based subscriptions, where the receiver chooses what it hears (journey alerts), with specimen tracking and regional management information examples |
-| 10 | [Specimen Tracking with GS1: Tracking the Wagons](10-TrackingTheWagons.md) | Following physical specimens from hospital to hub to lab with GS1 barcodes, location numbers and EPCIS tracking events |
-| 11 | [Enterprise Integration Infrastructure](11-EnterpriseIntegrationInfrastructure.md) | The workflow infrastructure the NHS builds, buys and runs: the Trust Integration Engine (Message Broker), the Topics Broker (Pub/Sub) and the Regional Orchestration Exchange, each as a hexagonal architecture |
+| 7 | [Health Enterprise Integration Patterns](07-ImplementationPatterns.md) | One exchange for regional diagnostics, the Regional Orchestration Exchange (ROX): connect each system once, then reach every partner. The ROX as an intermediary, its Order Switch and Results Switch, its own patterns (channel, translator, gateway, enrichment, wire tap) and its use cases, with a list of all fifteen patterns |
+| 8 | [Core Data Model](08-CoreDataModel.md) | What each message carries: the Patient (`PID`), Encounter (`PV1`), Service Request (`ORC`, `OBR`) and Diagnostic Report (`OBR`, `OBX`) wagons in HL7 v2 and FHIR, the data contract, the canonical model, and back- and forward porting |
+| 9 | [Events and Message Patterns: Station Announcements](09-EventNotifications.md) | Three kinds of message (command, event, document); refactoring document messages into events and FHIR REST APIs; what NHS England is doing, and whether regions could go first; agreed workflow events (accepted, received, cancelled, final); the Event Message and Publish-Subscribe patterns; MNS; one event model carried several ways |
+| 10 | [Directory Services, Routing and Subscriptions: Which Station Takes Which Train](10-DirectoryServicesAndRouting.md) | A directory of which lab accepts which test, and routing that uses it to send each order to the right lab automatically: the Content-Based Router, Message Dispatcher, Message Filter, System of Systems, Messaging Bridge, Dynamic Discovery and Gossip patterns, and the integration adaptor (a micro ROX in a Trust). Then topic-based subscriptions, where the receiver chooses what it hears (journey alerts), with specimen tracking and regional management information examples |
+| 11 | [Specimen Tracking with GS1: Tracking the Wagons](11-TrackingTheWagons.md) | Following physical specimens from hospital to hub to lab with GS1 barcodes, location numbers and EPCIS tracking events |
+| 12 | [Enterprise Integration Infrastructure](12-EnterpriseIntegrationInfrastructure.md) | The workflow infrastructure the NHS builds, buys and runs: the Trust Integration Engine (Message Broker), the Topics Broker (Pub/Sub) and the Regional Orchestration Exchange, each as a hexagonal architecture |
 
 ### Part 3: Data and document sharing
 
@@ -47,12 +48,12 @@ different reader. The [introduction](00-Introduction.md#where-to-start-by-role) 
 
 | Chapter | Title | What it covers |
 |---|---|---|
-| 12 | [API Implementation Patterns](12-APIImplementationPatterns.md) | Sharing persisted data and documents through APIs: the REST API (EU Health Data API, IHE MHD), the API Gateway and API Composition, with the National Imaging Registry and radiology consumer use cases |
-| 13 | [Regional Shared Care Records and the Single Patient Record: Reports at the Depot](13-SharedCareRecordsAndSPR.md) | Sending diagnostic reports to regional shared care records and the NHS Single Patient Record, including the Unified Genomic Record: message trains marshalled into document trains (PDF, HTML, structured), and the Composition wagon |
-| 14 | [A Genomic Clinical Repository: The Rail Yard](14-GenomicClinicalRepository.md) | The FHIR Repository every order and report is copied into, message enrichment of attested reports with stored results, REST access following the EU Health Data API, how it goes deeper than the SPR's Patient Data Manager, and why it is operational, not analytical |
-| 15 | [EU Reports and the NHS England Single Patient Record](15-EUReportsAndSPR.md) | An executive view of imaging (NIR), pathology (NHS Pathology) and genomic (UGR) reports sent to the SPR as FHIR Documents following the HL7 Europe Imaging and Laboratory Report standards. Part 1 covers the report as narrative: the sections of each Composition, and the narrative in HL7 v2 coded by section. Part 2 adds structured data: archetypes on each section, and pathology discrete results. The same patterns are then shown in the EU Hospital Discharge Report and the International Patient Summary |
-| 16 | [Security Considerations](16-SecurityConsiderations.md) | Encryption, authentication, OAuth2 authorisation (IHE IUA), scopes, audit logging (IHE BALP) and consent |
-| 17 | [Document and Data Sharing Infrastructure](17-DocumentAndDataSharingInfrastructure.md) | The sharing infrastructure: Enterprise Document Sharing (IHE XDS, MHD), Cross-Community Document Sharing (XCA, Scatter-Gather) and the Health Information Exchange (the EHR, a Master Patient Index, federated or a Centralised Clinical Repository) |
+| 13 | [API Implementation Patterns](13-APIImplementationPatterns.md) | Sharing persisted data and documents through APIs: the REST API (EU Health Data API, IHE MHD), the API Gateway and API Composition, with the National Imaging Registry and radiology consumer use cases |
+| 14 | [Regional Shared Care Records and the Single Patient Record: Reports at the Depot](14-SharedCareRecordsAndSPR.md) | Sending diagnostic reports to regional shared care records and the NHS Single Patient Record, including the Unified Genomic Record: message trains marshalled into document trains (PDF, HTML, structured), and the Composition wagon |
+| 15 | [A Genomic Clinical Repository: The Rail Yard](15-GenomicClinicalRepository.md) | The FHIR Repository every order and report is copied into, message enrichment of attested reports with stored results, REST access following the EU Health Data API, how it goes deeper than the SPR's Patient Data Manager, and why it is operational, not analytical |
+| 16 | [EU Reports and the NHS England Single Patient Record](16-EUReportsAndSPR.md) | An executive view of imaging (NIR), pathology (NHS Pathology) and genomic (UGR) reports sent to the SPR as FHIR Documents following the HL7 Europe Imaging and Laboratory Report standards. Part 1 covers the report as narrative: the sections of each Composition, and the narrative in HL7 v2 coded by section. Part 2 adds structured data: archetypes on each section, and pathology discrete results. The same patterns are then shown in the EU Hospital Discharge Report and the International Patient Summary |
+| 17 | [Security Considerations](17-SecurityConsiderations.md) | Encryption, authentication, OAuth2 authorisation (IHE IUA), scopes, audit logging (IHE BALP) and consent |
+| 18 | [Document and Data Sharing Infrastructure](18-DocumentAndDataSharingInfrastructure.md) | The sharing infrastructure: Enterprise Document Sharing (IHE XDS, MHD), Cross-Community Document Sharing (XCA, Scatter-Gather) and the Health Information Exchange (the EHR, a Master Patient Index, federated or a Centralised Clinical Repository) |
 
 ### Part 4: Data engineering: from messages to data
 
@@ -62,12 +63,12 @@ Where software engineering hands over to data engineering: the data mesh pattern
 
 | Chapter | Title | What it covers |
 |---|---|---|
-| 18 | [Data Engineering: Domains, Contracts and APIs on the Railway](18-DataEngineering.md) | For data engineers: the earlier parts' messages, events and APIs in ETL terms; Domain Driven Design and data mesh as the same domain approach; FHIR profiles as data contracts; the NHS Data Dictionary as the common root; data and document APIs as the main link |
-| 19 | [Data Engineering Patterns: Domains, Products and Contracts](19-DataEngineeringPatterns.md) | The four data mesh principles as patterns, and their link to Domain Driven Design: Domain Ownership; Data as a Product, with FHIR profiles as openly published data contracts; Self-Serve Data Platform (the ROX, repositories, terminology services and the IG toolchain); Federated Computational Governance (UK Core, the NHS Data Dictionary and regional IGs, enforced by validation) |
-| 20 | [Data Pipelines from Files to FHIR: Loading the Wagons](20-DataPipelines.md) | CSVs, VCFs and spreadsheets loaded onto the network's wagons: extract, map, validate against the profile, load. Worked examples: an order from a CSV, test results from a VCF, and the Test Directory CodeSystems |
-| 21 | [From Free Text to Coded Data: Labelling the Wagons](21-StructuredData.md) | Why coded data is where the two sides depend on each other: structuring free-text cytogenetics, SNOMED CT to HPO, and a coded genomic outcome back onto the EPR problem list |
-| 22 | [Terminology Patterns: Translating Codes and Units](22-TerminologyPatterns.md) | Six patterns, simplest first: Lookup Table (local codes to SNOMED CT, LOINC and UCUM); Value Set (which standard codes a field may carry); Concept Map (shared maps, such as standard codes to the MDS); Terminology Service (IHE SVCM `ITI-101`); External Terminology Service (`ITI-99`); and AI-Assisted Mapping for building the maps. Use cases: NPEx and SNOMED CT PaLM, GM Pathology and Snoflake; and where national bodies can reduce technical debt. A specimen type, a tumour cell content Observation and its UCUM unit as examples, simplest pattern first |
-| 23 | [Monitoring Network Performance: Data Engineering with NDRS, FDP and OMOP](23-MonitoringNetworkPerformance.md) | Monitoring turnaround from copies of the network's traffic, and the downstream registries and data platforms that reuse its data |
+| 19 | [Data Engineering: Domains, Contracts and APIs on the Railway](19-DataEngineering.md) | For data engineers: the earlier parts' messages, events and APIs in ETL terms; Domain Driven Design and data mesh as the same domain approach; FHIR profiles as data contracts; the NHS Data Dictionary as the common root; data and document APIs as the main link |
+| 20 | [Data Engineering Patterns: Domains, Products and Contracts](20-DataEngineeringPatterns.md) | The four data mesh principles as patterns, and their link to Domain Driven Design: Domain Ownership; Data as a Product, with FHIR profiles as openly published data contracts; Self-Serve Data Platform (the ROX, repositories, terminology services and the IG toolchain); Federated Computational Governance (UK Core, the NHS Data Dictionary and regional IGs, enforced by validation) |
+| 21 | [Data Pipelines from Files to FHIR: Loading the Wagons](21-DataPipelines.md) | CSVs, VCFs and spreadsheets loaded onto the network's wagons: extract, map, validate against the profile, load. Worked examples: an order from a CSV, test results from a VCF, and the Test Directory CodeSystems |
+| 22 | [From Free Text to Coded Data: Labelling the Wagons](22-StructuredData.md) | Why coded data is where the two sides depend on each other: structuring free-text cytogenetics, SNOMED CT to HPO, and a coded genomic outcome back onto the EPR problem list |
+| 23 | [Terminology Patterns: Translating Codes and Units](23-TerminologyPatterns.md) | Six patterns, simplest first: Lookup Table (local codes to SNOMED CT, LOINC and UCUM); Value Set (which standard codes a field may carry); Concept Map (shared maps, such as standard codes to the MDS); Terminology Service (IHE SVCM `ITI-101`); External Terminology Service (`ITI-99`); and AI-Assisted Mapping for building the maps. Use cases: NPEx and SNOMED CT PaLM, GM Pathology and Snoflake; and where national bodies can reduce technical debt. A specimen type, a tumour cell content Observation and its UCUM unit as examples, simplest pattern first |
+| 24 | [Monitoring Network Performance: Data Engineering with NDRS, FDP and OMOP](24-MonitoringNetworkPerformance.md) | Monitoring turnaround from copies of the network's traffic, and the downstream registries and data platforms that reuse its data |
 
 ### Part 5: Informatics: EHR standards and issues for NHS England
 
@@ -75,9 +76,9 @@ Where software engineering hands over to data engineering: the data mesh pattern
 
 | Chapter | Title | What it covers |
 |---|---|---|
-| 24 | [Informatics Models](24-InformaticsModels.md) | Two kinds of model for the same data: informatics models (compositions, archetypes and templates, logical models, and the spreadsheets BAs and project staff use) and implementation models (HL7 v2, FHIR profiles, Questionnaires, APIs), joined by a logical model mapped to each |
-| 25 | [The Order Entry Form](25-OrderEntryForm.md) | Where the order starts: paper request forms that travel with the specimen, electronic forms defined once as FHIR Questionnaires or openEHR templates, pre-population from the EPR (SDC `$populate`), and extraction into the wagons (`$extract`, `OML_O21`) |
-| 26 | [Informatics Issues for NHS England](26-InformaticsIssues.md) | Issues found along the clinical pathway and across NHS England services, with recommendations, written for discussion with NHS England |
+| 25 | [Informatics Models](25-InformaticsModels.md) | Two kinds of model for the same data: informatics models (compositions, archetypes and templates, logical models, and the spreadsheets BAs and project staff use) and implementation models (HL7 v2, FHIR profiles, Questionnaires, APIs), joined by a logical model mapped to each |
+| 26 | [The Order Entry Form](26-OrderEntryForm.md) | Where the order starts: paper request forms that travel with the specimen, electronic forms defined once as FHIR Questionnaires or openEHR templates, pre-population from the EPR (SDC `$populate`), and extraction into the wagons (`$extract`, `OML_O21`) |
+| 27 | [Informatics Issues for NHS England](27-InformaticsIssues.md) | Issues found along the clinical pathway and across NHS England services, with recommendations, written for discussion with NHS England |
 
 ### Annexes
 
@@ -146,8 +147,6 @@ Where software engineering hands over to data engineering: the data mesh pattern
 - [A bowel cancer pathway, one step at a time](04-ClinicalPathways.md#a-bowel-cancer-pathway-one-step-at-a-time): [1. FIT, one test in two pathways](04-ClinicalPathways.md#step-1-fit-one-test-in-two-pathways), [2. the diagnostic pathway, a chain of closed loops](04-ClinicalPathways.md#step-2-the-diagnostic-pathway-a-chain-of-closed-loops), [3. NICE DG27, a reflex order](04-ClinicalPathways.md#step-3-nice-dg27-the-laboratory-raises-a-reflex-order), [4. genetic counselling across regions](04-ClinicalPathways.md#step-4-genetic-counselling-across-regions), [5. the MDT](04-ClinicalPathways.md#step-5-the-mdt-evaluation-and-a-new-plan), [6. treatment and after treatment](04-ClinicalPathways.md#step-6-treatment-and-after-treatment-loops-in-parallel), and [what repeats: from pathway to patterns](04-ClinicalPathways.md#what-repeats-from-pathway-to-patterns)
 - [The same bricks, a bigger build](04-ClinicalPathways.md#the-same-bricks-a-bigger-build): parallel loops, national ticket offices (eRS, EPS, GOMS), and the earlier chapters' principles applied to a whole pathway
 - [Pathways first, data exchanges second](04-ClinicalPathways.md#pathways-first-data-exchanges-second)
-- [From pathway to technical patterns](04-ClinicalPathways.md#from-pathway-to-technical-patterns)
-- [A standards delivery chain for cancer care](04-ClinicalPathways.md#a-standards-delivery-chain-for-cancer-care)
 
 ### 5. [Analysis Patterns](05-ProcessModels.md)
 
@@ -164,198 +163,205 @@ Where software engineering hands over to data engineering: the data mesh pattern
 - [Putting it together: the 28-day colorectal pathway as an architecture](05-ProcessModels.md#putting-it-together-the-28-day-colorectal-pathway-as-an-architecture)
 - [Process and data: two branches](05-ProcessModels.md#process-and-data-two-branches)
 - [Use case examples](05-ProcessModels.md#use-case-examples): [NW Children's Cancer](05-ProcessModels.md#nw-childrens-cancer-blood-tests-during-treatment), [pathology to genomics reflex](05-ProcessModels.md#pathology-to-genomics-a-reflex-order), [cancer MDT (draft)](05-ProcessModels.md#cancer-mdt-imaging-pathology-and-genomic-reports-together)
-- [Recommendation: follow the IHE process](05-ProcessModels.md#recommendation-follow-the-ihe-process): the four steps, and the NHS cross-organisation owner it needs
 
-### 6. [Health Enterprise Integration Patterns](06-ImplementationPatterns.md)
+### 6. [Delivery](06-Delivery.md)
 
-- [Why it matters](06-ImplementationPatterns.md#why-it-matters)
-- [The ROX is an intermediary](06-ImplementationPatterns.md#the-rox-is-an-intermediary)
-- [How it works: fifteen proven patterns](06-ImplementationPatterns.md#how-it-works-fifteen-proven-patterns), with the list of all fifteen and where each is described, [the general pattern](06-ImplementationPatterns.md#the-general-pattern) and [the Order Switch and the Results Switch](06-ImplementationPatterns.md#inside-the-rox-the-order-switch-and-the-results-switch)
-- [Message enrichment](06-ImplementationPatterns.md#5-message-enrichment-narrative-and-structured-results-in-one-report) of attested reports with stored Cepheid results and Omics DSS variants and [Wire Tap](06-ImplementationPatterns.md#12-wire-tap-an-audit-record-of-every-exchange)
-- [Use cases](06-ImplementationPatterns.md#use-cases)
-- [Summary](06-ImplementationPatterns.md#summary)
+- [Prepare before building](06-Delivery.md#prepare-before-building): battle procedure, waterfall, [from pathway to technical patterns](06-Delivery.md#from-pathway-to-technical-patterns), [why not go straight to the technology?](06-Delivery.md#why-not-go-straight-to-the-technology)
+- [Three disciplines](06-Delivery.md#three-disciplines): software engineering, data engineering, health informatics
+- [Recommendation: follow the IHE process](06-Delivery.md#recommendation-follow-the-ihe-process)
+- [Delivery in the NHS: a Big Ball of Mud](06-Delivery.md#delivery-in-the-nhs-a-big-ball-of-mud): no NHS cross-organisation owner
+- [A standards delivery chain for cancer care](06-Delivery.md#a-standards-delivery-chain-for-cancer-care)
 
-### 7. [Core Data Model](07-CoreDataModel.md)
+### 7. [Health Enterprise Integration Patterns](07-ImplementationPatterns.md)
 
-- [The data contract](07-CoreDataModel.md#the-data-contract) and [use what is available](07-CoreDataModel.md#use-what-is-available)
-- [A core data model, built use case by use case](07-CoreDataModel.md#a-core-data-model-built-use-case-by-use-case): [the integration pattern](07-CoreDataModel.md#the-integration-pattern-why-the-other-patterns-stay-simple), [backporting from FHIR to HL7 v2](07-CoreDataModel.md#backporting-from-fhir-to-hl7-v2), [forward porting IHE LTW identifiers into FHIR](07-CoreDataModel.md#forward-porting-ihe-ltw-identifiers-into-fhir)
-- [The patient wagon](07-CoreDataModel.md#the-patient-wagon) (`PID`): [is the NHS Number enough?](07-CoreDataModel.md#is-the-nhs-number-enough), [why "NHS Number only" is an anti-pattern](07-CoreDataModel.md#why-nhs-number-only-is-an-anti-pattern), [when an identifier is misused](07-CoreDataModel.md#when-an-identifier-is-misused), [what to send](07-CoreDataModel.md#what-to-send)
-- [The encounter wagon](07-CoreDataModel.md#the-encounter-wagon) (`PV1`)
-- [The service request wagon](07-CoreDataModel.md#the-service-request-wagon) (`ORC`, `OBR`): [test codes](07-CoreDataModel.md#the-test-test-codes), [the requester](07-CoreDataModel.md#who-asked-the-requester)
-- [The diagnostic report wagon](07-CoreDataModel.md#the-diagnostic-report-wagon) (`OBR`, `OBX`)
-- [Closing the loop: identifiers](07-CoreDataModel.md#closing-the-loop-identifiers), [putting it together](07-CoreDataModel.md#putting-it-together) and [what goes wrong](07-CoreDataModel.md#what-goes-wrong)
-- [Different groups, different languages](07-CoreDataModel.md#different-groups-different-languages) and [from a local standard to a shared one](07-CoreDataModel.md#from-a-local-standard-to-a-shared-one)
-- [Summary](07-CoreDataModel.md#summary) and [lessons](07-CoreDataModel.md#lessons)
+- [Why it matters](07-ImplementationPatterns.md#why-it-matters)
+- [The ROX is an intermediary](07-ImplementationPatterns.md#the-rox-is-an-intermediary)
+- [How it works: fifteen proven patterns](07-ImplementationPatterns.md#how-it-works-fifteen-proven-patterns), with the list of all fifteen and where each is described, [the general pattern](07-ImplementationPatterns.md#the-general-pattern) and [the Order Switch and the Results Switch](07-ImplementationPatterns.md#inside-the-rox-the-order-switch-and-the-results-switch)
+- [Message enrichment](07-ImplementationPatterns.md#5-message-enrichment-narrative-and-structured-results-in-one-report) of attested reports with stored Cepheid results and Omics DSS variants and [Wire Tap](07-ImplementationPatterns.md#12-wire-tap-an-audit-record-of-every-exchange)
+- [Use cases](07-ImplementationPatterns.md#use-cases)
+- [Summary](07-ImplementationPatterns.md#summary)
 
-### 8. [Events and Message Patterns: Station Announcements](08-EventNotifications.md)
+### 8. [Core Data Model](08-CoreDataModel.md)
 
-- [Three kinds of message: command, event and document](08-EventNotifications.md#three-kinds-of-message-command-event-and-document), [refactoring from document messages to events and FHIR REST APIs](08-EventNotifications.md#refactoring-from-document-messages-to-events-and-fhir-rest-apis), with HL7 FHIR Clinical Order Workflows, and [what replaces what](08-EventNotifications.md#messaging-rest-and-fhir-what-replaces-what) between messaging, REST and FHIR
-- [What NHS England is doing](08-EventNotifications.md#what-nhs-england-is-doing), [could regions go first?](08-EventNotifications.md#could-regions-go-first) and [does event messaging replace HL7 v2?](08-EventNotifications.md#so-does-event-messaging-replace-hl7-v2)
-- [The same words at every station](08-EventNotifications.md#the-same-words-at-every-station)
-- [Signals: when events are emitted](08-EventNotifications.md#signals-when-events-are-emitted)
-- [Existing events, and who triggers them](08-EventNotifications.md#existing-events-and-who-triggers-them): patient, order, specimen (IHE SET), report and document events, with MNS equivalents
-- [Three kinds of announcement: anemic event, event message and full payload](08-EventNotifications.md#three-kinds-of-announcement-anemic-event-event-message-and-full-payload)
-- [Example: the request is complete](08-EventNotifications.md#example-the-request-is-complete): a `Task` event for a Placer Group Number
-- [Event patterns](08-EventNotifications.md#event-patterns): [Event Message](08-EventNotifications.md#10-event-message-notify-dont-send-the-document) and [Publish-Subscribe Channel](08-EventNotifications.md#11-publish-subscribe-channel-every-subscriber-gets-the-event)
-- [The national public address system: MNS](08-EventNotifications.md#the-national-public-address-system-mns), with [push the notification, pull the data](08-EventNotifications.md#mns-push-the-notification-pull-the-data)
-- [Use case: from an MNS anemic event to an HL7 v2 ADT Event Message](08-EventNotifications.md#use-case-from-an-mns-anemic-event-to-an-hl7-v2-adt-event-message)
-- [One event model, several carriers](08-EventNotifications.md#one-event-model-several-carriers)
-- [Future: FHIR Workflow alongside IHE LTW](08-EventNotifications.md#future-fhir-workflow-alongside-ihe-ltw), including [forward porting the process into FHIR](08-EventNotifications.md#forward-porting-the-process-into-fhir)
+- [The data contract](08-CoreDataModel.md#the-data-contract) and [use what is available](08-CoreDataModel.md#use-what-is-available)
+- [A core data model, built use case by use case](08-CoreDataModel.md#a-core-data-model-built-use-case-by-use-case): [the integration pattern](08-CoreDataModel.md#the-integration-pattern-why-the-other-patterns-stay-simple), [backporting from FHIR to HL7 v2](08-CoreDataModel.md#backporting-from-fhir-to-hl7-v2), [forward porting IHE LTW identifiers into FHIR](08-CoreDataModel.md#forward-porting-ihe-ltw-identifiers-into-fhir)
+- [The patient wagon](08-CoreDataModel.md#the-patient-wagon) (`PID`): [is the NHS Number enough?](08-CoreDataModel.md#is-the-nhs-number-enough), [why "NHS Number only" is an anti-pattern](08-CoreDataModel.md#why-nhs-number-only-is-an-anti-pattern), [when an identifier is misused](08-CoreDataModel.md#when-an-identifier-is-misused), [what to send](08-CoreDataModel.md#what-to-send)
+- [The encounter wagon](08-CoreDataModel.md#the-encounter-wagon) (`PV1`)
+- [The service request wagon](08-CoreDataModel.md#the-service-request-wagon) (`ORC`, `OBR`): [test codes](08-CoreDataModel.md#the-test-test-codes), [the requester](08-CoreDataModel.md#who-asked-the-requester)
+- [The diagnostic report wagon](08-CoreDataModel.md#the-diagnostic-report-wagon) (`OBR`, `OBX`)
+- [Closing the loop: identifiers](08-CoreDataModel.md#closing-the-loop-identifiers), [putting it together](08-CoreDataModel.md#putting-it-together) and [what goes wrong](08-CoreDataModel.md#what-goes-wrong)
+- [Different groups, different languages](08-CoreDataModel.md#different-groups-different-languages) and [from a local standard to a shared one](08-CoreDataModel.md#from-a-local-standard-to-a-shared-one)
+- [Summary](08-CoreDataModel.md#summary) and [lessons](08-CoreDataModel.md#lessons)
 
-### 9. [Directory Services, Routing and Subscriptions: Which Station Takes Which Train](09-DirectoryServicesAndRouting.md)
+### 9. [Events and Message Patterns: Station Announcements](09-EventNotifications.md)
 
-- [Why a directory is needed](09-DirectoryServicesAndRouting.md#why-a-directory-is-needed)
-- [What the directory records](09-DirectoryServicesAndRouting.md#what-the-directory-records)
-- [Routing: the signal box](09-DirectoryServicesAndRouting.md#routing-the-signal-box)
-- [Routing patterns](09-DirectoryServicesAndRouting.md#routing-patterns): [Content-Based Router](09-DirectoryServicesAndRouting.md#3-content-based-router-one-inbound-channel-many-destinations), [Message Dispatcher](09-DirectoryServicesAndRouting.md#7-message-dispatcher-one-message-many-systems), [Message Filter](09-DirectoryServicesAndRouting.md#13-message-filter-only-what-each-recipient-should-receive), [System of Systems](09-DirectoryServicesAndRouting.md#8-system-of-systems-systems-built-from-systems), [Messaging Bridge](09-DirectoryServicesAndRouting.md#9-messaging-bridge-joining-two-integration-engines), [Dynamic Discovery](09-DirectoryServicesAndRouting.md#14-dynamic-discovery-find-each-destination-when-it-is-needed) and [Gossip](09-DirectoryServicesAndRouting.md#15-gossip-every-engine-learns-every-route)
-- [Integration adaptor: a micro ROX](09-DirectoryServicesAndRouting.md#integration-adaptor-a-micro-rox)
-- [When the route changes](09-DirectoryServicesAndRouting.md#when-the-route-changes)
-- [Subscriptions: the receiver decides](09-DirectoryServicesAndRouting.md#subscriptions-the-receiver-decides): [publish-subscribe](09-DirectoryServicesAndRouting.md#publish-subscribe-the-receiver-asks), [the ROX as a Dynamic Router](09-DirectoryServicesAndRouting.md#the-rox-as-a-dynamic-router), examples for [specimen tracking](09-DirectoryServicesAndRouting.md#example-specimen-tracking) and [regional management information](09-DirectoryServicesAndRouting.md#example-regional-management-information), and [what needs agreeing](09-DirectoryServicesAndRouting.md#what-needs-agreeing)
+- [Three kinds of message: command, event and document](09-EventNotifications.md#three-kinds-of-message-command-event-and-document), [refactoring from document messages to events and FHIR REST APIs](09-EventNotifications.md#refactoring-from-document-messages-to-events-and-fhir-rest-apis), with HL7 FHIR Clinical Order Workflows, and [what replaces what](09-EventNotifications.md#messaging-rest-and-fhir-what-replaces-what) between messaging, REST and FHIR
+- [What NHS England is doing](09-EventNotifications.md#what-nhs-england-is-doing), [could regions go first?](09-EventNotifications.md#could-regions-go-first) and [does event messaging replace HL7 v2?](09-EventNotifications.md#so-does-event-messaging-replace-hl7-v2)
+- [The same words at every station](09-EventNotifications.md#the-same-words-at-every-station)
+- [Signals: when events are emitted](09-EventNotifications.md#signals-when-events-are-emitted)
+- [Existing events, and who triggers them](09-EventNotifications.md#existing-events-and-who-triggers-them): patient, order, specimen (IHE SET), report and document events, with MNS equivalents
+- [Three kinds of announcement: anemic event, event message and full payload](09-EventNotifications.md#three-kinds-of-announcement-anemic-event-event-message-and-full-payload)
+- [Example: the request is complete](09-EventNotifications.md#example-the-request-is-complete): a `Task` event for a Placer Group Number
+- [Event patterns](09-EventNotifications.md#event-patterns): [Event Message](09-EventNotifications.md#10-event-message-notify-dont-send-the-document) and [Publish-Subscribe Channel](09-EventNotifications.md#11-publish-subscribe-channel-every-subscriber-gets-the-event)
+- [The national public address system: MNS](09-EventNotifications.md#the-national-public-address-system-mns), with [push the notification, pull the data](09-EventNotifications.md#mns-push-the-notification-pull-the-data)
+- [Use case: from an MNS anemic event to an HL7 v2 ADT Event Message](09-EventNotifications.md#use-case-from-an-mns-anemic-event-to-an-hl7-v2-adt-event-message)
+- [One event model, several carriers](09-EventNotifications.md#one-event-model-several-carriers)
+- [Future: FHIR Workflow alongside IHE LTW](09-EventNotifications.md#future-fhir-workflow-alongside-ihe-ltw), including [forward porting the process into FHIR](09-EventNotifications.md#forward-porting-the-process-into-fhir)
 
-### 10. [Specimen Tracking with GS1: Tracking the Wagons](10-TrackingTheWagons.md)
+### 10. [Directory Services, Routing and Subscriptions: Which Station Takes Which Train](10-DirectoryServicesAndRouting.md)
 
-- [Two different jobs](10-TrackingTheWagons.md#two-different-jobs)
-- [Use what logistics already uses](10-TrackingTheWagons.md#use-what-logistics-already-uses)
-- [Which GS1 identifier for which wagon](10-TrackingTheWagons.md#which-gs1-identifier-for-which-wagon): GIAI, SSCC, GSRN, SRIN and GLN, from the NW Genomics IG
-- [The specimen wagon](10-TrackingTheWagons.md#the-specimen-wagon)
-- [One specimen, many forms](10-TrackingTheWagons.md#one-specimen-many-forms)
-- [From scan to announcement](10-TrackingTheWagons.md#from-scan-to-announcement)
+- [Why a directory is needed](10-DirectoryServicesAndRouting.md#why-a-directory-is-needed)
+- [What the directory records](10-DirectoryServicesAndRouting.md#what-the-directory-records)
+- [Routing: the signal box](10-DirectoryServicesAndRouting.md#routing-the-signal-box)
+- [Routing patterns](10-DirectoryServicesAndRouting.md#routing-patterns): [Content-Based Router](10-DirectoryServicesAndRouting.md#3-content-based-router-one-inbound-channel-many-destinations), [Message Dispatcher](10-DirectoryServicesAndRouting.md#7-message-dispatcher-one-message-many-systems), [Message Filter](10-DirectoryServicesAndRouting.md#13-message-filter-only-what-each-recipient-should-receive), [System of Systems](10-DirectoryServicesAndRouting.md#8-system-of-systems-systems-built-from-systems), [Messaging Bridge](10-DirectoryServicesAndRouting.md#9-messaging-bridge-joining-two-integration-engines), [Dynamic Discovery](10-DirectoryServicesAndRouting.md#14-dynamic-discovery-find-each-destination-when-it-is-needed) and [Gossip](10-DirectoryServicesAndRouting.md#15-gossip-every-engine-learns-every-route)
+- [Integration adaptor: a micro ROX](10-DirectoryServicesAndRouting.md#integration-adaptor-a-micro-rox)
+- [When the route changes](10-DirectoryServicesAndRouting.md#when-the-route-changes)
+- [Subscriptions: the receiver decides](10-DirectoryServicesAndRouting.md#subscriptions-the-receiver-decides): [publish-subscribe](10-DirectoryServicesAndRouting.md#publish-subscribe-the-receiver-asks), [the ROX as a Dynamic Router](10-DirectoryServicesAndRouting.md#the-rox-as-a-dynamic-router), examples for [specimen tracking](10-DirectoryServicesAndRouting.md#example-specimen-tracking) and [regional management information](10-DirectoryServicesAndRouting.md#example-regional-management-information), and [what needs agreeing](10-DirectoryServicesAndRouting.md#what-needs-agreeing)
 
-### 11. [Enterprise Integration Infrastructure](11-EnterpriseIntegrationInfrastructure.md)
+### 11. [Specimen Tracking with GS1: Tracking the Wagons](11-TrackingTheWagons.md)
 
-- [Trust Integration Engine (Message Broker)](11-EnterpriseIntegrationInfrastructure.md#trust-integration-engine-message-broker)
-- [Topics Broker (Pub/Sub)](11-EnterpriseIntegrationInfrastructure.md#topics-broker-pubsub)
-- [Regional Orchestration Exchange](11-EnterpriseIntegrationInfrastructure.md#regional-orchestration-exchange), and [a mesh of ROXes](11-EnterpriseIntegrationInfrastructure.md#a-mesh-of-roxes)
+- [Two different jobs](11-TrackingTheWagons.md#two-different-jobs)
+- [Use what logistics already uses](11-TrackingTheWagons.md#use-what-logistics-already-uses)
+- [Which GS1 identifier for which wagon](11-TrackingTheWagons.md#which-gs1-identifier-for-which-wagon): GIAI, SSCC, GSRN, SRIN and GLN, from the NW Genomics IG
+- [The specimen wagon](11-TrackingTheWagons.md#the-specimen-wagon)
+- [One specimen, many forms](11-TrackingTheWagons.md#one-specimen-many-forms)
+- [From scan to announcement](11-TrackingTheWagons.md#from-scan-to-announcement)
 
-### 12. [API Implementation Patterns](12-APIImplementationPatterns.md)
+### 12. [Enterprise Integration Infrastructure](12-EnterpriseIntegrationInfrastructure.md)
 
-- [How it works: three API patterns](12-APIImplementationPatterns.md#how-it-works-three-api-patterns): [REST API](12-APIImplementationPatterns.md#1-rest-api-share-persisted-data-as-resources), [API Gateway](12-APIImplementationPatterns.md#2-api-gateway-one-front-door-for-the-apis-behind-it) and [API Composition](12-APIImplementationPatterns.md#3-api-composition-one-call-many-systems-one-result)
-- [Use cases](12-APIImplementationPatterns.md#use-cases): the National Imaging Registry, and a radiology consumer
-- [Summary](12-APIImplementationPatterns.md#summary)
+- [Trust Integration Engine (Message Broker)](12-EnterpriseIntegrationInfrastructure.md#trust-integration-engine-message-broker)
+- [Topics Broker (Pub/Sub)](12-EnterpriseIntegrationInfrastructure.md#topics-broker-pubsub)
+- [Regional Orchestration Exchange](12-EnterpriseIntegrationInfrastructure.md#regional-orchestration-exchange), and [a mesh of ROXes](12-EnterpriseIntegrationInfrastructure.md#a-mesh-of-roxes)
 
-### 13. [Regional Shared Care Records and the Single Patient Record: Reports at the Depot](13-SharedCareRecordsAndSPR.md)
+### 13. [API Implementation Patterns](13-APIImplementationPatterns.md)
 
-- [From running line to depot](13-SharedCareRecordsAndSPR.md#from-running-line-to-depot), including [marshalling the document train](13-SharedCareRecordsAndSPR.md#marshalling-the-document-train) and [the Composition wagon](13-SharedCareRecordsAndSPR.md#the-composition-wagon), [assembling the document from the wagons](13-SharedCareRecordsAndSPR.md#assembling-the-document-from-the-wagons)
-- [Diagnostic Reports for Single Patient Record](13-SharedCareRecordsAndSPR.md#diagnostic-reports-for-single-patient-record)
-- [The three questions, in railway terms](13-SharedCareRecordsAndSPR.md#the-three-questions-in-railway-terms)
-- [The analogy at a glance](13-SharedCareRecordsAndSPR.md#the-analogy-at-a-glance)
+- [How it works: three API patterns](13-APIImplementationPatterns.md#how-it-works-three-api-patterns): [REST API](13-APIImplementationPatterns.md#1-rest-api-share-persisted-data-as-resources), [API Gateway](13-APIImplementationPatterns.md#2-api-gateway-one-front-door-for-the-apis-behind-it) and [API Composition](13-APIImplementationPatterns.md#3-api-composition-one-call-many-systems-one-result)
+- [Use cases](13-APIImplementationPatterns.md#use-cases): the National Imaging Registry, and a radiology consumer
+- [Summary](13-APIImplementationPatterns.md#summary)
 
-### 14. [A Genomic Clinical Repository: The Rail Yard](14-GenomicClinicalRepository.md)
+### 14. [Regional Shared Care Records and the Single Patient Record: Reports at the Depot](14-SharedCareRecordsAndSPR.md)
 
-- [Every train leaves a copy in the yard](14-GenomicClinicalRepository.md#every-train-leaves-a-copy-in-the-yard)
-- [Picking up wagons: message enrichment](14-GenomicClinicalRepository.md#picking-up-wagons-message-enrichment), including [the report is still the attested report](14-GenomicClinicalRepository.md#the-report-is-still-the-attested-report)
-- [Looking in the yard: the REST API](14-GenomicClinicalRepository.md#looking-in-the-yard-the-rest-api), including [more depth than the Patient Data Manager](14-GenomicClinicalRepository.md#more-depth-than-the-patient-data-manager) and [open to anyone caring for the patient, not just the pathway](14-GenomicClinicalRepository.md#open-to-anyone-caring-for-the-patient-not-just-the-pathway)
-- [An operational yard, not a clearing house](14-GenomicClinicalRepository.md#an-operational-yard-not-a-clearing-house)
+- [From running line to depot](14-SharedCareRecordsAndSPR.md#from-running-line-to-depot), including [marshalling the document train](14-SharedCareRecordsAndSPR.md#marshalling-the-document-train) and [the Composition wagon](14-SharedCareRecordsAndSPR.md#the-composition-wagon), [assembling the document from the wagons](14-SharedCareRecordsAndSPR.md#assembling-the-document-from-the-wagons)
+- [Diagnostic Reports for Single Patient Record](14-SharedCareRecordsAndSPR.md#diagnostic-reports-for-single-patient-record)
+- [The three questions, in railway terms](14-SharedCareRecordsAndSPR.md#the-three-questions-in-railway-terms)
+- [The analogy at a glance](14-SharedCareRecordsAndSPR.md#the-analogy-at-a-glance)
 
-### 15. [EU Reports and the NHS England Single Patient Record](15-EUReportsAndSPR.md)
+### 15. [A Genomic Clinical Repository: The Rail Yard](15-GenomicClinicalRepository.md)
 
-- [One pattern, three reports](15-EUReportsAndSPR.md#one-pattern-three-reports)
-- [Part 1: The report as narrative](15-EUReportsAndSPR.md#part-1-the-report-as-narrative): [imaging (NIR)](15-EUReportsAndSPR.md#imaging-nir), [pathology reports](15-EUReportsAndSPR.md#pathology-reports-nhs-pathology), [genomics (UGR)](15-EUReportsAndSPR.md#genomics-ugr), and [the narrative in HL7 v2](15-EUReportsAndSPR.md#the-narrative-in-hl7-v2): PDF and text in `ORU_R01` today, the same text coded by section (`FT` or `ST`) proposed
-- [Part 2: Adding structured data](15-EUReportsAndSPR.md#part-2-adding-structured-data): archetypes (FHIR profiles, openEHR archetypes) on the sections of the [imaging](15-EUReportsAndSPR.md#imaging-the-eu-imaging-report), [cancer pathology](15-EUReportsAndSPR.md#cancer-pathology-the-cancer-pathology-report) and [genomic](15-EUReportsAndSPR.md#genomics-the-nw-genomics-genomic-report) reports, [pathology discrete results](15-EUReportsAndSPR.md#pathology-discrete-results-structured-from-the-start), and [structured data in HL7 v2](15-EUReportsAndSPR.md#structured-data-in-hl7-v2-results-alongside-the-narrative): coded results alongside the narrative sections, with `ORC`/`OBR` and `SPM`
-- [Beyond diagnostics: discharge reports and patient summaries](15-EUReportsAndSPR.md#beyond-diagnostics-discharge-reports-and-patient-summaries): the same structured pattern in the [EU Hospital Discharge Report](15-EUReportsAndSPR.md#the-eu-hospital-discharge-report) and the [International Patient Summary](15-EUReportsAndSPR.md#the-international-patient-summary)
-- [What this means](15-EUReportsAndSPR.md#what-this-means)
+- [Every train leaves a copy in the yard](15-GenomicClinicalRepository.md#every-train-leaves-a-copy-in-the-yard)
+- [Picking up wagons: message enrichment](15-GenomicClinicalRepository.md#picking-up-wagons-message-enrichment), including [the report is still the attested report](15-GenomicClinicalRepository.md#the-report-is-still-the-attested-report)
+- [Looking in the yard: the REST API](15-GenomicClinicalRepository.md#looking-in-the-yard-the-rest-api), including [more depth than the Patient Data Manager](15-GenomicClinicalRepository.md#more-depth-than-the-patient-data-manager) and [open to anyone caring for the patient, not just the pathway](15-GenomicClinicalRepository.md#open-to-anyone-caring-for-the-patient-not-just-the-pathway)
+- [An operational yard, not a clearing house](15-GenomicClinicalRepository.md#an-operational-yard-not-a-clearing-house)
 
-### 16. [Security Considerations](16-SecurityConsiderations.md)
+### 16. [EU Reports and the NHS England Single Patient Record](16-EUReportsAndSPR.md)
 
-- [Two layers of checks](16-SecurityConsiderations.md#two-layers-of-checks)
-- [The API gateway](16-SecurityConsiderations.md#the-api-gateway): encryption, rate limiting, identification and authentication
-- [The data platform](16-SecurityConsiderations.md#the-data-platform): authorisation, scopes, audit logging, consent and data security
+- [One pattern, three reports](16-EUReportsAndSPR.md#one-pattern-three-reports)
+- [Part 1: The report as narrative](16-EUReportsAndSPR.md#part-1-the-report-as-narrative): [imaging (NIR)](16-EUReportsAndSPR.md#imaging-nir), [pathology reports](16-EUReportsAndSPR.md#pathology-reports-nhs-pathology), [genomics (UGR)](16-EUReportsAndSPR.md#genomics-ugr), and [the narrative in HL7 v2](16-EUReportsAndSPR.md#the-narrative-in-hl7-v2): PDF and text in `ORU_R01` today, the same text coded by section (`FT` or `ST`) proposed
+- [Part 2: Adding structured data](16-EUReportsAndSPR.md#part-2-adding-structured-data): archetypes (FHIR profiles, openEHR archetypes) on the sections of the [imaging](16-EUReportsAndSPR.md#imaging-the-eu-imaging-report), [cancer pathology](16-EUReportsAndSPR.md#cancer-pathology-the-cancer-pathology-report) and [genomic](16-EUReportsAndSPR.md#genomics-the-nw-genomics-genomic-report) reports, [pathology discrete results](16-EUReportsAndSPR.md#pathology-discrete-results-structured-from-the-start), and [structured data in HL7 v2](16-EUReportsAndSPR.md#structured-data-in-hl7-v2-results-alongside-the-narrative): coded results alongside the narrative sections, with `ORC`/`OBR` and `SPM`
+- [Beyond diagnostics: discharge reports and patient summaries](16-EUReportsAndSPR.md#beyond-diagnostics-discharge-reports-and-patient-summaries): the same structured pattern in the [EU Hospital Discharge Report](16-EUReportsAndSPR.md#the-eu-hospital-discharge-report) and the [International Patient Summary](16-EUReportsAndSPR.md#the-international-patient-summary)
+- [What this means](16-EUReportsAndSPR.md#what-this-means)
 
-### 17. [Document and Data Sharing Infrastructure](17-DocumentAndDataSharingInfrastructure.md)
+### 17. [Security Considerations](17-SecurityConsiderations.md)
 
-- [Enterprise Document Sharing](17-DocumentAndDataSharingInfrastructure.md#enterprise-document-sharing): IHE XDS and MHD
-- [Cross-Community Document Sharing](17-DocumentAndDataSharingInfrastructure.md#cross-community-document-sharing): XCA and Scatter-Gather
-- [Health Information Exchange](17-DocumentAndDataSharingInfrastructure.md#health-information-exchange): the EHR, a Master Patient Index, federated or a Centralised Clinical Repository
+- [Two layers of checks](17-SecurityConsiderations.md#two-layers-of-checks)
+- [The API gateway](17-SecurityConsiderations.md#the-api-gateway): encryption, rate limiting, identification and authentication
+- [The data platform](17-SecurityConsiderations.md#the-data-platform): authorisation, scopes, audit logging, consent and data security
 
-### 18. [Data Engineering: Domains, Contracts and APIs on the Railway](18-DataEngineering.md)
+### 18. [Document and Data Sharing Infrastructure](18-DocumentAndDataSharingInfrastructure.md)
 
-- [The railway, in data engineering terms](18-DataEngineering.md#the-railway-in-data-engineering-terms)
-- [Domains on both sides](18-DataEngineering.md#domains-on-both-sides)
-- [Some good news: a common root](18-DataEngineering.md#some-good-news-a-common-root)
-- [The main link: data and document APIs](18-DataEngineering.md#the-main-link-data-and-document-apis)
+- [Enterprise Document Sharing](18-DocumentAndDataSharingInfrastructure.md#enterprise-document-sharing): IHE XDS and MHD
+- [Cross-Community Document Sharing](18-DocumentAndDataSharingInfrastructure.md#cross-community-document-sharing): XCA and Scatter-Gather
+- [Health Information Exchange](18-DocumentAndDataSharingInfrastructure.md#health-information-exchange): the EHR, a Master Patient Index, federated or a Centralised Clinical Repository
 
-### 19. [Data Engineering Patterns: Domains, Products and Contracts](19-DataEngineeringPatterns.md)
+### 19. [Data Engineering: Domains, Contracts and APIs on the Railway](19-DataEngineering.md)
 
-- [The great divide of data](19-DataEngineeringPatterns.md#the-great-divide-of-data): operational and analytical planes; messages within the operational plane, data pipelines across; FHIR profiles as a Core Data Model across both
-- [1. Domain Ownership](19-DataEngineeringPatterns.md#1-domain-ownership-the-source-owns-the-data): the source owns the data and fixes its quality; DDD bounded contexts; terminology owned at three levels
-- [2. Data as a Product](19-DataEngineeringPatterns.md#2-data-as-a-product-published-to-a-contract): FHIR profiles as data contracts, openly published, agreed by the parties that exchange the data
-- [3. Self-Serve Data Platform](19-DataEngineeringPatterns.md#3-self-serve-data-platform-shared-infrastructure-and-tooling): the ROX, repositories, terminology services and the IG toolchain; the IGs are contracts, not the platform
-- [4. Federated Computational Governance](19-DataEngineeringPatterns.md#4-federated-computational-governance-shared-rules-checked-by-machine): national, regional and local rules, enforced by validation
-- [Layered models: conceptual, logical and physical](19-DataEngineeringPatterns.md#layered-models-conceptual-logical-and-physical): the DAPB4121 layers, with NHS England, EHDS (HL7 Europe Base and Core) and NW Genomics as examples; a region reuses the logical model and contributes the physical model and the contract
+- [The railway, in data engineering terms](19-DataEngineering.md#the-railway-in-data-engineering-terms)
+- [Domains on both sides](19-DataEngineering.md#domains-on-both-sides)
+- [Some good news: a common root](19-DataEngineering.md#some-good-news-a-common-root)
+- [The main link: data and document APIs](19-DataEngineering.md#the-main-link-data-and-document-apis)
 
-### 20. [Data Pipelines from Files to FHIR: Loading the Wagons](20-DataPipelines.md)
+### 20. [Data Engineering Patterns: Domains, Products and Contracts](20-DataEngineeringPatterns.md)
 
-- [The same four steps every time](20-DataPipelines.md#the-same-four-steps-every-time)
-- [An order from a CSV](20-DataPipelines.md#an-order-from-a-csv)
-- [Test results from a VCF](20-DataPipelines.md#test-results-from-a-vcf)
-- [Reference data from spreadsheets](20-DataPipelines.md#reference-data-from-spreadsheets)
-- [Where software and data engineering meet](20-DataPipelines.md#where-software-and-data-engineering-meet)
+- [The great divide of data](20-DataEngineeringPatterns.md#the-great-divide-of-data): operational and analytical planes; messages within the operational plane, data pipelines across; FHIR profiles as a Core Data Model across both
+- [1. Domain Ownership](20-DataEngineeringPatterns.md#1-domain-ownership-the-source-owns-the-data): the source owns the data and fixes its quality; DDD bounded contexts; terminology owned at three levels
+- [2. Data as a Product](20-DataEngineeringPatterns.md#2-data-as-a-product-published-to-a-contract): FHIR profiles as data contracts, openly published, agreed by the parties that exchange the data
+- [3. Self-Serve Data Platform](20-DataEngineeringPatterns.md#3-self-serve-data-platform-shared-infrastructure-and-tooling): the ROX, repositories, terminology services and the IG toolchain; the IGs are contracts, not the platform
+- [4. Federated Computational Governance](20-DataEngineeringPatterns.md#4-federated-computational-governance-shared-rules-checked-by-machine): national, regional and local rules, enforced by validation
+- [Layered models: conceptual, logical and physical](20-DataEngineeringPatterns.md#layered-models-conceptual-logical-and-physical): the DAPB4121 layers, with NHS England, EHDS (HL7 Europe Base and Core) and NW Genomics as examples; a region reuses the logical model and contributes the physical model and the contract
 
-### 21. [From Free Text to Coded Data: Labelling the Wagons](21-StructuredData.md)
+### 21. [Data Pipelines from Files to FHIR: Loading the Wagons](21-DataPipelines.md)
 
-- [Free text to coded findings](21-StructuredData.md#free-text-to-coded-findings)
-- [Translating codes between contexts](21-StructuredData.md#translating-codes-between-contexts)
-- [Closing the loop with a coded outcome](21-StructuredData.md#closing-the-loop-with-a-coded-outcome)
-- [Who adds the label](21-StructuredData.md#who-adds-the-label)
+- [The same four steps every time](21-DataPipelines.md#the-same-four-steps-every-time)
+- [An order from a CSV](21-DataPipelines.md#an-order-from-a-csv)
+- [Test results from a VCF](21-DataPipelines.md#test-results-from-a-vcf)
+- [Reference data from spreadsheets](21-DataPipelines.md#reference-data-from-spreadsheets)
+- [Where software and data engineering meet](21-DataPipelines.md#where-software-and-data-engineering-meet)
 
-### 22. [Terminology Patterns: Translating Codes and Units](22-TerminologyPatterns.md)
+### 22. [From Free Text to Coded Data: Labelling the Wagons](22-StructuredData.md)
+
+- [Free text to coded findings](22-StructuredData.md#free-text-to-coded-findings)
+- [Translating codes between contexts](22-StructuredData.md#translating-codes-between-contexts)
+- [Closing the loop with a coded outcome](22-StructuredData.md#closing-the-loop-with-a-coded-outcome)
+- [Who adds the label](22-StructuredData.md#who-adds-the-label)
+
+### 23. [Terminology Patterns: Translating Codes and Units](23-TerminologyPatterns.md)
 
 - Scope: codes in operational messages, not clinical coding of reports (NHS England returns, FDP); no extracting codes from PDFs
-- [Two kinds of translation](22-TerminologyPatterns.md#two-kinds-of-translation): local to standard at the edge, standard to national with ConceptMaps
-- [Pattern 1: Lookup Table](22-TerminologyPatterns.md#pattern-1-lookup-table): in the Message Translator; [which standard code for FFPE](22-TerminologyPatterns.md#which-standard-code-ffpe-in-the-eu-uk-core-and-nhs-sources) in the EU, UK Core and NHS sources, and [why it needs Translate Code](22-TerminologyPatterns.md#why-ffpe-needs-translate-code); [observation codes and units](22-TerminologyPatterns.md#observation-codes-and-units) (UCUM)
-- [Pattern 2: Value Set](22-TerminologyPatterns.md#pattern-2-value-set): the list of codes each field may carry; enumerated or by rule; checking, and choosing what to map to
-- [Pattern 3: Concept Map](22-TerminologyPatterns.md#pattern-3-concept-map): SNOMED CT to the MDS, one code to two fields, and [exchanging maps without a terminology server](22-TerminologyPatterns.md#exchanging-maps-without-a-terminology-server) (the NW Genomics IG's ConceptMaps)
-- [Pattern 4: Terminology Service](22-TerminologyPatterns.md#pattern-4-terminology-service): the ROX offering API access to the maps, Translate Code (`ITI-101`)
-- [Pattern 5: External Terminology Service](22-TerminologyPatterns.md#pattern-5-external-terminology-service): terminology federated across the ROX, NHS England and Genomics England Limited; Validate Code (`ITI-99`) and searching codes
-- [Pattern 6: AI-Assisted Mapping](22-TerminologyPatterns.md#pattern-6-ai-assisted-mapping): AI proposes, an External Terminology Service validates, the laboratory signs off; no AI on the live channel
-- [Adding the patterns to existing HL7 v2 interfaces](22-TerminologyPatterns.md#adding-the-patterns-to-existing-hl7-v2-interfaces): an add-on, the standard code as the CWE alternate; sender and receiver unchanged
-- Use case: [NPEx, pathology referrals between laboratories](22-TerminologyPatterns.md#npex-pathology-referrals-between-laboratories-lookup-table): a Lookup Table, local to local, and NHS England's SNOMED CT PaLM as the next step
-- Use case: [GM Pathology, mapping local codes with Snoflake](22-TerminologyPatterns.md#gm-pathology-mapping-local-codes-with-snoflake-ai-assisted-mapping) (AI-Assisted Mapping; to be completed)
-- [Iterating: from Lookup Table to federated terminology](22-TerminologyPatterns.md#iterating-from-lookup-table-to-federated-terminology)
-- [Reducing technical debt: where national bodies help](22-TerminologyPatterns.md#reducing-technical-debt-where-national-bodies-help): NHS England and Genomics England Limited
-- [Lessons](22-TerminologyPatterns.md#lessons)
+- [Two kinds of translation](23-TerminologyPatterns.md#two-kinds-of-translation): local to standard at the edge, standard to national with ConceptMaps
+- [Pattern 1: Lookup Table](23-TerminologyPatterns.md#pattern-1-lookup-table): in the Message Translator; [which standard code for FFPE](23-TerminologyPatterns.md#which-standard-code-ffpe-in-the-eu-uk-core-and-nhs-sources) in the EU, UK Core and NHS sources, and [why it needs Translate Code](23-TerminologyPatterns.md#why-ffpe-needs-translate-code); [observation codes and units](23-TerminologyPatterns.md#observation-codes-and-units) (UCUM)
+- [Pattern 2: Value Set](23-TerminologyPatterns.md#pattern-2-value-set): the list of codes each field may carry; enumerated or by rule; checking, and choosing what to map to
+- [Pattern 3: Concept Map](23-TerminologyPatterns.md#pattern-3-concept-map): SNOMED CT to the MDS, one code to two fields, and [exchanging maps without a terminology server](23-TerminologyPatterns.md#exchanging-maps-without-a-terminology-server) (the NW Genomics IG's ConceptMaps)
+- [Pattern 4: Terminology Service](23-TerminologyPatterns.md#pattern-4-terminology-service): the ROX offering API access to the maps, Translate Code (`ITI-101`)
+- [Pattern 5: External Terminology Service](23-TerminologyPatterns.md#pattern-5-external-terminology-service): terminology federated across the ROX, NHS England and Genomics England Limited; Validate Code (`ITI-99`) and searching codes
+- [Pattern 6: AI-Assisted Mapping](23-TerminologyPatterns.md#pattern-6-ai-assisted-mapping): AI proposes, an External Terminology Service validates, the laboratory signs off; no AI on the live channel
+- [Adding the patterns to existing HL7 v2 interfaces](23-TerminologyPatterns.md#adding-the-patterns-to-existing-hl7-v2-interfaces): an add-on, the standard code as the CWE alternate; sender and receiver unchanged
+- Use case: [NPEx, pathology referrals between laboratories](23-TerminologyPatterns.md#npex-pathology-referrals-between-laboratories-lookup-table): a Lookup Table, local to local, and NHS England's SNOMED CT PaLM as the next step
+- Use case: [GM Pathology, mapping local codes with Snoflake](23-TerminologyPatterns.md#gm-pathology-mapping-local-codes-with-snoflake-ai-assisted-mapping) (AI-Assisted Mapping; to be completed)
+- [Iterating: from Lookup Table to federated terminology](23-TerminologyPatterns.md#iterating-from-lookup-table-to-federated-terminology)
+- [Reducing technical debt: where national bodies help](23-TerminologyPatterns.md#reducing-technical-debt-where-national-bodies-help): NHS England and Genomics England Limited
+- [Lessons](23-TerminologyPatterns.md#lessons)
 
-### 23. [Monitoring Network Performance: Data Engineering with NDRS, FDP and OMOP](23-MonitoringNetworkPerformance.md)
+### 24. [Monitoring Network Performance: Data Engineering with NDRS, FDP and OMOP](24-MonitoringNetworkPerformance.md)
 
-- [The telegraph: watching the network](23-MonitoringNetworkPerformance.md#the-telegraph-watching-the-network)
-- [Where operational ends and analytics begins](23-MonitoringNetworkPerformance.md#where-operational-ends-and-analytics-begins): software engineering and data engineering, live dashboards versus analytics, data contracts, and where FDP blurs the line
-- [Downstream: registries, data platforms and research](23-MonitoringNetworkPerformance.md#downstream-registries-data-platforms-and-research)
-- [Fix it upstream](23-MonitoringNetworkPerformance.md#fix-it-upstream)
-- [Different models for different jobs](23-MonitoringNetworkPerformance.md#different-models-for-different-jobs), including [the wagons at the clearing house](23-MonitoringNetworkPerformance.md#the-wagons-at-the-clearing-house)
+- [The telegraph: watching the network](24-MonitoringNetworkPerformance.md#the-telegraph-watching-the-network)
+- [Where operational ends and analytics begins](24-MonitoringNetworkPerformance.md#where-operational-ends-and-analytics-begins): software engineering and data engineering, live dashboards versus analytics, data contracts, and where FDP blurs the line
+- [Downstream: registries, data platforms and research](24-MonitoringNetworkPerformance.md#downstream-registries-data-platforms-and-research)
+- [Fix it upstream](24-MonitoringNetworkPerformance.md#fix-it-upstream)
+- [Different models for different jobs](24-MonitoringNetworkPerformance.md#different-models-for-different-jobs), including [the wagons at the clearing house](24-MonitoringNetworkPerformance.md#the-wagons-at-the-clearing-house)
 
-### 24. [Informatics Models](24-InformaticsModels.md)
+### 25. [Informatics Models](25-InformaticsModels.md)
 
 *Draft outline, being restructured.*
 
-- [1. Why the link is hard](24-InformaticsModels.md#1-why-the-link-is-hard)
-- [2. Health informatics models: archetype, template, composition](24-InformaticsModels.md#2-health-informatics-models-archetype-template-composition)
-- [3. Domain Driven Design: the hidden bridge](24-InformaticsModels.md#3-domain-driven-design-the-hidden-bridge): bounded contexts, data contracts, aggregates, commands and domain events
-- [4. Implementation models](24-InformaticsModels.md#4-implementation-models)
-- [5. From document messaging to Domain Events and Resource APIs](24-InformaticsModels.md#5-from-document-messaging-to-domain-events-and-resource-apis), including [a delivery path](24-InformaticsModels.md#a-delivery-path)
-- [6. Where each model belongs](24-InformaticsModels.md#6-where-each-model-belongs) and [7. Lessons](24-InformaticsModels.md#7-lessons)
+- [1. Why the link is hard](25-InformaticsModels.md#1-why-the-link-is-hard)
+- [2. Health informatics models: archetype, template, composition](25-InformaticsModels.md#2-health-informatics-models-archetype-template-composition)
+- [3. Domain Driven Design: the hidden bridge](25-InformaticsModels.md#3-domain-driven-design-the-hidden-bridge): bounded contexts, data contracts, aggregates, commands and domain events
+- [4. Implementation models](25-InformaticsModels.md#4-implementation-models)
+- [5. From document messaging to Domain Events and Resource APIs](25-InformaticsModels.md#5-from-document-messaging-to-domain-events-and-resource-apis), including [a delivery path](25-InformaticsModels.md#a-delivery-path)
+- [6. Where each model belongs](25-InformaticsModels.md#6-where-each-model-belongs) and [7. Lessons](25-InformaticsModels.md#7-lessons)
 
-### 25. [The Order Entry Form](25-OrderEntryForm.md)
+### 26. [The Order Entry Form](26-OrderEntryForm.md)
 
-- [The form travels with the specimen](25-OrderEntryForm.md#the-form-travels-with-the-specimen)
-- [From paper to electronic forms](25-OrderEntryForm.md#from-paper-to-electronic-forms)
-- [Pre-populating the form](25-OrderEntryForm.md#pre-populating-the-form)
-- [From the form to the wagons](25-OrderEntryForm.md#from-the-form-to-the-wagons)
-- [What the form can't supply](25-OrderEntryForm.md#what-the-form-cant-supply)
+- [The form travels with the specimen](26-OrderEntryForm.md#the-form-travels-with-the-specimen)
+- [From paper to electronic forms](26-OrderEntryForm.md#from-paper-to-electronic-forms)
+- [Pre-populating the form](26-OrderEntryForm.md#pre-populating-the-form)
+- [From the form to the wagons](26-OrderEntryForm.md#from-the-form-to-the-wagons)
+- [What the form can't supply](26-OrderEntryForm.md#what-the-form-cant-supply)
 
-### 26. [Informatics Issues for NHS England](26-InformaticsIssues.md)
+### 27. [Informatics Issues for NHS England](27-InformaticsIssues.md)
 
-- [Summary](26-InformaticsIssues.md#summary)
-- [1. Workflow modelling](26-InformaticsIssues.md#1-workflow-modelling)
-- [2. Interactions and services](26-InformaticsIssues.md#2-interactions-and-services)
-- [3. Towards a solution](26-InformaticsIssues.md#3-towards-a-solution)
-- [4. Further areas](26-InformaticsIssues.md#4-further-areas)
-- [Recommendations](26-InformaticsIssues.md#recommendations)
+- [Summary](27-InformaticsIssues.md#summary)
+- [1. Workflow modelling](27-InformaticsIssues.md#1-workflow-modelling)
+- [2. Interactions and services](27-InformaticsIssues.md#2-interactions-and-services)
+- [3. Towards a solution](27-InformaticsIssues.md#3-towards-a-solution)
+- [4. Further areas](27-InformaticsIssues.md#4-further-areas)
+- [Recommendations](27-InformaticsIssues.md#recommendations)
 
 ## Older documents
 
 Earlier or shorter versions, kept for reference in [OlderDocuments](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/handbook-archive/OlderDocuments/):
 
-- [From HL7 v2 to FHIR Workflow, One Step at a Time](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/handbook-archive/OlderDocuments/HL7v2StandardisationArticle-Short.md), a shorter version of chapter 7 ([PDF](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/handbook-archive/OlderDocuments/HL7v2StandardisationArticle-Short.pdf), [Word](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/handbook-archive/OlderDocuments/HL7v2StandardisationArticle-Short.docx))
+- [From HL7 v2 to FHIR Workflow, One Step at a Time](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/handbook-archive/OlderDocuments/HL7v2StandardisationArticle-Short.md), a shorter version of chapter 8 ([PDF](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/handbook-archive/OlderDocuments/HL7v2StandardisationArticle-Short.pdf), [Word](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/handbook-archive/OlderDocuments/HL7v2StandardisationArticle-Short.docx))
 - [How To Engineer (scale and deliver) Interoperability](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/handbook-archive/OlderDocuments/HowToEngineerInteroperability.md)
 - [Executive summary: Pathway identifiers in diagnostic orders and reports](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/handbook-archive/OlderDocuments/NHSEnglandChangeRequest-ExecutiveSummary.md) ([Word](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/handbook-archive/OlderDocuments/NHSEnglandChangeRequest-ExecutiveSummary.docx))
 

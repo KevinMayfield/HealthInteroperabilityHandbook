@@ -33,7 +33,7 @@ one of its patterns, leaves the rest out of sight.
 
 This is the **hidden infrastructure of the NHS**. It is shared, long-lived and critical, yet it appears in few
 strategies, business cases or books, so each new project risks building it again. Naming it in patterns, as
-Chapters [11](11-EnterpriseIntegrationInfrastructure.md) and [17](17-DocumentAndDataSharingInfrastructure.md) do, is a first step to seeing what already exists, and what could be reused or joined.
+Chapters [11](12-EnterpriseIntegrationInfrastructure.md) and [17](18-DocumentAndDataSharingInfrastructure.md) do, is a first step to seeing what already exists, and what could be reused or joined.
 
 ### The consequence: the core data model isn't defined
 
@@ -44,17 +44,17 @@ People often say that HL7 v2 has too many variations, so we need to replace it w
 only down to the standard. HL7 v2 gives the structure of a message; it was for the NHS to define what it means by a
 patient, an order or a report, and which identifiers and codes each must carry. That was only done in part, so each
 Trust and supplier filled the gaps in its own way, and the
-[Trust Integration Engine](11-EnterpriseIntegrationInfrastructure.md#trust-integration-engine-message-broker)
+[Trust Integration Engine](12-EnterpriseIntegrationInfrastructure.md#trust-integration-engine-message-broker)
 translates between the results.
 
 **The same problem is now occurring in FHIR.** UK Core is a general-purpose base, not a core data model: of the
 identifiers that close the loop between an order and its report, it defines only the NHS Number
-([Chapter 7](07-CoreDataModel.md#closing-the-loop-identifiers)). National services each add their own FHIR profiles,
+([Chapter 8](08-CoreDataModel.md#closing-the-loop-identifiers)). National services each add their own FHIR profiles,
 so the same order or report is modelled differently from one service to the next. A new standard on top of an undefined
 model gives new variations.
 
 The model has to come first, independent of the format. HL7 v2, FHIR and documents can then all carry it.
-[Chapter 7](07-CoreDataModel.md#a-core-data-model-built-use-case-by-use-case) shows one built this way, use case by use
+[Chapter 8](08-CoreDataModel.md#a-core-data-model-built-use-case-by-use-case) shows one built this way, use case by use
 case.
 
 ## Level 1: care settings
@@ -167,17 +167,17 @@ flowchart LR
 ```
 
 - **Shared care records**: each care setting publishes its documents once, and the others in the ICS can find
-  and read them, for example through IHE XDS. See [Chapter 13](13-SharedCareRecordsAndSPR.md).
+  and read them, for example through IHE XDS. See [Chapter 14](14-SharedCareRecordsAndSPR.md).
 - **Operational data platforms**: a platform that keeps a copy of the orders, reports and data exchanged, for use
   in direct care, can also sit at ICS level. It may be the shared care record system itself
-  ([Chapter 14](14-GenomicClinicalRepository.md) describes one at regional level).
+  ([Chapter 15](15-GenomicClinicalRepository.md) describes one at regional level).
 
 > **Health Information Exchange (HIE).** This chapter uses Health Information Exchange (HIE) as a catch-all term
 > for shared care records and operational data platforms: any service that holds or shares patients' records,
 > documents or data across organisations, for direct care. An HIE can sit at ICS level (a shared care record), at
 > regional level (the genomics operational data platform) or at national level (the Single Patient Record).
 - **Shared diagnostics: RIS, PACS and LIMS.** Pathology and imaging are being consolidated into networks that
-  serve several Trusts, so the LIMS, RIS and PACS move from each Trust to the ICS (see [Chapter 7](07-CoreDataModel.md#summary)).
+  serve several Trusts, so the LIMS, RIS and PACS move from each Trust to the ICS (see [Chapter 8](08-CoreDataModel.md#summary)).
   This is a new structure, and it is expected to become more apparent. It changes who the Order Filler is: a
   Trust's order goes to a shared system outside the Trust, which is why the closed loops and identifiers in
   [Chapter 5](05-ProcessModels.md) need to work across organisations, not only within one.
@@ -210,9 +210,9 @@ flowchart LR
 ```
 
 - **The ROX** joins every Trust in the region to the genomics laboratory, and the region to the other regions
-  ([Chapter 6](06-ImplementationPatterns.md)).
+  ([Chapter 7](07-ImplementationPatterns.md)).
 - The **Genomic LIMS** does the testing, and the **operational data platform** keeps a copy of every order and
-  report ([Chapter 14](14-GenomicClinicalRepository.md)).
+  report ([Chapter 15](15-GenomicClinicalRepository.md)).
 - Genomic reports are published to each ICS's shared care record, so they sit alongside the pathology and imaging
   reports there.
 
@@ -246,29 +246,29 @@ flowchart LR
 - **Care directory services**: several national directories that the other levels look things up in, such as the
   Personal Demographics Service (PDS) for patients and NHS Numbers, the Organisation Data Service (ODS) for
   organisation codes, and the Directory of Services for the services organisations offer. See
-  [Chapter 9](09-DirectoryServicesAndRouting.md).
+  [Chapter 10](10-DirectoryServicesAndRouting.md).
 - **Helper services**: services that carry a particular kind of exchange between care settings, such as the
   e-Referral Service (e-RS) for referrals and the Electronic Prescription Service (EPS) for prescriptions.
-- **Operational data platforms**: HIEs also work at national level, such as the Single Patient Record ([Chapter 13](13-SharedCareRecordsAndSPR.md)), holding copies of reports from the levels below.
+- **Operational data platforms**: HIEs also work at national level, such as the Single Patient Record ([Chapter 14](14-SharedCareRecordsAndSPR.md)), holding copies of reports from the levels below.
 
 Other national services described in this handbook, such as the Multicast Notification Service (MNS), the
 Genomic Order Management Service (GOMS), the National Imaging Registry (NIR) and the Single Patient Record (SPR),
-are covered in [Chapter 6: Use cases](06-ImplementationPatterns.md#use-cases).
+are covered in [Chapter 7: Use cases](07-ImplementationPatterns.md#use-cases).
 
 ## Infrastructure products at each level
 
 Most people meet this infrastructure as **products**: the shared care record their ICS bought, the integration
 engine in their Trust, a national service. Behind each product is one or more infrastructure patterns, described
-for developers in [Chapter 11: Enterprise Integration Infrastructure](11-EnterpriseIntegrationInfrastructure.md) and
-[Chapter 17: Document and Data Sharing Infrastructure](17-DocumentAndDataSharingInfrastructure.md). Knowing the pattern
+for developers in [Chapter 12: Enterprise Integration Infrastructure](12-EnterpriseIntegrationInfrastructure.md) and
+[Chapter 18: Document and Data Sharing Infrastructure](18-DocumentAndDataSharingInfrastructure.md). Knowing the pattern
 behind a product helps to see what it can and can't do, and what it can be joined to.
 
 | Level | Products you will hear about | The pattern underneath |
 | --- | --- | --- |
-| **1. Care settings** | The GP system, the Trust's EPR, and the Trust's integration engine | [EHR](17-DocumentAndDataSharingInfrastructure.md#part-1-the-ehr); [Trust Integration Engine](11-EnterpriseIntegrationInfrastructure.md#trust-integration-engine-message-broker) |
-| **2. ICS** | The ICS's shared care record, known by its own name; pathology and imaging networks | [Enterprise Document Sharing](17-DocumentAndDataSharingInfrastructure.md#enterprise-document-sharing) (IHE XDS or MHD), a [Centralised Clinical Repository](17-DocumentAndDataSharingInfrastructure.md#centralised-a-centralised-clinical-repository) or a [federated HIE](17-DocumentAndDataSharingInfrastructure.md#federated-the-hie-version-of-xca), often more than one |
-| **3. Region** | Regional shared care records, and regional exchanges for orders and reports, such as the NW Genomics ROX | [Cross-Community Document Sharing](17-DocumentAndDataSharingInfrastructure.md#cross-community-document-sharing) between shared care records; the [Regional Orchestration Exchange](11-EnterpriseIntegrationInfrastructure.md#regional-orchestration-exchange) |
-| **4. National** | The National Record Locator (NRL), the Multicast Notification Service (MNS), the Personal Demographics Service (PDS), the Single Patient Record | A national [document registry](17-DocumentAndDataSharingInfrastructure.md#enterprise-document-sharing), [Topics Broker (Pub/Sub)](11-EnterpriseIntegrationInfrastructure.md#topics-broker-pubsub), [Master Patient Index](17-DocumentAndDataSharingInfrastructure.md#every-hie-needs-a-master-patient-index) and Centralised Clinical Repository |
+| **1. Care settings** | The GP system, the Trust's EPR, and the Trust's integration engine | [EHR](18-DocumentAndDataSharingInfrastructure.md#part-1-the-ehr); [Trust Integration Engine](12-EnterpriseIntegrationInfrastructure.md#trust-integration-engine-message-broker) |
+| **2. ICS** | The ICS's shared care record, known by its own name; pathology and imaging networks | [Enterprise Document Sharing](18-DocumentAndDataSharingInfrastructure.md#enterprise-document-sharing) (IHE XDS or MHD), a [Centralised Clinical Repository](18-DocumentAndDataSharingInfrastructure.md#centralised-a-centralised-clinical-repository) or a [federated HIE](18-DocumentAndDataSharingInfrastructure.md#federated-the-hie-version-of-xca), often more than one |
+| **3. Region** | Regional shared care records, and regional exchanges for orders and reports, such as the NW Genomics ROX | [Cross-Community Document Sharing](18-DocumentAndDataSharingInfrastructure.md#cross-community-document-sharing) between shared care records; the [Regional Orchestration Exchange](12-EnterpriseIntegrationInfrastructure.md#regional-orchestration-exchange) |
+| **4. National** | The National Record Locator (NRL), the Multicast Notification Service (MNS), the Personal Demographics Service (PDS), the Single Patient Record | A national [document registry](18-DocumentAndDataSharingInfrastructure.md#enterprise-document-sharing), [Topics Broker (Pub/Sub)](12-EnterpriseIntegrationInfrastructure.md#topics-broker-pubsub), [Master Patient Index](18-DocumentAndDataSharingInfrastructure.md#every-hie-needs-a-master-patient-index) and Centralised Clinical Repository |
 {:.grid}
 
 The products are what is bought and announced; the patterns are what is built and run, and they often stay out of
@@ -293,14 +293,14 @@ a far better chance.
 
 | Pattern | Chapter | Grows from | What it adds |
 |---|---|---|---|
-| [Trust Integration Engine (Message Broker)](11-EnterpriseIntegrationInfrastructure.md#trust-integration-engine-message-broker) | 11 | — | One connection per system, inside an organisation |
-| [Enterprise Document Sharing](17-DocumentAndDataSharingInfrastructure.md#enterprise-document-sharing) | 17 | The TIE's `MDM_T02` feed, as the document feed | Documents shared between organisations: a registry and a repository; first with XDS, then with MHD's FHIR API |
-| [Cross-Community Document Sharing](17-DocumentAndDataSharingInfrastructure.md#cross-community-document-sharing) | 17 | Enterprise Document Sharing, one per community | Communities joined, with Scatter-Gather |
-| [Topics Broker (Pub/Sub)](11-EnterpriseIntegrationInfrastructure.md#topics-broker-pubsub) | 11 | The TIE, Enterprise Document Sharing, or both | Notifications: telling subscribers that something exists or has happened |
-| [Health Information Exchange](17-DocumentAndDataSharingInfrastructure.md#health-information-exchange) | 17 | Cross-community Scatter-Gather (federated), or the document repository (centralised) | Data, not only documents |
-| [Regional Orchestration Exchange](11-EnterpriseIntegrationInfrastructure.md#regional-orchestration-exchange) | 11 | The TIE and the Topics Broker (Pub/Sub) | Workflow between organisations, with a Process Manager and events |
-| [A mesh of ROXes](11-EnterpriseIntegrationInfrastructure.md#a-mesh-of-roxes) | 11 | Each region's own ROX | Regions joined, each delivering locally |
-| Next: events everywhere | — | Every pattern above, as sources of events | With real-time events, operational data lakes move to the operational plane ([Handbook, Chapter 19](19-DataEngineeringPatterns.md)) |
+| [Trust Integration Engine (Message Broker)](12-EnterpriseIntegrationInfrastructure.md#trust-integration-engine-message-broker) | 11 | — | One connection per system, inside an organisation |
+| [Enterprise Document Sharing](18-DocumentAndDataSharingInfrastructure.md#enterprise-document-sharing) | 17 | The TIE's `MDM_T02` feed, as the document feed | Documents shared between organisations: a registry and a repository; first with XDS, then with MHD's FHIR API |
+| [Cross-Community Document Sharing](18-DocumentAndDataSharingInfrastructure.md#cross-community-document-sharing) | 17 | Enterprise Document Sharing, one per community | Communities joined, with Scatter-Gather |
+| [Topics Broker (Pub/Sub)](12-EnterpriseIntegrationInfrastructure.md#topics-broker-pubsub) | 11 | The TIE, Enterprise Document Sharing, or both | Notifications: telling subscribers that something exists or has happened |
+| [Health Information Exchange](18-DocumentAndDataSharingInfrastructure.md#health-information-exchange) | 17 | Cross-community Scatter-Gather (federated), or the document repository (centralised) | Data, not only documents |
+| [Regional Orchestration Exchange](12-EnterpriseIntegrationInfrastructure.md#regional-orchestration-exchange) | 11 | The TIE and the Topics Broker (Pub/Sub) | Workflow between organisations, with a Process Manager and events |
+| [A mesh of ROXes](12-EnterpriseIntegrationInfrastructure.md#a-mesh-of-roxes) | 11 | Each region's own ROX | Regions joined, each delivering locally |
+| Next: events everywhere | — | Every pattern above, as sources of events | With real-time events, operational data lakes move to the operational plane ([Handbook, Chapter 20](20-DataEngineeringPatterns.md)) |
 {:.grid}
 
 ## Which shared care records adopted which pattern
@@ -312,7 +312,7 @@ is why the infrastructure matters.
 
 ● the pattern is in use; ◐ in use, but how it is built is not confirmed; ○ planned.
 
-| Shared care record or service | Region | Platform | [Enterprise Document Sharing](17-DocumentAndDataSharingInfrastructure.md#enterprise-document-sharing) | [Cross-Community Document Sharing](17-DocumentAndDataSharingInfrastructure.md#cross-community-document-sharing) | [Federated HIE](17-DocumentAndDataSharingInfrastructure.md#federated-the-hie-version-of-xca) | [Centralised Clinical Repository](17-DocumentAndDataSharingInfrastructure.md#centralised-a-centralised-clinical-repository) |
+| Shared care record or service | Region | Platform | [Enterprise Document Sharing](18-DocumentAndDataSharingInfrastructure.md#enterprise-document-sharing) | [Cross-Community Document Sharing](18-DocumentAndDataSharingInfrastructure.md#cross-community-document-sharing) | [Federated HIE](18-DocumentAndDataSharingInfrastructure.md#federated-the-hie-version-of-xca) | [Centralised Clinical Repository](18-DocumentAndDataSharingInfrastructure.md#centralised-a-centralised-clinical-repository) |
 |---|---|---|:-:|:-:|:-:|:-:|
 | [Greater Manchester Care Record](https://graphnethealth.com/knowledge-hub/case-studies/the-greater-manchester-care-record-story) | Greater Manchester | Graphnet |  |  |  | ● |
 | [Cheshire and Merseyside Shared Care Record](https://www.cheshireandmerseyside.nhs.uk/media/udnh2hsj/ics-dpia-shared-care-record-january-2024-v10.pdf); Share2Care | Cheshire and Merseyside | Graphnet; Share2Care (XDS); Cerner Wirral HIE | ● | ● | ◐ | ● |
@@ -344,7 +344,7 @@ Three things stand out:
 - **Regions are starting to join up.** London's local HIEs are linked through a central HIE, Cheshire and
   Merseyside's XDS is linked to Lancashire and South Cumbria's, and the West Midlands has tested exchange between an
   InterSystems record and a Graphnet record. Joining regions is the step the
-  [mesh of ROXes](11-EnterpriseIntegrationInfrastructure.md#a-mesh-of-roxes) describes for workflow.
+  [mesh of ROXes](12-EnterpriseIntegrationInfrastructure.md#a-mesh-of-roxes) describes for workflow.
 
 *Platforms and coverage are from ICB, supplier and trade press sources, some several years old, and suppliers'
 own figures; regions change supplier (Hampshire and Isle of Wight moved from Graphnet to Orion Health), so check
@@ -356,7 +356,7 @@ The table above is about sharing documents and data. This one covers the messagi
 
 ● the pattern is in use.
 
-| Organisation or service | Where | [TIE / Message Broker](11-EnterpriseIntegrationInfrastructure.md#trust-integration-engine-message-broker) | [Topics Broker (Pub/Sub)](11-EnterpriseIntegrationInfrastructure.md#topics-broker-pubsub) | [Regional Orchestration Exchange](11-EnterpriseIntegrationInfrastructure.md#regional-orchestration-exchange) | Notes |
+| Organisation or service | Where | [TIE / Message Broker](12-EnterpriseIntegrationInfrastructure.md#trust-integration-engine-message-broker) | [Topics Broker (Pub/Sub)](12-EnterpriseIntegrationInfrastructure.md#topics-broker-pubsub) | [Regional Orchestration Exchange](12-EnterpriseIntegrationInfrastructure.md#regional-orchestration-exchange) | Notes |
 |---|---|:-:|:-:|:-:|---|
 | NHS secondary care Trusts | Within each Trust | ● |  |  | Each Trust runs its own TIE, joining its EPR, LIMS, RIS and other systems |
 | [Message Exchange for Social Care and Health (MESH)](https://digital.nhs.uk/services/message-exchange-for-social-care-and-health-mesh) | England | ● |  |  | Fewer features than a TIE: it delivers messages and files between mailboxes, but doesn't translate them |
@@ -386,11 +386,11 @@ architecture patterns for application sharing, document exchange and data sharin
 
 | NHS England Interoperability Handbook (2015) | Health Infrastructure Pattern |
 |---|---|
-| Hub and spoke (2.4); Message broker (4.2, 4.3) | [Trust Integration Engine](11-EnterpriseIntegrationInfrastructure.md#trust-integration-engine-message-broker); at regional scale, the [Regional Orchestration Exchange](11-EnterpriseIntegrationInfrastructure.md#regional-orchestration-exchange) |
-| Shared repository; Registry repository, "an evolution of the shared repository pattern" (4.2) | [Enterprise Document Sharing](17-DocumentAndDataSharingInfrastructure.md#enterprise-document-sharing), with IHE XDS or MHD |
-| Store and notify (4.2) | [Topics Broker (Pub/Sub)](11-EnterpriseIntegrationInfrastructure.md#topics-broker-pubsub): a notification with a pointer to the document |
-| Point-to-point portal, federated (4.3); Click-through (4.1) | [Federated Health Information Exchange](17-DocumentAndDataSharingInfrastructure.md#federated-the-hie-version-of-xca) |
-| Shared repository (4.3) | [Centralised Clinical Repository](17-DocumentAndDataSharingInfrastructure.md#centralised-a-centralised-clinical-repository) |
+| Hub and spoke (2.4); Message broker (4.2, 4.3) | [Trust Integration Engine](12-EnterpriseIntegrationInfrastructure.md#trust-integration-engine-message-broker); at regional scale, the [Regional Orchestration Exchange](12-EnterpriseIntegrationInfrastructure.md#regional-orchestration-exchange) |
+| Shared repository; Registry repository, "an evolution of the shared repository pattern" (4.2) | [Enterprise Document Sharing](18-DocumentAndDataSharingInfrastructure.md#enterprise-document-sharing), with IHE XDS or MHD |
+| Store and notify (4.2) | [Topics Broker (Pub/Sub)](12-EnterpriseIntegrationInfrastructure.md#topics-broker-pubsub): a notification with a pointer to the document |
+| Point-to-point portal, federated (4.3); Click-through (4.1) | [Federated Health Information Exchange](18-DocumentAndDataSharingInfrastructure.md#federated-the-hie-version-of-xca) |
+| Shared repository (4.3) | [Centralised Clinical Repository](18-DocumentAndDataSharingInfrastructure.md#centralised-a-centralised-clinical-repository) |
 {:.grid}
 
 What the health infrastructure patterns add is the next steps: FHIR (MHD, IPA), events and topics, orchestration between organisations, and
@@ -426,7 +426,7 @@ flowchart LR
 | --- | --- | --- |
 | **1. Within an organisation** (GP practice, NHS Trust) | **HL7 v2** and **FHIR APIs** | HL7 v2 carries orders, results and patient updates between the EPR, LIMS, RIS and the TIE. FHIR APIs give apps and other systems access to the data. Both define the message or resource, but not the workflow between organisations |
 | **2. Across organisations in an ICS** | **IHE XDS** and **IHE LTW** (with IHE RAD for imaging) | XDS lets each organisation publish its documents once to the shared care record, for the others to find and read. LTW defines the closed loop when the Order Placer and Order Filler are in different organisations, as with shared LIMS, RIS and PACS: the actors, the transactions and the identifiers that match each report to its order ([Chapter 5](05-ProcessModels.md)) |
-| **3 and 4. Across communities** (region, national) | **IHE XCA** with **IHE mCSD** | XCA joins communities, such as ICS shared care records, so a query in one reaches the documents held in others, as the [National Imaging Registry](12-APIImplementationPatterns.md#radiology-national-imaging-registry) does for imaging. mCSD is the directory that makes this work at scale: which organisations exist, the services they offer, and the endpoints to reach them ([Chapter 9](09-DirectoryServicesAndRouting.md)) |
+| **3 and 4. Across communities** (region, national) | **IHE XCA** with **IHE mCSD** | XCA joins communities, such as ICS shared care records, so a query in one reaches the documents held in others, as the [National Imaging Registry](13-APIImplementationPatterns.md#radiology-national-imaging-registry) does for imaging. mCSD is the directory that makes this work at scale: which organisations exist, the services they offer, and the endpoints to reach them ([Chapter 10](10-DirectoryServicesAndRouting.md)) |
 {:.grid}
 
 Each level keeps the standards of the level below: XDS documents and LTW messages are still HL7 v2, CDA or FHIR
@@ -436,8 +436,8 @@ communities.
 
 ## Further reading
 
-- [Chapter 9: System of Systems](09-DirectoryServicesAndRouting.md#8-system-of-systems-systems-built-from-systems): the
+- [Chapter 10: System of Systems](10-DirectoryServicesAndRouting.md#8-system-of-systems-systems-built-from-systems): the
   integration engines that join the systems
-- [Chapter 9: Directory Services, Routing and Subscriptions](09-DirectoryServicesAndRouting.md)
-- [Chapter 13: Regional Shared Care Records and the Single Patient Record](13-SharedCareRecordsAndSPR.md)
+- [Chapter 10: Directory Services, Routing and Subscriptions](10-DirectoryServicesAndRouting.md)
+- [Chapter 14: Regional Shared Care Records and the Single Patient Record](14-SharedCareRecordsAndSPR.md)
 - [North West network map](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/TestDirectory.md#network-map)
