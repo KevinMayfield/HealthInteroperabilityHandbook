@@ -513,7 +513,7 @@ laboratory, where the two have to be reconciled. If the order hasn't arrived, re
 from the specimen and its paperwork. Today this is generally a manual process.
 
 **IHE Specimen Event Tracking (SET)** is the IHE profile for following the specimen. A **Specimen Event
-Informer** at each step sends a specimen event (`LAB-40`) to a **Specimen Event Tracker**: collected
+Informer** at each step sends a specimen event (Track Specimen Information, `LAB-40`) to a **Specimen Event Tracker**: collected
 (`S39`), departed (`S41`), arrived (`S42`), accepted (`S43`) or rejected (`S44`), and on through
 processing, storage and disposal. See
 [Chapter 8: existing events, and who triggers them](08-EventNotifications.md#existing-events-and-who-triggers-them)
