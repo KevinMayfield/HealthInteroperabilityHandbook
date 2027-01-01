@@ -166,7 +166,7 @@ Where software engineering hands over to data engineering: the data mesh pattern
 
 ### 6. [Delivery](06-Delivery.md)
 
-- [Prepare before building](06-Delivery.md#prepare-before-building): battle procedure, waterfall, [from pathway to technical patterns](06-Delivery.md#from-pathway-to-technical-patterns), [why not go straight to the technology?](06-Delivery.md#why-not-go-straight-to-the-technology)
+- [Prepare before building](06-Delivery.md#prepare-before-building): battle procedure, waterfall and IHE, [why not go straight to the technology?](06-Delivery.md#why-not-go-straight-to-the-technology)
 - [Three disciplines](06-Delivery.md#three-disciplines): software engineering, data engineering, health informatics
 - [Recommendation: follow the IHE process](06-Delivery.md#recommendation-follow-the-ihe-process)
 - [Delivery in the NHS: a Big Ball of Mud](06-Delivery.md#delivery-in-the-nhs-a-big-ball-of-mud): no NHS cross-organisation owner

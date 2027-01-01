@@ -141,6 +141,10 @@ is one vocabulary, shared by everyone working in a domain and used in the
 conversations, the documents, the models and the code alike. When a word is
 ambiguous, the team agrees one meaning, or two words.
 
+![Ubiquitous Language: four words for one closed loop, and one vocabulary inside a bounded context](images/ddd-ubiquitous-language.svg)
+
+*Ubiquitous Language: four words for one closed loop, and one vocabulary inside a bounded context.*
+
 **In health.** Examples from this handbook:
 
 - **Order, request or referral.** A laboratory order, a service request and a
@@ -180,6 +184,10 @@ business with its own experts and its own purpose, and classify each one:
 - **Generic**: needed by everyone and solved the same way everywhere. Buy or
   reuse it; don't build it.
 
+![Subdomains of a genomic laboratory service: core, supporting and generic](images/ddd-subdomains.svg)
+
+*Subdomains of a genomic laboratory service: core, supporting and generic.*
+
 **In health.** What is core depends on whose view it is. For a genomic
 laboratory service:
 
@@ -217,6 +225,10 @@ contexts, each with its own model, and they are joined at their boundaries.
 What is agreed between contexts is not their internal models but what crosses
 the boundary: a **Published Language** such as HL7 v2, FHIR or IHE XDS, with
 a translation at each edge (an **Anti-Corruption Layer**).
+
+![Bounded contexts: each organisation keeps its own model; only the published language between them is agreed, with a translator at each edge](images/ddd-bounded-context.svg)
+
+*Bounded contexts: each organisation keeps its own model; only the published language between them is agreed, with a translator at each edge.*
 
 **In health.**
 
@@ -280,6 +292,10 @@ patterns keep it that way: [subdomains](#subdomain) to divide the problem,
 [ubiquitous language](#ubiquitous-language) within each. See
 [Chapter 3: own task, one up, two up](03-ClinicalProcess.md#own-task-one-up-two-up).
 
+![Big Ball of Mud: pairwise mappings with no boundaries, and the way out, contexts found from the pathway and joined by a published language](images/ddd-big-ball-of-mud.svg)
+
+*Big Ball of Mud: pairwise mappings with no boundaries, and the way out, contexts found from the pathway and joined by a published language.*
+
 ### Anti-pattern: Boil the Ocean
 
 **Problem.** The opposite failure to the Big Ball of Mud. Instead of growing
@@ -289,11 +305,11 @@ health. The work never finishes. An application team that tries it stalls;
 one that doesn't is blamed for what it left out.
 
 **In health.** Each team should solve its own problem well, inside its own
-[bounded context](#bounded-context). The screening FIT result is an example:
-designed for the screening programme and the patient letter, it is a coded
-outcome, the right answer in that context. The laboratory value and the
-practitioner's need to reinterpret it belong to other contexts (see
-[Chapter 6: why not go straight to the technology?](06-Delivery.md#why-not-go-straight-to-the-technology)).
+[bounded context](#bounded-context). The screening FIT result, a coded outcome
+designed for the patient letter, is the right answer for the screening
+programme, even though other contexts need the value
+([Chapter 4: step 1](04-ClinicalPathways.md#step-1-fit-one-test-in-two-pathways);
+[Chapter 6](06-Delivery.md#why-not-go-straight-to-the-technology)).
 
 **The way out.** Don't ask one team to boil the ocean; divide it. The analysis
 one up and two up finds the [subdomains](#subdomain) and the boundaries once,
@@ -301,6 +317,10 @@ across the pathway, so that each team can deliver its own part and trust that
 the parts fit. Health standards already work this way: IHE and HL7 split
 health into domains rather than modelling it all at once (see
 [Chapter 25: bounded contexts](25-InformaticsModels.md#bounded-contexts)).
+
+![Boil the Ocean: one team and one model for everything, or the boundaries found once so each team delivers its own context](images/ddd-boil-the-ocean.svg)
+
+*Boil the Ocean: one team and one model for everything, or the boundaries found once so each team delivers its own context.*
 
 ### Five subdomains, standardised by IHE and HL7
 
@@ -1008,13 +1028,15 @@ Humber, and Europe rather than starting again.
 
 This split helped us recognise four common ways projects go wrong:
 
-- **Semantic-only modelling.** Large programmes invest in the clinical data model but not in the workflow it has to travel inside, including the practitioner and organisation data that workflow needs.
+- **Semantic-only modelling.** Large programmes invest in the clinical data model but not in the workflow it has to travel inside, including the practitioner and organisation data that workflow needs. The exchange is technically correct but doesn't match how the work is done, so the information arrives at the wrong time or to the wrong person.
 - **Workflow-only modelling.** Local projects lean on supplier HL7 for the workflow, with a semantic model local to one supplier or site. Often a PDF becomes the easier option.
-- **Skipping the modelling.** Building directly against base HL7 v2, FHIR or UK Core.
+- **Skipping the modelling.** Building directly against base HL7 v2, FHIR or UK Core. Without the clinical content and models, the profiles encode one vendor's view.
 - **Modelling in one standard only.** Discarding a working Base, Core and Specialty stack in one standard to rebuild it in another.
 
 The data branch, and the canonical model where the two meet, are in
-[Chapter 8: Core Data Model](08-CoreDataModel.md).
+[Chapter 8: Core Data Model](08-CoreDataModel.md). Who owns each branch in a national
+delivery, and the delivery pitfalls, are in
+[Chapter 6: a standards delivery chain](06-Delivery.md#process-modelling-in-parallel-with-the-information-path).
 
 ## Use case examples
 

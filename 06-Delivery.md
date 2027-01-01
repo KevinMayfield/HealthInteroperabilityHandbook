@@ -23,15 +23,12 @@ message, API or product has been chosen yet. That is deliberate.
   are given.
 - **In software terms** it is the front of a traditional waterfall life cycle: **preliminary
   analysis**, then **systems analysis and requirements definition**, before design and build.
+  IHE works the same way: analysis first (use cases, actors and process flows, Volume 1), then
+  the transactions and content that implement them (Volumes 2 and 3).
 
-### From pathway to technical patterns
-
-The delivery approach this handbook follows is, in effect, the **IHE methodology**: analysis
-first (use cases, actors and process flows, as in IHE Volume 1), then the transactions and
-content that implement them (Volumes 2 and 3). That is closer to waterfall than to agile. In our
-view, agile delivery across the whole NHS would be difficult: a pathway crosses many
-organisations, each with its own suppliers, procurement and timelines, and the agreement between
-them has to come before the build.
+Agile delivery across the whole NHS would be difficult: a pathway crosses many organisations,
+each with its own suppliers, procurement and timelines, and the agreement between them has to
+come before the build. Within one organisation or one link, agile works well.
 
 ```mermaid
 flowchart LR
@@ -197,44 +194,26 @@ flowchart LR
 
 ### Process modelling, in parallel with the information path
 
-Data models alone don't tell an implementer *when* information is created,
-*who* is responsible for it, or *what happens next*. A technically correct
-FHIR exchange can still fail clinically if the workflow it supports was
-never agreed. So the process lane runs **alongside** the information lane,
-not after it, both starting from the same clinical pathway.
+The two lanes are the two branches of
+[Chapter 5: process and data](05-ProcessModels.md#process-and-data-two-branches): workflow and
+information requirements, both starting from the same clinical pathway, reconciled in one
+model. The business analysis products of the process lane, BPMN, DMN, actor and sequence
+diagrams, task state models and user stories, are listed in
+[Chapter 4: reading a pathway as a business analyst](04-ClinicalPathways.md#reading-a-pathway-as-a-business-analyst).
 
-This is IHE **Volume 1** (analysis and design) work, carried out with
-clinicians and business analysts. IHE UK owns it, but it is not limited to
-re-using published IHE profiles: for a new pathway it produces the business
-analysis products first, then looks for existing profiles that fit.
+What the delivery chain adds is **who owns each lane**:
 
-**Business analysis products**
-
-| Product | Purpose | Cancer example |
-|---|---|---|
-| Current and future process narrative | What happens today, including workarounds, and what will change | MDT lists compiled by hand from several PAS and LIMS sources |
-| **BPMN** collaboration / process diagrams | Tasks, hand-offs and responsibilities across organisations (swimlanes per organisation or role) | Referral → triage → diagnostics → MDT → treatment decision → GP notification |
-| **DMN** decision tables | Business rules kept separate from the process | Faster Diagnosis Standard triage, reflex testing rules, who must be notified of an MDT outcome |
-| Actor / transaction diagrams | Which systems take which roles, mapped to IHE actors | MDT system as XTB-WD Workflow Manager; EPR as Document Source; shared care record as Document Repository |
-| Sequence diagrams | Order and timing of interactions | MDT outcome published, notification sent, GP retrieves document |
-| Task / state models | Lifecycle of the work item | MDT case: requested → scheduled → discussed → outcome agreed → patient informed |
-| Use case narratives and user stories | Testable statements for each actor | "As a GP, I receive the MDT outcome within 24 hours of the meeting" |
-
-The process model then selects or defines IHE **Volume 2** transactions, and
-the information lane supplies **Volume 3** content. Where an existing IHE or
-regional Volume 1 pattern fits, such as XDW / XTB-WD for tumour boards or
-the regional [Laboratory Testing Workflow](https://nw-gmsa.github.io/en/LTW.html)
-and [Inter Laboratory Workflow](https://nw-gmsa.github.io/en/ILW.html), it is
-reused rather than redrawn. BPMN models can also become executable, for
-example through FHIR `Task` and `PlanDefinition`, or IHE XDW workflow
-documents.
-
-**The lanes inform each other.** The process model shows which information is
-needed at each step, which often adds or removes PRSB headings. The data model
-shows which states and identifiers the workflow must carry. They are
-reconciled formally in the **interoperability model**, the step most likely
-to surface genuine disagreements, so the joint board should expect and plan
-for them rather than assume they will resolve themselves.
+- The process lane is IHE **Volume 1** (analysis and design) work, carried out with clinicians
+  and business analysts. IHE UK owns it, but it is not limited to re-using published IHE
+  profiles: for a new pathway it produces the business analysis products first, then looks for
+  existing profiles that fit, such as XDW / XTB-WD for tumour boards or the regional
+  [Laboratory Testing Workflow](https://nw-gmsa.github.io/en/LTW.html). It then selects or
+  defines IHE **Volume 2** transactions.
+- The information lane is owned by PRSB (headings) and openEHR UK (archetypes and templates),
+  and supplies IHE **Volume 3** content.
+- The lanes are reconciled in the **interoperability model**, the step most likely to surface
+  genuine disagreements. The joint board should expect and plan for them rather than assume
+  they will resolve themselves.
 
 ### Practicalities: what each stage adds
 
@@ -263,7 +242,8 @@ find-and-retrieve model, which is what the Health Data API provides.
 
 This gives data sharing without changing every sending system. See
 [HL7 v2 Standardisation](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/handbook-archive/OlderDocuments/HL7v2StandardisationArticle-Short.md) for how
-this has been done for North West genomics.
+this has been done for North West genomics, and
+[Chapter 16: structured data in HL7 v2](16-EUReportsAndSPR.md#structured-data-in-hl7-v2-results-alongside-the-narrative).
 
 **Cancer example**
 
@@ -271,28 +251,13 @@ this has been done for North West genomics.
 - *With the information lane:* diagnosis, stage and treatment intent travel as coded data in the same message.
 - *With FHIR + IHE:* the MDT outcome and the laboratory and imaging reports behind it are available through the Health Data API. The treating trust, the GP and the shared care record can each retrieve the current version when they need it, rather than relying on whatever copy was sent to them.
 
-**The Single Patient Record is heading the same way.** The internals of
-NHS England's Single Patient Record (SPR) are starting to look similar to the
-EU Health Data API, with the same split between documents and data:
-
-| EU Health Data API | SPR building block | What it provides |
-|---|---|---|
-| **Document access** (Document Access Provider, IHE MHD ITI-67 / ITI-68) | **National Record Locator (NRL)**, with documents held in a national store or by the provider | A Document API: find and retrieve a patient's reports and letters, such as PDFs and FHIR Documents |
-| **Resource access** (Resource Access Provider, IPA / IHE QEDm) | **Patient Data Manager (PDM)** | A Data API: structured, coded results and other clinical data held nationally, for example from the Pathology FHIR API and UGR Phase 2 |
-
-So the FHIR + IHE stage of this chain is not only about EHDS alignment. A
-service built to the Health Data API patterns, offering both document access
-and resource access, should fit the national SPR as well. For the cancer
-pathway, the MDT outcome and the laboratory and imaging reports would be found
-through the NRL as documents, while the coded diagnosis, stage and results
-would come from PDM as data. See
-[Informatics Issues - 2.5 National services are designed service by service](27-InformaticsIssues.md#25-national-services-are-designed-service-by-service),
-the EU Health Data API
-[EHR System Composition Patterns](https://build.fhir.org/ig/euridice-org/eu-health-data-api/en/ehr-system-composition.html)
-and [Document Sharing Options](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/DocumentSharingXDSXCAMHD.md) for more detail.
-
-The Health Data API is a ballot version (1.0.0-ballot, STU1) and may change
-before publication. The SPR design is also still developing.
+**The Single Patient Record is heading the same way.** NHS England's Single Patient Record has
+the same split between documents (the National Record Locator) and data (the Patient Data
+Manager), so a service built to the Health Data API patterns should fit it as well: see
+[Chapter 16: EU Reports and the NHS England Single Patient Record](16-EUReportsAndSPR.md) and
+[Chapter 27, 2.5: national services are designed service by service](27-InformaticsIssues.md#25-national-services-are-designed-service-by-service).
+The Health Data API is a ballot version (1.0.0-ballot, STU1), and the SPR design is still
+developing.
 
 ### Where NHS Trusts and diagnostic services fit
 
@@ -335,7 +300,10 @@ both need to be involved before go-live, not only at the end.
 
 ### Worked example: the MDT outcome
 
-The two lanes run at the same time:
+This picks up the
+[Cancer MDT use case in Chapter 5](05-ProcessModels.md#cancer-mdt-imaging-pathology-and-genomic-reports-together),
+which maps today's MDT onto IHE actors, and asks who would standardise it. The two lanes run at
+the same time:
 
 **Process lane**
 
@@ -366,7 +334,8 @@ care (Northern Ireland and Ireland) and research need it, and aligning now
 costs far less than retrofitting later. See also
 [Data Security - EHDS](https://nw-gmsa.github.io/en/DataSecurity.html#european-health-data-space-ehds).
 
-These reports are **not cancer-specific work**. A cancer pathway uses them
+What each report contains, and how it travels today, is in
+[Chapter 16](16-EUReportsAndSPR.md). These reports are **not cancer-specific work**. A cancer pathway uses them
 heavily, but so does every other pathway, so they are built once through the
 same chain and reused everywhere.
 
@@ -407,8 +376,11 @@ modelling them again.
 
 ### Pitfalls
 
-- **Starting at FHIR** - without the clinical content and models, the profiles encode one vendor's view.
-- **Modelling data without the workflow** - the exchange is technically correct but doesn't match how the work is done, so the information arrives at the wrong time or to the wrong person.
+The modelling pitfalls, such as modelling the data without the workflow or starting straight at
+FHIR, are in
+[Chapter 5: process and data](05-ProcessModels.md#process-and-data-two-branches). The delivery
+pitfalls are:
+
 - **Bringing IHE in late** - process, identity, consent and transport decisions often force changes to the content model.
 - **No conformance test or procurement hook** - the standard won't be adopted.
 - **Over-specialising** - cancer work should strengthen the shared core, not fork it.

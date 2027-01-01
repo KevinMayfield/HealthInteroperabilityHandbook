@@ -18,8 +18,8 @@ the practitioner's own cycle, the clinical process. A pathway joins those practi
 together into a health system: the GP, the laboratory, the endoscopist, the MDT, each running
 their own cycle, handing work to the next. This is the **one up** of the handbook. A pathway is the source material for
 everything that follows in this handbook. A business analyst reads it and produces the usual
-analysis outputs, using the [analysis patterns](05-ProcessModels.md) of Chapter 5. The technical
-patterns in Parts 2 and 3 then implement them.
+analysis outputs, using the [analysis patterns](05-ProcessModels.md) of Chapter 5.
+[Chapter 6: Delivery](06-Delivery.md) then splits that work across Parts 2 to 5.
 
 ## Where pathways come from
 
@@ -61,11 +61,11 @@ Each part of a pathway points to a typical analysis output:
 | Decisions and rules | Which criteria choose the next step? | **DMN** decision tables, such as reflex testing rules | [Chapter 5: reflex orders](05-ProcessModels.md#orders-the-laboratory-raises-reflex-orders) |
 | Target timings | How quickly must each step happen, and who is told when it doesn't? | Task and state models; event notifications and alerts | [Chapter 9](09-EventNotifications.md), [Chapter 10](10-DirectoryServicesAndRouting.md#subscriptions-the-receiver-decides) |
 | Information needed at each step | What must the next person know to act? | Information requirements, then a data model | [Chapter 8](08-CoreDataModel.md) |
-| Outcomes | How do we know the pathway worked? | Use case narratives and user stories, with testable statements | [Chapter 6](06-Delivery.md#process-modelling-in-parallel-with-the-information-path) |
+| Outcomes | How do we know the pathway worked? | Use case narratives and user stories, with testable statements | [Chapter 5](05-ProcessModels.md#use-case-examples) |
 {:.grid}
 
-[Chapter 6: process modelling, in parallel with the information path](06-Delivery.md#process-modelling-in-parallel-with-the-information-path)
-lists these business analysis products in full, with cancer care examples.
+These outputs fall into two branches, workflow and information, described in
+[Chapter 5: process and data](05-ProcessModels.md#process-and-data-two-branches).
 
 ## A bowel cancer pathway, one step at a time
 
