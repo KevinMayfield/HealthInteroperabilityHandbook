@@ -333,7 +333,7 @@ message trains, the less work there is at every depot.
 ## References
 
 1. [Chapter 1: Building a genomic (diagnostic) rail network](01-DiagnosticRailNetwork.md) - running lines, locomotives, wagons, and depots and yards
-2. [Chapter 4: Practicalities - what each stage adds](04-CancerPathwaysAndStandards.md#practicalities-what-each-stage-adds) - why HL7 v2 messaging can't solve data sharing, and the SPR's NRL (documents) and PDM (data)
+2. [Chapter 4: Practicalities - what each stage adds](04-ClinicalPathways.md#practicalities-what-each-stage-adds) - why HL7 v2 messaging can't solve data sharing, and the SPR's NRL (documents) and PDM (data)
 3. [HL7 International Patient Summary (IPS) Implementation Guide](https://hl7.org/fhir/uv/ips/en/)
 4. [IHE Radiology Interactive Diagnostic Report (IDR)](https://build.fhir.org/ig/IHE/RAD.IDR/branches/PhaseIIUpdates/volume-1.html)
 5. [FHIR Resource Access and FHIR Document Access](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/FHIRResourceAndDocumentAccess.md)

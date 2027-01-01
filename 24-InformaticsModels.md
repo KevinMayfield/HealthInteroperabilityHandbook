@@ -50,7 +50,7 @@ one. The same three words, template, archetype and composition, mean something d
   Europe Core) and the EHDS data sets. The compositions are the EHDS priority reports: the **EU Laboratory
   Report**, **Imaging Report** and **Hospital Discharge Report**, each a FHIR Document. EHDS defines no
   templates for data capture. See
-  [Chapter 4: shared report layer](04-CancerPathwaysAndStandards.md#shared-report-layer-laboratory-discharge-and-imaging-reports).
+  [Chapter 4: shared report layer](04-ClinicalPathways.md#shared-report-layer-laboratory-discharge-and-imaging-reports).
 - **Database (Electronic Health Record).** Archetype-level data usually ends up as SQL tables. openEHR is also a database standard:
   an openEHR repository (CDR) stores Compositions built from archetypes, queried by archetype path with
   AQL. In openEHR the template is also a persistence option: data can be stored by template, as well
@@ -107,7 +107,7 @@ templates, so a specimen means the same thing on a request form and in a report.
 openEHR templates also define forms, as FHIR Questionnaires do: see
 [Chapter 25](25-OrderEntryForm.md#from-paper-to-electronic-forms). How archetypes and templates fit a
 national standards chain is described in
-[Chapter 4: a standards delivery chain](04-CancerPathwaysAndStandards.md#part-2-a-standards-delivery-chain-for-cancer-care).
+[Chapter 4: a standards delivery chain](04-ClinicalPathways.md#part-2-a-standards-delivery-chain-for-cancer-care).
 
 ### Compositions: the record as documents
 
@@ -471,7 +471,7 @@ takes three forms:*
 | Implementation models | How the data is exchanged, stored and queried | Clinical meaning, which they carry rather than define |
 
 This is the same division of labour as the
-[standards delivery chain in Chapter 4](04-CancerPathwaysAndStandards.md#the-principle-one-link-one-owner-one-artefact):
+[standards delivery chain in Chapter 4](04-ClinicalPathways.md#the-principle-one-link-one-owner-one-artefact):
 one link, one owner, one artefact.
 
 ## 7. Lessons

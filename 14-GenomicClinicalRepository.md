@@ -168,7 +168,7 @@ laboratory.
 Because the API follows the EU Health Data API, it is also close to how NHS
 England's Single Patient Record (SPR) is being built: a document API (the
 National Record Locator, NRL) alongside a data API (the Patient Data Manager,
-PDM). See [Chapter 4](04-CancerPathwaysAndStandards.md) for that comparison.
+PDM). See [Chapter 4](04-ClinicalPathways.md) for that comparison.
 
 ### More depth than the Patient Data Manager
 

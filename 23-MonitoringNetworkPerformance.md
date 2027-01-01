@@ -302,4 +302,4 @@ The FDP mappings are from
 - [Annex B: the NHS FDP Canonical Data Model and the upstream operational models](AnnexB-FDPCanonicalDataModel.md): the full comparison, including OMOP
 - [NE&Y Management Information (ctDNA)](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/NEYManagementInformation.md): the monitoring feed to NE&Y
 - [Data Security: upstream of registries and data lakes](https://nw-gmsa.github.io/en/DataSecurity.html#upstream-of-registries-and-data-lakes)
-- [Chapter 4, Part 2: Making it work](04-CancerPathwaysAndStandards.md#making-it-work) (secondary uses: NDRS mapping COSD, Cancer Waiting Times and SACT)
+- [Chapter 4, Part 2: Making it work](04-ClinicalPathways.md#making-it-work) (secondary uses: NDRS mapping COSD, Cancer Waiting Times and SACT)

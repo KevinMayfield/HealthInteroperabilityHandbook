@@ -185,8 +185,9 @@ Workflow, data and document sharing, data engineering and EHR standards tend to 
 handbook's [contents](README.md#contents) are grouped into parts the same way. Everyone should read the foundations:
 this introduction, [Chapter 1](01-DiagnosticRailNetwork.md) (the railway analogy used throughout) and
 [Chapter 2](02-DistributedIntegrationPatterns.md) (inside each level) and
-[Chapter 3](03-ClinicalPathways.md) (clinical pathways), [Chapter 4](04-CancerPathwaysAndStandards.md) (a
-cancer pathway and a standards delivery chain) and [Chapter 5](05-ProcessModels.md) (process models). Then:
+[Chapter 3](03-ClinicalProcess.md) (the clinical process: two up), [Chapter 4](04-ClinicalPathways.md)
+(clinical pathways, with cancer worked through: one up) and [Chapter 5](05-ProcessModels.md)
+(analysis patterns: our own task). Then:
 
 | If you are | You are mostly interested in | Start with |
 | --- | --- | --- |
@@ -194,7 +195,7 @@ cancer pathway and a standards delivery chain) and [Chapter 5](05-ProcessModels.
 | A laboratory or service manager | **Workflow**: where each order and specimen is | [Chapter 5: Analysis Patterns](05-ProcessModels.md), [Chapter 8: Events and Message Patterns](08-EventNotifications.md), [Chapter 10: Specimen Tracking](10-TrackingTheWagons.md) |
 | In a shared care record or HIE team, or an ICS or national architect | **Data and document sharing** | [Chapter 12: API Implementation Patterns](12-APIImplementationPatterns.md), [Chapter 13: Shared Care Records and the SPR](13-SharedCareRecordsAndSPR.md), [Chapter 14: A Genomic Clinical Repository](14-GenomicClinicalRepository.md), [Chapter 15: EU Reports and the SPR](15-EUReportsAndSPR.md), [Chapter 16: Security Considerations](16-SecurityConsiderations.md) |
 | A data engineer, analyst, or in performance, commissioning or research | **Data engineering and analytics** | [Chapter 18: Data Engineering](18-DataEngineering.md), [Chapter 19: Data Engineering Patterns](19-DataEngineeringPatterns.md), [Chapter 22: Terminology Patterns](22-TerminologyPatterns.md), then [Chapter 23: Monitoring Network Performance](23-MonitoringNetworkPerformance.md) |
-| A business analyst | **Clinical pathways and process**: from NICE and GIRFT to the process each system supports | [Chapter 3: From Clinical Pathways to Software Architecture](03-ClinicalPathways.md), [Chapter 4: Cancer Pathways and a Standards Delivery Chain](04-CancerPathwaysAndStandards.md), [Chapter 5: Analysis Patterns](05-ProcessModels.md), then [Chapter 24: Informatics Models](24-InformaticsModels.md) |
+| A business analyst | **Clinical process and pathways**: from the practitioner's cycle and NICE and GIRFT pathways to the process each system supports | [Chapter 3: The Clinical Process (ADPIE)](03-ClinicalProcess.md), [Chapter 4: Clinical Pathways](04-ClinicalPathways.md), [Chapter 5: Analysis Patterns](05-ProcessModels.md), then [Chapter 24: Informatics Models](24-InformaticsModels.md) |
 | A clinical informatician or application developer | **EHR standards**: data capture in applications | [Chapter 24: Informatics Models](24-InformaticsModels.md), [Chapter 25: The Order Entry Form](25-OrderEntryForm.md) |
 | An architect, or at NHS England | **All four**, and how they fit together | [Chapter 6: Health Enterprise Integration Patterns](06-ImplementationPatterns.md), [Chapter 16: Security Considerations](16-SecurityConsiderations.md), [Chapter 26: Informatics Issues for NHS England](26-InformaticsIssues.md), [Chapter 22: Terminology Patterns](22-TerminologyPatterns.md) |
 {:.grid}

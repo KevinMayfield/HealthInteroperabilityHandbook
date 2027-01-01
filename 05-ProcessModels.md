@@ -19,12 +19,23 @@ asks for a test, who accepts it, who does the work, who receives the report,
 and how each report finds its way back to the order that asked for it, is the
 same shape in pathology, genomics, imaging and clinical referrals.
 
+This is also where the handbook's **software and data architecture** starts.
+Health software architecture is not chosen first and then filled with
+pathways. It falls out of them: the organisations and services a pathway
+passes through become the **bounded contexts**, each with its own system and
+its own model, and the hand-offs between them become the exchanges. The
+[28-day colorectal
+pathway](#putting-it-together-the-28-day-colorectal-pathway-as-an-architecture),
+near the end of this chapter, is drawn that way, and leads into Parts 2, 3 and
+4, which build each line.
+
 The chapter starts with three patterns from Domain Driven Design that frame all
 the others, **Ubiquitous Language**, **Subdomain** and **Bounded Context**, and
-the anti-pattern they guard against, the **Big Ball of Mud**. Three subdomains
+the anti-pattern they guard against, the **Big Ball of Mud**. Five subdomains
 then show the strategic patterns at work, each standardised by a family of IHE
-integration profiles: **orders and reports**, **patient administration** and
-**cross-enterprise document sharing**. The process patterns of orders and
+or HL7 profiles: **orders and reports**, **patient administration**,
+**cross-enterprise document sharing**, **cross-enterprise data access** and
+**care plan coordination**. The process patterns of orders and
 reports, such as reflex and sub-contracted orders, sit inside the first. That
 process is modelled by **IHE Laboratory Testing Workflow (LTW)**, for
 pathology and genomics, and its radiology equivalent. What travels in each
@@ -39,10 +50,10 @@ Genomics built one model for order and report exchange with around 30
 hospitals and several laboratory systems. Its process sections are here; its
 data sections are in chapter 7.
 
-> **Before the patterns: the pathway.** Analysis starts from a clinical
-> pathway, usually from NICE, GIRFT or a national screening programme. How a
-> business analyst reads one, and how it becomes a software architecture, is in
-> [Chapter 3: From Clinical Pathways to Software Architecture](03-ClinicalPathways.md).
+> **Before the patterns: two up and one up.** This chapter is our own task.
+> [Chapter 3: The Clinical Process](03-ClinicalProcess.md) is two up, the patient
+> and the practitioner; [Chapter 4: Clinical Pathways](04-ClinicalPathways.md) is
+> one up, the pathway, usually from NICE, GIRFT or a national screening programme.
 
 ## The patterns in this chapter
 
@@ -67,7 +78,12 @@ data sections are in chapter 7.
 | **Encounter events** | Every system must know the patient's current spell and location | [IHE PAM](#admissions-transfers-and-discharges-ihe-pam) |
 | | ***Cross-enterprise document sharing*** | [IHE XDS, XCA and MHD](#cross-enterprise-document-sharing-ihe-xds-xca-and-mhd) |
 | **Publish, find and retrieve** | A report is needed by people outside the loop that produced it | [Publish once, find and retrieve](#publish-once-find-and-retrieve) |
+| | ***Cross-enterprise data access*** | [IHE QEDm, IHE mXDE and HL7 IPA](#cross-enterprise-data-access-ihe-qedm-ihe-mxde-and-hl7-ipa) |
+| **Query for existing data** | A practitioner needs the patient's current data, not a pile of documents | [Query for existing data](#query-for-existing-data) |
+| | ***Care plan coordination*** | [IHE DCP and DCTM](#care-plan-coordination-ihe-dcp-and-dctm) |
+| **Shared care plan and care team** | Many practitioners plan one patient's care, each in their own system | [One plan, one team](#one-plan-one-team) |
 | **Process and data branches** | Workflow and information requirements pull towards different standards | [Process and data: two branches](#process-and-data-two-branches) |
+| **Follow the IHE process** | How the analysis becomes tested, working systems | [Recommendation: follow the IHE process](#recommendation-follow-the-ihe-process) |
 {:.grid}
 
 ## Background
@@ -133,7 +149,7 @@ ambiguous, the team agrees one meaning, or two words.
 - **Abnormal.** A screening FIT reported as *abnormal* is a programme outcome,
   above the programme's threshold at the time; a symptomatic FIT is a
   measurement in µg Hb/g (see
-  [Chapter 3: FIT, one test in two pathways](03-ClinicalPathways.md#a-second-example-fit-one-test-in-two-pathways)).
+  [Chapter 4: FIT, one test in two pathways](04-ClinicalPathways.md#a-second-example-fit-one-test-in-two-pathways)).
 - **Template, archetype and composition** mean something different to each
   informatics and engineering group (see
   [Chapter 24: a ubiquitous language problem](24-InformaticsModels.md#a-ubiquitous-language-problem)).
@@ -204,7 +220,7 @@ a translation at each edge (an **Anti-Corruption Layer**).
 - **Organisations and services.** A GP practice, a screening programme, a
   hospital and a laboratory each have their own system and their own model.
   The hand-offs between them, drawn from the pathway, are the boundaries (see
-  [Chapter 3](03-ClinicalPathways.md)).
+  [Chapter 4](04-ClinicalPathways.md)).
 - **IHE domains and HL7 v2 chapters** split health the same way: IT
   Infrastructure, Laboratory, Radiology; patient administration, orders,
   observation reporting, documents.
@@ -239,7 +255,7 @@ Three ways it grows:
 - **A message that grows into a report.** A discharge notification collects the
   notes, then the diagnoses, then the medications, until an `ADT_A03` describes
   the whole episode
-  ([Chapter 4: the discharge notification](04-CancerPathwaysAndStandards.md#an-example-the-discharge-notification)).
+  ([Chapter 3: the discharge notification](03-ClinicalProcess.md#an-example-the-discharge-notification)).
 - **Pairwise mappings.** Each new integration maps one supplier's HL7 v2 variant
   to another's, inside the integration engine, until the engine holds hundreds
   of bespoke transformations that nobody can change safely (see
@@ -259,11 +275,14 @@ should be reused rather than rebuilt for each pathway. Then the strategic
 patterns keep it that way: [subdomains](#subdomain) to divide the problem,
 [bounded contexts](#bounded-context) to divide the solution, and a
 [ubiquitous language](#ubiquitous-language) within each. See
-[Chapter 4: why such a big pathway, so early](04-CancerPathwaysAndStandards.md#why-such-a-big-pathway-so-early).
+[Chapter 3: own task, one up, two up](03-ClinicalProcess.md#own-task-one-up-two-up).
 
-### Three subdomains, standardised by IHE
+### Five subdomains, standardised by IHE and HL7
 
-The rest of this chapter is three worked examples of the strategic patterns.
+The rest of this chapter is five worked examples of the strategic patterns.
+Each meets one of the needs that [Chapter 3](03-ClinicalProcess.md#one-patient-many-practitioners)
+found shared by every practitioner: orders and reports, who the patient is,
+documents, data and the plan.
 Each is a **subdomain**. IHE has already split each one into **bounded
 contexts**, which it calls actors, and given it a **Published Language**: a
 family of integration profiles, each defining the actors and the transactions
@@ -274,12 +293,17 @@ between them.
 | [Orders and reports](#orders-and-reports-ihe-ltw-ilw-set-and-rad-scheduled-workflow) | Supporting | Order Placer, Order Filler, Automation Manager, Specimen Event Tracker | LTW, ILW, SET (PaLM); Scheduled Workflow (RAD) | [Part 2](06-ImplementationPatterns.md) |
 | [Patient administration](#patient-administration-ihe-pix-pdq-and-pam) | Generic | Patient Identity Source, PIX Manager, PIX Consumer, Patient Encounter Supplier and Consumer | PIX, PDQ, PAM (ITI) | [Chapter 7: the patient wagon](07-CoreDataModel.md#the-patient-wagon) |
 | [Cross-enterprise document sharing](#cross-enterprise-document-sharing-ihe-xds-xca-and-mhd) | Generic | Document Source, Document Registry, Document Repository, Document Consumer | XDS, XCA, MHD (ITI); XDS-I, XCA-I (RAD) | [Chapter 17](17-DocumentAndDataSharingInfrastructure.md) |
+| [Cross-enterprise data access](#cross-enterprise-data-access-ihe-qedm-ihe-mxde-and-hl7-ipa) | Generic | Clinical Data Source, Clinical Data Consumer, Data Element Extractor | QEDm (PCC), mXDE (ITI); HL7 IPA | [Chapter 12](12-APIImplementationPatterns.md) |
+| [Care plan coordination](#care-plan-coordination-ihe-dcp-and-dctm) | Supporting | Care Plan Contributor, Care Plan Service, Care Team Contributor, Care Team Service | DCP, DCTM (PCC) | [Chapter 4: linking the loops](04-ClinicalPathways.md#same-principles-wider-scope) |
 {:.grid}
 
 In IHE's own terms a *Technical Framework* is a whole domain, such as IT
-Infrastructure (ITI), Pathology and Laboratory Medicine (PaLM) or Radiology
-(RAD). The profiles above are parts of those frameworks, not frameworks in
-their own right.
+Infrastructure (ITI), Pathology and Laboratory Medicine (PaLM), Radiology (RAD)
+or Patient Care Coordination (PCC). The profiles above are parts of those
+frameworks, not frameworks in their own right. The subdomains here are named
+for the problem, not the IHE domain, so they don't line up exactly: IHE PCC
+holds the care plan profiles, but also QEDm (data access) and the 360X closed
+loop referral (orders and reports).
 
 ## Orders and reports: IHE LTW, ILW, SET and RAD Scheduled Workflow
 
@@ -287,7 +311,7 @@ their own right.
 |---|---|
 | **Subdomain** | Order management: **supporting**. The testing is core to the laboratory; getting the order in and the report back is what supports it. |
 | **Bounded contexts** | Order Placer (the requester's EPR), Order Filler (the laboratory's LIMS or the RIS), Automation Manager (analysers, pipelines), Specimen Event Tracker |
-| **Published Language** | IHE PaLM [Laboratory Testing Workflow (LTW)](https://wiki.ihe.net/index.php/Laboratory_Testing_Workflow), Inter-Laboratory Workflow (ILW) and Specimen Event Tracking (SET); IHE RAD Scheduled Workflow.b. HL7 v2.5.1 `OML_O21` and `ORU_R01`; FHIR `ServiceRequest`, `Task` and `DiagnosticReport` |
+| **Published Language** | IHE PaLM [Laboratory Testing Workflow (LTW)](https://wiki.ihe.net/index.php/Laboratory_Testing_Workflow), Inter-Laboratory Workflow (ILW) and Specimen Event Tracking (SET); IHE RAD Scheduled Workflow.b; for clinical referrals, IHE PCC 360X Closed Loop Referral (Referral Request `PCC-55`, Referral Outcome `PCC-57`). HL7 v2.5.1 `OML_O21` and `ORU_R01`; FHIR `ServiceRequest`, `Task` and `DiagnosticReport` |
 | **Process patterns inside it** | Closed loop, related loops, order types, reflex and sub-contracted orders, specimen tracking, order group, spell, unsolicited report |
 {:.grid}
 
@@ -324,7 +348,7 @@ workflow definition:
 *Laboratory Order and Report as BPMN, generated from the PlanDefinition: one lane per actor and a task per action. The BPMN 2.0 file, [PlanDefinition-LaboratoryOrderAndReport.bpmn](images/PlanDefinition-LaboratoryOrderAndReport.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-LaboratoryOrderAndReport&from=05-ProcessModels.html) to view and edit it in your browser.*
 
 The same pattern applies to pathology, genomics and imaging, and to clinical
-referrals: see [Chapter 4: the same bricks, a bigger build](04-CancerPathwaysAndStandards.md#the-same-bricks-a-bigger-build).
+referrals: see [Chapter 4: the same bricks, a bigger build](04-ClinicalPathways.md#the-same-bricks-a-bigger-build).
 
 ### A process model, mapped to IHE LTW
 
@@ -712,7 +736,7 @@ care are dashed: they receive the events only when they are on the patient's pat
 
 **Problem.** A closed loop sends the report back to whoever asked for it. But
 a patient's other practitioners, on other pathways and in other organisations,
-need it too: the **two up** view of [Chapter 4](04-CancerPathwaysAndStandards.md#why-such-a-big-pathway-so-early).
+need it too: the **two up** view of [Chapter 3](03-ClinicalProcess.md#own-task-one-up-two-up).
 Sending every report to everyone who might need it is pairwise integration
 again, and a step towards the [Big Ball of Mud](#anti-pattern-big-ball-of-mud).
 
@@ -753,6 +777,178 @@ The infrastructure that implements it, Enterprise Document Sharing,
 Cross-Community Document Sharing and the Health Information Exchange, is in
 [Chapter 17](17-DocumentAndDataSharingInfrastructure.md#enterprise-document-sharing), and
 how shared care records use it in [Chapter 13](13-SharedCareRecordsAndSPR.md).
+
+## Cross-enterprise data access: IHE QEDm, IHE mXDE and HL7 IPA
+
+| | |
+|---|---|
+| **Subdomain** | Clinical data access: **generic**. Core to a shared care record that holds data, such as a centralised clinical repository; for everyone else, a service to reuse. |
+| **Bounded contexts** | Clinical Data Source (the system that recorded the data), Clinical Data Consumer (anyone permitted to query it), Data Element Extractor (mXDE: extracts data from shared documents) |
+| **Published Language** | IHE PCC [Query for Existing Data for Mobile (QEDm)](https://profiles.ihe.net/PCC/QEDm/) 3.0.0, transaction Mobile Query Existing Data (`PCC-44`); IHE ITI [Mobile Cross-Enterprise Document Data Element Extraction (mXDE)](https://profiles.ihe.net/ITI/mXDE/) 1.3.0; HL7 [International Patient Access (IPA)](https://hl7.org/fhir/uv/ipa/) 1.1.0 for patient-facing apps. All FHIR R4 |
+{:.grid}
+
+### Query for existing data
+
+**Problem.** Documents are whole: a discharge summary, a clinic letter, a
+laboratory report. A practitioner at the Assessment step of the
+[clinical process](03-ClinicalProcess.md#the-clinical-process-adpie) usually
+wants something else: the patient's current medicines, allergies, conditions
+and latest results, **whoever recorded them**. Opening every document to find
+them doesn't scale.
+
+**Pattern.** Each source exposes the data it has recorded as individual
+resources, and a consumer **queries** across sources by patient and by type of
+data. No document is published and no order is placed: the data already
+exists, and the consumer asks for it.
+
+| Profile | For | Data it covers |
+|---|---|---|
+| **QEDm** | Practitioners and systems | Observations, allergies and intolerances, conditions, diagnostic results, medications, immunizations, procedures, encounters, and their provenance |
+| **mXDE** | Joining data to documents | Extracts data elements from shared structured documents and links each one back to its source document, using QEDm with provenance |
+| **IPA** | Patients, through apps | Patient, conditions, medications, immunizations, allergies, observations and documents; read-only, authorised with SMART App Launch |
+{:.grid}
+
+**The strategic patterns at work.**
+
+- **Ubiquitous Language.** A query only works if "medication", "condition" and
+  "result" mean the same to every source. The profiles (IPA internationally,
+  UK Core nationally) are that shared vocabulary.
+- **Bounded Context.** Each source keeps its own model and exposes a FHIR API
+  over it, an **Open Host Service** in Domain Driven Design terms (see
+  [Chapter 24](24-InformaticsModels.md#3-domain-driven-design-the-hidden-bridge)).
+- **Subdomain.** Data access and document sharing are separate subdomains that
+  meet at the document. mXDE is the bridge: data extracted from a document keeps
+  a link to the document it came from, so a consumer can check the source.
+
+**Relationship to document sharing.** The document is the report as written,
+signed and kept: a composition, or read model. The data is the items inside it,
+at the level of an archetype. A patient record needs both, which is why the EU
+Health Data API offers **document access** and **resource access** side by side
+(see [Chapter 12: REST API](12-APIImplementationPatterns.md#1-rest-api-share-persisted-data-as-resources)).
+The infrastructure is in
+[Chapter 17: centralised clinical repository](17-DocumentAndDataSharingInfrastructure.md#centralised-a-centralised-clinical-repository).
+
+## Care plan coordination: IHE DCP and DCTM
+
+| | |
+|---|---|
+| **Subdomain** | Care plan and care team coordination: **supporting**. Core to services that coordinate care, such as an MDT or a community team. |
+| **Bounded contexts** | Care Plan Contributor and Care Plan Service; Care Team Contributor and Care Team Service |
+| **Published Language** | IHE PCC Dynamic Care Planning (DCP), Rev. 3.1, Trial Implementation (2019): Update Care Plan (`PCC-37`), Retrieve Care Plan (`PCC-38`), Subscribe to Care Plan Updates (`PCC-39`), Provide Care Plan (`PCC-40`), Search for Care Plan (`PCC-41`). IHE PCC Dynamic Care Team Management (DCTM), Trial Implementation (2017): Update Care Team (`PCC-45`), Search for Care Team (`PCC-46`), Retrieve Care Team (`PCC-47`), Subscribe to Care Team Updates (`PCC-48`), Provide Care Team (`PCC-49`). FHIR `CarePlan`, `CareTeam` and `PlanDefinition` |
+{:.grid}
+
+### One plan, one team
+
+**Problem.** The Plan step of the
+[clinical process](03-ClinicalProcess.md#the-clinical-process-adpie) is rarely
+done by one practitioner. A patient with cancer has a GP, a surgeon, an
+oncologist, a specialist nurse and a dietitian, in different organisations
+([Chapter 3: one patient, many practitioners](03-ClinicalProcess.md#one-patient-many-practitioners)).
+If each keeps their own plan and their own list of who is involved, the plans
+drift apart, and nobody knows who is doing what.
+
+**Pattern.** Keep **one care plan** and **one care team** for the patient,
+held by a service. Each practitioner **contributes** to the plan and the team,
+rather than copying it, and those who need to know **subscribe** to changes.
+The orders and referrals each practitioner makes point back to the plan they
+carry out, so the loops of a pathway can be seen together.
+
+**The strategic patterns at work.**
+
+- **Ubiquitous Language.** "Care plan" means different things to different
+  teams: an MDT's treatment plan, a nursing care plan, a personalised care and
+  support plan. The plan's type and its goals have to be agreed before it can
+  be shared.
+- **Bounded Context.** Each contributor keeps its own record of the care it
+  gives; only the shared plan and team cross the boundary.
+- **Linking the loops.** A cancer pathway needs an identifier above the order,
+  to tie each loop to the plan it belongs to: in FHIR, a request `basedOn` a
+  `CarePlan` (see
+  [Chapter 4: same principles, wider scope](04-ClinicalPathways.md#same-principles-wider-scope)
+  and [Chapter 26: pathway identifiers](26-InformaticsIssues.md#12-pathway-identifiers)).
+
+The NW Genomics process models use the same FHIR workflow resources to define
+each process, as a `PlanDefinition` (see [the closed loop](#the-closed-loop)).
+
+## Putting it together: the 28-day colorectal pathway as an architecture
+
+The subdomains come together in a real pathway. This section reads a whole diagnostic
+pathway and draws it as a software architecture. NHS England's
+[timed colorectal cancer diagnostic pathway](https://www.england.nhs.uk/wp-content/uploads/2018/04/B2119-implementing-timed-colorectal-cancer-diagnostic-pathway-2.pdf)
+(version 3.2, April 2023), summarised in the GIRFT
+[Best Practice Timed Diagnostic Cancer Pathways](https://gettingitrightfirsttime.co.uk/wp-content/uploads/2024/03/BestPracticeTimedDiagnosticCancerPathwayssummary-guide-March-24-V3.pdf),
+sets out the steps for a patient with symptoms:
+
+1. **Day 0:** the GP offers FIT, as NICE NG12 recommends. If the result is at least
+   10 µg Hb/g, the GP makes an urgent suspected cancer referral, with a locally agreed
+   **minimum dataset**: symptoms, history, medication, performance status, and primary care
+   results including the FIT and full blood count.
+2. **Clinical triage** by a suitably experienced clinician, such as a supervised clinical nurse
+   specialist, using the referral and its results.
+3. **Straight to test:** colonoscopy or CT colonography, without a first outpatient
+   appointment. Patients not fit for straight to test, or who choose otherwise, go to clinic.
+4. **Straight to staging** if cancer is likely: CT, MRI for rectal cancer, histopathology
+   including samples for genomic testing, and bloods.
+5. **By day 28:** the patient is told that cancer is diagnosed or ruled out, and the outcome is
+   recorded for the **Faster Diagnosis Standard**. Confirmed cancers go on to the MDT.
+
+Each organisation or service is a bounded context, and each hand-off an exchange:
+
+```mermaid
+flowchart LR
+    subgraph PC["GP practice"]
+        GP["GP system"]
+    end
+    subgraph PATH["Pathology laboratory"]
+        LAB["LIMS<br/>FIT, full blood count"]
+    end
+    subgraph TRUST["Hospital: lower GI service"]
+        TRI["Clinical triage"]
+        ENDO["Endoscopy / CT<br/>straight to test"]
+        MDT["MDT"]
+    end
+    subgraph HIST["Histopathology"]
+        HLIMS["LIMS"]
+    end
+    subgraph GLH["Genomic Laboratory Hub"]
+        GLIMS["LIMS"]
+    end
+    subgraph NAT["National services"]
+        ERS["e-Referral Service"]
+        CWT["Cancer Waiting Times"]
+    end
+
+    GP -- "order" --> LAB
+    LAB -. "report" .-> GP
+    GP -- "urgent referral<br/>minimum dataset" --> ERS
+    ERS --> TRI
+    TRI -- "order" --> ENDO
+    ENDO -- "specimen and order" --> HLIMS
+    HLIMS -. "cancer pathology report" .-> MDT
+    HLIMS -- "reflex order" --> GLIMS
+    GLIMS -. "genomic report" .-> MDT
+    TRI -. "diagnosis communicated" .-> CWT
+```
+
+*Solid lines are orders and referrals; dashed lines are reports and events. Each box is a
+bounded context: its own system, its own model, and its own words.*
+
+| Pathway step | From → to | Exchange | Analysis pattern | Where in this handbook |
+|---|---|---|---|---|
+| FIT ordered and reported | GP → pathology → GP | Laboratory order and report | [Closed loop](#the-closed-loop) | [Chapter 7: Core Data Model](07-CoreDataModel.md) |
+| Urgent referral | GP → hospital, via eRS | Referral with a minimum dataset | Closed loop; [Ubiquitous Language](#ubiquitous-language): the minimum dataset must mean the same on both sides | [Chapter 4: national ticket offices](04-ClinicalPathways.md#national-ticket-offices) |
+| Triage to straight to test | Triage → endoscopy or CT | Procedure or imaging order | [Order types](#who-raises-the-order-order-types) | [Chapter 5: imaging](#imaging-where-ihe-rad-overlaps-with-ihe-ltw) |
+| Biopsy to histopathology | Endoscopy → histopathology | Order, specimen and report | Closed loop; [specimen tracking](#following-the-specimen-ihe-specimen-event-tracking) | [Chapter 10: Tracking the Wagons](10-TrackingTheWagons.md) |
+| Tumour tested for Lynch syndrome | Histopathology → Genomic Laboratory Hub | Reflex order | [Reflex order](#orders-the-laboratory-raises-reflex-orders) | [Chapter 4: the DG27 example](04-ClinicalPathways.md#an-example-from-nice-dg27-to-a-reflex-order) |
+| Reports brought together for the MDT | Several laboratories → MDT | Reports from several loops | [Several related loops](#several-closed-related-loops) | [Chapter 5: Cancer MDT](#cancer-mdt-imaging-pathology-and-genomic-reports-together) |
+| Patient told, Faster Diagnosis Standard recorded | Hospital → national | Pathway event | [Bounded Context](#bounded-context): a national measure fed from local events | [Chapter 8: Events](08-EventNotifications.md) |
+{:.grid}
+
+Read this way, the architecture is not a product choice. The boxes are fixed by who does the
+work, the lines by the pathway's hand-offs, and the [infrastructure](02-DistributedIntegrationPatterns.md)
+of Chapter 2 carries the lines. What the architect chooses is how each line is built: which
+[integration pattern](06-ImplementationPatterns.md), which standard, and which translation at
+each boundary. [Chapter 4](04-ClinicalPathways.md#part-1-where-diagnostic-testing-fits-in-a-cancer-pathway) follows the same pathway one up, through treatment and after treatment, and [Chapter 3](03-ClinicalProcess.md) two up, the patient and the practitioners.
 
 ## Process and data: two branches
 
@@ -868,7 +1064,7 @@ The NW Genomics Implementation Guide describes this process as a FHIR workflow d
 
 *NW Children's Cancer: blood tests during treatment as BPMN, generated from the PlanDefinition: one lane per actor and a task per action. The BPMN 2.0 file, [PlanDefinition-NWChildrensCancerBloodTest.bpmn](images/PlanDefinition-NWChildrensCancerBloodTest.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-NWChildrensCancerBloodTest&from=05-ProcessModels.html) to view and edit it in your browser.*
 
-See also [Chapter 4: NHS North West Children Cancer example](04-CancerPathwaysAndStandards.md#nhs-north-west-children-cancer-example).
+See also [Chapter 4: NHS North West Children Cancer example](04-ClinicalPathways.md#nhs-north-west-children-cancer-example).
 
 ### Pathology to genomics: a reflex order
 
@@ -1004,7 +1200,7 @@ The as-is process, as far as the handbook describes it:
   ([Chapter 13](13-SharedCareRecordsAndSPR.md)).
 - **The outcome references the reports.** The MDT outcome is a new record, persisted by the MDT system. It
   should refer to the imaging and laboratory reports, not copy them: see
-  [Chapter 4: the MDT outcome](04-CancerPathwaysAndStandards.md#worked-example-the-mdt-outcome).
+  [Chapter 4: the MDT outcome](04-ClinicalPathways.md#worked-example-the-mdt-outcome).
 
 The NW Genomics Implementation Guide describes this process as a draft FHIR workflow definition, to be
 confirmed with an MDT:
@@ -1015,6 +1211,50 @@ confirmed with an MDT:
 *Cancer MDT as BPMN, generated from the draft PlanDefinition. The imaging order has no MessageDefinition in
 the Implementation Guide yet, but is still drawn as a message. The BPMN 2.0 file,
 [PlanDefinition-CancerMDT.bpmn](images/PlanDefinition-CancerMDT.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-CancerMDT&from=05-ProcessModels.html) to view and edit it in your browser.*
+
+## Recommendation: follow the IHE process
+
+This chapter has used cancer pathway examples to get here, but the conclusion
+is not about cancer. Every subdomain above was analysed the same way: start
+from the pathway, find the actors and the hand-offs, reuse a published
+language, and test that it works. That is the **IHE process**, and we
+recommend following it for every health interoperability problem, not only
+this one.
+
+IHE describes it as an annually recurring four-step process
+([IHE Process](https://www.ihe.net/about_ihe/ihe_process/)):
+
+| Step | Who | In this handbook |
+|---|---|---|
+| 1. Clinical and technical experts **define the use cases** for sharing information | Clinicians, business analysts, technical experts | [Chapter 3: the clinical process](03-ClinicalProcess.md), [Chapter 4: clinical pathways](04-ClinicalPathways.md), and the [strategic patterns](#strategic-patterns) of this chapter |
+| 2. Technical experts **write the specifications**, selecting and constraining established standards: IHE Profiles, compiled into the Technical Frameworks | Standards and informatics teams | The [five subdomains](#five-subdomains-standardised-by-ihe-and-hl7), and [Chapter 7: Core Data Model](07-CoreDataModel.md) |
+| 3. Industry **implements** the specifications in its products | Suppliers | Parts 2, 3 and 4 |
+| 4. IHE **tests** the products at supervised **Connectathons**; suppliers publish Integration Statements | Suppliers, with independent monitors | [Chapter 23: Monitoring Network Performance](23-MonitoringNetworkPerformance.md) covers the live network; conformance is tested before it |
+{:.grid}
+
+The cycle repeats each year: what is learnt in testing and deployment becomes
+the next year's use cases. That is [Gall's law](02-DistributedIntegrationPatterns.md#the-journey-evolved-not-designed)
+again: a working system evolved from a simpler working system.
+
+**It needs an owner.** The IHE process works because someone convenes it:
+IHE's domain committees bring users and suppliers together every year. In the
+NHS, the pathways and the subdomains above cross organisations (GP practices,
+Trusts, pathology networks, Genomic Laboratory Hubs, national services), so
+the owner has to be an **NHS cross-organisation owner**. At present there
+isn't one. NHS England's national services are each delivered by their own
+team, to their own scope, and the parts of the model that no single service
+needs for itself, such as the pathway identifiers, fall between them (see
+[Chapter 26: no cross-service owner of the pathway model](26-InformaticsIssues.md#no-cross-service-owner-of-the-pathway-model)).
+
+Until there is one, the same process can be followed at a smaller scale: a
+group of NHS organisations that agree their use cases, write down how they
+use the standards they already have, and ask their suppliers to build and test
+to it together ([Chapter 1: who forms the clearing house?](01-DiagnosticRailNetwork.md#who-forms-the-clearing-house)).
+[Chapter 4: a standards delivery chain](04-ClinicalPathways.md#part-2-a-standards-delivery-chain-for-cancer-care)
+shows what that could look like for cancer, with the UK standards groups
+(PRSB, openEHR UK, HL7 UK and IHE UK) each owning one link, and
+[Chapter 26: recommendations](26-InformaticsIssues.md#recommendations) sets out
+what we ask of NHS England.
 
 ## Worked examples
 
@@ -1048,3 +1288,5 @@ Notebooks that work through this chapter's ideas, shown with their saved outputs
 15. Martin Fowler, *Analysis Patterns: Reusable Object Models* (1997)
 16. Martin Fowler, [UbiquitousLanguage](https://martinfowler.com/bliki/UbiquitousLanguage.html) and [BoundedContext](https://martinfowler.com/bliki/BoundedContext.html)
 17. Brian Foote and Joseph Yoder, [Big Ball of Mud](http://www.laputan.org/mud/) (1997)
+18. [IHE Query for Existing Data for Mobile (QEDm)](https://profiles.ihe.net/PCC/QEDm/), [IHE mXDE](https://profiles.ihe.net/ITI/mXDE/), [HL7 International Patient Access (IPA)](https://hl7.org/fhir/uv/ipa/), and the IHE PCC supplements [Dynamic Care Planning (DCP)](https://www.ihe.net/uploadedFiles/Documents/PCC/IHE_PCC_Suppl_DCP.pdf), [Dynamic Care Team Management (DCTM)](https://www.ihe.net/uploadedFiles/Documents/PCC/IHE_PCC_Suppl_DCTM.pdf) and [360X Closed Loop Referral](https://www.ihe.net/uploadedFiles/Documents/PCC/IHE_PCC_Suppl_360X.pdf)
+19. [IHE Process](https://www.ihe.net/about_ihe/ihe_process/), IHE International

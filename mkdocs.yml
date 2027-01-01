@@ -83,8 +83,8 @@ nav:
   - "Part 1: Foundations":
       - "1. Building a Diagnostic Rail Network": 01-DiagnosticRailNetwork.md
       - "2. Health Infrastructure / Distributed Software": 02-DistributedIntegrationPatterns.md
-      - "3. From Clinical Pathways to Software Architecture": 03-ClinicalPathways.md
-      - "4. Cancer Pathways and a Standards Delivery Chain": 04-CancerPathwaysAndStandards.md
+      - "3. The Clinical Process (ADPIE)": 03-ClinicalProcess.md
+      - "4. Clinical Pathways": 04-ClinicalPathways.md
       - "5. Analysis Patterns": 05-ProcessModels.md
   - "Part 2: Workflow / Enterprise Integration":
       - "6. Health Enterprise Integration Patterns": 06-ImplementationPatterns.md

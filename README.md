@@ -24,9 +24,9 @@ different reader. The [introduction](00-Introduction.md#where-to-start-by-role) 
 | 0 | [Introduction: Interoperability, the Hard Parts](00-Introduction.md) | The NHS as a system of systems: four levels of scope, the system types in each care setting, organisations joined by communication that is often not defined, and the types of interoperability (software engineering, data engineering, EHR standards). Then avoiding snake oil and evangelism: why the golden record (openEHR or FHIR, profiles or Compositions) quickly fails and tends to be an analytic data platform rather than an operational record (as is FDP), and the three patterns real architectures are built from: pipes and filters with queues, topics and publish-subscribe, and APIs, with openEHR and FHIR profiles as the data contracts for every exchange. The Composition comes last |
 | 1 | [Building a Diagnostic Rail Network](01-DiagnosticRailNetwork.md) | The rail network analogy used throughout the handbook: track gauge, locomotives and wagons, station announcements, depots and yards |
 | 2 | [Health Infrastructure / Distributed Software](02-DistributedIntegrationPatterns.md) | Draft. The hidden infrastructure, the journey from one infrastructure pattern to the next (Gall's law), and which shared care records adopted which pattern. Follows on from the introduction: inside each level NHS systems are distributed across: care settings (GP practice, NHS Trust), the Integrated Care System (shared care records, and shared RIS, PACS and LIMS as an emerging structure), the region (genomics), and national NHS England services (care directory services, e-RS and EPS). The health standards at each level: HL7 v2 and FHIR APIs, then IHE XDS and LTW, then IHE XCA and mCSD |
-| 3 | [From Clinical Pathways to Software Architecture](03-ClinicalPathways.md) | For business analysts and architects: clinical pathways from NICE, GIRFT and the national screening programmes as source material; reading a pathway into actors, hand-offs, decisions and timings; three examples (a NICE DG27 reflex order, FIT in two pathways, and the 28-day colorectal pathway drawn as an architecture of bounded contexts); why software supports pathways rather than data exchanges; delivery following the IHE methodology |
-| 4 | [Cancer Pathways and a Standards Delivery Chain](04-CancerPathwaysAndStandards.md) | Context for the architecture, one up and two up: how the network scales to a complex pathway, where diagnostic testing fits in a cancer pathway, and how the pathway could be standardised end to end |
-| 5 | [Analysis Patterns](05-ProcessModels.md) | Recurring shapes in the analysis of diagnostic testing. Ubiquitous Language, Subdomain and Bounded Context, and the Big Ball of Mud anti-pattern; then orders and reports: who orders, who accepts, who reports, and how each report finds its way back. IHE LTW loops, order types, reflex orders, tests ordered together, unsolicited reports, the aggregate, national services and FHIR Workflow |
+| 3 | [The Clinical Process (ADPIE)](03-ClinicalProcess.md) | Two up: the patient and the practitioner. For business analysts and developers: own task, one up, two up (and the discharge notification example); the clinical process every practitioner follows (Assessment, Diagnosis, Plan, Implement, Evaluate, from the nursing process); diagnostic testing as a supporting workflow inside it; referral; and what is shared when a patient is in many practitioners' cycles |
+| 4 | [Clinical Pathways](04-ClinicalPathways.md) | One up: pathways join practitioners into a health system. Clinical pathways from NICE, GIRFT and the national screening programmes as source material; reading a pathway into actors, hand-offs, decisions and timings; examples (a NICE DG27 reflex order, FIT in two pathways); why software supports pathways rather than data exchanges; then cancer worked through: how the network scales to a complex pathway, where diagnostic testing fits, and a standards delivery chain |
+| 5 | [Analysis Patterns](05-ProcessModels.md) | Our own task: the software and data architecture. Recurring shapes in the analysis of diagnostic testing. Ubiquitous Language, Subdomain and Bounded Context, and the Big Ball of Mud anti-pattern; five subdomains standardised by IHE and HL7 (orders and reports, patient administration, document sharing, data access, care plan coordination); the 28-day colorectal pathway drawn as an architecture; a recommendation to follow the IHE process, which needs an NHS cross-organisation owner; then orders and reports: who orders, who accepts, who reports, and how each report finds its way back. IHE LTW loops, order types, reflex orders, tests ordered together, unsolicited reports, the aggregate, national services and FHIR Workflow |
 
 ### Part 2: Workflow / Enterprise Integration: orders, reports and closed loops
 
@@ -130,32 +130,41 @@ Where software engineering hands over to data engineering: the data mesh pattern
 - [Infrastructure products at each level](02-DistributedIntegrationPatterns.md#infrastructure-products-at-each-level), [the journey](02-DistributedIntegrationPatterns.md#the-journey-evolved-not-designed) (Gall's law) and [which shared care records adopted which pattern](02-DistributedIntegrationPatterns.md#which-shared-care-records-adopted-which-pattern)
 - [Health standards at each level](02-DistributedIntegrationPatterns.md#health-standards-at-each-level): HL7 v2 and FHIR APIs connect systems, IHE XDS and LTW connect organisations, IHE XCA and mCSD connect communities
 
-### 3. [From Clinical Pathways to Software Architecture](03-ClinicalPathways.md)
+### 3. [The Clinical Process (ADPIE)](03-ClinicalProcess.md)
 
-- [Where pathways come from](03-ClinicalPathways.md#where-pathways-come-from)
-- [Reading a pathway as a business analyst](03-ClinicalPathways.md#reading-a-pathway-as-a-business-analyst): [from NICE DG27 to a reflex order](03-ClinicalPathways.md#an-example-from-nice-dg27-to-a-reflex-order), [FIT, one test in two pathways](03-ClinicalPathways.md#a-second-example-fit-one-test-in-two-pathways), [the 28-day colorectal pathway as an architecture](03-ClinicalPathways.md#a-third-example-the-28-day-colorectal-pathway-as-an-architecture)
-- [Pathways first, data exchanges second](03-ClinicalPathways.md#pathways-first-data-exchanges-second)
-- [From pathway to technical patterns](03-ClinicalPathways.md#from-pathway-to-technical-patterns)
+- [Own task, one up, two up](03-ClinicalProcess.md#own-task-one-up-two-up): [the discharge notification example](03-ClinicalProcess.md#an-example-the-discharge-notification), [context for non-engineers](03-ClinicalProcess.md#context-for-non-engineers-too)
+- [The clinical process: ADPIE](03-ClinicalProcess.md#the-clinical-process-adpie)
+- [Diagnostic testing inside the cycle](03-ClinicalProcess.md#diagnostic-testing-inside-the-cycle)
+- [Handing on: referral](03-ClinicalProcess.md#handing-on-referral)
+- [One patient, many practitioners](03-ClinicalProcess.md#one-patient-many-practitioners)
 
-### 4. [Cancer Pathways and a Standards Delivery Chain](04-CancerPathwaysAndStandards.md)
+### 4. [Clinical Pathways](04-ClinicalPathways.md)
 
-- [Why such a big pathway, so early](04-CancerPathwaysAndStandards.md#why-such-a-big-pathway-so-early): one up and two up, [the discharge notification example](04-CancerPathwaysAndStandards.md#an-example-the-discharge-notification), [context for non-engineers](04-CancerPathwaysAndStandards.md#context-for-non-engineers-too)
-- [The same bricks, a bigger build](04-CancerPathwaysAndStandards.md#the-same-bricks-a-bigger-build): parallel loops, national ticket offices (eRS, EPS, GOMS), and the earlier chapters' principles applied to a whole pathway
-- [Part 1: Where diagnostic testing fits in a cancer pathway](04-CancerPathwaysAndStandards.md#part-1-where-diagnostic-testing-fits-in-a-cancer-pathway)
-- [Part 2: A standards delivery chain for cancer care](04-CancerPathwaysAndStandards.md#part-2-a-standards-delivery-chain-for-cancer-care)
+- [Where pathways come from](04-ClinicalPathways.md#where-pathways-come-from)
+- [Reading a pathway as a business analyst](04-ClinicalPathways.md#reading-a-pathway-as-a-business-analyst): [from NICE DG27 to a reflex order](04-ClinicalPathways.md#an-example-from-nice-dg27-to-a-reflex-order), [FIT, one test in two pathways](04-ClinicalPathways.md#a-second-example-fit-one-test-in-two-pathways)
+- [Pathways first, data exchanges second](04-ClinicalPathways.md#pathways-first-data-exchanges-second)
+- [From pathway to technical patterns](04-ClinicalPathways.md#from-pathway-to-technical-patterns)
+- [Cancer: a pathway worked through](04-ClinicalPathways.md#cancer-a-pathway-worked-through)
+- [The same bricks, a bigger build](04-ClinicalPathways.md#the-same-bricks-a-bigger-build): parallel loops, national ticket offices (eRS, EPS, GOMS), and the earlier chapters' principles applied to a whole pathway
+- [Part 1: Where diagnostic testing fits in a cancer pathway](04-ClinicalPathways.md#part-1-where-diagnostic-testing-fits-in-a-cancer-pathway)
+- [Part 2: A standards delivery chain for cancer care](04-ClinicalPathways.md#part-2-a-standards-delivery-chain-for-cancer-care)
 
 ### 5. [Analysis Patterns](05-ProcessModels.md)
 
 - [The patterns in this chapter](05-ProcessModels.md#the-patterns-in-this-chapter)
 - [Background](05-ProcessModels.md#background)
 - [Strategic patterns](05-ProcessModels.md#strategic-patterns): [Ubiquitous Language](05-ProcessModels.md#ubiquitous-language), [Subdomain](05-ProcessModels.md#subdomain), [Bounded Context](05-ProcessModels.md#bounded-context), and the anti-pattern [Big Ball of Mud](05-ProcessModels.md#anti-pattern-big-ball-of-mud)
-- [Three subdomains, standardised by IHE](05-ProcessModels.md#three-subdomains-standardised-by-ihe)
+- [Five subdomains, standardised by IHE and HL7](05-ProcessModels.md#five-subdomains-standardised-by-ihe-and-hl7)
 - [Orders and reports: IHE LTW, ILW, SET and RAD Scheduled Workflow](05-ProcessModels.md#orders-and-reports-ihe-ltw-ilw-set-and-rad-scheduled-workflow): [the closed loop](05-ProcessModels.md#the-closed-loop), [a process model mapped to IHE LTW](05-ProcessModels.md#a-process-model-mapped-to-ihe-ltw), [imaging](05-ProcessModels.md#imaging-where-ihe-rad-overlaps-with-ihe-ltw)
     - [Several closed, related loops](05-ProcessModels.md#several-closed-related-loops): [order types](05-ProcessModels.md#who-raises-the-order-order-types), [reflex orders](05-ProcessModels.md#orders-the-laboratory-raises-reflex-orders), [sub-contracted orders (IHE ILW)](05-ProcessModels.md#work-sent-to-another-laboratory-sub-contracted-orders), [specimen event tracking (IHE SET)](05-ProcessModels.md#following-the-specimen-ihe-specimen-event-tracking), [tests ordered together](05-ProcessModels.md#tests-ordered-together-the-placer-group-number), [one spell, many orders](05-ProcessModels.md#one-spell-many-orders), [unsolicited reports](05-ProcessModels.md#reports-nobody-ordered-unsolicited-reports), [each loop is a bounded context](05-ProcessModels.md#each-loop-is-a-bounded-context)
 - [Patient administration: IHE PIX, PDQ and PAM](05-ProcessModels.md#patient-administration-ihe-pix-pdq-and-pam): [demographics (IHE PIX)](05-ProcessModels.md#patient-demographics-ihe-pix), [admissions, transfers and discharges (IHE PAM)](05-ProcessModels.md#admissions-transfers-and-discharges-ihe-pam)
 - [Cross-enterprise document sharing: IHE XDS, XCA and MHD](05-ProcessModels.md#cross-enterprise-document-sharing-ihe-xds-xca-and-mhd): [publish once, find and retrieve](05-ProcessModels.md#publish-once-find-and-retrieve)
+- [Cross-enterprise data access: IHE QEDm, IHE mXDE and HL7 IPA](05-ProcessModels.md#cross-enterprise-data-access-ihe-qedm-ihe-mxde-and-hl7-ipa): [query for existing data](05-ProcessModels.md#query-for-existing-data)
+- [Care plan coordination: IHE DCP and DCTM](05-ProcessModels.md#care-plan-coordination-ihe-dcp-and-dctm): [one plan, one team](05-ProcessModels.md#one-plan-one-team)
+- [Putting it together: the 28-day colorectal pathway as an architecture](05-ProcessModels.md#putting-it-together-the-28-day-colorectal-pathway-as-an-architecture)
 - [Process and data: two branches](05-ProcessModels.md#process-and-data-two-branches)
 - [Use case examples](05-ProcessModels.md#use-case-examples): [NW Children's Cancer](05-ProcessModels.md#nw-childrens-cancer-blood-tests-during-treatment), [pathology to genomics reflex](05-ProcessModels.md#pathology-to-genomics-a-reflex-order), [cancer MDT (draft)](05-ProcessModels.md#cancer-mdt-imaging-pathology-and-genomic-reports-together)
+- [Recommendation: follow the IHE process](05-ProcessModels.md#recommendation-follow-the-ihe-process): the four steps, and the NHS cross-organisation owner it needs
 
 ### 6. [Health Enterprise Integration Patterns](06-ImplementationPatterns.md)
 

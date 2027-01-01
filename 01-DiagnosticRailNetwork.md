@@ -68,7 +68,7 @@ Parliament came later. The Gauge Act of 1846 made the narrow gauge the standard 
 
 The lesson for us is that the operators agreed the shared rules among themselves first. Legislation followed, and the full change took decades.
 
-> **In this handbook:** [Chapter 7: from a local standard to a shared one](07-CoreDataModel.md#from-a-local-standard-to-a-shared-one) · [Chapter 4: making a standards delivery chain work](04-CancerPathwaysAndStandards.md#making-it-work)
+> **In this handbook:** [Chapter 7: from a local standard to a shared one](07-CoreDataModel.md#from-a-local-standard-to-a-shared-one) · [Chapter 4: making a standards delivery chain work](04-ClinicalPathways.md#making-it-work)
 
 ### Steam, diesel and electric
 
@@ -220,7 +220,7 @@ That's something a network can work on. Once the stations share a common set of 
 
 *An illustrative diversion: an order from Alder Hey for the Manchester lab can't be fulfilled, so it's rerouted to Leeds. Each step is announced to Alder Hey and the hub as it happens.*
 
-> **In this handbook:** [Chapter 8: event notifications](08-EventNotifications.md) · [Chapter 26, 1.1: the closed loop](26-InformaticsIssues.md#11-the-closed-loop) · [Chapter 4: the North West children's cancer example](04-CancerPathwaysAndStandards.md#nhs-north-west-children-cancer-example)
+> **In this handbook:** [Chapter 8: event notifications](08-EventNotifications.md) · [Chapter 26, 1.1: the closed loop](26-InformaticsIssues.md#11-the-closed-loop) · [Chapter 4: the North West children's cancer example](04-ClinicalPathways.md#nhs-north-west-children-cancer-example)
 
 ### What's already on our network
 
@@ -256,7 +256,7 @@ This also points to something bigger. NPEx already connects pathology labs, and 
 
 So perhaps the real goal isn't a genomic network at all, but a diagnostic network: one gauge for pathology and genomic orders and results, with networks like NPEx forming key routes on it. Imaging follows the same pattern of orders out and reports back, and so do clinical referrals, so the same line can carry them too. That's also how many of us are already organised, in regional diagnostic services that bring pathology and genomics together.
 
-> **In this handbook:** [Chapter 4, Part 1: where diagnostic testing fits in a cancer pathway](04-CancerPathwaysAndStandards.md#part-1-where-diagnostic-testing-fits-in-a-cancer-pathway) · [Chapter 26, 4.2: diagnostic standards along the pathway](26-InformaticsIssues.md#42-diagnostic-standards-along-the-pathway)
+> **In this handbook:** [Chapter 4, Part 1: where diagnostic testing fits in a cancer pathway](04-ClinicalPathways.md#part-1-where-diagnostic-testing-fits-in-a-cancer-pathway) · [Chapter 26, 4.2: diagnostic standards along the pathway](26-InformaticsIssues.md#42-diagnostic-standards-along-the-pathway)
 
 ### A Northern Powerhouse Rail for genomics
 
@@ -292,7 +292,7 @@ We've started small. We code specimen types using SNOMED CT value sets in both H
 
 The northern line and the tunnel need to fit alongside NHS England's national work, but they aren't the same thing, so it's worth being clear about the difference.
 
-> **In this handbook:** [Chapter 26, 3.5: national data models and EU standards](26-InformaticsIssues.md#35-national-data-models-and-eu-standards) · [Chapter 4: the shared report layer](04-CancerPathwaysAndStandards.md#shared-report-layer-laboratory-discharge-and-imaging-reports)
+> **In this handbook:** [Chapter 26, 3.5: national data models and EU standards](26-InformaticsIssues.md#35-national-data-models-and-eu-standards) · [Chapter 4: the shared report layer](04-ClinicalPathways.md#shared-report-layer-laboratory-discharge-and-imaging-reports)
 
 ### Depots and yards: where the UGR fits
 
@@ -383,7 +383,7 @@ It doesn't need to be grand. A group of NHS organisations that agree how they us
 
 The track is mostly laid. We just need to agree the gauge.
 
-> **In this handbook:** [Chapter 26: recommendations to NHS England](26-InformaticsIssues.md#recommendations) · [Chapter 4: start small](04-CancerPathwaysAndStandards.md#start-small)
+> **In this handbook:** [Chapter 26: recommendations to NHS England](26-InformaticsIssues.md#recommendations) · [Chapter 4: start small](04-ClinicalPathways.md#start-small)
 
 ---
 
@@ -446,7 +446,7 @@ The table can go at the end of the article if wanted; LinkedIn articles don't su
 - Specimen wagon codes are examples: 119376003 |Tissue specimen| and 71854001 |Colon structure|; the barcode number is illustrative.
 - The Alder Hey diversion diagram is illustrative: times and the reason for diversion are examples, not a real case.
 - Define once, apply to many formats: see [DataSecurity.md](https://nw-gmsa.github.io/en/DataSecurity.html) and the [NW Genomics IG](https://nw-gmsa.github.io/) (builds on HL7 Europe Laboratory Report, HL7 Europe Core, HL7 Genomics Reporting and UK Core).
-- Station announcements: the phone-call example is from [04-CancerPathwaysAndStandards.md](04-CancerPathwaysAndStandards.md) (North West children's cancer, as-is process); MNS genomic order events are reviewed in [MNSGenomicOrderEvent.md](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/MNSGenomicOrderEvent.md).
+- Station announcements: the phone-call example is from [04-ClinicalPathways.md](04-ClinicalPathways.md) (North West children's cancer, as-is process); MNS genomic order events are reviewed in [MNSGenomicOrderEvent.md](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/MNSGenomicOrderEvent.md).
 - COVID section, to verify before publishing: the message types (e.g. HL7 v2 ORU_R01 from labs, HL7 v3 onward to NHS Digital), the analysers used (e.g. Cepheid), and that the FHIR API fed the NHS COVID Pass. These are kept general in the text.
 - COVID-19 vaccinations section is from the author's own work (GP system child immunisation export; COVID-19 vaccination CSV over MESH and the FHIR API). Before publishing, decide whether to name the GP system supplier, and check the UK Core and HL7 Europe vaccine code mapping against the current versions of both profiles.
 - NHS COVID Pass section: check that the vaccine code mapping into the EU certificate (vaccine type and medicinal product as separate fields) is described correctly, and whether the Pass drew on both FHIR APIs directly or through another service. The QR code in the diagram is illustrative, not a real code. The 1914 point: the Railway Executive Committee ran the railways under the Regulation of the Forces Act 1871; control ended with the Railways Act 1921 (the Big Four from 1923) and nationalisation came under the Transport Act 1947.
@@ -460,7 +460,7 @@ The table can go at the end of the article if wanted; LinkedIn articles don't su
 - Directory services section is based on [TestDirectory.md](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/TestDirectory.md): routing follows the operational pathway, some test codes go only to StarLIMS for Cheshire and Mersey, and the proposal is to route roughly following IHE mCSD, with the routing CSV converted to FHIR `HealthcareService`. Automatic routing is the Content-Based Router pattern in [chapter 9](09-DirectoryServicesAndRouting.md#3-content-based-router-one-inbound-channel-many-destinations). The directory diagram is illustrative: R210 is used as the example test, and the lab assignments are examples, not the actual routing.
 - "A new station, or a train that no longer stops" is based on [TestDirectory-AnnexA-EndpointGossip.md](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/TestDirectory-AnnexA-EndpointGossip.md) (built on the development ROXs, December 2026, not yet agreed with NE&Y Genomics or NHS England). The numbered notices passed on where lines meet are an illustration of a gossip protocol, not a claim about how the railway companies exchanged notices; verify before publishing: Bradshaw's monthly guide from December 1841, and the companies' printed working and weekly notices to staff. GOSH as one of North Thames's organisations comes from the network directory (`network/` in RIE-SourceCode: 69A70's onboarded Trusts RP4, RPY, RYJ) and isn't confirmed by NHS England. On the development ROX the GOMS production stands in for NHS England's directory. The NE&Y hospital and the lab upgrade are examples.
 - GOMS section is based on [GenomicOrderManagementService.md](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/GenomicOrderManagementService.md): no live integration yet; worked example converts GOMS FHIR Transaction Bundles to HL7 v2 `OML_O21`/`ORM_O01` for an internal LIMS.
-- EHDS/UK point is based on [04-CancerPathwaysAndStandards.md](04-CancerPathwaysAndStandards.md#part-2-a-standards-delivery-chain-for-cancer-care).
+- EHDS/UK point is based on [04-ClinicalPathways.md](04-ClinicalPathways.md#part-2-a-standards-delivery-chain-for-cancer-care).
 - Alternative opening: Charles Rolls met Henry Royce at the Midland Hotel in 1904.
 - Liverpool and Manchester bicentenary: 2026 is 200 years since the Act and the start of construction; the opening bicentenary is September 2030. Before publishing, confirm the go-live date and whether to name the labs and systems (e.g. Liverpool StarLIMS and Manchester iGene).
 
