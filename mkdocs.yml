@@ -130,7 +130,8 @@ nav:
       - "25. Informatics Models": 25-InformaticsModels.md
       - "26. Diagnostic Informatics Models: Pathology, Genomics and Imaging": 26-OrderEntryForm.md
       - "27. Health Record Informatics Models: Patient Summary and Discharge Report": 27-HealthRecordModels.md
-      - "28. Informatics Issues for NHS England": 28-InformaticsIssues.md
+      - "28. Cancer Record Informatics Models: the Start of an Analysis": 28-CancerRecordModels.md
+      - "29. Informatics Issues for NHS England": 29-InformaticsIssues.md
       - Worked examples:
           - "Notebook 11: Questionnaire to an O21 order": notebooks/11-order-entry-forms-questionnaire-to-fhir-o21.ipynb
   - Annexes:

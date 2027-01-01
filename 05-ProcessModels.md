@@ -340,7 +340,7 @@ reasonably sees itself as setting the standard, and for its own service it
 does. But by [Conway's law](08-CoreDataModel.md#from-a-local-standard-to-a-shared-one),
 what it designs mirrors its own structure: national services are commissioned
 and designed service by service
-([Chapter 28, 2.5](28-InformaticsIssues.md#25-national-services-are-designed-service-by-service)).
+([Chapter 29, 2.5](29-InformaticsIssues.md#25-national-services-are-designed-service-by-service)).
 The clinical pathway crosses those services, and the organisations seen as
 **subordinate**, Trusts and regional diagnostic services, are where it is
 actually joined up. They have usually already converged on common patterns:
@@ -356,7 +356,7 @@ that context can be right for its service and still cut across the pathway:
   services assume a Trust can present a FHIR API, while most Trust systems
   still send and receive HL7 v2, so a facade has to be built, often separately
   in each Trust
-  ([Chapter 28, 2.3](28-InformaticsIssues.md#23-the-cost-falls-on-nhs-trusts-not-suppliers)).
+  ([Chapter 29, 2.3](29-InformaticsIssues.md#23-the-cost-falls-on-nhs-trusts-not-suppliers)).
 - **The patterns below are not reused.** Orders, reports and identifiers that
   Trusts and regional services already handle in common ways are modelled
   again, differently, for each national service.
@@ -628,9 +628,9 @@ Sub-contracting is everyday work in NW Genomics. Some orders received in iGene
 are sub-contracted to StarLIMS in Liverpool, cytogenetic results come back
 from another laboratory system as sub-order results, and dWGS sub-orders from
 North East and Yorkshire Genomics are being added. See
-[Chapter 28, Appendix C](28-InformaticsIssues.md#appendix-c-how-organisations-connect-to-the-canonical-model)
+[Chapter 29, Appendix C](29-InformaticsIssues.md#appendix-c-how-organisations-connect-to-the-canonical-model)
 for the current flows, and
-[Chapter 28: the same pathway at local level](28-InformaticsIssues.md#the-same-pathway-at-local-level)
+[Chapter 29: the same pathway at local level](29-InformaticsIssues.md#the-same-pathway-at-local-level)
 for where ILW sits alongside LTW.
 
 #### Following the specimen: IHE Specimen Event Tracking
@@ -666,7 +666,7 @@ blood count, urea and electrolytes, liver function) is requested together,
 from one request form and often one sample. Each test is still its own order
 with its own Order Placer Number, because each is reported separately, often
 hours apart. What says they belong together is the **Placer Group Number**
-(`ORC-4`; [chapter 28](28-InformaticsIssues.md#16-order-group-number) calls
+(`ORC-4`; [chapter 29](29-InformaticsIssues.md#16-order-group-number) calls
 it the Order Group Number).
 
 ![Tests ordered together](images/placer_group_trains.svg)
@@ -689,7 +689,7 @@ The same idea appears in genomics, in both directions. A family test (a
 family member, grouped by the referral. And one genomic order can produce
 several reports, such as an early report on a targetable variant and a later
 full panel report, which the group number keeps together. See
-[Chapter 28, 1.6: Order Group Number](28-InformaticsIssues.md#16-order-group-number).
+[Chapter 29, 1.6: Order Group Number](29-InformaticsIssues.md#16-order-group-number).
 
 #### One spell, many orders
 
@@ -969,7 +969,7 @@ carry out, so the loops of a pathway can be seen together.
   to tie each loop to the plan it belongs to: in FHIR, a request `basedOn` a
   `CarePlan` (see
   [Chapter 4: same principles, wider scope](04-ClinicalPathways.md#same-principles-wider-scope)
-  and [Chapter 28: pathway identifiers](28-InformaticsIssues.md#12-pathway-identifiers)).
+  and [Chapter 29: pathway identifiers](29-InformaticsIssues.md#12-pathway-identifiers)).
 
 The NW Genomics process models use the same FHIR workflow resources to define
 each process, as a `PlanDefinition` (see [the closed loop](#the-closed-loop)).
@@ -1333,7 +1333,7 @@ Notebooks that work through this chapter's ideas, shown with their saved outputs
 ## Further reading
 
 - [Chapter 8: Core Data Model](08-CoreDataModel.md): what each message carries, and the identifiers that close the loops
-- [Chapter 28, 1.1 to 1.7](28-InformaticsIssues.md#11-the-closed-loop): the closed loop and each pathway identifier in detail
+- [Chapter 29, 1.1 to 1.7](29-InformaticsIssues.md#11-the-closed-loop): the closed loop and each pathway identifier in detail
 - [Order Hierarchy - ServiceRequest and Task](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/OrderHierarchyServiceRequestAndTask.md): parent and child orders
 - [Pathology to Genomics Reflex](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/PathologyToGenomicsReflex.md)
 

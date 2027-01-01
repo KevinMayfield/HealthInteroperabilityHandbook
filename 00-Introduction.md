@@ -197,8 +197,8 @@ becomes the work of Parts 2 to 5). Then:
 | In a shared care record or HIE team, or an ICS or national architect | **Data and document sharing** | [Chapter 13: API Implementation Patterns](13-APIImplementationPatterns.md), [Chapter 14: Shared Care Records and the SPR](14-SharedCareRecordsAndSPR.md), [Chapter 15: A Genomic Clinical Repository](15-GenomicClinicalRepository.md), [Chapter 16: EU Reports and the SPR](16-EUReportsAndSPR.md), [Chapter 17: Security Considerations](17-SecurityConsiderations.md) |
 | A data engineer, analyst, or in performance, commissioning or research | **Data engineering and analytics** | [Chapter 19: Data Engineering](19-DataEngineering.md), [Chapter 20: Data Engineering Patterns](20-DataEngineeringPatterns.md), [Chapter 23: Terminology Patterns](23-TerminologyPatterns.md), then [Chapter 24: Monitoring Network Performance](24-MonitoringNetworkPerformance.md) |
 | A business analyst | **Clinical process and pathways**: from the practitioner's cycle and NICE and GIRFT pathways to the process each system supports | [Chapter 3: The Clinical Process (ADPIE)](03-ClinicalProcess.md), [Chapter 4: Clinical Pathways](04-ClinicalPathways.md), [Chapter 5: Analysis Patterns](05-ProcessModels.md), then [Chapter 25: Informatics Models](25-InformaticsModels.md) |
-| A clinical informatician or application developer | **EHR standards**: data capture in applications | [Chapter 25: Informatics Models](25-InformaticsModels.md), [Chapter 26: Diagnostic Informatics Models](26-OrderEntryForm.md), [Chapter 27: Health Record Informatics Models](27-HealthRecordModels.md) |
-| An architect, or at NHS England | **All four**, and how they fit together | [Chapter 7: Health Enterprise Integration Patterns](07-ImplementationPatterns.md), [Chapter 17: Security Considerations](17-SecurityConsiderations.md), [Chapter 28: Informatics Issues for NHS England](28-InformaticsIssues.md), [Chapter 23: Terminology Patterns](23-TerminologyPatterns.md) |
+| A clinical informatician or application developer | **EHR standards**: data capture in applications | [Chapter 25: Informatics Models](25-InformaticsModels.md), [Chapter 26: Diagnostic Informatics Models](26-OrderEntryForm.md), [Chapter 27: Health Record Informatics Models](27-HealthRecordModels.md), [Chapter 28: Cancer Record Informatics Models](28-CancerRecordModels.md) |
+| An architect, or at NHS England | **All four**, and how they fit together | [Chapter 7: Health Enterprise Integration Patterns](07-ImplementationPatterns.md), [Chapter 17: Security Considerations](17-SecurityConsiderations.md), [Chapter 29: Informatics Issues for NHS England](29-InformaticsIssues.md), [Chapter 23: Terminology Patterns](23-TerminologyPatterns.md) |
 {:.grid}
 
 ## Interoperability, the hard parts
@@ -260,18 +260,18 @@ NHSX, 30 September 2021).
 **This handbook's position is that, for diagnostics, those clear, open standards mostly don't exist, or are too weak to
 manage the garden.** There is no national standard for the diagnostic closed loop: no national service for pathology or
 radiology orders, and each national service covers a different part of the loop in a different way
-([Chapter 28, 2.2](28-InformaticsIssues.md#22-what-each-national-service-covers)). National services are designed
+([Chapter 29, 2.2](29-InformaticsIssues.md#22-what-each-national-service-covers)). National services are designed
 service by service, with no shared model across them
-([2.5](28-InformaticsIssues.md#25-national-services-are-designed-service-by-service)). There is no national content
+([2.5](29-InformaticsIssues.md#25-national-services-are-designed-service-by-service)). There is no national content
 standard for imaging or cellular pathology reports, and no area yet has a national, clinically assured report
-([4.2](28-InformaticsIssues.md#42-diagnostic-standards-along-the-pathway)). Even where a standard exists, such as HL7
+([4.2](29-InformaticsIssues.md#42-diagnostic-standards-along-the-pathway)). Even where a standard exists, such as HL7
 v2, the version a Trust's suppliers support limits what it can exchange
-([2.4](28-InformaticsIssues.md#24-hl7-v2-versions)).
+([2.4](29-InformaticsIssues.md#24-hl7-v2-versions)).
 
 So the flowers have bloomed, and the garden hasn't been managed. The patterns in this handbook are the acorns: the NW
 Genomics canonical model, built on IHE LTW and HL7 v2 and now extending beyond the North West
-([2.7](28-InformaticsIssues.md#27-case-study-nw-genomics-canonical-model)), is one, and the standards it needs are set
-out as recommendations to NHS England in [Chapter 28](28-InformaticsIssues.md).
+([2.7](29-InformaticsIssues.md#27-case-study-nw-genomics-canonical-model)), is one, and the standards it needs are set
+out as recommendations to NHS England in [Chapter 29](29-InformaticsIssues.md).
 
 An earlier acorn shows both how this can work and how it can stall. The author worked for NHS England, and with
 INTEROPen, on the [Care Connect API](https://nhsconnect.github.io/CareConnectAPI/), which was adopted by several
@@ -466,7 +466,7 @@ there are two common routes to the same FHIR Document:
 ![Two routes to the same document: HL7 v2 messages through an integration engine, or a FHIR API direct from the EPR, with events and shared data contracts](images/spr_two_routes.svg)
 
 Either way, someone has to do the work. For HL7 v2 it has mostly fallen on NHS Trusts, not suppliers
-([Chapter 28](28-InformaticsIssues.md#the-move-from-hl7-v2-to-fhir)). The API route would move more of it to EPR suppliers,
+([Chapter 29](29-InformaticsIssues.md#the-move-from-hl7-v2-to-fhir)). The API route would move more of it to EPR suppliers,
 and the coding would have to be right in the EPR or its API. National plans need to say who does this work, and who pays
 for it.
 
@@ -567,7 +567,7 @@ There are, however, four high-level issues.
 
    - **Transfer of Care.** The theory behind it is sound, and very similar to the
      [HL7 Europe Hospital Discharge Report](https://build.fhir.org/ig/hl7-eu/hdr/en/) (see
-     [Chapter 16](27-HealthRecordModels.md#the-eu-hospital-discharge-report)). The problem was where it was placed: in a
+     [Chapter 27](27-HealthRecordModels.md#the-eu-hospital-discharge-report)). The problem was where it was placed: in a
      messaging exchange, which most NHS Trusts would solve with HL7 v2 `MDM_T02` or `ORU_R01`, probably with the
      report as a PDF. A messaging exchange has limited reuse, and Kettering XML was used instead. Had it been placed in
      the NRL, or in the regional shared care records, as a document every care setting can read, it would have had

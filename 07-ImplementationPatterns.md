@@ -516,7 +516,7 @@ what goes to it.
 > the order comms software, which created the order and gets the report back from the LIMS. The actual
 > laboratory middleware is the ROX described in this chapter, which sits between the LIMS and every other
 > system. See
-> [Chapter 28, Appendix E](28-InformaticsIssues.md#how-it-works-from-an-nhs-trust-or-regional-diagnostic-service).
+> [Chapter 29, Appendix E](29-InformaticsIssues.md#how-it-works-from-an-nhs-trust-or-regional-diagnostic-service).
 
 Sending the results (the numbered steps):
 

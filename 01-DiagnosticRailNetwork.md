@@ -56,7 +56,7 @@ Today we call it "bespoke mapping". Every time a message crosses from one organi
 
 ![HL7 v2 differences as a break of gauge](images/hl7v2_break_of_gauge.svg)
 
-> **In this handbook:** [Chapter 5: no national standard for diagnostics](05-ProcessModels.md#no-national-standard-for-diagnostics) · [Chapter 28, 2.4: HL7 v2 versions](28-InformaticsIssues.md#24-hl7-v2-versions)
+> **In this handbook:** [Chapter 5: no national standard for diagnostics](05-ProcessModels.md#no-national-standard-for-diagnostics) · [Chapter 29, 2.4: HL7 v2 versions](29-InformaticsIssues.md#24-hl7-v2-versions)
 
 ### How the railways fixed it
 
@@ -107,7 +107,7 @@ That also means no one has to wait for the whole network to be electrified. A ho
 
 *A data train leaves a FHIR stretch, changes to an HL7 v2 locomotive at the integration engine and carries on with the same wagons. Where neither is available, CSV still hauls the load.*
 
-> **In this handbook:** [Chapter 8: identifying the patient](08-CoreDataModel.md#the-patient-wagon) · [Chapter 7: the Message Translator](07-ImplementationPatterns.md#2-message-translator-any-format-in-the-regional-standard-out) · [Chapter 8: the core data model](08-CoreDataModel.md#the-integration-pattern-why-the-other-patterns-stay-simple) · [Chapter 8: a canonical data model, built use case by use case](08-CoreDataModel.md#a-core-data-model-built-use-case-by-use-case) · [Chapter 8: backporting from FHIR to HL7 v2](08-CoreDataModel.md#backporting-from-fhir-to-hl7-v2) · [Chapter 8: forward porting IHE LTW identifiers and process into FHIR](08-CoreDataModel.md#forward-porting-ihe-ltw-identifiers-into-fhir) · [Chapter 28, 3.3: define data standards in FHIR, backport to HL7 v2](28-InformaticsIssues.md#33-define-data-standards-in-fhir-backport-to-hl7-v2)
+> **In this handbook:** [Chapter 8: identifying the patient](08-CoreDataModel.md#the-patient-wagon) · [Chapter 7: the Message Translator](07-ImplementationPatterns.md#2-message-translator-any-format-in-the-regional-standard-out) · [Chapter 8: the core data model](08-CoreDataModel.md#the-integration-pattern-why-the-other-patterns-stay-simple) · [Chapter 8: a canonical data model, built use case by use case](08-CoreDataModel.md#a-core-data-model-built-use-case-by-use-case) · [Chapter 8: backporting from FHIR to HL7 v2](08-CoreDataModel.md#backporting-from-fhir-to-hl7-v2) · [Chapter 8: forward porting IHE LTW identifiers and process into FHIR](08-CoreDataModel.md#forward-porting-ihe-ltw-identifiers-into-fhir) · [Chapter 29, 3.3: define data standards in FHIR, backport to HL7 v2](29-InformaticsIssues.md#33-define-data-standards-in-fhir-backport-to-hl7-v2)
 
 ### One line, or a network?
 
@@ -123,7 +123,7 @@ That's what IHE profiles do. IHE Laboratory Testing Workflow (LTW) defines the a
 
 A single connection can get by without them. A network can't. And because IHE LTW is built on HL7 v2, and its model carries over into FHIR, adopting it doesn't mean choosing a locomotive. It's part of the gauge.
 
-> **In this handbook:** [Chapter 5: a process model, mapped to IHE LTW](05-ProcessModels.md#a-process-model-mapped-to-ihe-ltw) · [Chapter 5: the interaction models already matched](05-ProcessModels.md#several-closed-related-loops) · [Chapter 8: forward porting IHE LTW identifiers and process into FHIR](08-CoreDataModel.md#forward-porting-ihe-ltw-identifiers-into-fhir) · [Chapter 28, 1.1: the closed loop (IHE LTW and RAD)](28-InformaticsIssues.md#11-the-closed-loop)
+> **In this handbook:** [Chapter 5: a process model, mapped to IHE LTW](05-ProcessModels.md#a-process-model-mapped-to-ihe-ltw) · [Chapter 5: the interaction models already matched](05-ProcessModels.md#several-closed-related-loops) · [Chapter 8: forward porting IHE LTW identifiers and process into FHIR](08-CoreDataModel.md#forward-porting-ihe-ltw-identifiers-into-fhir) · [Chapter 29, 1.1: the closed loop (IHE LTW and RAD)](29-InformaticsIssues.md#11-the-closed-loop)
 
 ### Which station takes which train
 
@@ -220,7 +220,7 @@ That's something a network can work on. Once the stations share a common set of 
 
 *An illustrative diversion: an order from Alder Hey for the Manchester lab can't be fulfilled, so it's rerouted to Leeds. Each step is announced to Alder Hey and the hub as it happens.*
 
-> **In this handbook:** [Chapter 9: event notifications](09-EventNotifications.md) · [Chapter 28, 1.1: the closed loop](28-InformaticsIssues.md#11-the-closed-loop) · [Chapter 4: the North West children's cancer example](04-ClinicalPathways.md#nhs-north-west-children-cancer-example)
+> **In this handbook:** [Chapter 9: event notifications](09-EventNotifications.md) · [Chapter 29, 1.1: the closed loop](29-InformaticsIssues.md#11-the-closed-loop) · [Chapter 4: the North West children's cancer example](04-ClinicalPathways.md#nhs-north-west-children-cancer-example)
 
 ### What's already on our network
 
@@ -248,7 +248,7 @@ Some changeover at the junctions is fine. Trusts have their own integration engi
 
 *Today, a private network maintains a separate adapter for each lab system's own HL7 v2. With an NHS-defined gauge, private networks build to the rules once, and trust integration engines handle any local changeover.*
 
-> **In this handbook:** [Chapter 28, 2.3: the cost falls on NHS Trusts, not suppliers](28-InformaticsIssues.md#23-the-cost-falls-on-nhs-trusts-not-suppliers)
+> **In this handbook:** [Chapter 29, 2.3: the cost falls on NHS Trusts, not suppliers](29-InformaticsIssues.md#23-the-cost-falls-on-nhs-trusts-not-suppliers)
 
 ### From a genomic network to a diagnostic network
 
@@ -256,7 +256,7 @@ This also points to something bigger. NPEx already connects pathology labs, and 
 
 So perhaps the real goal isn't a genomic network at all, but a diagnostic network: one gauge for pathology and genomic orders and results, with networks like NPEx forming key routes on it. Imaging follows the same pattern of orders out and reports back, and so do clinical referrals, so the same line can carry them too. That's also how many of us are already organised, in regional diagnostic services that bring pathology and genomics together.
 
-> **In this handbook:** [Chapter 4, Part 1: where diagnostic testing fits in a cancer pathway](04-ClinicalPathways.md#a-bowel-cancer-pathway-one-step-at-a-time) · [Chapter 28, 4.2: diagnostic standards along the pathway](28-InformaticsIssues.md#42-diagnostic-standards-along-the-pathway)
+> **In this handbook:** [Chapter 4, Part 1: where diagnostic testing fits in a cancer pathway](04-ClinicalPathways.md#a-bowel-cancer-pathway-one-step-at-a-time) · [Chapter 29, 4.2: diagnostic standards along the pathway](29-InformaticsIssues.md#42-diagnostic-standards-along-the-pathway)
 
 ### A Northern Powerhouse Rail for genomics
 
@@ -292,7 +292,7 @@ We've started small. We code specimen types using SNOMED CT value sets in both H
 
 The northern line and the tunnel need to fit alongside NHS England's national work, but they aren't the same thing, so it's worth being clear about the difference.
 
-> **In this handbook:** [Chapter 28, 3.5: national data models and EU standards](28-InformaticsIssues.md#35-national-data-models-and-eu-standards) · [Chapter 6: the shared report layer](06-Delivery.md#shared-report-layer-laboratory-discharge-and-imaging-reports)
+> **In this handbook:** [Chapter 29, 3.5: national data models and EU standards](29-InformaticsIssues.md#35-national-data-models-and-eu-standards) · [Chapter 6: the shared report layer](06-Delivery.md#shared-report-layer-laboratory-discharge-and-imaging-reports)
 
 ### Depots and yards: where the UGR fits
 
@@ -314,7 +314,7 @@ So the running line carries the original traffic, and the yards receive copies. 
 
 Regional workflow networks like this sit outside the scope of the UGR and the Single Patient Record. Someone else has to build them.
 
-> **In this handbook:** [Chapter 14: from running line to depot](14-SharedCareRecordsAndSPR.md#from-running-line-to-depot) · [Chapter 7: the Single Patient Record (UGR)](07-ImplementationPatterns.md#single-patient-record-ugr) · [Chapter 7: the Single Patient Record (UGR)](07-ImplementationPatterns.md#single-patient-record-ugr) · [Chapter 28, 4.6: sharing reports as documents](28-InformaticsIssues.md#46-sharing-reports-as-documents)
+> **In this handbook:** [Chapter 14: from running line to depot](14-SharedCareRecordsAndSPR.md#from-running-line-to-depot) · [Chapter 7: the Single Patient Record (UGR)](07-ImplementationPatterns.md#single-patient-record-ugr) · [Chapter 7: the Single Patient Record (UGR)](07-ImplementationPatterns.md#single-patient-record-ugr) · [Chapter 29, 4.6: sharing reports as documents](29-InformaticsIssues.md#46-sharing-reports-as-documents)
 
 ### Emergency nationalisation of the network: COVID-19
 
@@ -383,7 +383,7 @@ It doesn't need to be grand. A group of NHS organisations that agree how they us
 
 The track is mostly laid. We just need to agree the gauge.
 
-> **In this handbook:** [Chapter 28: recommendations to NHS England](28-InformaticsIssues.md#recommendations) · [Chapter 6: start small](06-Delivery.md#start-small)
+> **In this handbook:** [Chapter 29: recommendations to NHS England](29-InformaticsIssues.md#recommendations) · [Chapter 6: start small](06-Delivery.md#start-small)
 
 ---
 

@@ -212,7 +212,7 @@ details, and a few test-specific questions for some tests. The same two layers a
 and Ask At Order Entry questions, and the answers travel in the same wagons, as an `OML_O21`. The
 gaps are in the catalogue rather than the form: each laboratory codes its tests locally, which is
 why a common test code is one of the national issues (see
-[Chapter 28, 1.7: common diagnostic coding](28-InformaticsIssues.md#17-common-diagnostic-coding)).
+[Chapter 29, 1.7: common diagnostic coding](29-InformaticsIssues.md#17-common-diagnostic-coding)).
 
 ### Imaging requests
 
@@ -700,6 +700,7 @@ Notebooks that work through this chapter's ideas, shown with their saved outputs
 
 - [Chapter 25: Informatics Models](25-InformaticsModels.md): templates, archetypes and compositions in general
 - [Chapter 27: Health Record Informatics Models](27-HealthRecordModels.md): the same models for the patient summary and the discharge report
+- [Chapter 28: Cancer Record Informatics Models](28-CancerRecordModels.md): a cancer record, the start of an analysis using mCODE
 - [Chapter 16: EU Reports and the NHS England Single Patient Record](16-EUReportsAndSPR.md): how these reports reach the SPR
 - [Chapter 8: Core Data Model](08-CoreDataModel.md): the wagons the form is loaded into
 - [Chapter 5: Analysis Patterns](05-ProcessModels.md): the closed loop the three models follow

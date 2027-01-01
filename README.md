@@ -78,8 +78,9 @@ Where software engineering hands over to data engineering: the data mesh pattern
 |---|---|---|
 | 25 | [Informatics Models](25-InformaticsModels.md) | Two kinds of model for the same data: informatics models (compositions, archetypes and templates, logical models, and the spreadsheets BAs and project staff use) and implementation models (HL7 v2, FHIR profiles, Questionnaires, APIs), joined by a logical model mapped to each |
 | 26 | [Diagnostic Informatics Models: Pathology, Genomics and Imaging](26-OrderEntryForm.md) | The three informatics models of a diagnostic test, for pathology, genomics and imaging: the order entry form (template), from paper forms that travel with the specimen to FHIR Questionnaires and openEHR templates, pre-populated and extracted into the wagons, with imaging requests built around IR(ME)R justification; the results (archetypes); and the report (composition), its narrative sections and structured entries, and how both travel in HL7 v2 |
-| 27 | [Health Record Informatics Models: Patient Summary and Discharge Report](27-HealthRecordModels.md) | The patient record in the same three informatics models as a diagnostic test: capture (templates), with a discharge report written at the end of a stay and a patient summary assembled from the record; the shared entries (archetypes), including the diagnostic reports in the results sections; and the EU Hospital Discharge Report and International Patient Summary (compositions); a cancer record as the start of an analysis, re-cutting mCODE's groups by the bounded context that owns each item, with one operational plane model per context |
-| 28 | [Informatics Issues for NHS England](28-InformaticsIssues.md) | Issues found along the clinical pathway and across NHS England services, with recommendations, written for discussion with NHS England |
+| 27 | [Health Record Informatics Models: Patient Summary and Discharge Report](27-HealthRecordModels.md) | The patient record in the same three informatics models as a diagnostic test: capture (templates), with a discharge report written at the end of a stay and a patient summary assembled from the record; the shared entries (archetypes), including the diagnostic reports in the results sections; and the EU Hospital Discharge Report and International Patient Summary (compositions) |
+| 28 | [Cancer Record Informatics Models: the Start of an Analysis](28-CancerRecordModels.md) | A cancer record as the start of an analysis: mCODE's groups re-cut by the bounded context that owns each item, with one operational plane model per context and archetypes as data products |
+| 29 | [Informatics Issues for NHS England](29-InformaticsIssues.md) | Issues found along the clinical pathway and across NHS England services, with recommendations, written for discussion with NHS England |
 
 ### Annexes
 
@@ -351,16 +352,20 @@ Where software engineering hands over to data engineering: the data mesh pattern
 - [1. Capturing the record (templates)](27-HealthRecordModels.md#1-capturing-the-record-templates)
 - [2. What the record holds (archetypes)](27-HealthRecordModels.md#2-what-the-record-holds-archetypes)
 - [3. The record as documents (compositions)](27-HealthRecordModels.md#3-the-record-as-documents-compositions): [the EU Hospital Discharge Report](27-HealthRecordModels.md#the-eu-hospital-discharge-report), [the International Patient Summary](27-HealthRecordModels.md#the-international-patient-summary), [the same patterns](27-HealthRecordModels.md#the-same-patterns)
-- [4. A cancer record: the start of the analysis](27-HealthRecordModels.md#4-a-cancer-record-the-start-of-the-analysis): mCODE's six groups [re-cut by who owns the data](27-HealthRecordModels.md#re-cutting-by-who-owns-the-data), and [one operational plane per bounded context](27-HealthRecordModels.md#one-operational-plane-per-bounded-context), following DDD and Data Mesh
 
-### 28. [Informatics Issues for NHS England](28-InformaticsIssues.md)
+### 28. [Cancer Record Informatics Models: the Start of an Analysis](28-CancerRecordModels.md)
 
-- [Summary](28-InformaticsIssues.md#summary)
-- [1. Workflow modelling](28-InformaticsIssues.md#1-workflow-modelling)
-- [2. Interactions and services](28-InformaticsIssues.md#2-interactions-and-services)
-- [3. Towards a solution](28-InformaticsIssues.md#3-towards-a-solution)
-- [4. Further areas](28-InformaticsIssues.md#4-further-areas)
-- [Recommendations](28-InformaticsIssues.md#recommendations)
+- [Re-cutting by who owns the data](28-CancerRecordModels.md#re-cutting-by-who-owns-the-data): mCODE's six groups, coloured by the bounded context that owns each item
+- [One operational plane per bounded context](28-CancerRecordModels.md#one-operational-plane-per-bounded-context): DDD and Data Mesh; archetypes, not compositions, as data products
+
+### 29. [Informatics Issues for NHS England](29-InformaticsIssues.md)
+
+- [Summary](29-InformaticsIssues.md#summary)
+- [1. Workflow modelling](29-InformaticsIssues.md#1-workflow-modelling)
+- [2. Interactions and services](29-InformaticsIssues.md#2-interactions-and-services)
+- [3. Towards a solution](29-InformaticsIssues.md#3-towards-a-solution)
+- [4. Further areas](29-InformaticsIssues.md#4-further-areas)
+- [Recommendations](29-InformaticsIssues.md#recommendations)
 
 ## Older documents
 

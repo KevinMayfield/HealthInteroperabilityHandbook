@@ -171,7 +171,7 @@ attachment in `OBX-5`, alongside the coded results. At the depot gate they
 are moved into the matching compartments of the Composition.
 
 The sections shown are the proposed layout for the Genomic Test Report; see
-[Chapter 28, 4.4: Clinical documents](28-InformaticsIssues.md#44-clinical-documents)
+[Chapter 29, 4.4: Clinical documents](29-InformaticsIssues.md#44-clinical-documents)
 for that layout, and the same pattern for pathology and imaging reports.
 
 ### Assembling the document from the wagons
