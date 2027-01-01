@@ -44,7 +44,7 @@ things don't go to plan. Part 1 of this handbook does the same:
 
 | Level | In military orders | In this handbook |
 |---|---|---|
-| **Own task** | What my unit must do | One loop: a genomic or pathology order, carried out and reported. The software and data architecture for it starts in [Chapter 5](05-ProcessModels.md) and is built in Parts 2 to 4 |
+| **Own task** | What my unit must do | One loop: a genomic or pathology order, carried out and reported. The software and data architecture for it starts in [Chapter 5](05-ProcessModels.md); [Chapter 6](06-Delivery.md) splits the work across Parts 2 to 5 |
 | **One up** | The task of the formation above me | The **clinical pathway** the loop belongs to ([Chapter 4](04-ClinicalPathways.md)): here the cancer pathway, through Diagnosis, Treatment and After Treatment, across GPs, hospitals, laboratories, community services and national services |
 | **Two up** | The wider operation | The **patient and the practitioners** caring for them (this chapter). A patient is on several pathways at once, and a practitioner works across many patients and pathways, so what they need (identity, orders and reports, documents, data and care plans) is shared across every pathway, not built for one |
 {:.grid}
@@ -278,6 +278,7 @@ into a health system.
 
 - [Chapter 4: Clinical Pathways](04-ClinicalPathways.md): one up, the pathways that join practitioners into a health system
 - [Chapter 5: Analysis Patterns](05-ProcessModels.md): our own task, the software and data architecture
+- [Chapter 6: Delivery](06-Delivery.md): own task, delivered
 - [LTW - Clinical Process](https://nw-gmsa.github.io/en/LTW.html#clinical-process), NW Genomics Implementation Guide
 
 ## References

@@ -13,9 +13,11 @@ This chapter is about building the line.
 
 ## Prepare before building
 
-Chapters 3, 4 and 5 took their time. They looked two up, at the patient and the practitioner
-([Chapter 3](03-ClinicalProcess.md)), one up, at the pathway ([Chapter 4](04-ClinicalPathways.md)),
-and only then at our own task, the reusable patterns ([Chapter 5](05-ProcessModels.md)). No
+Chapters 3, 4 and 5 took their time, following
+[own task, one up, two up](03-ClinicalProcess.md#own-task-one-up-two-up) from Chapter 3. They
+looked two up, at the patient and the practitioner ([Chapter 3](03-ClinicalProcess.md)), one up,
+at the pathway ([Chapter 4](04-ClinicalPathways.md)), and only then at our own task, the
+reusable patterns ([Chapter 5](05-ProcessModels.md)). No
 message, API or product has been chosen yet. That is deliberate.
 
 - **In military terms** it is **battle procedure**: the sequence between receiving a task and
@@ -40,9 +42,11 @@ flowchart LR
 
 ### Why not go straight to the technology?
 
-Preparation stops a project jumping straight to a technical answer. A design that starts from a
-message, a product or a user interface can make a choice that looks right in isolation and is
-hard to undo later.
+Preparation stops a project jumping straight to a technical answer and falling into the
+[out-of-context trap](03-ClinicalProcess.md#own-task-one-up-two-up): a design that looks right
+in isolation and is hard to undo later. Chapter 3's example is a
+[discharge notification](03-ClinicalProcess.md#an-example-the-discharge-notification) that grew
+into a report. FIT is the same trap at pathway scale.
 
 Screening FIT illustrates the point, and it is not a criticism of the team that built it. The
 programme result is designed around what the patient is told, "no further tests needed" or
