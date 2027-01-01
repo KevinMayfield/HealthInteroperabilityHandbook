@@ -1524,6 +1524,8 @@ Only the Report Identifier is a reference to another resource, the `DiagnosticRe
 
 Using these groups would also share the work, and the cost, of resolving the modelling issues, rather than leaving it to each NHS Trust ([1.8](#18-who-resolves-this-today)).
 
+How the three groups, with openEHR UK, could each own one link of a delivery chain is worked through for cancer in [Chapter 6: a standards delivery chain](06-Delivery.md#a-standards-delivery-chain-for-cancer-care).
+
 ### Supplier perspective
 
 Feedback from a supplier of order communications, clinical decision support and RIS workflow products to the NHS supports this direction. In their view, one of the biggest barriers to innovation is not the technology but the cost and complexity of integrating where standards are interpreted and implemented differently across systems and organisations. A consistent national approach to diagnostic workflows, identifiers and messaging would reduce duplication, speed up deployments, create a more level playing field for new suppliers competing with established vendors, and reduce unnecessary integration costs ([R4](#tackle-first), [R5](#tackle-first), [R6](#tackle-first)).

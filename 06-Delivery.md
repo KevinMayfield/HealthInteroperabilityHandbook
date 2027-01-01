@@ -114,10 +114,8 @@ IHE's domain committees bring users and suppliers together every year. In the
 NHS, the pathways and subdomains of Chapters 4 and 5 cross organisations (GP practices,
 Trusts, pathology networks, Genomic Laboratory Hubs, national services), so
 the owner has to be an **NHS cross-organisation owner**. At present there
-isn't one. NHS England's national services are each delivered by their own
-team, to their own scope, and the parts of the model that no single service
-needs for itself, such as the pathway identifiers, fall between them (see
-[Chapter 27: no cross-service owner of the pathway model](27-InformaticsIssues.md#no-cross-service-owner-of-the-pathway-model)).
+isn't one: what that gap costs, with examples, is in
+[Chapter 27: no cross-service owner of the pathway model](27-InformaticsIssues.md#no-cross-service-owner-of-the-pathway-model).
 
 Until there is one, the same process can be followed at a smaller scale: a
 group of NHS organisations that agree their use cases, write down how they
@@ -227,12 +225,9 @@ own.
 | **Information lane** (content) | **Structured, coded data**: SNOMED CT, LOINC, TNM staging, synoptic pathology | Data can be used for MDT preparation, decision support, COSD and research rather than only read. It can often be carried in the existing HL7 v2 messages as coded `OBX` segments, so it adds value without changing the transport (see [Narrative Reports and Discrete Results](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/proposals/NarrativeAndDiscreteResults.md)) | Still messaging: the sender decides who receives the data, and each recipient keeps its own copy |
 | **FHIR + IHE** (interoperability model) | **Data sharing** through the [HL7 Europe Health Data API](https://hl7.eu/fhir/health-data-api/1.0.0-ballot/en/): document access (IHE MHD ITI-67 / ITI-68, publication via ITI-105), resource access (IPA, IHE QEDm), patient lookup (PDQm) and authorisation (IUA, SMART Backend Services) | Any authorised consumer, such as the MDT, the treating trust, the GP, a shared care record or the patient, can **find and retrieve** data when they need it. Reports are available as documents (Patient Summary, Laboratory Report, Hospital Discharge Report, Imaging Report, found by LOINC document type) or as individual resources (`DiagnosticReport`, `Observation`, `Condition`). See [FHIR Resource Access and FHIR Document Access](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/FHIRResourceAndDocumentAccess.md) | Needs a FHIR repository or API and authorisation infrastructure in place |
 
-**Why HL7 v2 can't solve data sharing.** HL7 v2 is messaging: when an event
-happens, the sender decides who receives the data. It has no standard way
-for a consumer to search for a patient's records, find documents or
-retrieve them later, and no standard authorisation model. Sharing across
-organisations and regions, and cross-border exchange under EHDS, needs that
-find-and-retrieve model, which is what the Health Data API provides.
+**Why HL7 v2 can't solve data sharing.** HL7 v2 is messaging: the sender decides who receives
+the data. Sharing needs a find-and-retrieve model, which is what the Health Data API provides
+(see [Chapter 14: messages move, depots keep](14-SharedCareRecordsAndSPR.md#messages-move-depots-keep)).
 
 **The practical route is to build on HL7 v2, not replace it.**
 
@@ -288,7 +283,10 @@ of the reports, and in the end the organisations that deploy the standard.
 | Imaging Report | Imaging networks and CDCs (RIS / PACS) | Requesting clinician, MDT, treating trust, shared care record |
 
 **The regional layer.** Trusts and diagnostic services rarely meet the
-national standards directly. Integrated Care Systems, Cancer Alliances,
+national standards directly. For diagnostics, a division of roles is already emerging: NHS
+England Genomics assures content, in the way HL7 does, and NW Genomics adapts IHE LTW for
+regional workflow, in the way an IHE national deployment committee does (see
+[Chapter 27, 3.4: a natural division of standards work](27-InformaticsIssues.md#a-natural-division-of-standards-work)). Integrated Care Systems, Cancer Alliances,
 pathology and imaging networks, regional integration engines and shared care
 records sit between them. They turn the national standards into regional
 implementation guidance and integration (as this IG does for North West
@@ -369,8 +367,9 @@ modelling them again.
 2. **Agree early where each model lives** - PRSB owns *meaning*, openEHR owns *detailed structure and terminology binding*, IHE Volume 1 owns *process*, FHIR owns *exchange shape*, IHE Volumes 2 and 3 own *interaction*.
 3. **Traceability** - every FHIR element traces back to a clinical heading and an openEHR path, and every IHE transaction traces back to a BPMN task or hand-off, held in a shared repository so the impact of a change is visible downstream.
 4. **One shared calendar** - process modelling workshops, PRSB consultation, CKM review, HL7 UK ballot and IHE UK Connectathon timed so each output lands just before the next link needs it, with both lanes reaching the interoperability model together.
-5. **Named European liaisons** - HL7 UK with HL7 Europe, IHE UK with IHE Europe, openEHR UK with the international archetype community, PRSB giving clinical sign-off on any divergence.
-6. **Secondary uses** - NDRS maps COSD, Cancer Waiting Times and the SACT dataset to the same models, so direct-care data feeds national datasets without re-keying.
+5. **Use the groups that already exist** - which issues HL7 UK, IHE UK and PRSB could each take on is set out in [Chapter 27: could existing groups be used?](27-InformaticsIssues.md#question-for-nhs-england).
+6. **Named European liaisons** - HL7 UK with HL7 Europe, IHE UK with IHE Europe, openEHR UK with the international archetype community, PRSB giving clinical sign-off on any divergence.
+7. **Secondary uses** - NDRS maps COSD, Cancer Waiting Times and the SACT dataset to the same models, so direct-care data feeds national datasets without re-keying.
 
 > **Railway analogy:** [Chapter 1: How the railways fixed it](01-DiagnosticRailNetwork.md#how-the-railways-fixed-it)
 
