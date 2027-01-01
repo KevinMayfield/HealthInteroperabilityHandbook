@@ -230,6 +230,10 @@ changes.
 The standard code won't always be SNOMED CT. Some interfaces use LOINC for observations, because an equivalent SNOMED CT
 concept doesn't exist. The lookup table should record which code system each row maps to.
 
+A code can also be close but not exact. For the faecal immunochemical test (FIT), LOINC `27396-1` matches what is measured
+but doesn't state the method ([Chapter 4](04-ClinicalPathways.md#an-example-the-test-changed-the-message-didnt)). Record
+that in the lookup table too, and ask the laboratory to confirm it.
+
 #### The unit: UCUM
 
 Units are coded in [UCUM](https://ucum.org/), the Unified Code for Units of Measure. Here the sender already says the

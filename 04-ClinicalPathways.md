@@ -137,6 +137,40 @@ Each difference becomes a requirement:
 - NICE says FIT should be offered to a symptomatic patient even after a negative screening FIT.
   The two results must not be confused.
 
+#### An example: the test changed, the message didn't
+
+This is a screening result from January 2025, as the patient sees it in the NHS App (the author's own record):
+
+| On the screen | What it says |
+|---|---|
+| **Tests** | Bowel cancer screening programme: faecal occult blood result |
+| **Result** | Unknown |
+| **Follow up action** | Other |
+| **Text underneath** | "BCSP faecal occult blood test normal (XaPkd); FOBT Normal. Sent following an overall negative result" |
+{:.grid}
+
+The result was normal, but only the text says so. There is no value, no threshold, and the test named isn't the one that
+was done: England replaced the faecal occult blood test (FOBT) with FIT in June 2019.
+
+**The missing threshold matters.** In January 2025 a reading of 100 µg Hb/g was negative in England (threshold 120) and
+positive in Scotland (80, since FIT was introduced there in 2017). While England moves from 120 to 80, the same reading
+can be either. "Normal" can't be reinterpreted without the value and the threshold it was compared with.
+
+**A likely reason.** The older test gave a positive or negative answer and had no number to send. The NHS004 message
+specification dates from 2014, before FIT: it codes the result as a faecal occult blood result, and has measurement value
+and unit elements but doesn't use them ([FIT Result](https://kevinmayfield.github.io/CancerPathway/en/Screening.html#fit-result)). So an outcome on its own was the right design for
+the original test. We haven't found a record of why it stayed the same when the test changed. One patient's record isn't
+proof of what is sent nationally, but it is consistent with the older codes still being in use.
+
+**What a laboratory result would carry:** a code for the test, the value and unit, the threshold applied as the reference
+range, and the category alongside them. Candidate codes are SNOMED CT `1049361000000101` Quantitative faecal
+immunochemical test and LOINC `27396-1` Hemoglobin [Mass/mass] in Stool from gastrointestinal. The LOINC code doesn't
+state the method, so neither should be used until a laboratory has confirmed it
+([Chapter 23: observation codes and units](23-TerminologyPatterns.md#observation-codes-and-units)).
+
+This is the [second law](00-Introduction.md#second-law-why-is-more-important-than-how) at work: the how outlived the why.
+[Chapter 6](06-Delivery.md#record-the-why) suggests what to write down so that it can be noticed.
+
 Both pathways meet at histopathology, and from there follow the
 [diagnostic pathway](#step-2-the-diagnostic-pathway-a-chain-of-closed-loops) in the next step,
 including the Lynch syndrome reflex order in [step 3](#step-3-nice-dg27-the-laboratory-raises-a-reflex-order).
@@ -723,6 +757,8 @@ loop to close (see [Chapter 5: The closed loop](05-ProcessModels.md#the-closed-l
 22. [Getting It Right First Time (GIRFT)](https://gettingitrightfirsttime.co.uk/)
 23. [NICE NG12 Suspected cancer: recognition and referral, recommendations 1.3.1 to 1.3.4](https://www.nice.org.uk/guidance/ng12/chapter/Recommendations-organised-by-site-of-cancer#colorectal-cancer)
 24. [NICE HTG690 (formerly DG56) Quantitative faecal immunochemical testing to guide colorectal cancer pathway referral in primary care](https://www.nice.org.uk/guidance/htg690), published 24 August 2023
+25. [NHS England: more sensitive bowel cancer screening](https://www.england.nhs.uk/2026/01/nhs-detect-prevent-thousands-more-bowel-cancers-more-sensitive-screening/), 26 January 2026 - the change from 120 to 80 µg Hb/g, by March 2028
+26. [RCGP Learning: FIT thresholds in the four nations](https://elearning.rcgp.org.uk/blog/index.php?entryid=81) - Scotland has always used 80 µg Hb/g
 25. [NHS England: Implementing a timed colorectal cancer diagnostic pathway](https://www.england.nhs.uk/wp-content/uploads/2018/04/B2119-implementing-timed-colorectal-cancer-diagnostic-pathway-2.pdf), version 3.2, April 2023
 26. [UK National Screening Committee](https://www.gov.uk/government/organisations/uk-national-screening-committee)
 27. [Bowel cancer screening: pathway requirements specification](https://www.gov.uk/government/publications/bowel-cancer-screening-pathway-requirements-specification/bowel-cancer-screening-pathway-requirements-specification), GOV.UK

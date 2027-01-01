@@ -226,6 +226,12 @@ right in one place, for its reasons, is applied in another where those reasons d
 one service becomes the pattern for every service; a FHIR REST approach from the US, or an openEHR golden record from
 another health system, is adopted without the context that made it work there.
 
+The same thing happens over time. A decision that was right when it was made carries on after its reason has gone, and
+because only the how was recorded, nobody knows it is safe to change. The bowel cancer screening result is an example:
+the test changed in 2019, and the message that carries the result was specified for the test before it
+([Chapter 4](04-ClinicalPathways.md#an-example-the-test-changed-the-message-didnt)). The remedy is to
+[record the why](06-Delivery.md#record-the-why), and what would end it.
+
 The same book goes on to **avoiding snake oil and evangelism**. A technique sold as the answer, whatever the problem,
 is snake oil. An architect who champions one tool everywhere has stopped analysing the trade-offs and started
 evangelising.

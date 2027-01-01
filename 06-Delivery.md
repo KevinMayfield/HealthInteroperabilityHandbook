@@ -62,6 +62,31 @@ application team is asked, or funded, to do.
 The same lesson applies at national scale: a new standard on top of an undefined model gives
 new variations ([Chapter 2: the core data model isn't defined](02-DistributedIntegrationPatterns.md#the-consequence-the-core-data-model-isnt-defined)).
 
+### Record the why
+
+An interface specification records **how**: the segments, the codes, the transport. The
+[second law](00-Introduction.md#second-law-why-is-more-important-than-how) says that isn't
+enough. The why usually exists, in a NICE guideline, a programme's requirements or somebody's
+head, but it rarely reaches the design, and it is the first thing lost in a reorganisation.
+
+Software teams already have a light way to keep it: the **architecture decision record**
+(Michael Nygard, 2011), a page per decision kept with the specification. We suggest five
+headings. The last two are the ones that let a later team notice the reason has gone.
+
+| Heading | Question it answers | Example: the screening FIT result |
+|---|---|---|
+| **Decision** | What did we choose? | Send the GP a coded outcome, without the value |
+| **Why** | Which pathway step or need does it serve? | The programme acts on the result; the GP is told for information |
+| **Who else uses it** | Which other pathways or contexts need the same data? | The symptomatic pathway, which needs the value |
+| **Assumes** | What has to stay true? | The test has no number to send; there is one threshold |
+| **Revisit when** | What change should reopen it? | The test or the threshold changes |
+{:.grid}
+
+The example is our reconstruction, not a record from the programme. Had one been written, two
+events would have reopened the decision: FIT replacing the older test in 2019, and the
+threshold moving from 120 to 80 µg Hb/g from 2026
+([Chapter 4](04-ClinicalPathways.md#an-example-the-test-changed-the-message-didnt)).
+
 ## Three disciplines
 
 The analysis splits into three kinds of delivery work, and the rest of the handbook follows the
@@ -431,3 +456,4 @@ works before it is scaled to the whole pathway.
 3. [PRSB Standards](https://theprsb.org/standards/), [openEHR Clinical Knowledge Manager](https://ckm.openehr.org/ckm/), [HL7 UK Core](https://simplifier.net/hl7fhirukcorer4) and [IHE Technical Frameworks](https://profiles.ihe.net/)
 4. [BPMN 2.0](https://www.omg.org/spec/BPMN/2.0.2/) and [DMN](https://www.omg.org/dmn/) (OMG)
 5. Brian Foote and Joseph Yoder, [Big Ball of Mud](http://www.laputan.org/mud/) (1997)
+6. Michael Nygard, [Documenting Architecture Decisions](https://www.cognitect.com/blog/2011/11/15/documenting-architecture-decisions) (2011)
