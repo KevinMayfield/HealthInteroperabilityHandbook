@@ -57,31 +57,26 @@ The same pattern of narrative sections, with structured entries attached by arch
 to clinical documents generally. The two other EHDS priority documents, the **EU Hospital
 Discharge Report** and the **International Patient Summary**, are described in
 [Chapter 27: Health Record Informatics Models](27-HealthRecordModels.md). Both have a results
-section where the diagnostic reports reappear. A patient summary is believed to be in progress
-for the Single Patient Record.
+section where the diagnostic reports reappear.
+
+**A patient summary is believed to be in progress for the Single Patient Record.** It may follow
+the international IPS profiles rather than the European ones; the two are closely aligned.
 
 ## What this means
 
 - **One pattern for all diagnostic reports, and beyond.** Imaging, pathology
   and genomics reach the SPR the same way: a readable document with standard
   sections, and structured data alongside. Clinicians find the same headings
-  whichever organisation sent the report. Discharge reports and patient
-  summaries follow the same pattern, and can include the diagnostic reports.
-- **Narrative first, structure in steps.** A report can start as readable,
-  coded sections and add structured entries as systems allow, as described in
-  [Chapter 14: Shared Care Records and the SPR](14-SharedCareRecordsAndSPR.md#the-three-questions-in-railway-terms).
-  The Composition doesn't change; more of its sections carry data.
-- **The narrative needs to arrive in sections.** Today's HL7 v2 reports carry
-  the narrative as one PDF or as lines of text. Sending the same text with each
-  section coded lets each section fill the Composition directly (see
-  [Chapter 26](26-OrderEntryForm.md#the-narrative-in-hl7-v2)).
+  whichever organisation sent the report.
+- **Narrative first, structure in steps.** The SPR can take a report as readable, coded sections
+  first and its structured entries later; how the reports are built in layers, and how the
+  narrative needs to arrive in sections, is in [Chapter 26](26-OrderEntryForm.md#reports-built-in-layers).
 - **Most of it exists already.** The EU standards are written and openly
   published. The NHS adapts them rather than starting again, and stays aligned
   with our European partners.
 - **Two gaps need NHS work.** Histopathology and genomics are outside the
-  current EU laboratory standard. The Cancer Pathology Report proof of concept
-  and the NW Genomics Genomic Report show how they could be filled, ideally in a
-  way the NHS can offer back to HL7 Europe.
+  current EU laboratory standard ([Chapter 26](26-OrderEntryForm.md#summary)), ideally filled in
+  a way the NHS can offer back to HL7 Europe.
 - **The content comes from the running line.** Every section is filled from data
   that already travels the network: the order, the specimen, the results and
   the attested report. The better that data is coded on the way
@@ -111,6 +106,5 @@ Notebooks that work through this chapter's ideas, shown with their saved outputs
 - [Cancer Pathology Report](https://kevinmayfield.github.io/CancerPathologyReport/en/) (proof of concept)
 - [NW Genomics Composition Genomic Report](https://nw-gmsa.github.io/en/StructureDefinition-Composition-GenomicReport.html)
 - [HL7 Genomics Reporting](https://hl7.org/fhir/uv/genomics-reporting/)
-- [HL7 Europe Hospital Discharge Report](https://build.fhir.org/ig/hl7-eu/hdr/en/)
-- [HL7 Europe Patient Summary](https://hl7.eu/fhir/eps/) (1.0.0 ballot) and the [HL7 International Patient Summary](https://hl7.org/fhir/uv/ips/)
+- [Chapter 27: Health Record Informatics Models](27-HealthRecordModels.md): the discharge report and patient summary
 - [European Health Data Space (EHDS)](https://health.ec.europa.eu/ehealth-digital-health-and-care/european-health-data-space-regulation-ehds_en)

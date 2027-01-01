@@ -67,7 +67,7 @@ evidence in the same way.
 
 Both also carry the **diagnostic results**: a results section that holds the diagnostic reports
 themselves (`DiagnosticReport`) and their results (`Observation`). This is where the two
-subdomains meet. The diagnostic report is a composition in its own right
+bounded contexts meet. The diagnostic report is a composition in its own right
 ([Chapter 26](26-OrderEntryForm.md#3-reports-compositions)), and is referenced from the record,
 not copied into it.
 
@@ -96,9 +96,7 @@ themselves (`DiagnosticReport`) and their results (`Observation`).
 
 ### The International Patient Summary
 
-> **In progress for the SPR.** A patient summary is believed to be in progress
-> for the Single Patient Record. It may follow the international IPS profiles
-> rather than the European ones shown here; the two are closely aligned.
+> **For the Single Patient Record**, see [Chapter 16](16-EUReportsAndSPR.md#beyond-diagnostics-discharge-reports-and-patient-summaries).
 
 ![EU Patient Summary: each section and the archetypes of its entries](images/eps-archetypes.svg)
 
@@ -228,8 +226,7 @@ purpose.
   laboratory has an operational plane model today. Each context owns its model, and over time
   publishes archetypes, not compositions, as data products.
 - In England, discharge summaries are defined as FHIR Documents by NHS England's Transfer of Care
-  specifications, but many are still sent in other formats. A patient summary is believed to be in
-  progress for the Single Patient Record.
+  specifications, but many are still sent in other formats.
 
 ## Further reading
 
