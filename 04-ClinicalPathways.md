@@ -590,7 +590,7 @@ flowchart LR
 
 Most of these are the **closed-loop referrals** described in
 [chapter 8](08-CoreDataModel.md#closing-the-loop-identifiers)
-and [chapter 27](27-InformaticsIssues.md#11-the-closed-loop): a request goes
+and [chapter 28](28-InformaticsIssues.md#11-the-closed-loop): a request goes
 out, it is accepted or rejected, and an outcome comes back to whoever made the
 request. A blood test, a dietetic referral and a falls referral differ in
 their content, not in their shape.
@@ -635,7 +635,7 @@ That has two consequences for the network:
 
 - **Connect to each ticket office once.** A Trust shouldn't build a separate
   connection to eRS, EPS and GOMS, each in its own style
-  ([chapter 27, 2.1](27-InformaticsIssues.md#21-one-cancer-pathway-many-national-services)).
+  ([chapter 28, 2.1](28-InformaticsIssues.md#21-one-cancer-pathway-many-national-services)).
   The regional integration engine's
   [Messaging Gateway](07-ImplementationPatterns.md#4-messaging-gateway-one-way-to-reach-every-external-api)
   can do it once for everyone, and translate to the same wagons.
@@ -667,7 +667,7 @@ plan each loop belongs to, so the MDT can see all of them together. In FHIR,
 each request can point to the care plan it fulfils (`basedOn` a `CarePlan`,
 or an `EpisodeOfCare`). HL7 v2 has the spell number and the order group
 number, but nothing that spans a whole cancer pathway. See
-[chapter 27, 1.2: pathway identifiers](27-InformaticsIssues.md#12-pathway-identifiers)
+[chapter 28, 1.2: pathway identifiers](28-InformaticsIssues.md#12-pathway-identifiers)
 and the
 [executive summary on pathway identifiers](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/handbook-archive/OlderDocuments/NHSEnglandChangeRequest-ExecutiveSummary.md).
 

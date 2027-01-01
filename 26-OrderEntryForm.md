@@ -212,7 +212,7 @@ details, and a few test-specific questions for some tests. The same two layers a
 and Ask At Order Entry questions, and the answers travel in the same wagons, as an `OML_O21`. The
 gaps are in the catalogue rather than the form: each laboratory codes its tests locally, which is
 why a common test code is one of the national issues (see
-[Chapter 27, 1.7: common diagnostic coding](27-InformaticsIssues.md#17-common-diagnostic-coding)).
+[Chapter 28, 1.7: common diagnostic coding](28-InformaticsIssues.md#17-common-diagnostic-coding)).
 
 ### Imaging requests
 
@@ -549,7 +549,7 @@ specified for NIR.
 **The history section is shown as text only.** The EU standard allows it to
 carry the patient's problems, implants, medication and vital signs as
 structured entries. But that is what the
-[Patient Summary](16-EUReportsAndSPR.md#the-international-patient-summary) is for. Where a Patient
+[Patient Summary](27-HealthRecordModels.md#the-international-patient-summary) is for. Where a Patient
 Summary is available, the imaging report doesn't need to repeat it: a short
 text summary of the history relevant to the study is enough, and the detail
 stays in one place. This is a proposed simplification for the NHS, not part of
@@ -698,6 +698,7 @@ Notebooks that work through this chapter's ideas, shown with their saved outputs
 ## Further reading
 
 - [Chapter 25: Informatics Models](25-InformaticsModels.md): templates, archetypes and compositions in general
+- [Chapter 27: Health Record Informatics Models](27-HealthRecordModels.md): the same models for the patient summary and the discharge report
 - [Chapter 16: EU Reports and the NHS England Single Patient Record](16-EUReportsAndSPR.md): how these reports reach the SPR
 - [Chapter 8: Core Data Model](08-CoreDataModel.md): the wagons the form is loaded into
 - [Chapter 5: Analysis Patterns](05-ProcessModels.md): the closed loop the three models follow

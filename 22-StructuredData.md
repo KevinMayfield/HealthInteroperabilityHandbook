@@ -115,7 +115,7 @@ That is why coded data is a shared problem, not a data engineering one:
   add them.
 - **Standards** have to exist for the findings, and for some, such as cytogenetics, they are
   still being agreed (see
-  [Chapter 27: Informatics Issues](27-InformaticsIssues.md#recommendations)).
+  [Chapter 28: Informatics Issues](28-InformaticsIssues.md#recommendations)).
 
 ## Summary
 

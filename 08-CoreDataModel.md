@@ -391,7 +391,7 @@ services that accept **only** the NHS Number work against that design:
   died.
 
 The detail, including what happens in each of those situations, is in
-[Chapter 27, 1.5: Local Patient Identifier (MRN)](27-InformaticsIssues.md#15-local-patient-identifier-mrn).
+[Chapter 28, 1.5: Local Patient Identifier (MRN)](28-InformaticsIssues.md#15-local-patient-identifier-mrn).
 
 ### When an identifier is misused
 
@@ -462,7 +462,7 @@ In HL7 v2 we carry it as the **Account Number** in `PV1-19`. That is a
 convention many NHS Trusts follow (from the HSCIC ITK HL7 v2 specifications),
 not billing: it is not the `PID-18` Patient Account Number. See
 [what the hospitals actually asked for](#what-the-hospitals-actually-asked-for)
-and [Chapter 27, 1.3](27-InformaticsIssues.md#13-hospital-provider-spell-number).
+and [Chapter 28, 1.3](28-InformaticsIssues.md#13-hospital-provider-spell-number).
 
 ```json
 {
@@ -552,7 +552,7 @@ code and the organisation's ODS code. Health professional codes are not only
 GMC numbers: many tests are requested by nurses and other staff registered
 with the NMC or HCPC, and genomic reports are often authorised by Genomic
 Clinical Scientists registered with the HCPC. See
-[Chapter 27, 1.7: common diagnostic coding](27-InformaticsIssues.md#17-common-diagnostic-coding).
+[Chapter 28, 1.7: common diagnostic coding](28-InformaticsIssues.md#17-common-diagnostic-coding).
 
 **ServiceRequest**: the order, with the Order Placer Number, the Placer Group
 Number and the test code.
@@ -740,7 +740,7 @@ OBR|1|ORD-0001^REM||R210^Inherited MMR deficiency (Lynch syndrome)^...
 
 Most of these come down to national services that don't carry the
 identifiers, so the gaps are filled locally. See
-[Chapter 27, 1: Workflow modelling](27-InformaticsIssues.md#1-workflow-modelling).
+[Chapter 28, 1: Workflow modelling](28-InformaticsIssues.md#1-workflow-modelling).
 
 ## Different groups, different languages
 
@@ -902,7 +902,7 @@ Notebooks that work through this chapter's ideas, shown with their saved outputs
 ## Further reading
 
 - [Chapter 5: Analysis Patterns](05-ProcessModels.md): the closed loops these wagons travel in
-- [Chapter 27, 1.1 to 1.7](27-InformaticsIssues.md#11-the-closed-loop): each pathway identifier in detail
+- [Chapter 28, 1.1 to 1.7](28-InformaticsIssues.md#11-the-closed-loop): each pathway identifier in detail
 - [Patient Demographics: matching and identifier issues](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/PatientDemographics.md): the ROX's matching logic, code review findings and proposed changes
 - [NW Genomics HL7 v2 guide](https://nw-gmsa.github.io/en/hl7v2.html): ODS-qualified identifiers
 

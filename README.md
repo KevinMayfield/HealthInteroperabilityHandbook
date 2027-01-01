@@ -51,7 +51,7 @@ different reader. The [introduction](00-Introduction.md#where-to-start-by-role) 
 | 13 | [API Implementation Patterns](13-APIImplementationPatterns.md) | Sharing persisted data and documents through APIs: the REST API (EU Health Data API, IHE MHD), the API Gateway and API Composition, with the National Imaging Registry and radiology consumer use cases |
 | 14 | [Regional Shared Care Records and the Single Patient Record: Reports at the Depot](14-SharedCareRecordsAndSPR.md) | Sending diagnostic reports to regional shared care records and the NHS Single Patient Record, including the Unified Genomic Record: message trains marshalled into document trains (PDF, HTML, structured), and the Composition wagon |
 | 15 | [A Genomic Clinical Repository: The Rail Yard](15-GenomicClinicalRepository.md) | The FHIR Repository every order and report is copied into, message enrichment of attested reports with stored results, REST access following the EU Health Data API, how it goes deeper than the SPR's Patient Data Manager, and why it is operational, not analytical |
-| 16 | [EU Reports and the NHS England Single Patient Record](16-EUReportsAndSPR.md) | An executive view of imaging (NIR), pathology (NHS Pathology) and genomic (UGR) reports sent to the SPR as FHIR Documents, following the HL7 Europe Imaging and Laboratory Report standards, found through the NRL with their data in PDM; the models behind them are in chapter 26. The same pattern in the EU Hospital Discharge Report and the International Patient Summary |
+| 16 | [EU Reports and the NHS England Single Patient Record](16-EUReportsAndSPR.md) | An executive view of imaging (NIR), pathology (NHS Pathology) and genomic (UGR) reports sent to the SPR as FHIR Documents, following the HL7 Europe Imaging and Laboratory Report standards, found through the NRL with their data in PDM; the models behind them are in chapter 26, and the discharge report and patient summary in chapter 27 |
 | 17 | [Security Considerations](17-SecurityConsiderations.md) | Encryption, authentication, OAuth2 authorisation (IHE IUA), scopes, audit logging (IHE BALP) and consent |
 | 18 | [Document and Data Sharing Infrastructure](18-DocumentAndDataSharingInfrastructure.md) | The sharing infrastructure: Enterprise Document Sharing (IHE XDS, MHD), Cross-Community Document Sharing (XCA, Scatter-Gather) and the Health Information Exchange (the EHR, a Master Patient Index, federated or a Centralised Clinical Repository) |
 
@@ -78,7 +78,8 @@ Where software engineering hands over to data engineering: the data mesh pattern
 |---|---|---|
 | 25 | [Informatics Models](25-InformaticsModels.md) | Two kinds of model for the same data: informatics models (compositions, archetypes and templates, logical models, and the spreadsheets BAs and project staff use) and implementation models (HL7 v2, FHIR profiles, Questionnaires, APIs), joined by a logical model mapped to each |
 | 26 | [Diagnostic Informatics Models: Pathology, Genomics and Imaging](26-OrderEntryForm.md) | The three informatics models of a diagnostic test, for pathology, genomics and imaging: the order entry form (template), from paper forms that travel with the specimen to FHIR Questionnaires and openEHR templates, pre-populated and extracted into the wagons, with imaging requests built around IR(ME)R justification; the results (archetypes); and the report (composition), its narrative sections and structured entries, and how both travel in HL7 v2 |
-| 27 | [Informatics Issues for NHS England](27-InformaticsIssues.md) | Issues found along the clinical pathway and across NHS England services, with recommendations, written for discussion with NHS England |
+| 27 | [Health Record Informatics Models: Patient Summary and Discharge Report](27-HealthRecordModels.md) | The patient record in the same three informatics models as a diagnostic test: capture (templates), with a discharge report written at the end of a stay and a patient summary assembled from the record; the shared entries (archetypes), including the diagnostic reports in the results sections; and the EU Hospital Discharge Report and International Patient Summary (compositions); a cancer record as the start of an analysis, using mCODE's groups, with one operational plane model per diagnostic domain |
+| 28 | [Informatics Issues for NHS England](28-InformaticsIssues.md) | Issues found along the clinical pathway and across NHS England services, with recommendations, written for discussion with NHS England |
 
 ### Annexes
 
@@ -257,7 +258,7 @@ Where software engineering hands over to data engineering: the data mesh pattern
 
 - [One pattern, three reports](16-EUReportsAndSPR.md#one-pattern-three-reports): NIR, NHS Pathology and UGR, the HL7 Europe report each is expected to follow, and the NRL and PDM
 - [The models behind the reports](16-EUReportsAndSPR.md#the-models-behind-the-reports): the compositions and archetypes, now in [Chapter 26](26-OrderEntryForm.md)
-- [Beyond diagnostics: discharge reports and patient summaries](16-EUReportsAndSPR.md#beyond-diagnostics-discharge-reports-and-patient-summaries): the same structured pattern in the [EU Hospital Discharge Report](16-EUReportsAndSPR.md#the-eu-hospital-discharge-report) and the [International Patient Summary](16-EUReportsAndSPR.md#the-international-patient-summary)
+- [Beyond diagnostics: discharge reports and patient summaries](16-EUReportsAndSPR.md#beyond-diagnostics-discharge-reports-and-patient-summaries): now in [Chapter 27](27-HealthRecordModels.md)
 - [What this means](16-EUReportsAndSPR.md#what-this-means)
 
 ### 17. [Security Considerations](17-SecurityConsiderations.md)
@@ -345,14 +346,21 @@ Where software engineering hands over to data engineering: the data mesh pattern
 - [2. Results (archetypes)](26-OrderEntryForm.md#2-results-archetypes): [pathology discrete results](26-OrderEntryForm.md#pathology-discrete-results-structured-from-the-start), [results in HL7 v2](26-OrderEntryForm.md#results-in-hl7-v2)
 - [3. Reports (compositions)](26-OrderEntryForm.md#3-reports-compositions): the narrative sections of the [imaging](26-OrderEntryForm.md#imaging-nir), [pathology](26-OrderEntryForm.md#pathology-reports-nhs-pathology) and [genomic](26-OrderEntryForm.md#genomics-ugr) reports; [the narrative in HL7 v2](26-OrderEntryForm.md#the-narrative-in-hl7-v2), PDF and text today, coded by section (`FT` or `ST`) proposed; [reports built in layers](26-OrderEntryForm.md#reports-built-in-layers), the archetypes on each section and [structured data in HL7 v2](26-OrderEntryForm.md#structured-data-in-hl7-v2-results-alongside-the-narrative)
 
-### 27. [Informatics Issues for NHS England](27-InformaticsIssues.md)
+### 27. [Health Record Informatics Models: Patient Summary and Discharge Report](27-HealthRecordModels.md)
 
-- [Summary](27-InformaticsIssues.md#summary)
-- [1. Workflow modelling](27-InformaticsIssues.md#1-workflow-modelling)
-- [2. Interactions and services](27-InformaticsIssues.md#2-interactions-and-services)
-- [3. Towards a solution](27-InformaticsIssues.md#3-towards-a-solution)
-- [4. Further areas](27-InformaticsIssues.md#4-further-areas)
-- [Recommendations](27-InformaticsIssues.md#recommendations)
+- [1. Capturing the record (templates)](27-HealthRecordModels.md#1-capturing-the-record-templates)
+- [2. What the record holds (archetypes)](27-HealthRecordModels.md#2-what-the-record-holds-archetypes)
+- [3. The record as documents (compositions)](27-HealthRecordModels.md#3-the-record-as-documents-compositions): [the EU Hospital Discharge Report](27-HealthRecordModels.md#the-eu-hospital-discharge-report), [the International Patient Summary](27-HealthRecordModels.md#the-international-patient-summary), [the same patterns](27-HealthRecordModels.md#the-same-patterns)
+- [4. A cancer record: the start of the analysis](27-HealthRecordModels.md#4-a-cancer-record-the-start-of-the-analysis): mCODE's six groups as a first map, and [one operational plane per diagnostic domain](27-HealthRecordModels.md#one-operational-plane-per-diagnostic-domain) (genomics, pathology, imaging), following DDD and Data Mesh
+
+### 28. [Informatics Issues for NHS England](28-InformaticsIssues.md)
+
+- [Summary](28-InformaticsIssues.md#summary)
+- [1. Workflow modelling](28-InformaticsIssues.md#1-workflow-modelling)
+- [2. Interactions and services](28-InformaticsIssues.md#2-interactions-and-services)
+- [3. Towards a solution](28-InformaticsIssues.md#3-towards-a-solution)
+- [4. Further areas](28-InformaticsIssues.md#4-further-areas)
+- [Recommendations](28-InformaticsIssues.md#recommendations)
 
 ## Older documents
 

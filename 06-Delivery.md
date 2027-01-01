@@ -147,7 +147,7 @@ NHS, the pathways and subdomains of Chapters 4 and 5 cross organisations (GP pra
 Trusts, pathology networks, Genomic Laboratory Hubs, national services), so
 the owner has to be an **NHS cross-organisation owner**. At present there
 isn't one: what that gap costs, with examples, is in
-[Chapter 27: no cross-service owner of the pathway model](27-InformaticsIssues.md#no-cross-service-owner-of-the-pathway-model).
+[Chapter 28: no cross-service owner of the pathway model](28-InformaticsIssues.md#no-cross-service-owner-of-the-pathway-model).
 
 Until there is one, the same process can be followed at a smaller scale, by
 what [Chapter 1 calls a clearing house](01-DiagnosticRailNetwork.md#who-forms-the-clearing-house):
@@ -156,7 +156,7 @@ ask their suppliers to build and test to them together.
 The [standards delivery chain](#a-standards-delivery-chain-for-cancer-care)
 below shows what that could look like for cancer, with the UK standards groups
 (PRSB, openEHR UK, HL7 UK and IHE UK) each owning one link, and
-[Chapter 27: recommendations](27-InformaticsIssues.md#recommendations) sets out
+[Chapter 28: recommendations](28-InformaticsIssues.md#recommendations) sets out
 what we ask of NHS England.
 
 > **Railway analogy:** [Chapter 1: How the railways fixed it](01-DiagnosticRailNetwork.md#how-the-railways-fixed-it): the operators agreed the shared rules first, and legislation followed
@@ -284,7 +284,7 @@ this has been done for North West genomics, and
 the same split between documents (the National Record Locator) and data (the Patient Data
 Manager), so a service built to the Health Data API patterns should fit it as well: see
 [Chapter 16: EU Reports and the NHS England Single Patient Record](16-EUReportsAndSPR.md) and
-[Chapter 27, 2.5: national services are designed service by service](27-InformaticsIssues.md#25-national-services-are-designed-service-by-service).
+[Chapter 28, 2.5: national services are designed service by service](28-InformaticsIssues.md#25-national-services-are-designed-service-by-service).
 The Health Data API is a ballot version (1.0.0-ballot, STU1), and the SPR design is still
 developing.
 
@@ -320,7 +320,7 @@ of the reports, and in the end the organisations that deploy the standard.
 national standards directly. For diagnostics, a division of roles is already emerging: NHS
 England Genomics assures content, in the way HL7 does, and NW Genomics adapts IHE LTW for
 regional workflow, in the way an IHE national deployment committee does (see
-[Chapter 27, 3.4: a natural division of standards work](27-InformaticsIssues.md#a-natural-division-of-standards-work)). Integrated Care Systems, Cancer Alliances,
+[Chapter 28, 3.4: a natural division of standards work](28-InformaticsIssues.md#a-natural-division-of-standards-work)). Integrated Care Systems, Cancer Alliances,
 pathology and imaging networks, regional integration engines and shared care
 records sit between them. They turn the national standards into regional
 implementation guidance and integration (as this IG does for North West
@@ -401,7 +401,7 @@ modelling them again.
 2. **Agree early where each model lives** - PRSB owns *meaning*, openEHR owns *detailed structure and terminology binding*, IHE Volume 1 owns *process*, FHIR owns *exchange shape*, IHE Volumes 2 and 3 own *interaction*.
 3. **Traceability** - every FHIR element traces back to a clinical heading and an openEHR path, and every IHE transaction traces back to a BPMN task or hand-off, held in a shared repository so the impact of a change is visible downstream.
 4. **One shared calendar** - process modelling workshops, PRSB consultation, CKM review, HL7 UK ballot and IHE UK Connectathon timed so each output lands just before the next link needs it, with both lanes reaching the interoperability model together.
-5. **Use the groups that already exist** - which issues HL7 UK, IHE UK and PRSB could each take on is set out in [Chapter 27: could existing groups be used?](27-InformaticsIssues.md#question-for-nhs-england).
+5. **Use the groups that already exist** - which issues HL7 UK, IHE UK and PRSB could each take on is set out in [Chapter 28: could existing groups be used?](28-InformaticsIssues.md#question-for-nhs-england).
 6. **Named European liaisons** - HL7 UK with HL7 Europe, IHE UK with IHE Europe, openEHR UK with the international archetype community, PRSB giving clinical sign-off on any divergence.
 7. **Secondary uses** - NDRS maps COSD, Cancer Waiting Times and the SACT dataset to the same models, so direct-care data feeds national datasets without re-keying.
 
@@ -446,7 +446,7 @@ works before it is scaled to the whole pathway.
 ## Further reading
 
 - [Chapter 5: Analysis Patterns](05-ProcessModels.md): the patterns delivery starts from, and the Big Ball of Mud
-- [Chapter 27: recommendations](27-InformaticsIssues.md#recommendations): what we ask of NHS England
+- [Chapter 28: recommendations](28-InformaticsIssues.md#recommendations): what we ask of NHS England
 - [Chapter 1: who forms the clearing house?](01-DiagnosticRailNetwork.md#who-forms-the-clearing-house)
 
 ## References
