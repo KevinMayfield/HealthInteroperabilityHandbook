@@ -107,7 +107,7 @@ templates, so a specimen means the same thing on a request form and in a report.
 openEHR templates also define forms, as FHIR Questionnaires do: see
 [Chapter 25](25-OrderEntryForm.md#from-paper-to-electronic-forms). How archetypes and templates fit a
 national standards chain is described in
-[Chapter 4: a standards delivery chain](04-ClinicalPathways.md#part-2-a-standards-delivery-chain-for-cancer-care).
+[Chapter 4: a standards delivery chain](04-ClinicalPathways.md#a-standards-delivery-chain-for-cancer-care).
 
 ### Compositions: the record as documents
 

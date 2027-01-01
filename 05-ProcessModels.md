@@ -149,7 +149,7 @@ ambiguous, the team agrees one meaning, or two words.
 - **Abnormal.** A screening FIT reported as *abnormal* is a programme outcome,
   above the programme's threshold at the time; a symptomatic FIT is a
   measurement in µg Hb/g (see
-  [Chapter 4: FIT, one test in two pathways](04-ClinicalPathways.md#a-second-example-fit-one-test-in-two-pathways)).
+  [Chapter 4: FIT, one test in two pathways](04-ClinicalPathways.md#step-1-fit-one-test-in-two-pathways)).
 - **Template, archetype and composition** mean something different to each
   informatics and engineering group (see
   [Chapter 24: a ubiquitous language problem](24-InformaticsModels.md#a-ubiquitous-language-problem)).
@@ -939,7 +939,7 @@ bounded context: its own system, its own model, and its own words.*
 | Urgent referral | GP → hospital, via eRS | Referral with a minimum dataset | Closed loop; [Ubiquitous Language](#ubiquitous-language): the minimum dataset must mean the same on both sides | [Chapter 4: national ticket offices](04-ClinicalPathways.md#national-ticket-offices) |
 | Triage to straight to test | Triage → endoscopy or CT | Procedure or imaging order | [Order types](#who-raises-the-order-order-types) | [Chapter 5: imaging](#imaging-where-ihe-rad-overlaps-with-ihe-ltw) |
 | Biopsy to histopathology | Endoscopy → histopathology | Order, specimen and report | Closed loop; [specimen tracking](#following-the-specimen-ihe-specimen-event-tracking) | [Chapter 10: Tracking the Wagons](10-TrackingTheWagons.md) |
-| Tumour tested for Lynch syndrome | Histopathology → Genomic Laboratory Hub | Reflex order | [Reflex order](#orders-the-laboratory-raises-reflex-orders) | [Chapter 4: the DG27 example](04-ClinicalPathways.md#an-example-from-nice-dg27-to-a-reflex-order) |
+| Tumour tested for Lynch syndrome | Histopathology → Genomic Laboratory Hub | Reflex order | [Reflex order](#orders-the-laboratory-raises-reflex-orders) | [Chapter 4: the DG27 example](04-ClinicalPathways.md#step-3-nice-dg27-the-laboratory-raises-a-reflex-order) |
 | Reports brought together for the MDT | Several laboratories → MDT | Reports from several loops | [Several related loops](#several-closed-related-loops) | [Chapter 5: Cancer MDT](#cancer-mdt-imaging-pathology-and-genomic-reports-together) |
 | Patient told, Faster Diagnosis Standard recorded | Hospital → national | Pathway event | [Bounded Context](#bounded-context): a national measure fed from local events | [Chapter 8: Events](08-EventNotifications.md) |
 {:.grid}
@@ -948,7 +948,7 @@ Read this way, the architecture is not a product choice. The boxes are fixed by 
 work, the lines by the pathway's hand-offs, and the [infrastructure](02-DistributedIntegrationPatterns.md)
 of Chapter 2 carries the lines. What the architect chooses is how each line is built: which
 [integration pattern](06-ImplementationPatterns.md), which standard, and which translation at
-each boundary. [Chapter 4](04-ClinicalPathways.md#part-1-where-diagnostic-testing-fits-in-a-cancer-pathway) follows the same pathway one up, through treatment and after treatment, and [Chapter 3](03-ClinicalProcess.md) two up, the patient and the practitioners.
+each boundary. [Chapter 4](04-ClinicalPathways.md#a-bowel-cancer-pathway-one-step-at-a-time) follows the same pathway one up, through treatment and after treatment, and [Chapter 3](03-ClinicalProcess.md) two up, the patient and the practitioners.
 
 ## Process and data: two branches
 
@@ -1250,7 +1250,7 @@ Until there is one, the same process can be followed at a smaller scale: a
 group of NHS organisations that agree their use cases, write down how they
 use the standards they already have, and ask their suppliers to build and test
 to it together ([Chapter 1: who forms the clearing house?](01-DiagnosticRailNetwork.md#who-forms-the-clearing-house)).
-[Chapter 4: a standards delivery chain](04-ClinicalPathways.md#part-2-a-standards-delivery-chain-for-cancer-care)
+[Chapter 4: a standards delivery chain](04-ClinicalPathways.md#a-standards-delivery-chain-for-cancer-care)
 shows what that could look like for cancer, with the UK standards groups
 (PRSB, openEHR UK, HL7 UK and IHE UK) each owning one link, and
 [Chapter 26: recommendations](26-InformaticsIssues.md#recommendations) sets out

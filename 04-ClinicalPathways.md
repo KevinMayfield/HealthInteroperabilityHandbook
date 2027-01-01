@@ -67,25 +67,19 @@ Each part of a pathway points to a typical analysis output:
 [Process modelling, in parallel with the information path](#process-modelling-in-parallel-with-the-information-path),
 later in this chapter, lists these business analysis products in full, with cancer care examples.
 
-### An example: from NICE DG27 to a reflex order
+## A bowel cancer pathway, one step at a time
 
-NICE DG27 says that people with colorectal cancer should be tested for Lynch syndrome. Read as a
-business analyst:
+The rest of this chapter follows one pathway, bowel cancer, and builds it up one step at a time.
+It starts with a single test and ends with loops running in parallel for months. Each step adds
+one new thing, and each new thing turns out to be a reusable pattern, which is where
+[Chapter 5](05-ProcessModels.md) picks up. The patient's and carer's view of the same journey is in
+[Chapter 3: a cancer journey](03-ClinicalProcess.md#an-example-a-cancer-journey).
 
-- **The step:** a test on the tumour, after the pathology result.
-- **The decision:** if the tumour test suggests Lynch syndrome, refer onwards for genomic
-  testing.
-- **The hand-off:** from pathology to the genomic laboratory, and to clinical genetics.
-- **The process pattern:** the pathology laboratory raises a new order itself, a **reflex
-  order**, which [Chapter 5](05-ProcessModels.md#orders-the-laboratory-raises-reflex-orders)
-  models. The rule that triggers it is a DMN decision.
+The pathway is described **briefly**, to give context, not as a specification. The aim is that
+developers, analysts and integration engineers know where their work fits, what the services
+either side of them are doing, and why the network is built the way it is.
 
-The [cancer pathway](#part-1-where-diagnostic-testing-fits-in-a-cancer-pathway) later in this
-chapter follows the colorectal cancer pathway in more detail, using the GIRFT timed pathway.
-It also puts the rest of the handbook in context: the wider pathway that each
-test order and report is part of.
-
-### A second example: FIT, one test in two pathways
+### Step 1: FIT, one test in two pathways
 
 The faecal immunochemical test (FIT) measures blood in a stool sample. The same test sits in
 **two different pathways**, and each pathway gives a different
@@ -144,8 +138,8 @@ Each difference becomes a requirement:
   The two results must not be confused.
 
 Both pathways meet at histopathology, and from there follow the
-[colorectal cancer pathway](#part-1-where-diagnostic-testing-fits-in-a-cancer-pathway) below,
-including the Lynch syndrome reflex order from the DG27 example above.
+[diagnostic pathway](#step-2-the-diagnostic-pathway-a-chain-of-closed-loops) in the next step,
+including the Lynch syndrome reflex order in [step 3](#step-3-nice-dg27-the-laboratory-raises-a-reflex-order).
 
 **Where this ends up.** The [Screening](https://kevinmayfield.github.io/CancerPathway/en/Screening.html) page of the Cancer Pathway Interoperability proof of
 concept follows the screening pathway through to its exchanges:
@@ -162,50 +156,333 @@ concept follows the screening pathway through to its exchanges:
 None of these exchanges makes sense on its own. Each exists because a step in one of the two
 pathways hands work or information to someone else.
 
-## Pathways first, data exchanges second
+### Step 2: the diagnostic pathway, a chain of closed loops
 
-A rule of thumb: **software engineering supports pathways.** Each exchange between systems
-exists because a step in a pathway hands work or information to someone else. An exchange
-designed without a pathway behind it, "send the data and someone will use it", is often an
-anti-pattern: the data arrives with no process to act on it, no one responsible for it, and no
-loop to close (see [Chapter 5: The closed loop](05-ProcessModels.md#the-closed-loop)).
+A symptomatic patient with a positive FIT is referred on the urgent suspected cancer pathway.
+From here the pathway is no longer one test: it is a chain of hand-offs between organisations,
+each a closed loop. The GIRFT and NHS England 28-day timed pathway sets the steps and timings;
+[Chapter 5](05-ProcessModels.md#putting-it-together-the-28-day-colorectal-pathway-as-an-architecture)
+draws the same pathway as a software architecture.
 
-## From pathway to technical patterns
+The clinical detail is in the [GIRFT Best Practice Timed Diagnostic Cancer pathways](https://gettingitrightfirsttime.co.uk/wp-content/uploads/2024/03/BestPracticeTimedDiagnosticCancerPathwayssummary-guide-March-24-V3.pdf). The patient's and carer's view of this journey, in the style of a
+[Macmillan cancer information](https://www.macmillan.org.uk/cancer-information-and-support/bowel-cancer/tests-on-the-bowel-cancer-cells)
+guide, is in [Chapter 3: a cancer journey](03-ClinicalProcess.md#an-example-a-cancer-journey).
 
-The delivery approach this handbook follows is, in effect, the **IHE methodology**: analysis
-first (use cases, actors and process flows, as in IHE Volume 1), then the transactions and
-content that implement them (Volumes 2 and 3). That is closer to waterfall than to agile. In our
-view, agile delivery across the whole NHS would be difficult: a pathway crosses many
-organisations, each with its own suppliers, procurement and timelines, and the agreement between
-them has to come before the build.
+Underneath that view, each step is really a **closed-loop referral** -
+a request goes out, and a report or result comes back to whoever made the
+request, before the next step begins:
+
+- The **GP referral** is most likely made via the [NHS e-Referral Service (eRS)](https://digital.nhs.uk/services/e-referral-service) - referrals like this are generally linked to IHE 360X and HL7 v2 `REF_I12`. The resulting hospital outpatient/clinic report is returned to the GP via [MESH](https://digital.nhs.uk/services/message-exchange-for-social-care-and-health-mesh) (in the "Kettering" EDT/XML format many GP systems still expect) or, increasingly, the NHS England Transfer of Care standard. Discharge summaries and hospital reports sent this way often use HL7 v2 `MDM_T02` or `ORU_R01`.
+- The **colonoscopy** itself may also generate a separate Imaging Report, alongside the biopsy specimen sent for pathology - following the equivalent IHE Radiology transactions, Imaging Order (`RAD-2`, `OMG^O19`) and Imaging Report (`RAD-128`, `ORU_R01`).
+- **Colonoscopy to Pathology** follows this IG's own pattern: a Laboratory Order (`LAB-1`) is placed with the pathology lab, and a Laboratory Report (`LAB-3`) is returned.
+- **Pathology to Genomics** follows the same pattern again: a Laboratory Order (`LAB-1`) is placed with the genomics lab, and a Laboratory Report (`LAB-3`) is returned.
+- The link between **Genomics Testing and Genetic Counselling** is itself another referral (again potentially IHE 360X / HL7 v2 `REF_I12`), and may include orders for other family members (consultands), not just the patient (proband), as described in [Distributed WGS (dWGS)](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/dWGS.md)'s Family Structure/Participant Type pattern. This referral cannot use eRS in the same way the initial GP referral does - eRS is only available to GPs, so a referral from Genomics/Genetic Counselling (a hospital-based service) to arrange counselling has to use a different mechanism.
+- Planning and monitoring of treatment is often coordinated by a **Multi-Disciplinary Team (MDT)**, drawing on the pathology and genomics reports above, who may produce a **Care Plan**.
+
+
+This still follows the [clinical process](03-ClinicalProcess.md#the-clinical-process-adpie)
+(Assessment, Diagnosis, Plan, Implement, Evaluate - "ADPIE") of Chapter 3, with diagnostic testing (colonoscopy,
+imaging, pathology, genomics) as the embedded supporting workflow each time
+more evidence is needed. The diagram below uses the same colour scheme as
+that ADPIE diagram, so the two can be read side by side:
 
 ```mermaid
 flowchart LR
-    P["Clinical pathway<br/>NICE, GIRFT, screening<br/>Chapter 4<br/><i>why</i>"] --> M["Analysis patterns<br/>BPMN, DMN<br/>Chapter 5<br/><i>what</i>"]
-    M --> T["Technical patterns<br/>Parts 2 and 3<br/><i>how</i>"]
+    GP["GP"] -->|"Referral via NHS eRS<br/>(IHE 360X / REF_I12)"| Hosp["Hospital<br/>outpatient clinic"]
+    Hosp -->|"Hospital report<br/>(MESH/Kettering XML or<br/>NHS Transfer of Care -<br/>MDM_T02 / ORU_R01)"| GP
+    Hosp --> Colo["Colonoscopy"]
+    Colo -->|"Imaging Order (RAD-2)<br/>OMG^O19"| Img["Imaging"]
+    Img -->|"Imaging Report (RAD-128)<br/>ORU_R01"| Colo
+    Colo -->|"Laboratory Order (LAB-1)"| Path["Pathology"]
+    Path -->|"Laboratory Report (LAB-3)"| Colo
+    Path -->|"Laboratory Order (LAB-1)"| Gen["Genomics"]
+    Gen -->|"Laboratory Report (LAB-3)"| Path
+    Gen -->|"Referral, not via eRS<br/>(IHE 360X / REF_I12) -<br/>may include family/<br/>consultand orders"| Couns["Genetic Counselling"]
+    Path --> MDT["Multi-Disciplinary<br/>Team (MDT)"]
+    Gen --> MDT
+    MDT --> Plan["Care Plan"]
+
+    Hosp -.->|"ITI-105"| SCR["Shared Care Record<br/>e.g. GMCR, Lancashire<br/>and South Cumbria"]
+    Img -.->|"ITI-105"| SCR
+    Path -.->|"ITI-105"| SCR
+    Gen -.->|"ITI-105"| SCR
+    Couns -.->|"ITI-105"| SCR
+
+    classDef purple fill:#E1D5E7;
+    classDef yellow fill:#FFF2CC;
+    classDef pink fill:#F8CECC;
+    classDef green fill:#D5E8D4;
+    classDef blue fill:#DAE8FC;
+    classDef orange fill:#FFE6CC;
+
+    class GP,Hosp pink
+    class Colo,Img,Path,Gen purple
+    class Couns yellow
+    class MDT,Plan green
 ```
 
-[Part 2: A standards delivery chain](#part-2-a-standards-delivery-chain-for-cancer-care), below,
-shows the whole chain for cancer care, with who leads each link.
+Each closed-loop referral above only shares its report with the two parties
+involved. Ideally, every report on this pathway - hospital/discharge reports,
+the report from genetic counselling, laboratory reports, and imaging reports -
+would instead be visible to all clinicians currently involved in the
+patient's care, and to any consultant who sees the patient in future. This is
+best achieved via shared care record systems, such as the [Lancashire and
+South Cumbria Genomic Reports](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/RegionalSharedCareRecords.md#lancashire-and-south-cumbria)
+and [Regional Shared Care Records](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/RegionalSharedCareRecords.md)
+feeds, and the [National Record Locator (NRL)](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/ctDNAUGR.md) service - this
+group of shared care record systems is associated with the IHE XDS, MHD and
+MHDS profiles (see [Health Data API (EURDICE)](https://nw-gmsa.github.io/en/HIE.html)).
 
-## Cancer: a pathway worked through
+This elaboration also relates to [Inherited MMR deficiency (Lynch syndrome) -
+R210](https://nw-gmsa.github.io/en/Questionnaire-GenomicTestReport.html#inherited-mmr-deficiency-lynch-syndrome---r210), a
+genomic test that can be requested on this pathway - see that section for the
+full set of Genomics, Patient Care and Genetic Counseling examples (Diagnostic
+Implication, Condition, FamilyMemberHistory, etc.) built around it.
 
-The rest of this chapter works through one pathway: cancer. It is the largest part of Part 1,
-and you can skim it on a first reading and come back to it after Parts 2 and 3.
+The genomic test on the tumour is the next step, driven by NICE DG27; for the patient's view see [Macmillan: tests on the bowel cancer cells](https://www.macmillan.org.uk/cancer-information-and-support/bowel-cancer/tests-on-the-bowel-cancer-cells).
 
-The wider pathway is described **briefly**, to give context, not as a
-specification. The aim is that developers, analysts and integration engineers
-know where their work fits, what the services either side of them are doing,
-and why the network is built the way it is.
+**Where the specimen comes from.** [ExampleScenario-BiopsyProcedure](https://nw-gmsa.github.io/en/ExampleScenario-BiopsyProcedure.html) documents
+the specimen collection process (day case admission, biopsy procedure) for a real
+patient on this Colorectal Cancer pathway in the North Midlands - background
+information on how the specimen behind a genomic test order is actually obtained,
+not itself part of this genomic specification.
 
-The cancer part opens with [the same bricks, a bigger build](#the-same-bricks-a-bigger-build):
-how the network described in Parts 2 and 3 scales to a complex pathway like
-cancer. It then has two parts:
+### Step 3: NICE DG27, the laboratory raises a reflex order
 
-- [Part 1](#part-1-where-diagnostic-testing-fits-in-a-cancer-pathway) follows a patient's cancer journey through **Diagnosis**, **Treatment** and **After Treatment**, and shows where diagnostic and genomic testing fits, and how reports and results move between the people involved.
-- [Part 2](#part-2-a-standards-delivery-chain-for-cancer-care) shows how that pathway could be standardised end to end, by joining up the UK standards groups that already exist.
+Once pathology confirms colorectal cancer, a national guideline adds a step that no clinician
+orders. NICE DG27 says that people with colorectal cancer should be tested for Lynch syndrome.
+Read as a business analyst:
+
+- **The step:** a test on the tumour, after the pathology result.
+- **The decision:** if the tumour test suggests Lynch syndrome, refer onwards for genomic
+  testing.
+- **The hand-off:** from pathology to the genomic laboratory, and to clinical genetics.
+- **The process pattern:** the pathology laboratory raises a new order itself, a **reflex
+  order**, which [Chapter 5](05-ProcessModels.md#orders-the-laboratory-raises-reflex-orders)
+  models. The rule that triggers it is a DMN decision.
+
+The new thing in this step: the **laboratory**, not the clinician, becomes the Order Placer.
+
+### Step 4: genetic counselling across regions
+
+The genetic counselling referral above assumes the patient and their at-risk
+relatives (consultands) all live in the same catchment as the diagnosing
+genomics/genetics service. In practice a relative may live under a different
+regional clinical genetics service - for example, a patient diagnosed in
+Liverpool whose relatives live in Nottingham and Leeds. There is no national
+system linking clinical genetics services across regions for this, so the
+diagnosing service instead sends a **family letter** - a clinical letter
+summarising the variant, the inheritance pattern and the relatives thought to
+be at risk - to each relative's GP or directly to the regional genetics
+service covering them, inviting a local referral for [cascade (predictive)
+testing](https://www.macmillan.org.uk/cancer-information-and-support/worried-about-cancer/causes-and-risk-factors/what-is-genetic-counselling).
+A relative within the diagnosing service's own catchment (e.g. another
+relative living locally in Liverpool) is typically seen directly by that
+service instead.
+
+```mermaid
+flowchart LR
+    LivG["Liverpool Clinical<br/>Genetics (diagnosing service)"] -->|"Family letter"| NottG["Nottingham Regional<br/>Genetics Service"]
+    NottG -->|"Cascade/predictive<br/>test arranged locally"| RelN["Mother<br/>(Nottingham)"]
+    LivG -->|"Family letter"| LeedsG["Leeds Regional<br/>Genetics Service"]
+    LeedsG -->|"Cascade/predictive<br/>test arranged locally"| RelL["Son<br/>(Leeds)"]
+    LivG -->|"Seen directly -<br/>same catchment"| RelLiv["Other relative<br/>(Liverpool)"]
+```
+
+This inter-service handoff is an informal clinical convention rather than a
+defined referral pathway or transaction: the family letter travels by
+NHS.net secure email or dictated hospital correspondence (the same generic
+mechanisms as any inter-trust referral), not via eRS or a genetics-specific
+message type, and it does not carry structured/coded variant data - the
+receiving service re-keys the details to order the relative's targeted
+single-variant test. It also falls outside the shared care record feeds
+described below, since those are regional/ICB-scoped and won't bridge two
+different clinical genetics services. See [Genetic
+Referrals](https://nw-gmsa.github.io/en/GeneticReferrals.html) for an information/analysis-only look
+at what a more structured, closed-loop version of this referral (and its report
+back) could look like.
+
+<div class="alert alert-info" role="alert">
+<b>User Story:</b> As the clinical genetics team following up a Lynch
+syndrome diagnosis, we want the patient's family member history to identify
+relatives living under different regional genetics services, so we can send
+each one a family letter inviting local cascade testing - even though no
+shared system links the two services' records.
+</div>
+
+This is already the scenario modelled by the [Inherited MMR deficiency (Lynch
+syndrome) - R210](https://nw-gmsa.github.io/en/Questionnaire-GenomicTestReport.html#inherited-mmr-deficiency-lynch-syndrome---r210)
+worked example: [Patient LIVERPOOL](https://nw-gmsa.github.io/en/Patient-Patient-Liverpool.html) is
+diagnosed with Lynch syndrome from a [genomic
+study](https://nw-gmsa.github.io/en/Procedure-f0036554-cd1a-463c-ac8a-d891ca409af9.html), a [diagnostic
+implication](https://nw-gmsa.github.io/en/Observation-6beb613f-d303-42af-b025-86e8e0872061.html) and an
+[NTHL1 variant](https://nw-gmsa.github.io/en/Observation-8385c2fd-313d-4fd5-b98e-d5ea4bae6f99.html),
+recorded as a [Condition](https://nw-gmsa.github.io/en/Condition-c8f82825-e4cb-4e1f-b728-3fd2808e93db.html).
+The same example already includes two FamilyMemberHistory resources for
+consultands under different regional genetics services - a [mother in
+Nottingham](https://nw-gmsa.github.io/en/FamilyMemberHistory-c76b8bc2-ec36-4ce1-a2ea-8c57215115e2.html) and
+a [son in Leeds](https://nw-gmsa.github.io/en/FamilyMemberHistory-074ea905-8d91-452c-af3c-15b5b860fdb2.html)
+- which is exactly the geographically-dispersed-family scenario the
+  cross-region referral above describes.
+
+### Step 5: the MDT, evaluation and a new plan
+
+The pathology and genomic reports, and the imaging, come together at the **MDT**: reports from
+several closed loops, about one patient, reviewed together, and a plan agreed and shared with
+everyone involved. In the [clinical process](03-ClinicalProcess.md#an-example-a-cancer-journey)
+of Chapter 3, the MDT is where evaluation leads into a new plan.
+
+What happens after the genetic counselling referral (and any cascade testing)
+is not a separate genomics-specific process - it is the same
+[clinical process](03-ClinicalProcess.md#the-clinical-process-adpie) described
+in Chapter 3, cycling round again as needed: here, Lynch syndrome confirmed as
+the Diagnosis, an MDT care plan as the Plan, and surveillance or surgery as
+the intervention. Diagnostic testing - including the colonoscopy, imaging,
+pathology and genomics steps above - is the supporting workflow embedded
+within that cycle whenever the clinical team needs more evidence.
+
+### Step 6: treatment and after treatment, loops in parallel
+
+After the plan, the pathway stops being a line. Treatment and follow-up run for months, and
+orders, results and referrals run **in parallel**, each to several people.
+
+[Macmillan - Treatment](https://www.macmillan.org.uk/cancer-information-and-support/treatment)
+covers the different types of cancer treatment and what to expect. During
+treatment, blood tests and other laboratory results are used regularly to
+check how a patient is responding and to guide medicine doses - keeping
+results flowing quickly and accurately between the hospital, community teams
+and the laboratory matters just as much as the test itself.
+
+#### NHS North West Children Cancer Example
+
+> **Note:** This example is a pathology (blood test) example, not necessarily
+> a genomic one - it is included as background information to illustrate the
+> wider testing and notification processes a child on a cancer pathway goes
+> through. The blood testing processes used for adults may not be as
+> distributed as this example. The blood test itself may also link into ctDNA
+> testing, which likewise starts with a blood sample - see the
+> [ctDNA Monitoring Pathway](#ctdna-monitoring-pathway) under After Treatment
+> below.
+
+<!--
+<img style="padding:3px;width:95%;" src="OrderCommunicationAndNotifications.drawio.png" alt="Order Communication and Notifications"/>
+<br clear="all">
+<p class="figureTitle">Genomic Order Notifications - Use Case 4</p> 
+<br clear="all">
+-->
+
+The diagram below is a simplified view of the same as-is process, showing how a
+blood test result reaches everyone who needs to see it and act on it:
+
+```mermaid
+flowchart LR
+    PTC["Hospital treatment team<br/>(PTC)"] -->|"Requests blood test"| Nurse["Community nurse or<br/>POSCU"]
+    Nurse -->|"Takes blood sample"| Lab["Laboratory"]
+    Lab -->|"Sends result"| Nurse
+    Lab -->|"Sends result"| PTC
+    Nurse -->|"Confirms result received"| PTC
+    PTC -->|"May adjust<br/>treatment plan"| Child(("Child and family"))
+    PTC -->|"Tells local team about<br/>any change"| Nurse
+```
+
+**Actors.**
+
+| IHE Actor                                                                                                                   | Role                                    |
+|----------------------------------------------------------------------------------------------------------------------------------|------------------------------------------|
+| [Order Placer](https://nw-gmsa.github.io/en/ActorDefinition-OrderPlacer.html) / [Order Result Tracker](https://nw-gmsa.github.io/en/ActorDefinition-OrderResultTracker.html) | Primary Treatment Centre (PTC) - requests testing, acts on results |
+| *(no IHE actor defined for this role yet)*                                                                                          | Community Nurse / POSCU - specimen collection, notification relay |
+| [Order Filler](https://nw-gmsa.github.io/en/ActorDefinition-OrderFiller.html)                                                                                     | Laboratory - performs testing, writes laboratory report |
+{:.grid}
+
+##### As is Process
+
+(From North West Children Cancer. This is centred around laboratory tests, genomic tests will have similar notification systems)
+
+- Blood test requested by Primary Treatment Centre (PTC)
+- Blood sample taken by Community Nurse or Paediatric Oncology Shared Care Unit (POSCU) and the specimen details are documented
+- Blood Laboratory Order is created and a laboratory order request is sent to the laboratory
+- Blood test performed by laboratory
+- Laboratory writes up a blood results report (laboratory report)
+- Laboratory report sent to Community Nurse or POSCU
+- Laboratory report then sent to PTC
+- Community Nurse or POSCU calls PTC by phone to notify that the results have been sent and to confirm that they have been received
+- If results cannot be understood, PTC will call Community Nurse or POSCU to inform them. This is usually due to a defective message
+    - Community Nurse or POSCU sends results in a different format (via telephone or re-writes the results out)
+- PTC may edit a child's prescription on regimen in light of blood results and may need to recall a patient into hospital for additional tests
+- If prescription is amended then PTC must notify POSCU
+
+> **Railway analogy:** [Chapter 1: Station announcements](01-DiagnosticRailNetwork.md#station-announcements)
+
+[Macmillan - After Treatment](https://www.macmillan.org.uk/cancer-information-and-support/after-treatment)
+covers [follow-up care](https://www.macmillan.org.uk/cancer-information-and-support/after-treatment/follow-up-care-after-treatment)
+once treatment finishes, including watching for signs the cancer may be
+coming back. One newer approach is testing a blood sample for tiny traces of
+tumour DNA circulating in the blood - often called "ctDNA" or a "liquid
+biopsy" - which can pick up early warning signs without needing a further
+scan or biopsy of the tumour itself.
+
+#### ctDNA Monitoring Pathway
+
+This is a simplified view of the [ctDNA NHS England Unified Genomic Record
+(UGR)](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/ctDNAUGR.md) use case, framed as a patient follow-up pathway rather
+than a system integration:
+
+This follows the same [clinical process](03-ClinicalProcess.md#the-clinical-process-adpie) as
+the colorectal pathway above, using the same colour scheme:
+
+```mermaid
+flowchart LR
+    A["Treatment finishes"] --> B["Follow-up blood test<br/>('liquid biopsy')"]
+    B --> C["ctDNA test looks for<br/>trace tumour DNA"]
+    C -->|"None found"| D["Continue routine<br/>follow-up care"]
+    C -->|"Found"| E["Specialist review -<br/>possible early sign<br/>cancer is returning"]
+    E --> F["Further scans or<br/>tests arranged"]
+    E --> MDT["Multi-Disciplinary<br/>Team (MDT)"]
+    MDT --> Plan["Care Plan"]
+
+    classDef purple fill:#E1D5E7;
+    classDef pink fill:#F8CECC;
+    classDef green fill:#D5E8D4;
+    classDef orange fill:#FFE6CC;
+
+    class B,C,F purple
+    class E pink
+    class D orange
+    class MDT,Plan green
+```
+
+As with the colorectal pathway above, planning and monitoring of ongoing or
+follow-up treatment is often coordinated by a Multi-Disciplinary Team (MDT),
+who may produce a Care Plan in response to the ctDNA result.
+
+The underlying test result is a genomic report produced by NW Genomics and
+shared nationally via the [ctDNA NHS England Unified Genomic Record
+(UGR)](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/ctDNAUGR.md) use case, drawing on the discrete result values (variant
+Observations) described in [OMICS DSS Result Integration](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/reportable-variants.md).
+
+The ctDNA monitoring pathway is itself a future integration - see [ctDNA NHS England Unified Genomic Record
+(UGR)](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/ctDNAUGR.md) for its planned phases.
+
+### What repeats: from pathway to patterns
+
+Each step added one new thing. None of them is specific to bowel cancer: each is a pattern that
+recurs on any pathway, which [Chapter 5](05-ProcessModels.md) describes as a reusable
+**analysis pattern**.
+
+| Step | What it adds | Reusable pattern in Chapter 5 |
+|---|---|---|
+| [1. FIT](#step-1-fit-one-test-in-two-pathways) | One test, one closed loop; the same test in two pathways means different data | [Closed loop](05-ProcessModels.md#the-closed-loop); [Ubiquitous Language](05-ProcessModels.md#ubiquitous-language) |
+| [2. Diagnostic pathway](#step-2-the-diagnostic-pathway-a-chain-of-closed-loops) | A chain of loops across organisations: referral, imaging, pathology | [Orders and reports](05-ProcessModels.md#orders-and-reports-ihe-ltw-ilw-set-and-rad-scheduled-workflow), including referral (360X); [Bounded Context](05-ProcessModels.md#bounded-context) |
+| [3. DG27](#step-3-nice-dg27-the-laboratory-raises-a-reflex-order) | The laboratory raises an order itself | [Reflex order](05-ProcessModels.md#orders-the-laboratory-raises-reflex-orders), [order types](05-ProcessModels.md#who-raises-the-order-order-types) |
+| [4. Genetic counselling](#step-4-genetic-counselling-across-regions) | A referral with no national booking service; relatives in other regions | Referral; [patient administration](05-ProcessModels.md#patient-administration-ihe-pix-pdq-and-pam) across regions |
+| [5. MDT](#step-5-the-mdt-evaluation-and-a-new-plan) | Reports from several loops brought together; one plan | [Several related loops](05-ProcessModels.md#several-closed-related-loops); [document sharing](05-ProcessModels.md#cross-enterprise-document-sharing-ihe-xds-xca-and-mhd); [care plan coordination](05-ProcessModels.md#care-plan-coordination-ihe-dcp-and-dctm) |
+| [6. Treatment and after](#step-6-treatment-and-after-treatment-loops-in-parallel) | Loops in parallel over months, each result to several people | [Data access](05-ProcessModels.md#cross-enterprise-data-access-ihe-qedm-ihe-mxde-and-hl7-ipa); [care plan coordination](05-ProcessModels.md#care-plan-coordination-ihe-dcp-and-dctm); [events](08-EventNotifications.md) |
+{:.grid}
 
 ## The same bricks, a bigger build
+
+The six steps above are one pathway. This section steps back to ask what that means for the
+network as a whole.
 
 Parts 2 and 3 are built around one journey: an order goes out, a report
 comes back to whoever asked for it, matched to the original order. A
@@ -230,8 +507,8 @@ pathway is a more technical Lego model, built from the same bricks.
 
 ### Loops that run in parallel
 
-The [Part 1](#part-1-where-diagnostic-testing-fits-in-a-cancer-pathway)
-diagrams draw the cancer pathway as a line: Diagnosis, then Treatment, then
+The [steps above](#a-bowel-cancer-pathway-one-step-at-a-time)
+draw the cancer pathway as a line: Diagnosis, then Treatment, then
 After Treatment. That is how a patient experiences it, but underneath, orders,
 results and interventions run **in parallel**, and new ones are triggered
 along the way:
@@ -372,451 +649,52 @@ built underneath it.
 
 What the pathway does need is the instructions: which loops run when, what
 triggers them and who must be told. That is the process model in
-[Part 2](#part-2-a-standards-delivery-chain-for-cancer-care), the BPMN
+[the standards delivery chain](#a-standards-delivery-chain-for-cancer-care), the BPMN
 diagrams and DMN decision tables. In Lego terms it is the instruction booklet;
 in railway terms it is the timetable, with connecting trains, some running at
 the same time. Either way, it is written against bricks and rolling stock that
 already exist.
 
 It also explains the pitfall
-[Part 2 warns about](#pitfalls): **over-specialising**. If cancer work builds
+[the delivery chain warns about](#pitfalls): **over-specialising**. If cancer work builds
 its own bricks, the next complex pathway (heart failure, frailty, maternity)
 has to build them again. If it strengthens the shared ones, the next pathway
 gets them for free.
 
 > **Railway analogy:** [Chapter 1: From a genomic network to a diagnostic network](01-DiagnosticRailNetwork.md#from-a-genomic-network-to-a-diagnostic-network) · [Chapter 1: What's already on our network](01-DiagnosticRailNetwork.md#whats-already-on-our-network)
 
-## Part 1: Where diagnostic testing fits in a cancer pathway
+## Pathways first, data exchanges second
 
-This part pulls
-together several of this IG's other diagnostic testing and
-treatment-monitoring use cases - a genomics test following on from a
-pathology test order can often
-occur around cancer, and cancer referrals bring their own notification
-patterns. Rather than a single pathway, it follows the same simple
-three-stage structure Macmillan Cancer Support uses on
-[macmillan.org.uk/cancer-information-and-support](https://www.macmillan.org.uk/cancer-information-and-support) -
-**Diagnosis**, **Treatment**, and **After Treatment** - and shows where
-genomic/genetic testing fits within each, using worked examples from the
-[Pathology to Genomics Reflex](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/PathologyToGenomicsReflex.md) and
-[Haemato-Oncology Diagnostic Pathway](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/HaematoOncologyPathway.md#haematological-malignancy-diagnostic-services)
-use cases.
+A rule of thumb: **software engineering supports pathways.** Each exchange between systems
+exists because a step in a pathway hands work or information to someone else. An exchange
+designed without a pathway behind it, "send the data and someone will use it", is often an
+anti-pattern: the data arrives with no process to act on it, no one responsible for it, and no
+loop to close (see [Chapter 5: The closed loop](05-ProcessModels.md#the-closed-loop)).
 
-### Clinical Pathway Overview
+## From pathway to technical patterns
 
-This part illustrates three separate clinical pathways, each showing where
-genomic/genetic testing fits within a patient's wider cancer journey - see
-[Current Process](#current-process) below for the full Diagnosis/Treatment/After
-Treatment breakdown of each:
-
-- **Diagnosis** - the Colorectal Cancer diagnostic pathway, where a genomic test on the tumour sample can confirm the diagnosis and identify an inherited condition (Lynch syndrome).
-- **Treatment** - the NHS North West Children Cancer example, illustrating how laboratory results (genomic tests follow a similar pattern) reach everyone who needs to act on them during ongoing treatment.
-- **After Treatment** - a ctDNA monitoring pathway, using a follow-up blood test to look for early signs the cancer may be returning.
-
-### Actors
-
-| IHE Actor                                                                                                                   | Role                                    |
-|----------------------------------------------------------------------------------------------------------------------------------|------------------------------------------|
-| [Order Placer](https://nw-gmsa.github.io/en/ActorDefinition-OrderPlacer.html) / [Order Result Tracker](https://nw-gmsa.github.io/en/ActorDefinition-OrderResultTracker.html) | Primary Treatment Centre (PTC) - requests testing, acts on results |
-| *(no IHE actor defined for this role yet)*                                                                                          | Community Nurse / POSCU - specimen collection, notification relay |
-| [Order Filler](https://nw-gmsa.github.io/en/ActorDefinition-OrderFiller.html)                                                                                     | Laboratory - performs testing, writes laboratory report |
-{:.grid}
-
-### Transactions
-
-This part is cross-cutting narrative rather than its own transaction set - see the
-`LAB-1`/`LAB-3`/`LAB-35`/`LAB-36` transactions on
-[Pathology to Genomics Reflex](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/PathologyToGenomicsReflex.md) and
-[Haemato-Oncology Diagnostic Pathway](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/HaematoOncologyPathway.md) for the
-underlying genomics ordering transactions these cancer pathways occur within.
-
-### Current Process
-
-Genomic and genetic testing does not happen at just one point in a cancer
-pathway - it can help confirm a diagnosis, choose or adjust treatment, and
-watch for the cancer coming back afterwards. The three sections below follow
-Macmillan's own structure for
-[cancer information and support](https://www.macmillan.org.uk/cancer-information-and-support),
-so a family carer or patient reading this alongside a Macmillan guide can see
-where the genomic/genetic testing fits in the wider picture.
+The delivery approach this handbook follows is, in effect, the **IHE methodology**: analysis
+first (use cases, actors and process flows, as in IHE Volume 1), then the transactions and
+content that implement them (Volumes 2 and 3). That is closer to waterfall than to agile. In our
+view, agile delivery across the whole NHS would be difficult: a pathway crosses many
+organisations, each with its own suppliers, procurement and timelines, and the agreement between
+them has to come before the build.
 
 ```mermaid
 flowchart LR
-    D["Diagnosis"] --> T["Treatment"] --> A["After Treatment"]
-    D -.-> D1["Colorectal Cancer<br/>diagnostic pathway"]
-    T -.-> T1["NHS North West<br/>Children Cancer"]
-    A -.-> A1["ctDNA monitoring<br/>pathway"]
-
-    classDef blue fill:#DAE8FC;
-    class T,A blue
+    P["Clinical pathway<br/>NICE, GIRFT, screening<br/>Chapter 4<br/><i>why</i>"] --> M["Analysis patterns<br/>BPMN, DMN<br/>Chapter 5<br/><i>what</i>"]
+    M --> T["Technical patterns<br/>Parts 2 and 3<br/><i>how</i>"]
 ```
 
-#### Diagnosis
+[A standards delivery chain](#a-standards-delivery-chain-for-cancer-care), below,
+shows the whole chain for cancer care, with who leads each link.
 
-[Macmillan - Diagnosis](https://www.macmillan.org.uk/cancer-information-and-support/diagnosis)
-covers what happens when cancer is suspected and how a diagnosis is
-confirmed. Genomic testing at this stage usually looks at the tumour sample
-itself, to help confirm the diagnosis and check for an inherited condition
-that could run in the family.
-
-##### Diagnostic Cancer Pathways
-
-<!--
-<img style="padding:3px;width:20%;" src="cancer-diagnostics.png" alt="Cancer Diagnostics"/>
-<br clear="all">
-<p class="figureTitle">Cancer Diagnostics</p> 
-<br clear="all">
--->
-
-###### Colorectal Cancer—Diagnostic Pathways Example
-
-The details of this are beyond the scope of this guide, for more details see [Getting It Right First Time (GIRFT) Best Practice Timed Diagnostic Cancer pathways ](https://gettingitrightfirsttime.co.uk/wp-content/uploads/2024/03/BestPracticeTimedDiagnosticCancerPathwayssummary-guide-March-24-V3.pdf). The diagram below is a simplified view of the same journey, in the style of a [Macmillan cancer information](https://www.macmillan.org.uk/cancer-information-and-support/bowel-cancer/tests-on-the-bowel-cancer-cells) guide:
-
-```mermaid
-flowchart LR
-    A["Symptoms or a<br/>screening result"] --> B["GP referral"]
-    B --> C["Colonoscopy<br/>and biopsy"]
-    C --> D["Pathology confirms<br/>colorectal cancer"]
-    D --> E["Genomic test on the<br/>tumour sample<br/>e.g. Lynch syndrome screening"]
-    E -->|"Inherited pattern found"| F["Genetic counselling for<br/>patient and family"]
-    E --> G["Result helps plan<br/>treatment"]
-```
-
-Underneath that simplified view, each step is really a **closed-loop referral** -
-a request goes out, and a report or result comes back to whoever made the
-request, before the next step begins:
-
-- The **GP referral** is most likely made via the [NHS e-Referral Service (eRS)](https://digital.nhs.uk/services/e-referral-service) - referrals like this are generally linked to IHE 360X and HL7 v2 `REF_I12`. The resulting hospital outpatient/clinic report is returned to the GP via [MESH](https://digital.nhs.uk/services/message-exchange-for-social-care-and-health-mesh) (in the "Kettering" EDT/XML format many GP systems still expect) or, increasingly, the NHS England Transfer of Care standard. Discharge summaries and hospital reports sent this way often use HL7 v2 `MDM_T02` or `ORU_R01`.
-- The **colonoscopy** itself may also generate a separate Imaging Report, alongside the biopsy specimen sent for pathology - following the equivalent IHE Radiology transactions, Imaging Order (`RAD-2`, `OMG^O19`) and Imaging Report (`RAD-128`, `ORU_R01`).
-- **Colonoscopy to Pathology** follows this IG's own pattern: a Laboratory Order (`LAB-1`) is placed with the pathology lab, and a Laboratory Report (`LAB-3`) is returned.
-- **Pathology to Genomics** follows the same pattern again: a Laboratory Order (`LAB-1`) is placed with the genomics lab, and a Laboratory Report (`LAB-3`) is returned.
-- The link between **Genomics Testing and Genetic Counselling** is itself another referral (again potentially IHE 360X / HL7 v2 `REF_I12`), and may include orders for other family members (consultands), not just the patient (proband), as described in [Distributed WGS (dWGS)](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/dWGS.md)'s Family Structure/Participant Type pattern. This referral cannot use eRS in the same way the initial GP referral does - eRS is only available to GPs, so a referral from Genomics/Genetic Counselling (a hospital-based service) to arrange counselling has to use a different mechanism.
-- Planning and monitoring of treatment is often coordinated by a **Multi-Disciplinary Team (MDT)**, drawing on the pathology and genomics reports above, who may produce a **Care Plan**.
-
-
-This still follows the generic clinical process (Assessment, Diagnosis, Plan,
-Implement, Evaluate - "ADPIE") described in [LTW - Clinical
-Process](https://nw-gmsa.github.io/en/LTW.html#clinical-process), with diagnostic testing (colonoscopy,
-imaging, pathology, genomics) as the embedded supporting workflow each time
-more evidence is needed. The diagram below uses the same colour scheme as
-that ADPIE diagram, so the two can be read side by side:
-
-```mermaid
-flowchart LR
-    GP["GP"] -->|"Referral via NHS eRS<br/>(IHE 360X / REF_I12)"| Hosp["Hospital<br/>outpatient clinic"]
-    Hosp -->|"Hospital report<br/>(MESH/Kettering XML or<br/>NHS Transfer of Care -<br/>MDM_T02 / ORU_R01)"| GP
-    Hosp --> Colo["Colonoscopy"]
-    Colo -->|"Imaging Order (RAD-2)<br/>OMG^O19"| Img["Imaging"]
-    Img -->|"Imaging Report (RAD-128)<br/>ORU_R01"| Colo
-    Colo -->|"Laboratory Order (LAB-1)"| Path["Pathology"]
-    Path -->|"Laboratory Report (LAB-3)"| Colo
-    Path -->|"Laboratory Order (LAB-1)"| Gen["Genomics"]
-    Gen -->|"Laboratory Report (LAB-3)"| Path
-    Gen -->|"Referral, not via eRS<br/>(IHE 360X / REF_I12) -<br/>may include family/<br/>consultand orders"| Couns["Genetic Counselling"]
-    Path --> MDT["Multi-Disciplinary<br/>Team (MDT)"]
-    Gen --> MDT
-    MDT --> Plan["Care Plan"]
-
-    Hosp -.->|"ITI-105"| SCR["Shared Care Record<br/>e.g. GMCR, Lancashire<br/>and South Cumbria"]
-    Img -.->|"ITI-105"| SCR
-    Path -.->|"ITI-105"| SCR
-    Gen -.->|"ITI-105"| SCR
-    Couns -.->|"ITI-105"| SCR
-
-    classDef purple fill:#E1D5E7;
-    classDef yellow fill:#FFF2CC;
-    classDef pink fill:#F8CECC;
-    classDef green fill:#D5E8D4;
-    classDef blue fill:#DAE8FC;
-    classDef orange fill:#FFE6CC;
-
-    class GP,Hosp pink
-    class Colo,Img,Path,Gen purple
-    class Couns yellow
-    class MDT,Plan green
-```
-
-Each closed-loop referral above only shares its report with the two parties
-involved. Ideally, every report on this pathway - hospital/discharge reports,
-the report from genetic counselling, laboratory reports, and imaging reports -
-would instead be visible to all clinicians currently involved in the
-patient's care, and to any consultant who sees the patient in future. This is
-best achieved via shared care record systems, such as the [Lancashire and
-South Cumbria Genomic Reports](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/RegionalSharedCareRecords.md#lancashire-and-south-cumbria)
-and [Regional Shared Care Records](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/RegionalSharedCareRecords.md)
-feeds, and the [National Record Locator (NRL)](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/ctDNAUGR.md) service - this
-group of shared care record systems is associated with the IHE XDS, MHD and
-MHDS profiles (see [Health Data API (EURDICE)](https://nw-gmsa.github.io/en/HIE.html)).
-
-This elaboration also relates to [Inherited MMR deficiency (Lynch syndrome) -
-R210](https://nw-gmsa.github.io/en/Questionnaire-GenomicTestReport.html#inherited-mmr-deficiency-lynch-syndrome---r210), a
-genomic test that can be requested on this pathway - see that section for the
-full set of Genomics, Patient Care and Genetic Counseling examples (Diagnostic
-Implication, Condition, FamilyMemberHistory, etc.) built around it.
-
-For information on `Genomic Tests on the bowel cancer cells`, see [macmillan.org.uk](https://www.macmillan.org.uk/cancer-information-and-support/bowel-cancer/tests-on-the-bowel-cancer-cells) and [NICE DG27 Molecular testing strategies for Lynch syndrome in people with colorectal cancer](https://www.nice.org.uk/guidance/dg27)
-
-<!--
-<img style="padding:3px;width:90%;" src="ERIC.drawio.png" alt="Colorectal Cancer Diagnostics and Patient Referrals"/>
-<br clear="all">
-<p class="figureTitle">Colorectal Cancer Diagnostics and Patient Referrals</p> 
-<br clear="all">
--->
-
-###### Genetic Counselling Referral Across Regions
-
-The genetic counselling referral above assumes the patient and their at-risk
-relatives (consultands) all live in the same catchment as the diagnosing
-genomics/genetics service. In practice a relative may live under a different
-regional clinical genetics service - for example, a patient diagnosed in
-Liverpool whose relatives live in Nottingham and Leeds. There is no national
-system linking clinical genetics services across regions for this, so the
-diagnosing service instead sends a **family letter** - a clinical letter
-summarising the variant, the inheritance pattern and the relatives thought to
-be at risk - to each relative's GP or directly to the regional genetics
-service covering them, inviting a local referral for [cascade (predictive)
-testing](https://www.macmillan.org.uk/cancer-information-and-support/worried-about-cancer/causes-and-risk-factors/what-is-genetic-counselling).
-A relative within the diagnosing service's own catchment (e.g. another
-relative living locally in Liverpool) is typically seen directly by that
-service instead.
-
-```mermaid
-flowchart LR
-    LivG["Liverpool Clinical<br/>Genetics (diagnosing service)"] -->|"Family letter"| NottG["Nottingham Regional<br/>Genetics Service"]
-    NottG -->|"Cascade/predictive<br/>test arranged locally"| RelN["Mother<br/>(Nottingham)"]
-    LivG -->|"Family letter"| LeedsG["Leeds Regional<br/>Genetics Service"]
-    LeedsG -->|"Cascade/predictive<br/>test arranged locally"| RelL["Son<br/>(Leeds)"]
-    LivG -->|"Seen directly -<br/>same catchment"| RelLiv["Other relative<br/>(Liverpool)"]
-```
-
-This inter-service handoff is an informal clinical convention rather than a
-defined referral pathway or transaction: the family letter travels by
-NHS.net secure email or dictated hospital correspondence (the same generic
-mechanisms as any inter-trust referral), not via eRS or a genetics-specific
-message type, and it does not carry structured/coded variant data - the
-receiving service re-keys the details to order the relative's targeted
-single-variant test. It also falls outside the shared care record feeds
-described below, since those are regional/ICB-scoped and won't bridge two
-different clinical genetics services. See [Genetic
-Referrals](https://nw-gmsa.github.io/en/GeneticReferrals.html) for an information/analysis-only look
-at what a more structured, closed-loop version of this referral (and its report
-back) could look like.
-
-<div class="alert alert-info" role="alert">
-<b>User Story:</b> As the clinical genetics team following up a Lynch
-syndrome diagnosis, we want the patient's family member history to identify
-relatives living under different regional genetics services, so we can send
-each one a family letter inviting local cascade testing - even though no
-shared system links the two services' records.
-</div>
-
-This is already the scenario modelled by the [Inherited MMR deficiency (Lynch
-syndrome) - R210](https://nw-gmsa.github.io/en/Questionnaire-GenomicTestReport.html#inherited-mmr-deficiency-lynch-syndrome---r210)
-worked example: [Patient LIVERPOOL](https://nw-gmsa.github.io/en/Patient-Patient-Liverpool.html) is
-diagnosed with Lynch syndrome from a [genomic
-study](https://nw-gmsa.github.io/en/Procedure-f0036554-cd1a-463c-ac8a-d891ca409af9.html), a [diagnostic
-implication](https://nw-gmsa.github.io/en/Observation-6beb613f-d303-42af-b025-86e8e0872061.html) and an
-[NTHL1 variant](https://nw-gmsa.github.io/en/Observation-8385c2fd-313d-4fd5-b98e-d5ea4bae6f99.html),
-recorded as a [Condition](https://nw-gmsa.github.io/en/Condition-c8f82825-e4cb-4e1f-b728-3fd2808e93db.html).
-The same example already includes two FamilyMemberHistory resources for
-consultands under different regional genetics services - a [mother in
-Nottingham](https://nw-gmsa.github.io/en/FamilyMemberHistory-c76b8bc2-ec36-4ce1-a2ea-8c57215115e2.html) and
-a [son in Leeds](https://nw-gmsa.github.io/en/FamilyMemberHistory-074ea905-8d91-452c-af3c-15b5b860fdb2.html)
-- which is exactly the geographically-dispersed-family scenario the
-  cross-region referral above describes.
-
-###### Ongoing Clinical Process (ADPIE)
-
-What happens after the genetic counselling referral (and any cascade testing)
-is not a separate genomics-specific process - it is the same generic clinical
-process described in [LTW - Clinical Process](https://nw-gmsa.github.io/en/LTW.html#clinical-process):
-Assessment, Diagnosis, Plan, Implement/Interventions, Evaluate ("ADPIE"),
-cycling round again as needed. Diagnostic testing - including the
-colonoscopy, imaging, pathology and genomics steps above - is the supporting
-workflow embedded within that cycle whenever the clinical team needs more
-evidence.
-
-```mermaid
-graph TD;
-
-    A[Assessment]-->|Creates Observations| B;
-    A--> |"Orders (LAB-1)"| T;
-    T[Diagnostic Testing<br/>colonoscopy, imaging,<br/>pathology, genomics] --> |"Diagnostic Report (LAB-3)"| A
-    B[Diagnosis<br/>e.g. Lynch syndrome confirmed]-->|Creates Condition| C;
-    C[Plan<br/>MDT / Care Plan]-->|Creates Goals and Tasks| D;
-    D[Implement/Interventions<br/>e.g. surveillance, surgery]-->|Actions Tasks| E;
-    D --> |"Monitoring<br/>Orders (LAB-1)"| T;
-    T --> |"Monitoring<br/>Diagnostic Report (LAB-3)"| D
-    E[Evaluate]--> |Reviews Care| A;
-
-    classDef purple fill:#E1D5E7;
-    classDef yellow fill:#FFF2CC;
-    classDef pink fill:#F8CECC;
-    classDef green fill:#D5E8D4;
-    classDef blue fill:#DAE8FC;
-    classDef orange fill:#FFE6CC;
-
-    class A pink
-    class B yellow
-    class C green
-    class D blue
-    class E orange
-    class T purple
-```
-
-#### Treatment
-
-[Macmillan - Treatment](https://www.macmillan.org.uk/cancer-information-and-support/treatment)
-covers the different types of cancer treatment and what to expect. During
-treatment, blood tests and other laboratory results are used regularly to
-check how a patient is responding and to guide medicine doses - keeping
-results flowing quickly and accurately between the hospital, community teams
-and the laboratory matters just as much as the test itself.
-
-##### NHS North West Children Cancer Example
-
-> **Note:** This example is a pathology (blood test) example, not necessarily
-> a genomic one - it is included as background information to illustrate the
-> wider testing and notification processes a child on a cancer pathway goes
-> through. The blood testing processes used for adults may not be as
-> distributed as this example. The blood test itself may also link into ctDNA
-> testing, which likewise starts with a blood sample - see the
-> [ctDNA Monitoring Pathway](#ctdna-monitoring-pathway) under After Treatment
-> below.
-
-<!--
-<img style="padding:3px;width:95%;" src="OrderCommunicationAndNotifications.drawio.png" alt="Order Communication and Notifications"/>
-<br clear="all">
-<p class="figureTitle">Genomic Order Notifications - Use Case 4</p> 
-<br clear="all">
--->
-
-The diagram below is a simplified view of the same as-is process, showing how a
-blood test result reaches everyone who needs to see it and act on it:
-
-```mermaid
-flowchart LR
-    PTC["Hospital treatment team<br/>(PTC)"] -->|"Requests blood test"| Nurse["Community nurse or<br/>POSCU"]
-    Nurse -->|"Takes blood sample"| Lab["Laboratory"]
-    Lab -->|"Sends result"| Nurse
-    Lab -->|"Sends result"| PTC
-    Nurse -->|"Confirms result received"| PTC
-    PTC -->|"May adjust<br/>treatment plan"| Child(("Child and family"))
-    PTC -->|"Tells local team about<br/>any change"| Nurse
-```
-
-###### As is Process
-
-(From North West Children Cancer. This is centred around laboratory tests, genomic tests will have similar notification systems)
-
-- Blood test requested by Primary Treatment Centre (PTC)
-- Blood sample taken by Community Nurse or Paediatric Oncology Shared Care Unit (POSCU) and the specimen details are documented
-- Blood Laboratory Order is created and a laboratory order request is sent to the laboratory
-- Blood test performed by laboratory
-- Laboratory writes up a blood results report (laboratory report)
-- Laboratory report sent to Community Nurse or POSCU
-- Laboratory report then sent to PTC
-- Community Nurse or POSCU calls PTC by phone to notify that the results have been sent and to confirm that they have been received
-- If results cannot be understood, PTC will call Community Nurse or POSCU to inform them. This is usually due to a defective message
-    - Community Nurse or POSCU sends results in a different format (via telephone or re-writes the results out)
-- PTC may edit a child's prescription on regimen in light of blood results and may need to recall a patient into hospital for additional tests
-- If prescription is amended then PTC must notify POSCU
-
-> **Railway analogy:** [Chapter 1: Station announcements](01-DiagnosticRailNetwork.md#station-announcements)
-
-#### After Treatment
-
-[Macmillan - After Treatment](https://www.macmillan.org.uk/cancer-information-and-support/after-treatment)
-covers [follow-up care](https://www.macmillan.org.uk/cancer-information-and-support/after-treatment/follow-up-care-after-treatment)
-once treatment finishes, including watching for signs the cancer may be
-coming back. One newer approach is testing a blood sample for tiny traces of
-tumour DNA circulating in the blood - often called "ctDNA" or a "liquid
-biopsy" - which can pick up early warning signs without needing a further
-scan or biopsy of the tumour itself.
-
-##### ctDNA Monitoring Pathway
-
-This is a simplified view of the [ctDNA NHS England Unified Genomic Record
-(UGR)](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/ctDNAUGR.md) use case, framed as a patient follow-up pathway rather
-than a system integration:
-
-This follows the same [ADPIE clinical process](https://nw-gmsa.github.io/en/LTW.html#clinical-process) as
-the colorectal pathway above, using the same colour scheme:
-
-```mermaid
-flowchart LR
-    A["Treatment finishes"] --> B["Follow-up blood test<br/>('liquid biopsy')"]
-    B --> C["ctDNA test looks for<br/>trace tumour DNA"]
-    C -->|"None found"| D["Continue routine<br/>follow-up care"]
-    C -->|"Found"| E["Specialist review -<br/>possible early sign<br/>cancer is returning"]
-    E --> F["Further scans or<br/>tests arranged"]
-    E --> MDT["Multi-Disciplinary<br/>Team (MDT)"]
-    MDT --> Plan["Care Plan"]
-
-    classDef purple fill:#E1D5E7;
-    classDef pink fill:#F8CECC;
-    classDef green fill:#D5E8D4;
-    classDef orange fill:#FFE6CC;
-
-    class B,C,F purple
-    class E pink
-    class D orange
-    class MDT,Plan green
-```
-
-As with the colorectal pathway above, planning and monitoring of ongoing or
-follow-up treatment is often coordinated by a Multi-Disciplinary Team (MDT),
-who may produce a Care Plan in response to the ctDNA result.
-
-The underlying test result is a genomic report produced by NW Genomics and
-shared nationally via the [ctDNA NHS England Unified Genomic Record
-(UGR)](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/ctDNAUGR.md) use case, drawing on the discrete result values (variant
-Observations) described in [OMICS DSS Result Integration](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/reportable-variants.md).
-
-### Future Process
-
-No distinct future-state changes are currently defined for the Diagnosis or
-Treatment pathways above. The After Treatment ctDNA monitoring pathway is
-itself a future integration - see [ctDNA NHS England Unified Genomic Record
-(UGR)](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/ctDNAUGR.md) for its planned phases.
-
-### Data Models
-
-- [Inherited MMR deficiency (Lynch syndrome) - R210](https://nw-gmsa.github.io/en/Questionnaire-GenomicTestReport.html#inherited-mmr-deficiency-lynch-syndrome---r210) - Genomics, Patient Care and Genetic Counseling examples (Diagnostic Implication, Condition, FamilyMemberHistory)
-
-### Examples
-
-<div class="alert alert-info" role="alert">
-<b>Example Scenario:</b> <a href="https://nw-gmsa.github.io/en/ExampleScenario-BiopsyProcedure.html">Collect Specimen - Biopsy Procedure</a>
-</div>
-
-[ExampleScenario-BiopsyProcedure](https://nw-gmsa.github.io/en/ExampleScenario-BiopsyProcedure.html) documents
-the specimen collection process (day case admission, biopsy procedure) for a real
-patient on this Colorectal Cancer pathway in the North Midlands - background
-information on how the specimen behind a genomic test order is actually obtained,
-not itself part of this genomic specification.
-
-### Security Considerations
-
-Includes:
-
-- OAuth2 Standard for [Authorisation](https://nw-gmsa.github.io/en/api-security.html#authorisation---oauth2)
-  - including use of JWT access tokens and future support for [SMART-on-FHIR Scopes](https://nw-gmsa.github.io/en/api-security.html#scopes)
-- FHIR AuditEvent/IHE BALP for [Audit Logging](https://nw-gmsa.github.io/en/api-security.html#audit-logging)
-- TLS for [Transport Security/Encryption](https://nw-gmsa.github.io/en/api-security.html#encryption)
-
-### Developer Guides
-
-No [Developer Guides](https://nw-gmsa.github.io/en/DeveloperGuides.html) notebook covers this use case yet.
-
-> **Railway analogy:** [Chapter 1: From a genomic network to a diagnostic network](01-DiagnosticRailNetwork.md#from-a-genomic-network-to-a-diagnostic-network)
-
-## Part 2: A standards delivery chain for cancer care
+## A standards delivery chain for cancer care
 
 > **The general recommendation** is in
 > [Chapter 5: follow the IHE process](05-ProcessModels.md#recommendation-follow-the-ihe-process),
 > which applies to any pathway and notes that it needs an NHS
-> cross-organisation owner, which the NHS does not have at present. This part
+> cross-organisation owner, which the NHS does not have at present. This section
 > is one example of it, worked through for cancer with the UK standards groups.
 
 How a cancer pathway could be standardised end to end by joining up the UK
@@ -1114,6 +992,10 @@ works before it is scaled to the whole pathway.
   process narratives, BPMN, DMN, actor diagrams and user stories.
 - Software engineering supports pathways. A data exchange with no pathway behind it is often an
   anti-pattern.
+- A bowel cancer pathway, built up one step at a time from a single FIT test to loops running in
+  parallel, shows each new thing a pathway adds: a chain of closed loops, a reflex order, a
+  referral across regions, an MDT bringing reports together. Each is a reusable pattern,
+  described in Chapter 5.
 - A cancer pathway is many closed loops running in parallel, built from the same bricks, and it
   can be standardised end to end by a delivery chain with one owner per link.
 
@@ -1126,7 +1008,7 @@ works before it is scaled to the whole pathway.
 
 ## References
 
-1. [Macmillan Cancer Support - Cancer information and support](https://www.macmillan.org.uk/cancer-information-and-support) - the Diagnosis / Treatment / After Treatment structure Part 1 follows
+1. [Macmillan Cancer Support - Cancer information and support](https://www.macmillan.org.uk/cancer-information-and-support) - the Diagnosis / Treatment / After Treatment structure (see Chapter 3)
 2. [Getting It Right First Time (GIRFT) Best Practice Timed Diagnostic Cancer pathways](https://gettingitrightfirsttime.co.uk/wp-content/uploads/2024/03/BestPracticeTimedDiagnosticCancerPathwayssummary-guide-March-24-V3.pdf)
 3. [macmillan.org.uk - Genomic Tests on the bowel cancer cells](https://www.macmillan.org.uk/cancer-information-and-support/bowel-cancer/tests-on-the-bowel-cancer-cells)
 4. [NICE DG27 Molecular testing strategies for Lynch syndrome in people with colorectal cancer](https://www.nice.org.uk/guidance/dg27)

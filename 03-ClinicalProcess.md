@@ -133,7 +133,7 @@ graph TD;
 *The clinical process as a cycle. Diagnostic testing (purple) is the supporting workflow,
 entered from Assessment when more evidence is needed and from Implement when treatment is
 monitored. The same colours are used for the cancer pathway diagrams in
-[Chapter 4](04-ClinicalPathways.md#part-1-where-diagnostic-testing-fits-in-a-cancer-pathway).*
+[Chapter 4](04-ClinicalPathways.md#a-bowel-cancer-pathway-one-step-at-a-time).*
 
 | Step | What the practitioner does | What it records (FHIR) | Typical exchange |
 |---|---|---|---|
@@ -143,6 +143,79 @@ monitored. The same colours are used for the cancer pathway diagrams in
 | **Implement** | Carries out the plan: treatment, medicines, referrals | `Procedure`, `MedicationRequest`, `ServiceRequest` | Prescriptions, referrals, monitoring orders |
 | **Evaluate** | Reviews whether the goals were met, and starts again | `Observation`, updated `CarePlan` | A review, a discharge, a new assessment |
 {:.grid}
+
+## An example: a cancer journey
+
+Macmillan Cancer Support organises its
+[cancer information and support](https://www.macmillan.org.uk/cancer-information-and-support)
+around three stages: **Diagnosis**, **Treatment** and **After Treatment**. It
+is written for patients and carers, and it is in effect a patient and carer
+focused version of the clinical process. As a carer it is the clearest
+breakdown of what is happening; as a developer it shows where each piece of
+software fits.
+
+| Macmillan stage | What the patient and carer see | Clinical process | Who is involved |
+|---|---|---|---|
+| [Diagnosis](https://www.macmillan.org.uk/cancer-information-and-support/diagnosis) | Symptoms or a screening result, a GP appointment, tests such as a colonoscopy and biopsy, waiting for results, being told | **Assessment** and **Diagnosis**, with diagnostic testing inside them | GP, endoscopist, pathologist, genomic scientist |
+| [Treatment](https://www.macmillan.org.uk/cancer-information-and-support/treatment) | The team discusses the results and agrees a plan; surgery, chemotherapy or radiotherapy; regular blood tests | **Plan** (the MDT and a care plan) and **Implement**, with monitoring tests | Oncologist, surgeon, specialist nurse, community nurse, pharmacist |
+| [After Treatment](https://www.macmillan.org.uk/cancer-information-and-support/after-treatment) | [Follow-up care](https://www.macmillan.org.uk/cancer-information-and-support/after-treatment/follow-up-care-after-treatment), and tests to watch for the cancer coming back | **Evaluate**, and back to **Assessment** if something is found | The treating team, the GP |
+{:.grid}
+
+```mermaid
+flowchart LR
+    subgraph DX["Diagnosis"]
+        A["Assessment"] --> D["Diagnosis"]
+    end
+    subgraph TX["Treatment"]
+        P["Plan<br/>MDT, care plan"] --> I["Implement<br/>surgery, SACT"]
+    end
+    subgraph AT["After Treatment"]
+        E["Evaluate<br/>follow-up"]
+    end
+    D --> P
+    I --> E
+    E -->|"cancer returns"| A
+    E -.->|"MDT review"| P
+
+    classDef yellow fill:#FFF2CC;
+    classDef pink fill:#F8CECC;
+    classDef green fill:#D5E8D4;
+    classDef blue fill:#DAE8FC;
+    classDef orange fill:#FFE6CC;
+    class A pink
+    class D yellow
+    class P green
+    class I blue
+    class E orange
+```
+
+*Macmillan's three stages (boxes) over the clinical process, in the colours of the cycle
+above.*
+
+**The MDT is where evaluation happens.** A multidisciplinary team meeting
+reviews the evidence, the reports from several laboratories and the response
+to treatment, and agrees the next plan. It happens at diagnosis, after surgery
+and if the cancer comes back, so each MDT is an **Evaluate** leading into a new
+**Plan**.
+
+**Diagnosis, seen by the patient.** For colorectal cancer the Diagnosis stage
+looks like this
+([Macmillan: tests on the bowel cancer cells](https://www.macmillan.org.uk/cancer-information-and-support/bowel-cancer/tests-on-the-bowel-cancer-cells)):
+
+```mermaid
+flowchart LR
+    A["Symptoms or a<br/>screening result"] --> B["GP referral"]
+    B --> C["Colonoscopy<br/>and biopsy"]
+    C --> D["Pathology confirms<br/>colorectal cancer"]
+    D --> E["Genomic test on the<br/>tumour sample<br/>e.g. Lynch syndrome screening"]
+    E -->|"Inherited pattern found"| F["Genetic counselling for<br/>patient and family"]
+    E --> G["Result helps plan<br/>treatment"]
+```
+
+Each arrow is a hand-off from one practitioner's cycle to the next: a
+referral, or an order and its report. [Chapter 4](04-ClinicalPathways.md#a-bowel-cancer-pathway-one-step-at-a-time)
+follows the same journey one up, with the orders, reports and referrals
+underneath, and the NICE and GIRFT pathways behind them.
 
 ## Diagnostic testing inside the cycle
 
@@ -193,6 +266,8 @@ into a health system.
   Implement, Evaluate (ADPIE), from the nursing process.
 - This is the two up of the handbook: the patient and the practitioners. Chapter 4 is one up,
   the pathway; Chapter 5 is our own task.
+- Macmillan's Diagnosis, Treatment and After Treatment is a patient and carer focused version
+  of the same cycle; the MDT is where evaluation leads into a new plan.
 - Diagnostic testing is a supporting workflow inside the cycle. A referral hands part of the
   care to another practitioner's cycle. Both are closed loops.
 - A patient is in many practitioners' cycles at once, so identity, orders and reports,
@@ -208,5 +283,6 @@ into a health system.
 ## References
 
 1. American Nurses Association, [The nursing process](https://www.nursingworld.org/practice-policy/workforce/what-is-nursing/the-nursing-process/)
-2. [LTW - Clinical Process](https://nw-gmsa.github.io/en/LTW.html#clinical-process), NHS North West Genomics Implementation Guide
-3. [HL7 FHIR Workflow](https://hl7.org/fhir/R4/workflow.html): requests, events and `Task`
+2. [Macmillan Cancer Support - Cancer information and support](https://www.macmillan.org.uk/cancer-information-and-support): the Diagnosis, Treatment and After Treatment structure
+3. [LTW - Clinical Process](https://nw-gmsa.github.io/en/LTW.html#clinical-process), NHS North West Genomics Implementation Guide
+4. [HL7 FHIR Workflow](https://hl7.org/fhir/R4/workflow.html): requests, events and `Task`
