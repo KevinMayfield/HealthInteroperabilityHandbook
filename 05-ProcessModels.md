@@ -26,8 +26,8 @@ passes through become the **bounded contexts**, each with its own system and
 its own model, and the hand-offs between them become the exchanges. The
 [28-day colorectal
 pathway](#putting-it-together-the-28-day-colorectal-pathway-as-an-architecture),
-near the end of this chapter, is drawn that way, and leads into Parts 2, 3 and
-4, which build each line.
+near the end of this chapter, is drawn that way, and leads into
+[Chapter 6: Delivery](06-Delivery.md), which splits the work across Parts 2 to 5.
 
 The chapter starts with three patterns from Domain Driven Design that frame all
 the others, **Ubiquitous Language**, **Subdomain** and **Bounded Context**, and
