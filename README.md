@@ -51,7 +51,7 @@ different reader. The [introduction](00-Introduction.md#where-to-start-by-role) 
 | 13 | [API Implementation Patterns](13-APIImplementationPatterns.md) | Sharing persisted data and documents through APIs: the REST API (EU Health Data API, IHE MHD), the API Gateway and API Composition, with the National Imaging Registry and radiology consumer use cases |
 | 14 | [Regional Shared Care Records and the Single Patient Record: Reports at the Depot](14-SharedCareRecordsAndSPR.md) | Sending diagnostic reports to regional shared care records and the NHS Single Patient Record, including the Unified Genomic Record: message trains marshalled into document trains (PDF, HTML, structured), and the Composition wagon |
 | 15 | [A Genomic Clinical Repository: The Rail Yard](15-GenomicClinicalRepository.md) | The FHIR Repository every order and report is copied into, message enrichment of attested reports with stored results, REST access following the EU Health Data API, how it goes deeper than the SPR's Patient Data Manager, and why it is operational, not analytical |
-| 16 | [EU Reports and the NHS England Single Patient Record](16-EUReportsAndSPR.md) | An executive view of imaging (NIR), pathology (NHS Pathology) and genomic (UGR) reports sent to the SPR as FHIR Documents following the HL7 Europe Imaging and Laboratory Report standards. Part 1 covers the report as narrative: the sections of each Composition, and the narrative in HL7 v2 coded by section. Part 2 adds structured data: archetypes on each section, and pathology discrete results. The same patterns are then shown in the EU Hospital Discharge Report and the International Patient Summary |
+| 16 | [EU Reports and the NHS England Single Patient Record](16-EUReportsAndSPR.md) | An executive view of imaging (NIR), pathology (NHS Pathology) and genomic (UGR) reports sent to the SPR as FHIR Documents, following the HL7 Europe Imaging and Laboratory Report standards, found through the NRL with their data in PDM; the models behind them are in chapter 26. The same pattern in the EU Hospital Discharge Report and the International Patient Summary |
 | 17 | [Security Considerations](17-SecurityConsiderations.md) | Encryption, authentication, OAuth2 authorisation (IHE IUA), scopes, audit logging (IHE BALP) and consent |
 | 18 | [Document and Data Sharing Infrastructure](18-DocumentAndDataSharingInfrastructure.md) | The sharing infrastructure: Enterprise Document Sharing (IHE XDS, MHD), Cross-Community Document Sharing (XCA, Scatter-Gather) and the Health Information Exchange (the EHR, a Master Patient Index, federated or a Centralised Clinical Repository) |
 
@@ -77,7 +77,7 @@ Where software engineering hands over to data engineering: the data mesh pattern
 | Chapter | Title | What it covers |
 |---|---|---|
 | 25 | [Informatics Models](25-InformaticsModels.md) | Two kinds of model for the same data: informatics models (compositions, archetypes and templates, logical models, and the spreadsheets BAs and project staff use) and implementation models (HL7 v2, FHIR profiles, Questionnaires, APIs), joined by a logical model mapped to each |
-| 26 | [The Order Entry Form](26-OrderEntryForm.md) | Where the order starts: paper request forms that travel with the specimen, electronic forms defined once as FHIR Questionnaires or openEHR templates, pre-population from the EPR (SDC `$populate`), and extraction into the wagons (`$extract`, `OML_O21`) |
+| 26 | [Diagnostic Informatics Models: Pathology, Genomics and Imaging](26-OrderEntryForm.md) | The three informatics models of a diagnostic test, for pathology, genomics and imaging: the order entry form (template), from paper forms that travel with the specimen to FHIR Questionnaires and openEHR templates, pre-populated and extracted into the wagons, with imaging requests built around IR(ME)R justification; the results (archetypes); and the report (composition), its narrative sections and structured entries, and how both travel in HL7 v2 |
 | 27 | [Informatics Issues for NHS England](27-InformaticsIssues.md) | Issues found along the clinical pathway and across NHS England services, with recommendations, written for discussion with NHS England |
 
 ### Annexes
@@ -255,9 +255,8 @@ Where software engineering hands over to data engineering: the data mesh pattern
 
 ### 16. [EU Reports and the NHS England Single Patient Record](16-EUReportsAndSPR.md)
 
-- [One pattern, three reports](16-EUReportsAndSPR.md#one-pattern-three-reports)
-- [Part 1: The report as narrative](16-EUReportsAndSPR.md#part-1-the-report-as-narrative): [imaging (NIR)](16-EUReportsAndSPR.md#imaging-nir), [pathology reports](16-EUReportsAndSPR.md#pathology-reports-nhs-pathology), [genomics (UGR)](16-EUReportsAndSPR.md#genomics-ugr), and [the narrative in HL7 v2](16-EUReportsAndSPR.md#the-narrative-in-hl7-v2): PDF and text in `ORU_R01` today, the same text coded by section (`FT` or `ST`) proposed
-- [Part 2: Adding structured data](16-EUReportsAndSPR.md#part-2-adding-structured-data): archetypes (FHIR profiles, openEHR archetypes) on the sections of the [imaging](16-EUReportsAndSPR.md#imaging-the-eu-imaging-report), [cancer pathology](16-EUReportsAndSPR.md#cancer-pathology-the-cancer-pathology-report) and [genomic](16-EUReportsAndSPR.md#genomics-the-nw-genomics-genomic-report) reports, [pathology discrete results](16-EUReportsAndSPR.md#pathology-discrete-results-structured-from-the-start), and [structured data in HL7 v2](16-EUReportsAndSPR.md#structured-data-in-hl7-v2-results-alongside-the-narrative): coded results alongside the narrative sections, with `ORC`/`OBR` and `SPM`
+- [One pattern, three reports](16-EUReportsAndSPR.md#one-pattern-three-reports): NIR, NHS Pathology and UGR, the HL7 Europe report each is expected to follow, and the NRL and PDM
+- [The models behind the reports](16-EUReportsAndSPR.md#the-models-behind-the-reports): the compositions and archetypes, now in [Chapter 26](26-OrderEntryForm.md)
 - [Beyond diagnostics: discharge reports and patient summaries](16-EUReportsAndSPR.md#beyond-diagnostics-discharge-reports-and-patient-summaries): the same structured pattern in the [EU Hospital Discharge Report](16-EUReportsAndSPR.md#the-eu-hospital-discharge-report) and the [International Patient Summary](16-EUReportsAndSPR.md#the-international-patient-summary)
 - [What this means](16-EUReportsAndSPR.md#what-this-means)
 
@@ -340,13 +339,11 @@ Where software engineering hands over to data engineering: the data mesh pattern
 - [5. From document messaging to Domain Events and Resource APIs](25-InformaticsModels.md#5-from-document-messaging-to-domain-events-and-resource-apis), including [a delivery path](25-InformaticsModels.md#a-delivery-path)
 - [6. Where each model belongs](25-InformaticsModels.md#6-where-each-model-belongs) and [7. Lessons](25-InformaticsModels.md#7-lessons)
 
-### 26. [The Order Entry Form](26-OrderEntryForm.md)
+### 26. [Diagnostic Informatics Models: Pathology, Genomics and Imaging](26-OrderEntryForm.md)
 
-- [The form travels with the specimen](26-OrderEntryForm.md#the-form-travels-with-the-specimen)
-- [From paper to electronic forms](26-OrderEntryForm.md#from-paper-to-electronic-forms)
-- [Pre-populating the form](26-OrderEntryForm.md#pre-populating-the-form)
-- [From the form to the wagons](26-OrderEntryForm.md#from-the-form-to-the-wagons)
-- [What the form can't supply](26-OrderEntryForm.md#what-the-form-cant-supply)
+- [1. Order entry forms (templates)](26-OrderEntryForm.md#1-order-entry-forms-templates): [the form travels with the specimen](26-OrderEntryForm.md#the-form-travels-with-the-specimen), [from paper to electronic forms](26-OrderEntryForm.md#from-paper-to-electronic-forms), [pre-populating the form](26-OrderEntryForm.md#pre-populating-the-form), [from the form to the wagons](26-OrderEntryForm.md#from-the-form-to-the-wagons), [what the form can't supply](26-OrderEntryForm.md#what-the-form-cant-supply), [pathology order entry](26-OrderEntryForm.md#pathology-order-entry) and [imaging requests](26-OrderEntryForm.md#imaging-requests) (IR(ME)R justification)
+- [2. Results (archetypes)](26-OrderEntryForm.md#2-results-archetypes): [pathology discrete results](26-OrderEntryForm.md#pathology-discrete-results-structured-from-the-start), [results in HL7 v2](26-OrderEntryForm.md#results-in-hl7-v2)
+- [3. Reports (compositions)](26-OrderEntryForm.md#3-reports-compositions): the narrative sections of the [imaging](26-OrderEntryForm.md#imaging-nir), [pathology](26-OrderEntryForm.md#pathology-reports-nhs-pathology) and [genomic](26-OrderEntryForm.md#genomics-ugr) reports; [the narrative in HL7 v2](26-OrderEntryForm.md#the-narrative-in-hl7-v2), PDF and text today, coded by section (`FT` or `ST`) proposed; [reports built in layers](26-OrderEntryForm.md#reports-built-in-layers), the archetypes on each section and [structured data in HL7 v2](26-OrderEntryForm.md#structured-data-in-hl7-v2-results-alongside-the-narrative)
 
 ### 27. [Informatics Issues for NHS England](27-InformaticsIssues.md)
 

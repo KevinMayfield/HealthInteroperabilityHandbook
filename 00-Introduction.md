@@ -197,7 +197,7 @@ becomes the work of Parts 2 to 5). Then:
 | In a shared care record or HIE team, or an ICS or national architect | **Data and document sharing** | [Chapter 13: API Implementation Patterns](13-APIImplementationPatterns.md), [Chapter 14: Shared Care Records and the SPR](14-SharedCareRecordsAndSPR.md), [Chapter 15: A Genomic Clinical Repository](15-GenomicClinicalRepository.md), [Chapter 16: EU Reports and the SPR](16-EUReportsAndSPR.md), [Chapter 17: Security Considerations](17-SecurityConsiderations.md) |
 | A data engineer, analyst, or in performance, commissioning or research | **Data engineering and analytics** | [Chapter 19: Data Engineering](19-DataEngineering.md), [Chapter 20: Data Engineering Patterns](20-DataEngineeringPatterns.md), [Chapter 23: Terminology Patterns](23-TerminologyPatterns.md), then [Chapter 24: Monitoring Network Performance](24-MonitoringNetworkPerformance.md) |
 | A business analyst | **Clinical process and pathways**: from the practitioner's cycle and NICE and GIRFT pathways to the process each system supports | [Chapter 3: The Clinical Process (ADPIE)](03-ClinicalProcess.md), [Chapter 4: Clinical Pathways](04-ClinicalPathways.md), [Chapter 5: Analysis Patterns](05-ProcessModels.md), then [Chapter 25: Informatics Models](25-InformaticsModels.md) |
-| A clinical informatician or application developer | **EHR standards**: data capture in applications | [Chapter 25: Informatics Models](25-InformaticsModels.md), [Chapter 26: The Order Entry Form](26-OrderEntryForm.md) |
+| A clinical informatician or application developer | **EHR standards**: data capture in applications | [Chapter 25: Informatics Models](25-InformaticsModels.md), [Chapter 26: Diagnostic Informatics Models](26-OrderEntryForm.md) |
 | An architect, or at NHS England | **All four**, and how they fit together | [Chapter 7: Health Enterprise Integration Patterns](07-ImplementationPatterns.md), [Chapter 17: Security Considerations](17-SecurityConsiderations.md), [Chapter 27: Informatics Issues for NHS England](27-InformaticsIssues.md), [Chapter 23: Terminology Patterns](23-TerminologyPatterns.md) |
 {:.grid}
 
@@ -579,7 +579,7 @@ There are, however, four high-level issues.
      Ask At Order Entry questions (`OBX`; in FHIR, a `QuestionnaireResponse` and `Observation`s). In health
      informatics terms, the Ask At Order Entry questions are a
      [template](25-InformaticsModels.md#2-health-informatics-models-archetype-template-composition), carried inside the
-     order (see [Chapter 26: The Order Entry Form](26-OrderEntryForm.md)).
+     order (see [Chapter 26: Diagnostic Informatics Models](26-OrderEntryForm.md)).
 
    This is the second law again: the archetype, template or Composition may be right, but where and why it is used
    decides whether it is adopted. A Composition belongs where documents are shared and read, such as the NRL and

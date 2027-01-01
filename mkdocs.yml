@@ -128,7 +128,7 @@ nav:
           - "Notebook 15: Genomic results to the problem list": notebooks/15-genomic-results-to-epr-problem-list.ipynb
   - "Part 5: Informatics":
       - "25. Informatics Models": 25-InformaticsModels.md
-      - "26. The Order Entry Form": 26-OrderEntryForm.md
+      - "26. Diagnostic Informatics Models: Pathology, Genomics and Imaging": 26-OrderEntryForm.md
       - "27. Informatics Issues for NHS England": 27-InformaticsIssues.md
       - Worked examples:
           - "Notebook 11: Questionnaire to an O21 order": notebooks/11-order-entry-forms-questionnaire-to-fhir-o21.ipynb

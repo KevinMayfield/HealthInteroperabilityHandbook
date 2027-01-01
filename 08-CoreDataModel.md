@@ -78,7 +78,7 @@ answers travel as `OBX` segments in `OML_O21`, and as Observations
 referenced from `ServiceRequest.supportingInfo` in FHIR. The questionnaire
 is the data contract; v2 and FHIR are ways of carrying it.
 How the form is built, pre-populated and turned into an order is in
-[Chapter 26: The Order Entry Form](26-OrderEntryForm.md).
+[Chapter 26: Diagnostic Informatics Models](26-OrderEntryForm.md).
 
 ### What the hospitals actually asked for
 

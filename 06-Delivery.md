@@ -272,7 +272,7 @@ the data. Sharing needs a find-and-retrieve model, which is what the Health Data
 This gives data sharing without changing every sending system. See
 [HL7 v2 Standardisation](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/handbook-archive/OlderDocuments/HL7v2StandardisationArticle-Short.md) for how
 this has been done for North West genomics, and
-[Chapter 16: structured data in HL7 v2](16-EUReportsAndSPR.md#structured-data-in-hl7-v2-results-alongside-the-narrative).
+[Chapter 16: structured data in HL7 v2](26-OrderEntryForm.md#structured-data-in-hl7-v2-results-alongside-the-narrative).
 
 **Cancer example**
 
