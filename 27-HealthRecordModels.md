@@ -48,7 +48,9 @@ The two compositions in this chapter are built differently:
   be pre-populated from the record, such as the diagnoses, procedures and medicines, and the
   clinician adds the narrative: the hospital course and the plan.
 - **A patient summary is assembled.** Nobody fills it in. It is generated from what the record
-  already holds, when it is needed. Its template is the set of rules for what to include.
+  already holds, when it is needed. Its template is the set of rules for what to include. A
+  diagnostic report is assembled in the same way, from the data that travelled the network
+  ([Chapter 14: assembling the document from the wagons](14-SharedCareRecordsAndSPR.md#assembling-the-document-from-the-wagons)).
 
 ## 2. What the record holds (archetypes)
 
@@ -81,10 +83,10 @@ The [HL7 Europe Hospital Discharge Report](https://build.fhir.org/ig/hl7-eu/hdr/
 (HDR) is a set of LOINC-coded headings covering admission, the stay and
 discharge. Every section is optional, but each report must have a discharge
 summary or a hospital course. In England, NHS England's Transfer of Care
-specifications define discharge summaries as FHIR Documents, but in practice many are still
-sent in other formats, such as Kettering XML (see
-[Introduction: the right standard in the wrong context](00-Introduction.md#summary-avoiding-snake-oil-and-evangelism)
-and [Chapter 14](14-SharedCareRecordsAndSPR.md#diagnostic-reports-for-single-patient-record)).
+specifications define discharge summaries as FHIR Documents
+([Chapter 14](14-SharedCareRecordsAndSPR.md#diagnostic-reports-for-single-patient-record)), but
+in practice many are still sent in other formats, such as Kettering XML (see
+[Introduction: the right standard in the wrong context](00-Introduction.md#summary-avoiding-snake-oil-and-evangelism)).
 
 Most sections carry entries: diagnoses and problems (`Condition`), procedures,
 devices, medicines, allergies, immunisations and the care plan. Some stay

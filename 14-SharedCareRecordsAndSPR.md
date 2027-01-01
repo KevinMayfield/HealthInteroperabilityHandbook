@@ -287,6 +287,10 @@ to text/HTML. At present PDF is seen as the attested document, so it may get
 some resistance. We've had some comments like this when we've mentioned
 adding structured data.
 
+Discharge summaries and the International Patient Summary are described as informatics models,
+alongside the diagnostic reports, in
+[Chapter 27: Health Record Informatics Models](27-HealthRecordModels.md).
+
 ## The three questions, in railway terms
 
 The post's three questions are really about what condition the load is in
