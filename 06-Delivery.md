@@ -55,6 +55,9 @@ from other contexts, the laboratory and the symptomatic pathway
 analysis one up and two up brings those contexts together, and that is the analysis no single
 application team is asked, or funded, to do.
 
+The same lesson applies at national scale: a new standard on top of an undefined model gives
+new variations ([Chapter 2: the core data model isn't defined](02-DistributedIntegrationPatterns.md#the-consequence-the-core-data-model-isnt-defined)).
+
 ## Three disciplines
 
 The analysis splits into three kinds of delivery work, and the rest of the handbook follows the
@@ -117,15 +120,17 @@ the owner has to be an **NHS cross-organisation owner**. At present there
 isn't one: what that gap costs, with examples, is in
 [Chapter 27: no cross-service owner of the pathway model](27-InformaticsIssues.md#no-cross-service-owner-of-the-pathway-model).
 
-Until there is one, the same process can be followed at a smaller scale: a
-group of NHS organisations that agree their use cases, write down how they
-use the standards they already have, and ask their suppliers to build and test
-to it together ([Chapter 1: who forms the clearing house?](01-DiagnosticRailNetwork.md#who-forms-the-clearing-house)).
+Until there is one, the same process can be followed at a smaller scale, by
+what [Chapter 1 calls a clearing house](01-DiagnosticRailNetwork.md#who-forms-the-clearing-house):
+NHS organisations that agree their use cases and the standards they use, then
+ask their suppliers to build and test to them together.
 The [standards delivery chain](#a-standards-delivery-chain-for-cancer-care)
 below shows what that could look like for cancer, with the UK standards groups
 (PRSB, openEHR UK, HL7 UK and IHE UK) each owning one link, and
 [Chapter 27: recommendations](27-InformaticsIssues.md#recommendations) sets out
 what we ask of NHS England.
+
+> **Railway analogy:** [Chapter 1: How the railways fixed it](01-DiagnosticRailNetwork.md#how-the-railways-fixed-it): the operators agreed the shared rules first, and legislation followed
 
 ## A standards delivery chain for cancer care
 
