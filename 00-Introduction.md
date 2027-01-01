@@ -190,11 +190,11 @@ cancer pathway and a standards delivery chain) and [Chapter 5](05-ProcessModels.
 
 | If you are | You are mostly interested in | Start with |
 | --- | --- | --- |
-| An integration engineer, or a LIMS or EPR supplier | **Workflow**: orders, reports and closed loops | [Chapter 5: Process Models](05-ProcessModels.md), [Chapter 6: Health Enterprise Integration Patterns](06-ImplementationPatterns.md), [Chapter 7: Core Data Model](07-CoreDataModel.md) |
-| A laboratory or service manager | **Workflow**: where each order and specimen is | [Chapter 5: Process Models](05-ProcessModels.md), [Chapter 8: Events and Message Patterns](08-EventNotifications.md), [Chapter 10: Specimen Tracking](10-TrackingTheWagons.md) |
+| An integration engineer, or a LIMS or EPR supplier | **Workflow**: orders, reports and closed loops | [Chapter 5: Analysis Patterns](05-ProcessModels.md), [Chapter 6: Health Enterprise Integration Patterns](06-ImplementationPatterns.md), [Chapter 7: Core Data Model](07-CoreDataModel.md) |
+| A laboratory or service manager | **Workflow**: where each order and specimen is | [Chapter 5: Analysis Patterns](05-ProcessModels.md), [Chapter 8: Events and Message Patterns](08-EventNotifications.md), [Chapter 10: Specimen Tracking](10-TrackingTheWagons.md) |
 | In a shared care record or HIE team, or an ICS or national architect | **Data and document sharing** | [Chapter 12: API Implementation Patterns](12-APIImplementationPatterns.md), [Chapter 13: Shared Care Records and the SPR](13-SharedCareRecordsAndSPR.md), [Chapter 14: A Genomic Clinical Repository](14-GenomicClinicalRepository.md), [Chapter 15: EU Reports and the SPR](15-EUReportsAndSPR.md), [Chapter 16: Security Considerations](16-SecurityConsiderations.md) |
 | A data engineer, analyst, or in performance, commissioning or research | **Data engineering and analytics** | [Chapter 18: Data Engineering](18-DataEngineering.md), [Chapter 19: Data Engineering Patterns](19-DataEngineeringPatterns.md), [Chapter 22: Terminology Patterns](22-TerminologyPatterns.md), then [Chapter 23: Monitoring Network Performance](23-MonitoringNetworkPerformance.md) |
-| A business analyst | **Clinical pathways and process**: from NICE and GIRFT to the process each system supports | [Chapter 3: Clinical Pathways](03-ClinicalPathways.md), [Chapter 4: Cancer Pathways and a Standards Delivery Chain](04-CancerPathwaysAndStandards.md), [Chapter 5: Process Models](05-ProcessModels.md), then [Chapter 24: Informatics Models](24-InformaticsModels.md) |
+| A business analyst | **Clinical pathways and process**: from NICE and GIRFT to the process each system supports | [Chapter 3: From Clinical Pathways to Software Architecture](03-ClinicalPathways.md), [Chapter 4: Cancer Pathways and a Standards Delivery Chain](04-CancerPathwaysAndStandards.md), [Chapter 5: Analysis Patterns](05-ProcessModels.md), then [Chapter 24: Informatics Models](24-InformaticsModels.md) |
 | A clinical informatician or application developer | **EHR standards**: data capture in applications | [Chapter 24: Informatics Models](24-InformaticsModels.md), [Chapter 25: The Order Entry Form](25-OrderEntryForm.md) |
 | An architect, or at NHS England | **All four**, and how they fit together | [Chapter 6: Health Enterprise Integration Patterns](06-ImplementationPatterns.md), [Chapter 16: Security Considerations](16-SecurityConsiderations.md), [Chapter 26: Informatics Issues for NHS England](26-InformaticsIssues.md), [Chapter 22: Terminology Patterns](22-TerminologyPatterns.md) |
 {:.grid}
@@ -550,7 +550,7 @@ There are, however, four high-level issues.
    a national service, its API and its data. NHS Trusts and regions tend to focus on the **interactions between
    contexts**: who orders, who accepts and who reports, across organisational boundaries. In effect, they are
    following Domain Driven Design, where each organisation or service is a
-   [bounded context](05-ProcessModels.md#bounded-contexts) with its own model, and what is standardised is the
+   [bounded context](05-ProcessModels.md#bounded-context) with its own model, and what is standardised is the
    exchange between them.
 3. **The right standard in the wrong context.** This is about context too. FHIR profiles or openEHR archetypes, and
    FHIR or openEHR Compositions, targeted at the wrong context will look like snake oil and evangelism, however sound

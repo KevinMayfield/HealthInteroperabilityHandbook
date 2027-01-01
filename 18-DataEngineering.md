@@ -55,7 +55,7 @@ Two differences matter most.
 Software engineering in health increasingly follows **Domain Driven Design**. Each
 organisation, or each service within one, is a **bounded context**: it owns its own model, in
 its own words, and what is standardised is the exchange between contexts, not the inside of
-each system (see [Chapter 5: Bounded contexts](05-ProcessModels.md#bounded-contexts) and
+each system (see [Chapter 5: Bounded Context](05-ProcessModels.md#bounded-context) and
 [Chapter 24: Domain Driven Design](24-InformaticsModels.md#3-domain-driven-design-the-hidden-bridge)).
 The laboratory owns the result. The Trust owns the hospital stay. Neither redesigns its system
 around the other; they agree what crosses the boundary.

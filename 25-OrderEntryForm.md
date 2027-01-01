@@ -185,4 +185,4 @@ Notebooks that work through this chapter's ideas, shown with their saved outputs
 - HL7 FHIR Structured Data Capture: [form population](https://build.fhir.org/ig/HL7/sdc/en/populate.html) and [form data extraction](https://build.fhir.org/ig/HL7/sdc/en/extraction.html)
 - [EU Health Data API](https://build.fhir.org/ig/euridice-org/eu-health-data-api/en/index.html)
 - [Chapter 7: Core Data Model](07-CoreDataModel.md): the wagons the form is loaded into
-- [Chapter 5: Process Models](05-ProcessModels.md): where the order goes next
+- [Chapter 5: Analysis Patterns](05-ProcessModels.md): where the order goes next

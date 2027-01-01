@@ -4,10 +4,15 @@
 This is for information/analysis purposes only and is not a planned piece of work. It is not clinically validated, does not represent actual service behaviour, and is a draft for discussion.
 </div>
 
-[Chapter 3](03-ClinicalPathways.md) described how a business analyst reads a
-clinical pathway. This chapter works through one: cancer. It is the largest
-chapter in Part 1, and you can skim it on a first reading and come back to it
-after Parts 2 and 3.
+[Chapter 3](03-ClinicalPathways.md) drew a diagnostic pathway, the 28-day
+colorectal pathway, as a software architecture. This chapter gives that
+architecture its **context**: one up, the clinical pathway it belongs to, and
+two up, the patient and the practitioners caring for them. It is less about how software is delivered than about why each piece
+exists, although the standards delivery chain in
+[Part 2](#part-2-a-standards-delivery-chain-for-cancer-care) is kept: the
+whole handbook rests on a delivery model, and this is where it is described.
+It is the largest chapter in Part 1, and you can skim it on a first reading
+and come back to it after Parts 2 and 3.
 
 ## Why such a big pathway, so early
 
@@ -31,8 +36,8 @@ things don't go to plan. This chapter does the same for the handbook:
 | Level | In military orders | In this handbook |
 |---|---|---|
 | **Own task** | What my unit must do | One loop: a genomic or pathology order, carried out and reported (Parts 2 and 3) |
-| **One up** | The task of the formation above me | The diagnostic pathway the loop belongs to: imaging, pathology and genomics together, leading to a diagnosis and an MDT discussion |
-| **Two up** | The wider operation | The whole cancer pathway: Diagnosis, Treatment and After Treatment, across GPs, hospitals, laboratories, community services and national services |
+| **One up** | The task of the formation above me | The **clinical pathway** the loop belongs to: here the cancer pathway, through Diagnosis, Treatment and After Treatment, across GPs, hospitals, laboratories, community services and national services |
+| **Two up** | The wider operation | The **patient and the practitioners** caring for them. A patient is on several pathways at once, and a practitioner works across many patients and pathways, so what they need (identity, orders, reports, documents and care plans) is shared across every pathway, not built for one |
 {:.grid}
 
 ### An example: the discharge notification
@@ -52,9 +57,10 @@ for it.
   includes a discharge report (a Transfer of Care document, or an HL7 Europe
   Hospital Discharge Report), so any clinician looking at the process can see
   that the notes they want are **in the report, not the notification**.
-- **Two up** shows the wider pathway. Laboratory and imaging reports are
-  delivered by their own loops, so nobody asks for them to be added to the
-  discharge notification too.
+- **Two up** shows the patient and the practitioners. They receive
+  laboratory and imaging reports on every pathway, not just this one, and
+  those reports are delivered by their own loops, so nobody asks for them to
+  be added to the discharge notification too.
 
 With that context, the notification stays what it should be: a simple event
 saying "the patient is about to be discharged" or "the patient has been

@@ -151,7 +151,7 @@ Health standards already work this way:
 - **IHE** splits health into domains, each with its own technical framework: IT Infrastructure (ITI),
   Pathology and Laboratory Medicine (PaLM), Radiology (RAD), Patient Care Coordination (PCC) and others.
   Within PaLM, each loop of the
-  [Laboratory Testing Workflow](05-ProcessModels.md#bounded-contexts) is a bounded context of its own.
+  [Laboratory Testing Workflow](05-ProcessModels.md#bounded-context) is a bounded context of its own.
 - **HL7 v2** follows the same splits, in chapters: patient administration (ADT), orders, observation
   reporting, master files, and medical records and documents (MDM).
 - **Compositions** tend to follow them too: a laboratory report, an imaging report and a discharge summary
@@ -247,7 +247,7 @@ fills a section.
 
 #### Assembling the aggregate from many messages
 
-Because of the [bounded context split](05-ProcessModels.md#bounded-contexts), no single message carries the whole
+Because of the [bounded context split](05-ProcessModels.md#bounded-context), no single message carries the whole
 picture. We **assemble the aggregate from several HL7 v2 messages**, each
 adding its part. The identifiers (NHS Number, Medical Record Number, Account
 Number, Placer and Filler Order Numbers) hold the pieces together.

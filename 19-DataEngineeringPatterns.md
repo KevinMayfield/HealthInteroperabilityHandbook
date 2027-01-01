@@ -127,7 +127,7 @@ one domain, although they exchange orders and results with each other exactly as
 The IHE split also matches the contracts: IHE LTW for the laboratory, IHE Scheduled Workflow for imaging, and IHE PAM
 and document sharing for care coordination.
 
-This is Domain Driven Design's **bounded context** ([Chapter 5: Bounded contexts](05-ProcessModels.md#bounded-contexts)).
+This is Domain Driven Design's **bounded context** ([Chapter 5: Bounded Context](05-ProcessModels.md#bounded-context)).
 What is standardised is the exchange between contexts, not the inside of each system. Neither the laboratory nor
 the Trust redesigns its system around the other: they agree what crosses the boundary.
 

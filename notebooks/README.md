@@ -11,7 +11,7 @@ Each notebook is a worked example for a chapter; the chapter says what it shows.
 | # | Notebook | Chapter |
 |---|---|---|
 | 01 | [FHIR Basics — Part 1: Searching](01-fhir-search-basics.ipynb) | [11. API Implementation Patterns](../12-APIImplementationPatterns.md) |
-| 02 | [Work Orders — Part 2: A Worked Example (Task-Based)](02-work-orders-worked-example.ipynb) | [5. Process Models](../05-ProcessModels.md) |
+| 02 | [Work Orders — Part 2: A Worked Example (Task-Based)](02-work-orders-worked-example.ipynb) | [5. Analysis Patterns](../05-ProcessModels.md) |
 | 03 | [Orders — Part 3: Building a FHIR Order Message from a CSV](03-laboratory-order-from-csv.ipynb) | [18. Data Pipelines](../20-DataPipelines.md) |
 | 04 | [Reports — Part 4: Converting HL7 v2 `ORU^R01` into a FHIR Message](04-laboratory-report-fhir-from-hl7v2.ipynb) | [6. Health Enterprise Integration Patterns](../06-ImplementationPatterns.md) |
 | 05 | [Test Results — Part 5: GA4GH VCF → FHIR Genomics Reporting + NW-GMSA R01](05-test-results-from-vcf.ipynb) | [18. Data Pipelines](../20-DataPipelines.md) |

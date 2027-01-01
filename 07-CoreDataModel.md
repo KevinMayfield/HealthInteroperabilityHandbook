@@ -901,7 +901,7 @@ Notebooks that work through this chapter's ideas, shown with their saved outputs
 
 ## Further reading
 
-- [Chapter 5: Process Models](05-ProcessModels.md): the closed loops these wagons travel in
+- [Chapter 5: Analysis Patterns](05-ProcessModels.md): the closed loops these wagons travel in
 - [Chapter 26, 1.1 to 1.7](26-InformaticsIssues.md#11-the-closed-loop): each pathway identifier in detail
 - [Patient Demographics: matching and identifier issues](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/PatientDemographics.md): the ROX's matching logic, code review findings and proposed changes
 - [NW Genomics HL7 v2 guide](https://nw-gmsa.github.io/en/hl7v2.html): ODS-qualified identifiers

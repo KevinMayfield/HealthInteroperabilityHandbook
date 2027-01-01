@@ -1,4 +1,4 @@
-# Process Models
+# Analysis Patterns
 
 <div class="alert alert-danger" role="alert">
 Draft chapter. This is currently being elaborated and subject to change.
@@ -10,9 +10,19 @@ onto the line, what happens when one is cancelled, and how a train that has
 been handed over at a junction carries on to its destination. The rules are
 about the **process**, not about what each wagon carries.
 
-Diagnostic testing is the same. This chapter is about the process: who asks
-for a test, who accepts it, who does the work, who receives the report, and
-how each report finds its way back to the order that asked for it. That
+Diagnostic testing is the same. This chapter is about the **analysis
+patterns** of diagnostic testing: shapes that recur whenever a business
+analyst reads a pathway, whatever the technology underneath. Martin Fowler's
+*Analysis Patterns* (1997) named the idea: a pattern found in the analysis of
+a domain, before any design. Orders and reports are the best example. Who
+asks for a test, who accepts it, who does the work, who receives the report,
+and how each report finds its way back to the order that asked for it, is the
+same shape in pathology, genomics, imaging and clinical referrals.
+
+The chapter starts with three patterns from Domain Driven Design that frame all
+the others, **Ubiquitous Language**, **Subdomain** and **Bounded Context**, and
+the anti-pattern they guard against, the **Big Ball of Mud**. The rest are the
+patterns of orders and reports. That
 process is modelled by **IHE Laboratory Testing Workflow (LTW)**, for
 pathology and genomics, and its radiology equivalent. What travels in each
 message, the patient, the encounter, the order and the report, is the
@@ -26,9 +36,30 @@ Genomics built one model for order and report exchange with around 30
 hospitals and several laboratory systems. Its process sections are here; its
 data sections are in chapter 7.
 
-> **Before the process: the pathway.** A process model starts from a clinical
-> pathway, usually from NICE or GIRFT. How a business analyst reads one is in
-> [Chapter 3: Clinical Pathways](03-ClinicalPathways.md).
+> **Before the patterns: the pathway.** Analysis starts from a clinical
+> pathway, usually from NICE, GIRFT or a national screening programme. How a
+> business analyst reads one, and how it becomes a software architecture, is in
+> [Chapter 3: From Clinical Pathways to Software Architecture](03-ClinicalPathways.md).
+
+## The patterns in this chapter
+
+| Pattern | The problem it answers | Section |
+|---|---|---|
+| **Ubiquitous Language** | The same word means different things to different people | [Ubiquitous Language](#ubiquitous-language) |
+| **Subdomain** | Health is too big to analyse as one problem | [Subdomain](#subdomain) |
+| **Bounded Context** | One model can't cover the whole of health | [Bounded Context](#bounded-context) |
+| **Big Ball of Mud** (anti-pattern) | Nobody can see the wood for the trees | [Big Ball of Mud](#anti-pattern-big-ball-of-mud) |
+| **Closed loop** | How does a report find its way back to the order? | [The closed loop](#the-closed-loop) |
+| **Several related loops** | Work passes from laboratory to laboratory and to analysers | [Several closed, related loops](#several-closed-related-loops) |
+| **Order types** | Who raised this order, and what is it based on? | [Order types](#who-raises-the-order-order-types) |
+| **Reflex order** | The laboratory needs a further test nobody asked for | [Reflex orders](#orders-the-laboratory-raises-reflex-orders) |
+| **Sub-contracted order** | Work is sent to another laboratory | [Sub-contracted orders](#work-sent-to-another-laboratory-sub-contracted-orders) |
+| **Specimen tracking** | The order and the specimen travel separately | [IHE Specimen Event Tracking](#following-the-specimen-ihe-specimen-event-tracking) |
+| **Order group** | Tests ordered together | [The Placer Group Number](#tests-ordered-together-the-placer-group-number) |
+| **Spell** | Many orders in one stay | [One spell, many orders](#one-spell-many-orders) |
+| **Unsolicited report** | A report arrives with no order of ours | [Unsolicited reports](#reports-nobody-ordered-unsolicited-reports) |
+| **Process and data branches** | Workflow and information requirements pull towards different standards | [Process and data: two branches](#process-and-data-two-branches) |
+{:.grid}
 
 ## Background
 
@@ -62,6 +93,164 @@ another's. That is the problem we had to solve, at the scale of 30 hospitals
 and several LIMS.
 
 > **Railway analogy:** [Chapter 1: The gauge problem](01-DiagnosticRailNetwork.md#the-gauge-problem)
+
+## Strategic patterns
+
+Before any order or report, three patterns from Eric Evans's *Domain-Driven
+Design* (2003) decide how the analysis is divided up and how it is written
+down. They are **strategic** patterns: they apply to the whole network, not to
+one message. Together they guard against the most common anti-pattern in
+health software, the [Big Ball of Mud](#anti-pattern-big-ball-of-mud).
+
+### Ubiquitous Language
+
+**Problem.** A clinician, a business analyst, a laboratory scientist and an
+integration engineer use the same words for different things, and nobody
+notices until the system is built.
+
+**Pattern.** A [ubiquitous language](https://martinfowler.com/bliki/UbiquitousLanguage.html)
+is one vocabulary, shared by everyone working in a domain and used in the
+conversations, the documents, the models and the code alike. When a word is
+ambiguous, the team agrees one meaning, or two words.
+
+**In health.** Examples from this handbook:
+
+- **Order, request or referral.** A laboratory order, a service request and a
+  clinical referral all have the same shape, a
+  [closed loop](#the-closed-loop), but each group uses its own word, and
+  some use one word for all three.
+- **Report or result.** A report is the document a clinician reads; a result is
+  one value inside it. Asking for "the results" can mean either.
+- **Abnormal.** A screening FIT reported as *abnormal* is a programme outcome,
+  above the programme's threshold at the time; a symptomatic FIT is a
+  measurement in µg Hb/g (see
+  [Chapter 3: FIT, one test in two pathways](03-ClinicalPathways.md#a-second-example-fit-one-test-in-two-pathways)).
+- **Template, archetype and composition** mean something different to each
+  informatics and engineering group (see
+  [Chapter 24: a ubiquitous language problem](24-InformaticsModels.md#a-ubiquitous-language-problem)).
+
+**In practice.** The canonical data model names each data item in words people
+already use, and maps it to HL7 v2 and FHIR (see
+[Chapter 7](07-CoreDataModel.md)). A ubiquitous language holds only **inside**
+a bounded context: across a whole region, one meaning per word is not
+achievable.
+
+### Subdomain
+
+**Problem.** Health is too big to analyse as one problem. A requirement such as
+"share the patient's record" touches identity, orders, results, documents,
+medicines and care plans at once, and analysis that starts there never
+finishes.
+
+**Pattern.** Split the **problem space** into subdomains, each a part of the
+business with its own experts and its own purpose, and classify each one:
+
+- **Core**: what the organisation exists to do, where it needs the most
+  care and its own expertise.
+- **Supporting**: needed for the core to work, specific to the business, but
+  not what distinguishes it.
+- **Generic**: needed by everyone and solved the same way everywhere. Buy or
+  reuse it; don't build it.
+
+**In health.** What is core depends on whose view it is. For a genomic
+laboratory service:
+
+| Subdomain | Type | Example |
+|---|---|---|
+| Genomic testing and interpretation | Core | Variant analysis and the genomic report |
+| Order management | Supporting | [Closed loops](#the-closed-loop), [order types](#who-raises-the-order-order-types), [reflex orders](#orders-the-laboratory-raises-reflex-orders) |
+| Specimen tracking | Supporting | [IHE SET](#following-the-specimen-ihe-specimen-event-tracking) and [GS1](10-TrackingTheWagons.md) |
+| Directory and routing | Supporting | [Which station takes which train](09-DirectoryServicesAndRouting.md) |
+| Patient identity | Generic | NHS Number, PDS, [IHE PIX](#patient-demographics-ihe-pix) |
+| Terminology | Generic | SNOMED CT, LOINC |
+| Messaging and document sharing | Generic | The [infrastructure](02-DistributedIntegrationPatterns.md) of Chapter 2 |
+{:.grid}
+
+For a GP practice the same laboratory testing is supporting, and the care of
+the patient is core. For a shared care record, documents are core. Each
+organisation should spend its effort on its own core, and reuse the generic
+subdomains that everyone else already has.
+
+**Subdomain and bounded context.** A subdomain is part of the **problem**; a
+bounded context is part of the **solution**. Ideally they line up one to one.
+In health they rarely do: one subdomain, such as pathology, is spread over many
+bounded contexts, every Trust's LIMS and EPR, each with its own model. That is
+why what crosses between them has to be agreed, as the next pattern describes.
+
+### Bounded Context
+
+**Problem.** A single model of health, used by every organisation and every
+system, is never finished. Every attempt to agree one grows until it stalls.
+
+**Pattern.** A [bounded context](https://martinfowler.com/bliki/BoundedContext.html)
+is the part of a large domain within which one model, and one ubiquitous
+language, holds. Instead of one model for everything, the domain is split into
+contexts, each with its own model, and they are joined at their boundaries.
+What is agreed between contexts is not their internal models but what crosses
+the boundary: a **Published Language** such as HL7 v2, FHIR or IHE XDS, with
+a translation at each edge (an **Anti-Corruption Layer**).
+
+**In health.**
+
+- **Organisations and services.** A GP practice, a screening programme, a
+  hospital and a laboratory each have their own system and their own model.
+  The hand-offs between them, drawn from the pathway, are the boundaries (see
+  [Chapter 3](03-ClinicalPathways.md)).
+- **IHE domains and HL7 v2 chapters** split health the same way: IT
+  Infrastructure, Laboratory, Radiology; patient administration, orders,
+  observation reporting, documents.
+- **Each loop in IHE LTW is a bounded context with its own data model.**
+  LAB-3, LAB-36 and LAB-5 all use `ORU_R01`, but they do not carry the same
+  content. Hospitals mostly asked for **report metadata plus a PDF**.
+  Laboratories and analytic pipelines exchange detailed, structured genomic
+  results. We did not have to invent this split. It was already present in IHE
+  LTW (see [several closed, related loops](#several-closed-related-loops)).
+
+**In practice.** In this handbook the translation at each boundary is the
+ROX's [Message Translator](06-ImplementationPatterns.md#2-message-translator-any-format-in-the-regional-standard-out).
+The rest of the Domain Driven Design vocabulary, aggregates, commands, domain
+events and read models, is in
+[Chapter 24: Domain Driven Design, the hidden bridge](24-InformaticsModels.md#3-domain-driven-design-the-hidden-bridge),
+and bounded contexts as data domains in
+[Chapter 19](19-DataEngineeringPatterns.md#1-domain-ownership-the-source-owns-the-data).
+
+### Anti-pattern: Big Ball of Mud
+
+**Problem.** A [Big Ball of Mud](http://www.laputan.org/mud/) (Brian Foote and
+Joseph Yoder, 1997) is a system with no recognisable structure: everything
+connected to everything, every boundary crossed, each fix adding to the tangle.
+Nobody can see the wood for the trees. It is rarely designed. It grows, one
+reasonable request at a time.
+
+**In health.** It is a big problem, and it is often hidden, because projects
+describe products, not structure (see
+[Chapter 2: the hidden infrastructure](02-DistributedIntegrationPatterns.md#the-hidden-infrastructure)).
+Three ways it grows:
+
+- **A message that grows into a report.** A discharge notification collects the
+  notes, then the diagnoses, then the medications, until an `ADT_A03` describes
+  the whole episode
+  ([Chapter 4: the discharge notification](04-CancerPathwaysAndStandards.md#an-example-the-discharge-notification)).
+- **Pairwise mappings.** Each new integration maps one supplier's HL7 v2 variant
+  to another's, inside the integration engine, until the engine holds hundreds
+  of bespoke transformations that nobody can change safely (see
+  [Background](#no-national-standard-for-diagnostics) above).
+- **One model for everything.** A shared care record or national data model that
+  tries to hold every item for every purpose has no boundaries, so every change
+  affects everyone.
+
+**The way out: look one up and two up.** The mud comes from analysing a
+requirement on its own. Looking at it **one up**, in its **clinical pathway**,
+shows which hand-offs exist, and so where the boundaries are: the
+notification belongs to the discharge process, and the discharge report is a
+different exchange. Looking **two up**, at the **patient and the practitioner**
+whose care spans many pathways, shows what is shared across them, such as
+identity, orders, reports and documents, and so which parts are generic and
+should be reused rather than rebuilt for each pathway. Then the strategic
+patterns keep it that way: [subdomains](#subdomain) to divide the problem,
+[bounded contexts](#bounded-context) to divide the solution, and a
+[ubiquitous language](#ubiquitous-language) within each. See
+[Chapter 4: why such a big pathway, so early](04-CancerPathwaysAndStandards.md#why-such-a-big-pathway-so-early).
 
 ## The closed loop
 
@@ -374,14 +563,11 @@ arrives.
 
 *Top: a report for our own order quotes our Order Placer Number and closes the order. Bottom: a report from another hospital, after an emergency admission there, arrives with no order of ours. It is matched to the patient only, by NHS Number, and reviewed by a clinician.*
 
-### Bounded contexts
+### Each loop is a bounded context
 
-Each loop is also a **bounded context**, in Domain Driven Design terms, with
-its own data model. LAB-3, LAB-36 and LAB-5 all use `ORU_R01`, but they do not
-carry the same content. Hospitals mostly asked for **report metadata plus a
-PDF**. Laboratories and analytic pipelines exchange detailed, structured
-genomic results. We did not have to invent this split. It was already present
-in IHE LTW.
+Each of these loops is also a [bounded context](#bounded-context), with its
+own data model: the same `ORU_R01` carries report metadata and a PDF to a
+hospital, and detailed genomic results between laboratories and pipelines.
 
 ## Imaging: where IHE RAD overlaps with IHE LTW
 
@@ -758,3 +944,6 @@ Notebooks that work through this chapter's ideas, shown with their saved outputs
 12. Microsoft Azure Architecture Center: [CQRS pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs) and [Materialized View pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/materialized-view)
 13. Xebia, [Domain Driven Design, part 3: read models](https://xebia.com/blog/domain-driven-design-part-3-read-models/)
 14. Eric Evans, *Domain-Driven Design* (2003), and Vaughn Vernon, *Implementing Domain-Driven Design* (2013)
+15. Martin Fowler, *Analysis Patterns: Reusable Object Models* (1997)
+16. Martin Fowler, [UbiquitousLanguage](https://martinfowler.com/bliki/UbiquitousLanguage.html) and [BoundedContext](https://martinfowler.com/bliki/BoundedContext.html)
+17. Brian Foote and Joseph Yoder, [Big Ball of Mud](http://www.laputan.org/mud/) (1997)
