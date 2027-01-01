@@ -264,8 +264,9 @@ Each result is an **archetype**: one clinical concept, defined once
 ([Chapter 25](25-InformaticsModels.md#archetypes)), as a FHIR profile or an openEHR archetype.
 The same holds in genomics, where the archetypes are variants, genotypes and their diagnostic and
 therapeutic implications, and in imaging, where they are findings, measurements, key images and
-the radiation dose. A specimen, a diagnosis or a laboratory result means the same thing wherever
-it is used.
+the radiation dose. Within a bounded context, a specimen or a laboratory result means the same thing
+wherever it is used; between contexts, what is shared is agreed in a data contract
+([Chapter 25](25-InformaticsModels.md#data-contracts)).
 
 | | Discrete results | Pathology reports |
 |---|---|---|

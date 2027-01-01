@@ -86,6 +86,8 @@ worth agreeing which meaning is in use before the conversation goes further.
 ## 2. Health informatics models: archetype, template, composition
 
 *To write: health informatics generally splits models into archetypes, templates and compositions.*
+Worked examples of all three are in [Chapter 26](26-OrderEntryForm.md) (pathology, genomics and
+imaging) and [Chapter 27](27-HealthRecordModels.md) (the patient summary and discharge report).
 
 ### Archetypes
 
@@ -102,7 +104,8 @@ histopathology synoptic report or an MDT outcome. It removes what isn't needed, 
 binds the remaining elements to terminology (SNOMED CT, LOINC). The same archetype is reused by many
 templates, so a specimen means the same thing on a request form and in a report.
 
-*To write: templates are mostly about data capture, such as an order entry form.*
+Templates are mostly about data capture: an order entry form ([Chapter 26](26-OrderEntryForm.md#1-order-entry-forms-templates)),
+or the forms a patient record is captured in ([Chapter 27](27-HealthRecordModels.md#1-capturing-the-record-templates)).
 
 openEHR templates also define forms, as FHIR Questionnaires do: see
 [Chapter 26](26-OrderEntryForm.md#from-paper-to-electronic-forms). How archetypes and templates fit a

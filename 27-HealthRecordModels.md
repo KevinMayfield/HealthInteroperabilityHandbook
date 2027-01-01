@@ -22,10 +22,9 @@ not one test, but **one stay in hospital**, or **the patient's essentials at any
 
 ![Health record informatics models: templates, archetypes and compositions for the discharge report and the patient summary](images/health-record-models.svg)
 
-In the language of [Chapter 5](05-ProcessModels.md#subdomain), diagnostics and the patient record
-are different **subdomains**, with their own experts and their own purpose. They share the same
-kinds of model, and many of the same archetypes: a diagnosis is the same concept in a pathology
-report, a discharge report and a patient summary.
+[Chapter 25](25-InformaticsModels.md#bounded-contexts) places the two in different bounded
+contexts: **diagnostic informatics** produces the reports, and **clinical informatics** holds the
+patient record, sending the orders and receiving the reports. Both use the same kinds of model.
 
 > **Railway analogy:** [Chapter 1: Depots and yards](01-DiagnosticRailNetwork.md#depots-and-yards-where-the-ugr-fits)
 
@@ -54,9 +53,17 @@ The two compositions in this chapter are built differently:
 ## 2. What the record holds (archetypes)
 
 The entries in both compositions are archetypes: problems and diagnoses (`Condition`),
-procedures, medicines, allergies and intolerances, immunisations, devices and care plans. Each is
-defined once and reused, so the same diagnosis travels from the pathology report into the
-discharge report and the patient summary without being redefined.
+procedures, medicines, allergies and intolerances, immunisations, devices and care plans.
+**Inside the patient record** they are shared: the discharge report and the patient summary use
+the same `Condition`, medicines and allergies, because both sit in clinical informatics.
+
+**Between diagnostics and the record**, they are not simply the same. A diagnostic report supplies
+evidence, such as a histology result or a genomic diagnostic implication; the clinician records
+the `Condition` in the EPR, linked back to that evidence. Each side keeps its own model, and what
+crosses is agreed in a data contract (see
+[Chapter 25: data contracts, Example 1](25-InformaticsModels.md#data-contracts)). A pathologist's
+diagnosis in a pathology report, such as a primary cancer condition, is the pathologist's
+evidence in the same way.
 
 Both also carry the **diagnostic results**: a results section that holds the diagnostic reports
 themselves (`DiagnosticReport`) and their results (`Observation`). This is where the two
@@ -124,76 +131,87 @@ structured data. Its **results** section uses the same `DiagnosticReport` and
 | **Structured entries** | Specimen, variants, findings, TNM stage | Diagnoses, procedures, medicines, allergies | Problems, allergies, medicines, procedures, devices |
 | **Diagnostic results** | The report itself | Significant medical test results section | Results section |
 
-The archetypes are shared across documents: a diagnosis is the same `Condition`
-in a cancer pathology report, a discharge report and a patient summary, and the
-discharge report and patient summary can both include the diagnostic report
-itself. That is the point of building every document on the same base and the
-same archetypes.
+Inside the record, the discharge report and the patient summary share the same archetypes, and
+both can include the diagnostic report itself, by reference. Between the diagnostic reports and
+the record, what is shared is agreed at the boundary, as [above](#2-what-the-record-holds-archetypes).
 
 ## 4. A cancer record: the start of the analysis
 
 <div class="alert alert-warning" role="alert">
-<b>Early analysis.</b> This section is a starting point, not a model. It shows which parts of a
-cancer record already have an operational model, and which don't yet.
+<b>Early analysis.</b> This section is a starting point, not a model: the first step of finding
+the domains, subdomains and bounded contexts of a cancer record.
 </div>
 
-A cancer record brings Chapters 26 and 27 together. The diagnosis, stage and tumour markers come
-from pathology, imaging and genomics; the patient, the treatments and the outcomes belong
-to the patient record. Internationally this is modelled by
+A cancer record brings Chapters 26 and 27 together: the diagnosis, stage and tumour markers from
+the diagnostic services, and the patient, treatments and outcomes from the clinical teams.
+Internationally this is modelled by
 [mCODE](https://build.fhir.org/ig/HL7/fhir-mCODE-ig/) (minimal Common Oncology Data Elements,
-HL7 US, version 4.0.0, STU4), which organises around 40 FHIR profiles into six groups. mCODE
-notes the groups are for teaching only. They make a useful first map:
+HL7 US, version 4.0.0, STU4), which organises around 40 FHIR profiles into six groups: patient
+information, disease characterisation, health assessment, genomics, treatments and outcomes.
 
-![A cancer record in mCODE's six groups, coloured by where an operational model exists today: genomics in the NW Genomics IG; patient information and disease characterisation in the Cancer Pathway proof of concept; health assessment, treatments and outcomes with no operational model yet; imaging has no model](images/cancer-record-groups.svg)
+**Neither source is split by domain.** mCODE says its groups are for teaching only. The
+[Cancer Pathway](https://kevinmayfield.github.io/CancerPathway/en/index.html) proof of concept
+collates what is known about the pathway for analysis: screening, imaging, pathology, genomics, the
+MDT, palliative care and patient-reported outcomes, in one guide. Both are the **input** to the
+analysis. Neither is a set of bounded contexts.
 
-| mCODE group | Contents (short) | Where it comes from | Operational model today |
-|---|---|---|---|
-| **Patient information** | Cancer patient, specimen | Patient administration; the order | The core wagons ([Chapter 8](08-CoreDataModel.md)) |
-| **Disease characterisation** | Primary and secondary cancer condition, histology, grade, tumour markers, TNM stage | Pathology (pathological stage); imaging (clinical stage); the MDT (integrated stage) | Pathology: the [Cancer Pathway](https://kevinmayfield.github.io/CancerPathway/en/index.html) proof of concept, which already uses mCODE-style profiles for histology, grade, tumour markers and TNM. Imaging: none |
-| **Genomics** | Genomic report, variants, region studied, diagnostic and therapeutic implications | The genomic laboratory | The [NW Genomics Implementation Guide](https://nw-gmsa.github.io/en/), following HL7 Genomics Reporting |
-| **Health assessment** | Performance status, comorbidities, vital signs, laboratory results | The clinical team; pathology discrete results | Laboratory results ([Chapter 26](26-OrderEntryForm.md#pathology-discrete-results-structured-from-the-start)); the rest none |
-| **Treatments** | Systemic therapy, surgery, radiotherapy | The treating teams | None |
-| **Outcomes** | Disease status, tumour, tumour size | Follow-up, often imaging | None |
+### Re-cutting by who owns the data
+
+The first step is to ask, for each item, which service produces it and owns it: its
+[bounded context](25-InformaticsModels.md#bounded-contexts). The diagram keeps mCODE's groups,
+and colours each item by its candidate owner:
+
+![mCODE's six groups, with each item coloured by the bounded context that owns it: pathology, imaging, genomics, the clinical team and MDT, the treating teams, or patient administration. Only genomics has an operational model today](images/cancer-record-groups.svg)
+
+| Candidate bounded context | Items (from mCODE's groups) | Operational plane model today |
+|---|---|---|
+| **Pathology laboratory** | Specimen, histology and grade, pathological TNM, tumour markers (immunohistochemistry), laboratory results | None. The content is collated in the Cancer Pathway proof of concept, with COSD Pathology as its requirements source; the producer side has no NHS owner ([Chapter 28, R18](28-InformaticsIssues.md#recommendations)) |
+| **Imaging** | Clinical TNM, imaging findings, tumour size and response | None; no Imaging Report is specified for NIR yet ([Chapter 16](16-EUReportsAndSPR.md#one-pattern-three-reports)) |
+| **Genomic laboratory** | Genomic report, variants, region studied, diagnostic and therapeutic implications, tumour mutation burden, microsatellite instability | The [NW Genomics Implementation Guide](https://nw-gmsa.github.io/en/) |
+| **Clinical team and MDT** | Cancer condition (the diagnosis), integrated stage, performance status, comorbidities, vital signs, disease status | None beyond the EPR |
+| **Treating teams** | Systemic anti-cancer therapy, surgery, radiotherapy | None |
+| **Patient administration** (generic) | The patient, date of death | The core wagons ([Chapter 8](08-CoreDataModel.md)) and the national patient demographics |
 {:.grid}
+
+**One mCODE concept can span several contexts.** Stage is the clearest example: the pathological
+stage comes from pathology, the clinical stage from imaging, and the integrated stage from the MDT.
+mCODE's disease characterisation group holds all three; in the operational plane each has its own
+owner, and the MDT's decision uses the other two as evidence. The same is true of the cancer
+condition itself, as [section 2](#2-what-the-record-holds-archetypes) describes.
 
 **Europe has a conceptual model, not yet a FHIR one.** The
 [HL7 Europe Common Cancer Model](https://build.fhir.org/ig/hl7-eu/cancer-common/) (1.0.0 ballot)
 describes the cancer journey as evidence collected, assessed and acted on, in a loop, with new
 records at each time point rather than updates. Its FHIR mapping is still to be done, and its
 first release leaves out genomics and the treatment plan. The Cancer Pathway proof of concept
-[maps the pathology report to it](https://kevinmayfield.github.io/CancerPathway/en/CancerPathway.html#hl7-europe-common-cancer-model).
+[maps the pathology content to it](https://kevinmayfield.github.io/CancerPathway/en/CancerPathway.html#hl7-europe-common-cancer-model).
 
-### One operational plane per diagnostic domain
+### One operational plane per bounded context
 
-The NW Genomics Implementation Guide is a model of the **operational plane** for genomics: the
-orders, results and reports exchanged while the patient is on the pathway, not the copies used
-later for analysis ([Chapter 20: the great divide of data](20-DataEngineeringPatterns.md#the-great-divide-of-data)).
-Pathology and imaging need the same:
+The NW Genomics Implementation Guide is a model of the **operational plane** for one bounded
+context, the genomic laboratory: the orders, results and reports exchanged while the patient is on
+the pathway, not the copies used later for analysis
+([Chapter 20: the great divide of data](20-DataEngineeringPatterns.md#the-great-divide-of-data)).
+Pathology and imaging need the same, and so, in time, do the clinical and treating teams.
 
-| Domain | Operational plane model | Status |
-|---|---|---|
-| Genomics | NW Genomics Implementation Guide | Regional, in use |
-| Pathology | Cancer Pathway proof of concept (the Cancer Pathology Report); the producer side has no NHS owner ([Chapter 28, R18](28-InformaticsIssues.md#recommendations)) | Proof of concept |
-| Imaging | None; no Imaging Report is specified for NIR yet ([Chapter 16](16-EUReportsAndSPR.md#one-pattern-three-reports)) | Gap |
-{:.grid}
-
-This follows [Domain Driven Design](05-ProcessModels.md#bounded-context) and
-[Data Mesh](20-DataEngineeringPatterns.md#1-domain-ownership-the-source-owns-the-data): each
-diagnostic domain is a bounded context, and **the source owns its data**. Genomics, pathology and
-imaging each define their own operational model, and a cancer record is assembled from them
-rather than designed as one model for everything, which would
-[boil the ocean](05-ProcessModels.md#anti-pattern-boil-the-ocean). Over time, each domain's
-concepts settle into **archetypes**, defined once and reused, and each domain publishes them as
+This follows [Domain Driven Design](25-InformaticsModels.md#bounded-contexts) and
+[Data Mesh](20-DataEngineeringPatterns.md#1-domain-ownership-the-source-owns-the-data): **the
+source owns its data**. Each context defines its own operational model, and a cancer record is
+assembled from them rather than designed as one model for everything, which would
+[boil the ocean](05-ProcessModels.md#anti-pattern-boil-the-ocean). Over time, each context's
+concepts settle into **archetypes**, defined once and reused, and each context publishes them as
 **data products** to a contract
 ([Chapter 20: data as a product](20-DataEngineeringPatterns.md#2-data-as-a-product-published-to-a-contract)).
 
-**The data products are archetypes, not compositions.** A cancer stage, a variant or a histology
-result is a data product; a pathology report, a discharge report or a patient summary is not. The
-compositions are **views**: documents assembled from the archetypes for a reader at a point in
-time, in the same way a patient summary is assembled from the record. Treating a document as the
-data product would tie every consumer to one report's layout and date. The analytical plane (NDRS
-and COSD) and operational management (FDP Cancer 360) read the archetypes, not copies re-keyed
-from documents for each purpose.
+**The data products are archetypes, not compositions.** A stage, a variant or a histology result
+is a data product; a pathology report, a discharge report or a patient summary is not. A
+composition is a **read model**
+([Chapter 25: mapping the three views](25-InformaticsModels.md#mapping-the-three-views)): a
+document assembled from the archetypes for a reader at a point in time, in the same way a patient
+summary is assembled from the record. Treating a document as the data product would tie every
+consumer to one report's layout and date. The analytical plane (NDRS and COSD) and operational
+management (FDP Cancer 360) read the archetypes, not copies re-keyed from documents for each
+purpose.
 
 ## Summary
 
@@ -205,10 +223,10 @@ from documents for each purpose.
   diagnostic report, a discharge report and a patient summary.
 - The diagnostic reports reappear in the record's results sections, referenced rather than
   copied.
-- A cancer record spans both chapters. mCODE's groups give a first map: genomics has an
-  operational model, pathology a proof of concept, and imaging, treatments and outcomes none yet.
-  Each domain owns its operational plane model, and over time publishes archetypes, not
-  compositions, as data products.
+- A cancer record spans both chapters. mCODE's groups and the Cancer Pathway proof of concept
+  are the input to the analysis, not bounded contexts. Re-cut by owner, only the genomic
+  laboratory has an operational plane model today. Each context owns its model, and over time
+  publishes archetypes, not compositions, as data products.
 - In England, discharge summaries are defined as FHIR Documents by NHS England's Transfer of Care
   specifications, but many are still sent in other formats. A patient summary is believed to be in
   progress for the Single Patient Record.
