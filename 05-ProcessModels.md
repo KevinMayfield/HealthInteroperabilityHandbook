@@ -21,8 +21,11 @@ same shape in pathology, genomics, imaging and clinical referrals.
 
 The chapter starts with three patterns from Domain Driven Design that frame all
 the others, **Ubiquitous Language**, **Subdomain** and **Bounded Context**, and
-the anti-pattern they guard against, the **Big Ball of Mud**. The rest are the
-patterns of orders and reports. That
+the anti-pattern they guard against, the **Big Ball of Mud**. Three subdomains
+then show the strategic patterns at work, each standardised by a family of IHE
+integration profiles: **orders and reports**, **patient administration** and
+**cross-enterprise document sharing**. The process patterns of orders and
+reports, such as reflex and sub-contracted orders, sit inside the first. That
 process is modelled by **IHE Laboratory Testing Workflow (LTW)**, for
 pathology and genomics, and its radiology equivalent. What travels in each
 message, the patient, the encounter, the order and the report, is the
@@ -49,6 +52,7 @@ data sections are in chapter 7.
 | **Subdomain** | Health is too big to analyse as one problem | [Subdomain](#subdomain) |
 | **Bounded Context** | One model can't cover the whole of health | [Bounded Context](#bounded-context) |
 | **Big Ball of Mud** (anti-pattern) | Nobody can see the wood for the trees | [Big Ball of Mud](#anti-pattern-big-ball-of-mud) |
+| | ***Orders and reports*** | [IHE LTW, ILW, SET and RAD SWF](#orders-and-reports-ihe-ltw-ilw-set-and-rad-scheduled-workflow) |
 | **Closed loop** | How does a report find its way back to the order? | [The closed loop](#the-closed-loop) |
 | **Several related loops** | Work passes from laboratory to laboratory and to analysers | [Several closed, related loops](#several-closed-related-loops) |
 | **Order types** | Who raised this order, and what is it based on? | [Order types](#who-raises-the-order-order-types) |
@@ -58,6 +62,11 @@ data sections are in chapter 7.
 | **Order group** | Tests ordered together | [The Placer Group Number](#tests-ordered-together-the-placer-group-number) |
 | **Spell** | Many orders in one stay | [One spell, many orders](#one-spell-many-orders) |
 | **Unsolicited report** | A report arrives with no order of ours | [Unsolicited reports](#reports-nobody-ordered-unsolicited-reports) |
+| | ***Patient administration*** | [IHE PIX, PDQ and PAM](#patient-administration-ihe-pix-pdq-and-pam) |
+| **Patient identity feed** | Every system must hear when a patient is registered or changes | [IHE PIX](#patient-demographics-ihe-pix) |
+| **Encounter events** | Every system must know the patient's current spell and location | [IHE PAM](#admissions-transfers-and-discharges-ihe-pam) |
+| | ***Cross-enterprise document sharing*** | [IHE XDS, XCA and MHD](#cross-enterprise-document-sharing-ihe-xds-xca-and-mhd) |
+| **Publish, find and retrieve** | A report is needed by people outside the loop that produced it | [Publish once, find and retrieve](#publish-once-find-and-retrieve) |
 | **Process and data branches** | Workflow and information requirements pull towards different standards | [Process and data: two branches](#process-and-data-two-branches) |
 {:.grid}
 
@@ -252,7 +261,37 @@ patterns keep it that way: [subdomains](#subdomain) to divide the problem,
 [ubiquitous language](#ubiquitous-language) within each. See
 [Chapter 4: why such a big pathway, so early](04-CancerPathwaysAndStandards.md#why-such-a-big-pathway-so-early).
 
-## The closed loop
+### Three subdomains, standardised by IHE
+
+The rest of this chapter is three worked examples of the strategic patterns.
+Each is a **subdomain**. IHE has already split each one into **bounded
+contexts**, which it calls actors, and given it a **Published Language**: a
+family of integration profiles, each defining the actors and the transactions
+between them.
+
+| Subdomain | Type | Bounded contexts (IHE actors) | Published Language (IHE profiles) | Built in |
+|---|---|---|---|---|
+| [Orders and reports](#orders-and-reports-ihe-ltw-ilw-set-and-rad-scheduled-workflow) | Supporting | Order Placer, Order Filler, Automation Manager, Specimen Event Tracker | LTW, ILW, SET (PaLM); Scheduled Workflow (RAD) | [Part 2](06-ImplementationPatterns.md) |
+| [Patient administration](#patient-administration-ihe-pix-pdq-and-pam) | Generic | Patient Identity Source, PIX Manager, PIX Consumer, Patient Encounter Supplier and Consumer | PIX, PDQ, PAM (ITI) | [Chapter 7: the patient wagon](07-CoreDataModel.md#the-patient-wagon) |
+| [Cross-enterprise document sharing](#cross-enterprise-document-sharing-ihe-xds-xca-and-mhd) | Generic | Document Source, Document Registry, Document Repository, Document Consumer | XDS, XCA, MHD (ITI); XDS-I, XCA-I (RAD) | [Chapter 17](17-DocumentAndDataSharingInfrastructure.md) |
+{:.grid}
+
+In IHE's own terms a *Technical Framework* is a whole domain, such as IT
+Infrastructure (ITI), Pathology and Laboratory Medicine (PaLM) or Radiology
+(RAD). The profiles above are parts of those frameworks, not frameworks in
+their own right.
+
+## Orders and reports: IHE LTW, ILW, SET and RAD Scheduled Workflow
+
+| | |
+|---|---|
+| **Subdomain** | Order management: **supporting**. The testing is core to the laboratory; getting the order in and the report back is what supports it. |
+| **Bounded contexts** | Order Placer (the requester's EPR), Order Filler (the laboratory's LIMS or the RIS), Automation Manager (analysers, pipelines), Specimen Event Tracker |
+| **Published Language** | IHE PaLM [Laboratory Testing Workflow (LTW)](https://wiki.ihe.net/index.php/Laboratory_Testing_Workflow), Inter-Laboratory Workflow (ILW) and Specimen Event Tracking (SET); IHE RAD Scheduled Workflow.b. HL7 v2.5.1 `OML_O21` and `ORU_R01`; FHIR `ServiceRequest`, `Task` and `DiagnosticReport` |
+| **Process patterns inside it** | Closed loop, related loops, order types, reflex and sub-contracted orders, specimen tracking, order group, spell, unsolicited report |
+{:.grid}
+
+### The closed loop
 
 Inside an NHS Trust, a diagnostic test is a **closed loop**. The order goes
 out, and the report comes back to whoever asked for it, matched to the
@@ -287,7 +326,7 @@ workflow definition:
 The same pattern applies to pathology, genomics and imaging, and to clinical
 referrals: see [Chapter 4: the same bricks, a bigger build](04-CancerPathwaysAndStandards.md#the-same-bricks-a-bigger-build).
 
-## A process model, mapped to IHE LTW
+### A process model, mapped to IHE LTW
 
 We started from the clinical workflow, not from a message format. With the
 Trusts and laboratories we documented each use case as a process: who asks
@@ -349,7 +388,7 @@ orders and reports to a single **Electronic Patient Record (EPR)**, and an Order
 In the BPMN diagrams a data store (a cylinder) under a task shows the system the Order or Report is
 written to, and what it keeps.
 
-## Several closed, related loops
+### Several closed, related loops
 
 We then checked the IHE LTW interaction models against our use cases. They
 matched. In particular, LTW, with its companion profile ILW for work between
@@ -376,7 +415,7 @@ for it, using the Placer and Filler Order Numbers. The loops are related: a
 sub-contracted or work order is a child of the hospital's order, linked
 through the Filler Order Number.
 
-### Who raises the order: order types
+#### Who raises the order: order types
 
 Laboratories also raise orders of their own, and IHE LTW gives each kind its
 own transaction. In FHIR we tell them apart with `ServiceRequest.intent`; each
@@ -390,7 +429,7 @@ Number (see [Chapter 7: the service request wagon](07-CoreDataModel.md#the-servi
 | Reflex order | `reflex-order` | ILW LAB-35, or internal | The report or result that triggered it |
 | Work order | `instance-order` | LAB-4 | The laboratory order |
 
-### Orders the laboratory raises: reflex orders
+#### Orders the laboratory raises: reflex orders
 
 A **reflex order** is the one most often missed. The laboratory sees a result
 that needs following up, such as a tumour biopsy that needs a genomic panel,
@@ -417,7 +456,7 @@ case. The NW Genomics Implementation Guide describes the process as a FHIR workf
 *Reflex Order as BPMN, generated from the PlanDefinition: one lane per actor and a task per action. The BPMN 2.0 file, [PlanDefinition-ReflexOrder.bpmn](images/PlanDefinition-ReflexOrder.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-ReflexOrder&from=05-ProcessModels.html) to view and edit it in your browser.*
 
 
-### Work sent to another laboratory: sub-contracted orders
+#### Work sent to another laboratory: sub-contracted orders
 
 Sometimes the laboratory that receives the order doesn't do all of the work
 itself. It sends the test, or part of it, to another laboratory: one with the
@@ -466,7 +505,7 @@ for the current flows, and
 [Chapter 26: the same pathway at local level](26-InformaticsIssues.md#the-same-pathway-at-local-level)
 for where ILW sits alongside LTW.
 
-### Following the specimen: IHE Specimen Event Tracking
+#### Following the specimen: IHE Specimen Event Tracking
 
 The order and the specimen travel by different routes. The order goes electronically, ahead of the
 specimen, behind it, or not at all; the specimen is collected, packaged, shipped and received at the
@@ -492,7 +531,7 @@ page, and as a FHIR workflow definition:
 *Specimen Transportation and Management as BPMN, generated from the PlanDefinition: one lane per actor and a
 task per action. The BPMN 2.0 file, [PlanDefinition-SpecimenEventTracking.bpmn](images/PlanDefinition-SpecimenEventTracking.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-SpecimenEventTracking&from=05-ProcessModels.html) to view and edit it in your browser.*
 
-### Tests ordered together: the Placer Group Number
+#### Tests ordered together: the Placer Group Number
 
 A clinician rarely asks for one test at a time. A set of blood tests (a full
 blood count, urea and electrolytes, liver function) is requested together,
@@ -524,7 +563,7 @@ several reports, such as an early report on a targetable variant and a later
 full panel report, which the group number keeps together. See
 [Chapter 26, 1.6: Order Group Number](26-InformaticsIssues.md#16-order-group-number).
 
-### One spell, many orders
+#### One spell, many orders
 
 It is the identifier that brings reports from **different diagnostic
 services** together. A suspected cancer work-up may need a CT scan, a biopsy
@@ -541,7 +580,7 @@ unrelated one.
 The spell number itself, and how it is carried in HL7 v2 and FHIR, is in
 [Chapter 7: the encounter wagon](07-CoreDataModel.md#the-encounter-wagon).
 
-### Reports nobody ordered: unsolicited reports
+#### Reports nobody ordered: unsolicited reports
 
 If a report comes back without it, the report is **unsolicited**. The
 hospital can file it against the patient, but it can't tell which order it
@@ -563,13 +602,13 @@ arrives.
 
 *Top: a report for our own order quotes our Order Placer Number and closes the order. Bottom: a report from another hospital, after an emergency admission there, arrives with no order of ours. It is matched to the patient only, by NHS Number, and reviewed by a clinician.*
 
-### Each loop is a bounded context
+#### Each loop is a bounded context
 
 Each of these loops is also a [bounded context](#bounded-context), with its
 own data model: the same `ORU_R01` carries report metadata and a PDF to a
 hospital, and detailed genomic results between laboratories and pipelines.
 
-## Imaging: where IHE RAD overlaps with IHE LTW
+### Imaging: where IHE RAD overlaps with IHE LTW
 
 Radiology's equivalent of IHE LTW is IHE Radiology **Scheduled Workflow.b (SWF.b)**. The two profiles share
 the order loop between the person asking for the test (Order Placer) and the department doing it (Order
@@ -577,7 +616,7 @@ Filler). They differ inside the department, and in how the results are held and 
 
 | Interaction | IHE LTW (pathology, genomics) | IHE RAD (radiology) | Overlap |
 | --- | --- | --- | --- |
-| Patient registration and updates | Carried in each order (`PID`, `PV1`); see [IHE PIX and PAM](#the-patient-and-the-encounter-ihe-pix-and-pam) | RAD-1 Patient Registration, RAD-12 Patient Update (`ADT`) | Same patient and encounter foundation |
+| Patient registration and updates | Carried in each order (`PID`, `PV1`); see [IHE PIX and PAM](#patient-administration-ihe-pix-pdq-and-pam) | RAD-1 Patient Registration, RAD-12 Patient Update (`ADT`) | Same patient and encounter foundation |
 | Order from the requester | LAB-1 Placer Order Management (`OML_O21`) | RAD-2 Placer Order Management (`OMG_O19`) | **Same pattern**: create, cancel or change an order (`ORC-1` order control), with the Order Placer Number |
 | Order from the department | LAB-2 Filler Order Management | RAD-3 Filler Order Management | **Same pattern**: the department creates or changes the order on its side, with the Order Filler Number |
 | Work inside the department | LAB-4 Work Order Management, LAB-5 Test Results Management (analysers, pipelines) | RAD-4 Procedure Scheduled, RAD-13 Procedure Update, RAD-5 Query Modality Worklist (modalities, DICOM) | Different: specific to each department |
@@ -595,7 +634,14 @@ opportunity](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/PathologyToG
 
 RAD transaction titles are from the IHE Radiology Technical Framework, Volume 2, Rev. 23.0 (2025-08-08).
 
-## The patient and the encounter: IHE PIX and PAM
+## Patient administration: IHE PIX, PDQ and PAM
+
+| | |
+|---|---|
+| **Subdomain** | Patient identity and encounter: **generic**. Every organisation needs it, and it is solved the same way everywhere. |
+| **Bounded contexts** | Patient Identity Source (the PAS or EPR), PIX Manager (a master patient index or the integration engine), PIX Consumer (LIMS, RIS, pharmacy), Patient Encounter Supplier and Consumer |
+| **Published Language** | IHE ITI Patient Identifier Cross-referencing (PIX), Patient Demographics Query (PDQ) and Patient Administration Management (PAM). HL7 v2 `ADT`; FHIR `Patient` and `Encounter` (PIXm, PDQm, PMIR). Nationally, the NHS Number and PDS |
+{:.grid}
 
 Every order and report is about a patient, and usually belongs to an encounter, such as a hospital spell.
 Both are recorded centrally, on the hospital PAS or EPR, and every other system that holds the patient
@@ -652,6 +698,61 @@ The NW Genomics Implementation Guide describes this as a FHIR workflow definitio
 *Admissions, transfers and discharges as BPMN, generated from the PlanDefinition. The GP system and social
 care are dashed: they receive the events only when they are on the patient's pathway. The BPMN 2.0 file,
 [PlanDefinition-PatientEncounterManagement.bpmn](images/PlanDefinition-PatientEncounterManagement.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-PatientEncounterManagement&from=05-ProcessModels.html) to view and edit it in your browser.*
+
+## Cross-enterprise document sharing: IHE XDS, XCA and MHD
+
+| | |
+|---|---|
+| **Subdomain** | Document sharing: **generic**. Core to a shared care record; for everyone else, a service to reuse. |
+| **Bounded contexts** | Document Source (the EPR, LIMS or RIS that produced the document), Document Registry (the index), Document Repository (the store), Document Consumer (anyone permitted to read it) |
+| **Published Language** | IHE ITI Cross-Enterprise Document Sharing (XDS.b), Cross-Community Access (XCA) and Mobile access to Health Documents (MHD); IHE RAD XDS-I.b and XCA-I for imaging |
+{:.grid}
+
+### Publish once, find and retrieve
+
+**Problem.** A closed loop sends the report back to whoever asked for it. But
+a patient's other practitioners, on other pathways and in other organisations,
+need it too: the **two up** view of [Chapter 4](04-CancerPathwaysAndStandards.md#why-such-a-big-pathway-so-early).
+Sending every report to everyone who might need it is pairwise integration
+again, and a step towards the [Big Ball of Mud](#anti-pattern-big-ball-of-mud).
+
+**Pattern.** The organisation that produced the document **publishes it
+once**, with metadata, to a shared index. Anyone permitted **finds** it by
+querying the index, and **retrieves** it from where it is kept. There is no
+order and no loop to close. The unit is the **document**, and what makes it
+findable is its **metadata**: the patient, the type of document, the author
+and organisation, the date and the clinical event.
+
+| Step | XDS.b (one community) | XCA (across communities) | MHD (FHIR API) |
+|---|---|---|---|
+| Publish | Provide and Register Document Set (`ITI-41`); Register (`ITI-42`) | Each community publishes locally | Provide Document Bundle (`ITI-65`) |
+| Find | Registry Stored Query (`ITI-18`) | Cross Gateway Query (`ITI-38`) | Find Document References (`ITI-67`) |
+| Retrieve | Retrieve Document Set (`ITI-43`) | Cross Gateway Retrieve (`ITI-39`) | Retrieve Document (`ITI-68`) |
+{:.grid}
+
+**The strategic patterns at work.**
+
+- **Ubiquitous Language.** An XDS **affinity domain** agrees the metadata code
+  sets, such as document types and care settings, so that a query means the
+  same thing to every source and consumer. Without it, a document is stored but
+  can't be found.
+- **Bounded Context.** Each Document Source keeps its own model; only the
+  document and its metadata cross the boundary. The content can be a PDF or a
+  structured document, such as an HL7 Europe Laboratory Report
+  ([Chapter 15](15-EUReportsAndSPR.md)).
+- **Subdomain.** One registry per community, joined across communities by XCA,
+  rather than a new index for each pathway.
+
+**Relationship to orders and reports.** The two subdomains meet at the report.
+The LAB-3 report closes the requester's loop; the same report, published as a
+document, is shared with the rest of the care team. The imaging row of the
+[RAD and LTW comparison](#imaging-where-ihe-rad-overlaps-with-ihe-ltw) shows
+the same split.
+
+The infrastructure that implements it, Enterprise Document Sharing,
+Cross-Community Document Sharing and the Health Information Exchange, is in
+[Chapter 17](17-DocumentAndDataSharingInfrastructure.md#enterprise-document-sharing), and
+how shared care records use it in [Chapter 13](13-SharedCareRecordsAndSPR.md).
 
 ## Process and data: two branches
 
@@ -938,7 +1039,7 @@ Notebooks that work through this chapter's ideas, shown with their saved outputs
 6. [FHIR Subscriptions R5 Backport](https://hl7.org/fhir/uv/subscriptions-backport/)
 7. [HL7 Australia AU eRequesting Implementation Guide](https://build.fhir.org/ig/hl7au/au-fhir-erequesting/)
 8. [HL7 FHIR Genomics Reporting](https://build.fhir.org/ig/HL7/genomics-reporting/index.html) and the [HL7 v2.5.1 Laboratory Results Interface (LRI)](http://www.hl7.org/implement/standards/product_brief.cfm?product_id=279)
-9. [IHE Mobile access to Health Documents (MHD)](https://profiles.ihe.net/ITI/MHD/)
+9. [IHE Mobile access to Health Documents (MHD)](https://profiles.ihe.net/ITI/MHD/), and the IHE IT Infrastructure Technical Framework for [XDS.b and XCA](https://profiles.ihe.net/ITI/TF/Volume1/index.html), PIX, PDQ and PAM
 10. Martin Fowler, [What do you mean by "Event-Driven"?](https://martinfowler.com/articles/201701-event-driven.html) (event-carried state transfer)
 11. Gregor Hohpe and Bobby Woolf, *Enterprise Integration Patterns* (2003): [Wire Tap](https://www.enterpriseintegrationpatterns.com/patterns/messaging/WireTap.html) and [Aggregator](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Aggregator.html)
 12. Microsoft Azure Architecture Center: [CQRS pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs) and [Materialized View pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/materialized-view)
