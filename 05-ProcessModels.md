@@ -65,6 +65,7 @@ data sections are in chapter 8.
 | **Bounded Context** | One model can't cover the whole of health | [Bounded Context](#bounded-context) |
 | **Big Ball of Mud** (anti-pattern) | Nobody can see the wood for the trees | [Big Ball of Mud](#anti-pattern-big-ball-of-mud) |
 | **Boil the Ocean** (anti-pattern) | One team tries to solve everything at once | [Boil the Ocean](#anti-pattern-boil-the-ocean) |
+| **Out of Context** (anti-pattern) | A standard set from the centre, without the pathway or the patterns already shared along it | [Out of Context](#anti-pattern-out-of-context) |
 | | ***Orders and reports*** | [IHE LTW, ILW, SET and RAD SWF](#orders-and-reports-ihe-ltw-ilw-set-and-rad-scheduled-workflow) |
 | **Closed loop** | How does a report find its way back to the order? | [The closed loop](#the-closed-loop) |
 | **Several related loops** | Work passes from laboratory to laboratory and to analysers | [Several closed, related loops](#several-closed-related-loops) |
@@ -126,9 +127,10 @@ and several LIMS.
 Before any order or report, three patterns from Eric Evans's *Domain-Driven
 Design* (2003) decide how the analysis is divided up and how it is written
 down. They are **strategic** patterns: they apply to the whole network, not to
-one message. Together they guard against the two most common anti-patterns in
-health software, the [Big Ball of Mud](#anti-pattern-big-ball-of-mud) and
-[Boil the Ocean](#anti-pattern-boil-the-ocean).
+one message. Together they guard against three common anti-patterns in
+health software: the [Big Ball of Mud](#anti-pattern-big-ball-of-mud),
+[Boil the Ocean](#anti-pattern-boil-the-ocean) and
+[Out of Context](#anti-pattern-out-of-context).
 
 ### Ubiquitous Language
 
@@ -321,6 +323,63 @@ health into domains rather than modelling it all at once (see
 ![Boil the Ocean: one team and one model for everything, or the boundaries found once so each team delivers its own context](images/ddd-boil-the-ocean.svg)
 
 *Boil the Ocean: one team and one model for everything, or the boundaries found once so each team delivers its own context.*
+
+### Anti-pattern: Out of Context
+
+**Problem.** A design that was right in one place, for its reasons, is set as
+the standard for places where those reasons don't hold. *Software Architecture:
+The Hard Parts* calls this the
+[out-of-context trap](00-Introduction.md#second-law-why-is-more-important-than-how).
+Within a single team it shows up as a design that looks right in isolation
+([Chapter 3](03-ClinicalProcess.md#own-task-one-up-two-up)). As an
+anti-pattern of the whole network, it is a standard set from the centre for a
+pathway the centre doesn't see.
+
+**In health.** It often occurs in central NHS bodies. A national programme
+reasonably sees itself as setting the standard, and for its own service it
+does. But by [Conway's law](08-CoreDataModel.md#from-a-local-standard-to-a-shared-one),
+what it designs mirrors its own structure: national services are commissioned
+and designed service by service
+([Chapter 28, 2.5](28-InformaticsIssues.md#25-national-services-are-designed-service-by-service)).
+The clinical pathway crosses those services, and the organisations seen as
+**subordinate**, Trusts and regional diagnostic services, are where it is
+actually joined up. They have usually already converged on common patterns:
+HL7 v2 orders and results, the closed loop of placer and filler, integration
+engines, and the IHE profiles in this chapter. A national standard set without
+that context can be right for its service and still cut across the pathway:
+
+- **A pattern for one service becomes the pattern for every service.** A
+  national API designed for one service is applied to the next, with a
+  different model and interaction style each time
+  ([Introduction](00-Introduction.md#second-law-why-is-more-important-than-how)).
+- **The standard assumes capabilities the pathway doesn't have.** National FHIR
+  services assume a Trust can present a FHIR API, while most Trust systems
+  still send and receive HL7 v2, so a facade has to be built, often separately
+  in each Trust
+  ([Chapter 28, 2.3](28-InformaticsIssues.md#23-the-cost-falls-on-nhs-trusts-not-suppliers)).
+- **The patterns below are not reused.** Orders, reports and identifiers that
+  Trusts and regional services already handle in common ways are modelled
+  again, differently, for each national service.
+
+This is no one's fault. A national programme is funded and governed for its
+own service, not for the pathway, so it is in the same position as the
+application team in [Boil the Ocean](#anti-pattern-boil-the-ocean): it can't
+be expected to see everything. The difference is that its decisions bind
+everyone else.
+
+**The way out: look across and down, as well as up.** Before setting a
+standard, look **one up** at the clinical pathway the service is part of, and
+**across and down** at the patterns the organisations on that pathway already
+share, and start from those: many are already a
+[Published Language](#five-subdomains-standardised-by-ihe-and-hl7) in IHE and
+HL7. Where no organisation spans the pathway, Conway's law suggests the fix is
+organisational as well as technical: an **inverse Conway manoeuvre**, giving
+someone the remit for the pathway, not just the service (see
+[Chapter 6: delivery in the NHS](06-Delivery.md#delivery-in-the-nhs-a-big-ball-of-mud)).
+
+![Out of Context: a standard set from the centre, service by service, cutting across the patterns already shared along the pathway; and the way out, a standard that starts from those patterns](images/ddd-out-of-context.svg)
+
+*Out of Context: a standard set from the centre, service by service, cutting across the patterns already shared along the pathway; and the way out, a standard that starts from those patterns.*
 
 ### Five subdomains, standardised by IHE and HL7
 
