@@ -240,6 +240,8 @@ can't order electronically; and EPRs and LIMS connected to the Central Broker
   their reports, can use the Central Broker, connected through the message broker, the one place
   NW Genomics' LIMS meet the outside world.
 
+![Adding GOMS: Requesters in the region with order comms send orders directly to the message broker and the LIMS, not via the Central Broker; Requesters without order comms use the GOMS Web Portal, whose orders reach the message broker through the Central Broker; out-of-area Requesters and laboratories exchange orders and reports through the Central Broker](images/nw-genomics-goms.svg)
+
 In DDD terms the Central Broker is another bounded context, NHS England's. The message broker sits
 on the boundary between it and NW Genomics, translating where the two models differ, so neither
 the Trusts' interface nor the LIMS has to change.
