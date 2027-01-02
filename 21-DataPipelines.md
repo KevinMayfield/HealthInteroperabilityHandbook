@@ -31,33 +31,41 @@ This chapter follows three worked examples, each a notebook you can read with it
 
 ## Data pipeline patterns
 
-The notebooks in this chapter load files. That is one way to move data, not the only one. Six
-patterns cover most of what health data pipelines do, from the batch load into a warehouse to the
-real-time messages that populate an operational store:
+The notebooks in this chapter load files. That is one way to move data, not the only one.
 
-| Pattern | How data moves | Timing | Typical target |
-|---|---|---|---|
-| [1. ETL](#1-etl-extract-transform-load) | Extract, transform and load, in batches; includes ELT and bulk files | Batch | Data warehouse |
-| [2. Change Data Capture](#2-change-data-capture) | Changes copied from the source database's log | Near real time | Data platform, warehouse |
-| [3. Messaging](#3-messaging-command-event-and-document-messages) | Command, event and document messages between systems | Real time | Another system; an operational data store |
-| [4. Event Streaming](#4-event-streaming-cqrs-and-projections) | A stream of events, projected into a read model | Real time | Operational read model (CQRS) |
-| [5. Document assembly](#5-document-assembly) | A document assembled from two or three stores | On demand or on an event | Regional or national document repository |
-| [6. Query](#6-query-read-it-where-it-lives) | Read through an API, not copied | On demand | None: the consumer |
+**The exchange is not a pipeline; the copy is.** An order or a report sent to a receiver who must
+act on it is operational exchange
+([Chapter 9](09-EventNotifications.md#three-kinds-of-message-command-event-and-document)), not a
+pipeline. A **data pipeline** is any route that copies data into a store, whether the store is a
+warehouse, an operational data store or a read model, and whichever plane it sits on
+([Chapter 20: the great divide of data](20-DataEngineeringPatterns.md#the-great-divide-of-data)).
+Five patterns copy; the sixth, Query, is the alternative to copying:
+
+| Pattern | How data moves | Timing | Typical target | Indicative standards |
+|---|---|---|---| --- |
+| [1. ETL / Data Exchange](#1-etl-extract-transform-load) | Extract, transform and load, in batches; includes ELT and bulk files | Batch | Data warehouse | CSV, FHIR Bulk Data (`$export`), MESH files |
+| [2. Change Data Capture](#2-change-data-capture) | Changes copied from the source database's log | Near real time | Data platform, warehouse | Database-specific; no health standard |
+| [3. Messaging](#3-messaging-command-event-and-document-messages) | Command, event and document messages: the exchange to the receiving system, and a copy to a store | Real time | Receiving system (exchange); operational data platform (copy) | HL7 v2, FHIR Messaging |
+| [4. Event Streaming](#4-event-streaming-cqrs-and-projections) | A stream of events, projected into a read model | Real time | Operational read model (CQRS) | HL7 v2 or FHIR messages as events |
+| [5. Document assembly](#5-document-assembly) | A document assembled from two or three stores | On demand or on an event | Regional or national document repository | FHIR Document, HL7 CDA |
+| [6. Query](#6-query-read-it-where-it-lives) | Read through an API, not copied: the alternative to a pipeline. Sources: a system's API, a document repository, or an operational data platform | On demand | None: the consumer, clinical or analytical | FHIR REST, IHE QEDm, IHE XDS and MHD, SQL on FHIR |
 {:.grid}
 
-![Data pipeline patterns: ETL from source systems and files to a data warehouse; Change Data Capture from a source database to a data platform; Messaging from a sending system to a receiving system and operational data store; Event Streaming from a message stream to a read model; Document assembly from two or three stores to a document repository; and Query, where the consumer reads the source API and nothing is copied](images/data-pipeline-patterns.svg)
+![Data pipeline patterns: ETL (data exchange) from source systems and files to a data warehouse; Change Data Capture from a source database to a data platform; Messaging, from a sending system to a receiving system such as the EHR (the exchange) and an operational data platform (the copy); Event Streaming from a message stream to a read model; Document assembly from two or three stores to a document repository; and Query, the alternative to a pipeline, where a consumer reads a source API, a document repository or an operational data platform, the last also by analytical consumers, and nothing is copied](images/data-pipeline-patterns.svg)
 
 ### 1. ETL: extract, transform, load
 
-The basic construct for populating a **data warehouse**: extract from the source, transform to
-the warehouse's model, load in a batch, usually overnight. The steps are the same four as the
+The basic construct for populating a **data warehouse**, also called **data exchange**: extract
+from the source, transform to the warehouse's model, load in a batch, usually overnight. The steps are the same four as the
 notebooks below.
 
 - **ELT** is the same pattern in a different order: load the raw data first, then transform it
   inside the platform. Cloud data platforms tend to work this way. How the FDP is fed is in
   [Chapter 24](24-MonitoringNetworkPerformance.md#where-the-federated-data-platform-blurs-the-line).
 - **Bulk and file transfer** is how many ETL pipelines extract: CSV and VCF files, FHIR Bulk Data
-  `$export`, or files sent over MESH. The notebooks in this chapter are examples.
+  `$export` (in effect a standard data pipeline, see
+  [Chapter 20](20-DataEngineeringPatterns.md#the-great-divide-of-data)), or files sent over MESH. The
+  notebooks in this chapter are examples.
 
 In health, ETL feeds the **analytical plane**: registries, commissioning returns and
 monitoring ([Chapter 24](24-MonitoringNetworkPerformance.md)). It is rarely real time.
@@ -91,9 +99,15 @@ Martin Fowler's names for the same split are in brackets:
 - **Event message and full payload** (Fowler: *Event-Carried State Transfer*): the message carries
   the data, as HL7 v2 ADT, `OML_O21` and `ORU_R01` do. These can populate a data store directly.
 
-The key point for data engineers: messages can populate an **operational data store with real-time
-data**. A copy of each message, taken as it passes through the integration engine, keeps the store
-as current as the systems that sent it. This is how the operational data platform in
+So messaging has two destinations: the **receiving system**, such as the EHR, which acts on the
+message, and an **operational data platform**, which keeps a copy. The messages themselves are
+exchange, not a pipeline. The pipeline is the **copy**: the key point
+for data engineers is that a copy of the messages can populate an **operational data store with
+real-time data**. A copy of each message, taken as it passes through the integration engine, keeps
+the store as current as the systems that sent it, without changing the exchange. Chapter 20 calls
+the result an
+[operational data lake](20-DataEngineeringPatterns.md#the-great-divide-of-data): the pipeline
+becomes the event stream itself. This is how the operational data platform in
 [Annex C](AnnexC-NWGenomicsDataProducts.md#the-operational-data-platform) is populated.
 
 ### 4. Event Streaming: CQRS and projections
@@ -128,11 +142,20 @@ Don't confuse it with **API Composition** (pattern 6), which combines API calls,
 
 ### 6. Query: read it where it lives
 
-Not every consumer needs a copy. **Query** reads the data where it lives, through an API, when it
-is needed: FHIR REST, IHE QEDm
-([Chapter 5: query for existing data](05-ProcessModels.md#query-for-existing-data)), or an API
-Gateway and API Composition that combine several sources into one answer
-([Chapter 13: API Composition](13-APIImplementationPatterns.md#3-api-composition-one-call-many-systems-one-result)).
+Not every consumer needs a copy. **Query** is not a pipeline but the alternative to one: it reads
+the data where it lives, through an API, when it is needed. It has three common sources:
+
+- **A system's own API:** FHIR REST, IHE QEDm
+  ([Chapter 5: query for existing data](05-ProcessModels.md#query-for-existing-data)), or an API
+  Gateway and API Composition that combine several sources into one answer
+  ([Chapter 13: API Composition](13-APIImplementationPatterns.md#3-api-composition-one-call-many-systems-one-result)).
+- **A document repository:** the documents that Document assembly (pattern 5) put there, found and
+  retrieved through IHE XDS or MHD
+  ([Chapter 18](18-DocumentAndDataSharingInfrastructure.md#modernising-xds-mhd-adds-a-fhir-api)).
+- **An operational data platform:** read by clinicians and applications through FHIR REST, and by
+  **analytical consumers**, analysts and data scientists, through FHIR search and SQL on FHIR. This
+  is the [operational data lake](20-DataEngineeringPatterns.md#the-great-divide-of-data): one store,
+  populated by the messaging copy, serving both planes.
 
 Chapter 25's [API and event model](25-InformaticsModels.md#api-and-event-model) shows Query as the
 end state: each system exposes its own FHIR Query API, with no central copy.

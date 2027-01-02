@@ -43,7 +43,8 @@ into the operational plane: clinicians and applications read it through FHIR RES
 analysts and data scientists read the same data through SQL and FHIR search. The
 [Genomic Clinical Repository](15-GenomicClinicalRepository.md) is built this way: every train's wagons are unloaded
 into the yard as they pass. The divide doesn't disappear, but the pipeline across it becomes the event stream itself,
-and one store, to one contract, can serve both planes.
+and one store, to one contract, can serve both planes (the messaging and event streaming patterns in
+[Chapter 21](21-DataPipelines.md#3-messaging-command-event-and-document-messages)).
 
 ![The operational data lake, in one picture: the network's events feed one FHIR repository that straddles the divide; clinicians read it through FHIR REST for care now, analysts through SQL for analysis later](images/operational_data_lake_simple.svg)
 
@@ -56,14 +57,16 @@ the **analytical plane**. The distinction that matters is **how data moves on ea
   [Command, Event and Document Messages](09-EventNotifications.md#three-kinds-of-message-command-event-and-document)
   (an order, a status change, a report) and FHIR REST and document APIs. Each message is built for one journey,
   to a receiver that must act on it.
-- **From the operational plane to the analytical plane, data moves through data pipelines.** "Data pipeline" is the
-  right term here, and only here. A pipeline copies the facts for people who will analyse them later; it is not how
-  a Trust tells a laboratory what to do.
+- **From the operational plane to the analytical plane, data moves through data pipelines.** A pipeline copies the
+  facts into a store; it is not how a Trust tells a laboratory what to do. **The exchange is not a pipeline; the
+  copy is.** Most pipelines cross the divide, but a copy of the operational messages taken into an operational store
+  is a pipeline too, as the operational data lake below shows. The patterns are in
+  [Chapter 21: data pipeline patterns](21-DataPipelines.md#data-pipeline-patterns).
 
 ![The great divide: Command, Event and Document Messages and APIs within the operational plane; data pipelines across to the analytical plane; FHIR profiles as the data contract across both](images/data_planes_divide.svg)
 
-Calling operational exchange a "pipeline", or treating an analytical extract as if it were a message, is where
-projects go wrong: a discharge notification becomes a nightly extract, or a national return becomes a message
+Treating operational exchange as a pipeline, or an analytical extract as if it were a message, is where projects go
+wrong: a discharge notification becomes a nightly extract, or a national return becomes a message
 that no receiver acts on.
 
 **The contract can cross the divide.** The FHIR profiles that are the contract for operational messages
