@@ -316,12 +316,13 @@ national question in [Annex B](AnnexB-FDPCanonicalDataModel.md#which-canonical-d
 layer, which both the operational and the analytical models should share, and which regions should reuse rather
 than reinvent.
 
-## Use case: an approach to the UGR and the Single Patient Record
+## Illustrative example: NW Genomics, the UGR and the Single Patient Record
 
 <div class="alert alert-warning" role="alert">
-<b>Early draft.</b> This use case is being fleshed out. It applies the four patterns above to one
-question: how should a regional genomic laboratory service publish to NHS England's Unified
-Genomic Record (UGR) and Single Patient Record (SPR)?
+<b>Illustrative example, early draft.</b> This example shows how one regional genomic laboratory
+service has followed the patterns in this chapter and in
+<a href="28-CancerRecordModels.html">Chapter 28</a>, and what that means for one question: how
+should it publish to NHS England's Unified Genomic Record (UGR) and Single Patient Record (SPR)?
 </div>
 
 ### The organisations
@@ -356,6 +357,73 @@ kind of context, whichever organisation hosts them.
 master LIMS, analysers, a message broker and a data warehouse. *To write: the full list of
 systems.*
 
+### Our data products: following the cancer record model
+
+Cancer is a significant part of NW Genomics' testing, so a cancer record is a good place to explain
+its data products. The principles apply to the other high-level models too, such as the patient
+summary ([Chapter 27](27-HealthRecordModels.md)).
+
+[Chapter 28](28-CancerRecordModels.md#re-cutting-by-who-owns-the-data) takes the contents of a
+cancer record, grouped as mCODE groups them, and colours each item by the bounded context that owns
+it. NW Genomics has been following this model, in four ways:
+
+![mCODE's six groups, with each item coloured by the bounded context that owns it: pathology, imaging, genomics, the clinical team and MDT, the treating teams, or patient administration. Only genomics has an operational model today](images/cancer-record-groups.svg)
+
+**1. Separated by domain.** It owns one bounded context, the genomic laboratory (green):
+the genomic report, the variants, their diagnostic and therapeutic implications, and tumour mutation
+burden and microsatellite instability. These are its data products. The rest of the record belongs
+to other contexts: pathology, imaging, the clinical team and MDT, the treating teams and patient
+administration. It is also the only context with an operational plane model today, the NW Genomics
+Implementation Guide, the operational plane model that
+[Chapter 28](28-CancerRecordModels.md#one-operational-plane-per-bounded-context) recommends for each
+context.
+
+**2. Archetypes, aligned across three standards.** This is a major difference from a health
+informatics perspective. NW Genomics' data products, its archetypes, are aligned at entity and
+semantic level in openEHR, FHIR and HL7 v2. A reportable variant, for example, is the same concept,
+with the same elements and codes, in each:
+
+| Standard | The variant | Message or document |
+|---|---|---|
+| **openEHR** | [Genomic variant result](https://ckm.openehr.org/ckm/archetypes/1013.1.3759) archetype | Composition |
+| **FHIR** | [HL7 Genomics Reporting](https://hl7.org/fhir/uv/genomics-reporting/) Variant profile | Genomic report (`DiagnosticReport`, FHIR Document) |
+| **HL7 v2** | HL7 v2.5.1 Lab Results Interface (LRI), discrete genetic variant panel | `ORU_R01` |
+{:.grid}
+
+So a consumer can take the same data product in whichever standard its system uses, without losing
+meaning in translation. Few other contexts in the diagram have this: their concepts are usually
+defined differently, or only in one standard. See the NW Genomics Implementation Guide:
+[reportable variant](https://nw-gmsa.github.io/en/StructureDefinition-GenomicTestReport.html#reportable-variant).
+
+**3. International standards, with NHS additions.** All of NW Genomics'
+data products are based on international standards. The main changes are additions: the
+**workflow** (orders, status and reports, from IHE LTW) and **NHS data items** such as the Order
+Placer Number, MRN, NHS Number and Account Number
+([Annex A](AnnexA-IdentifiersAndCodes.md)).
+
+**4. Openly published.** The result is openly published as a FHIR Implementation Guide. In data
+mesh terms the guide is what makes the products
+[**discoverable, addressable and self-describing**](#2-data-as-a-product-published-to-a-contract);
+building on international standards is what makes them **interoperable**, governed by standards
+agreed outside the domain. In DDD terms it is a
+[Published Language](05-ProcessModels.md#bounded-context).
+
+### Where our data products go today
+
+- **Operational plane: mostly as a PDF.** The data products are not often part of an EHR. In
+  England only one provider can consume them as structured data at present, so most Requesters
+  receive the PDF version of the report. The variants and implications reach the clinician, but
+  as text to read, not data the EHR can use.
+- **Analytical plane: mostly not at all.** The data products are not often found in analytical data
+  stores. Central systems such as NDRS may contain an extract. *To confirm: whether NW Genomics
+  produces that extract.*
+
+So the products exist, with contracts, but most consumers take the composition, the PDF, rather
+than the archetypes behind it: the data products are archetypes, not compositions
+([Chapter 28: archetypes, not compositions](28-CancerRecordModels.md#one-operational-plane-per-bounded-context)).
+The UGR Phase 2 and the SPR are the first national consumers that could take the structured data
+products.
+
 ### The basic data flows
 
 NW Genomics has three basic data flows today, two operational and one analytical, either side of the
@@ -386,7 +454,7 @@ orders.
 > | **Defined by** | The report layout and FHIR profiles (GOMS, the UGR, the NW Genomics IG) | The [Genomics testing reporting specification](https://www.england.nhs.uk/publication/genomics-testing-reporting-specification/) |
 > | **Comes from** | The LIMS, through the message broker | The data warehouse |
 >
-> In this use case, "report" means the genomic test report unless it says otherwise. The same
+> In this example, "report" means the genomic test report unless it says otherwise. The same
 > words meaning different things on each plane is a theme of
 > [Chapter 24: same railway, different words](24-MonitoringNetworkPerformance.md#same-railway-different-words).
 
@@ -430,69 +498,6 @@ The reconfiguration is the same idea as the bounded context: services organised 
 the test type, rather than where they are. Because services can be reconfigured, electronic orders
 may be diverted to the appropriate LIMS by the message broker, so the Requester doesn't need to
 know which site does the test, and doesn't need to change when a service moves.
-
-### Our data products, in a cancer record
-
-Cancer is a significant part of NW Genomics' testing, so a cancer record is a good place to start
-explaining its data products. The principles apply to the other high-level models too, such as
-the patient summary ([Chapter 27](27-HealthRecordModels.md)).
-
-[Chapter 28](28-CancerRecordModels.md#re-cutting-by-who-owns-the-data) takes the contents of a
-cancer record, grouped as mCODE groups them, and colours each item by the bounded context that owns
-it:
-
-![mCODE's six groups, with each item coloured by the bounded context that owns it: pathology, imaging, genomics, the clinical team and MDT, the treating teams, or patient administration. Only genomics has an operational model today](images/cancer-record-groups.svg)
-
-**NW Genomics is separated by domain.** It owns one bounded context, the genomic laboratory (green):
-the genomic report, the variants, their diagnostic and therapeutic implications, and tumour mutation
-burden and microsatellite instability. These are its data products. The rest of the record belongs
-to other contexts: pathology, imaging, the clinical team and MDT, the treating teams and patient
-administration. It is also the only context with an operational plane model today, the NW Genomics
-Implementation Guide.
-
-**The data products are aligned across three standards.** This is a major difference from a health
-informatics perspective. NW Genomics' data products, its archetypes, are aligned at entity and
-semantic level in openEHR, FHIR and HL7 v2. A reportable variant, for example, is the same concept,
-with the same elements and codes, in each:
-
-| Standard | The variant | Message or document |
-|---|---|---|
-| **openEHR** | [Genomic variant result](https://ckm.openehr.org/ckm/archetypes/1013.1.3759) archetype | Composition |
-| **FHIR** | [HL7 Genomics Reporting](https://hl7.org/fhir/uv/genomics-reporting/) Variant profile | Genomic report (`DiagnosticReport`, FHIR Document) |
-| **HL7 v2** | HL7 v2.5.1 Lab Results Interface (LRI), discrete genetic variant panel | `ORU_R01` |
-{:.grid}
-
-So a consumer can take the same data product in whichever standard its system uses, without losing
-meaning in translation. Few other contexts in the diagram have this: their concepts are usually
-defined differently, or only in one standard. See the NW Genomics Implementation Guide:
-[reportable variant](https://nw-gmsa.github.io/en/StructureDefinition-GenomicTestReport.html#reportable-variant).
-
-**Based on international standards, with NHS additions, openly published.** All of NW Genomics'
-data products are based on international standards. The main changes are additions: the
-**workflow** (orders, status and reports, from IHE LTW) and **NHS data items** such as the Order
-Placer Number, MRN, NHS Number and Account Number
-([Annex A](AnnexA-IdentifiersAndCodes.md)). The result is openly published as a FHIR
-Implementation Guide. In data mesh terms the guide is what makes the products
-[**discoverable, addressable and self-describing**](#2-data-as-a-product-published-to-a-contract);
-building on international standards is what makes them **interoperable**, governed by standards
-agreed outside the domain. In DDD terms it is a
-[Published Language](05-ProcessModels.md#bounded-context).
-
-**Where the data products go today:**
-
-- **Operational plane: mostly as a PDF.** The data products are not often part of an EHR. In
-  England only one provider can consume them as structured data at present, so most Requesters
-  receive the PDF version of the report. The variants and implications reach the clinician, but
-  as text to read, not data the EHR can use.
-- **Analytical plane: mostly not at all.** The data products are not often found in analytical data
-  stores. Central systems such as NDRS may contain an extract. *To confirm: whether NW Genomics
-  produces that extract.*
-
-So the products exist, with contracts, but most consumers take the composition, the PDF, rather
-than the archetypes behind it
-([Chapter 28: archetypes, not compositions](28-CancerRecordModels.md#one-operational-plane-per-bounded-context)).
-The UGR Phase 2 and the SPR are the first national consumers that could take the structured data
-products.
 
 ### What NHS England is asking for
 
@@ -578,7 +583,7 @@ is validated against the profiles before it leaves the message broker.
   the IGs themselves are contracts and rules, not the platform.
 - **Federated Computational Governance**: national, regional and local rules, enforced by validation at every
   boundary.
-- **Use case, the UGR and the SPR** (draft): NW Genomics, a laboratory domain with no EHR, publishes
+- **Illustrative example, NW Genomics, the UGR and the SPR** (draft): NW Genomics, a laboratory domain with no EHR, publishes
   its reports and results once, through its message broker; the national FHIR Document is a read model
   assembled from them.
 - **Layered models**: conceptual, logical and physical, as in DAPB4121 and EHDS. One logical model, several
