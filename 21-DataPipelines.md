@@ -29,6 +29,106 @@ This chapter follows three worked examples, each a notebook you can read with it
 | [05: test results from a VCF](notebooks/05-test-results-from-vcf.ipynb) | A GA4GH VCF from a sequencing pipeline | Genomic `variant` Observations in a Test Results message |
 | [14: Test Directory CodeSystems](notebooks/14-national-genomic-test-directory-codesystems.ipynb) | NHS England's Test Directory spreadsheets | The CodeSystems and ConceptMaps in the FHIR Implementation Guide |
 
+## Data pipeline patterns
+
+The notebooks in this chapter load files. That is one way to move data, not the only one. Six
+patterns cover most of what health data pipelines do, from the batch load into a warehouse to the
+real-time messages that populate an operational store:
+
+| Pattern | How data moves | Timing | Typical target |
+|---|---|---|---|
+| [1. ETL](#1-etl-extract-transform-load) | Extract, transform and load, in batches; includes ELT and bulk files | Batch | Data warehouse |
+| [2. Change Data Capture](#2-change-data-capture) | Changes copied from the source database's log | Near real time | Data platform, warehouse |
+| [3. Messaging](#3-messaging-command-event-and-document-messages) | Command, event and document messages between systems | Real time | Another system; an operational data store |
+| [4. Event Streaming](#4-event-streaming-cqrs-and-projections) | A stream of events, projected into a read model | Real time | Operational read model (CQRS) |
+| [5. Document assembly](#5-document-assembly) | A document assembled from two or three stores | On demand or on an event | Regional or national document repository |
+| [6. Query](#6-query-read-it-where-it-lives) | Read through an API, not copied | On demand | None: the consumer |
+{:.grid}
+
+### 1. ETL: extract, transform, load
+
+The basic construct for populating a **data warehouse**: extract from the source, transform to
+the warehouse's model, load in a batch, usually overnight. The steps are the same four as the
+notebooks below.
+
+- **ELT** is the same pattern in a different order: load the raw data first, then transform it
+  inside the platform. Cloud data platforms, such as the FDP, tend to work this way.
+- **Bulk and file transfer** is how many ETL pipelines extract: CSV and VCF files, FHIR Bulk Data
+  `$export`, or files sent over MESH. The notebooks in this chapter are examples.
+
+In health, ETL feeds the **analytical plane**: registries, commissioning returns and
+monitoring ([Chapter 24](24-MonitoringNetworkPerformance.md)). It is rarely real time.
+
+### 2. Change Data Capture
+
+**Change Data Capture (CDC)** copies each change from the source system's database log as it
+happens, without waiting for a batch and without the source sending a message. It sits between
+ETL and messaging: near real time, but reading the source's own tables, in the source's own model.
+
+In health it is the option when a system has no message feed, or to keep a data platform close to
+a LIMS or EPR database. The cost is coupling: the pipeline depends on the source's internal schema,
+which can change with any upgrade, rather than on a published contract.
+
+### 3. Messaging: command, event and document messages
+
+**Command, event and document messages** are common in health interoperability
+([Chapter 9: three kinds of message](09-EventNotifications.md#three-kinds-of-message-command-event-and-document)).
+An order is a command, an admission is an event, a report is a document. HL7 v2 is built this way:
+each message is raised by a **trigger event**, so technically an HL7 v2 message is a collection of
+events, each carrying the state of its segments.
+
+Events come in two kinds
+([Chapter 9: three kinds of announcement](09-EventNotifications.md#three-kinds-of-announcement-anemic-event-event-message-and-full-payload)):
+
+- **Event Notification:** "something changed, come and get it". The message carries little more
+  than an identifier, as NHS England's MNS and FHIR Subscriptions do.
+- **Event-Carried State Transfer:** the message carries the data. HL7 v2 works this way, which is
+  why HL7 v2 messages can populate a data store directly.
+
+The key point for data engineers: messages can populate an **operational data store with real-time
+data**. A copy of each message, taken as it passes through the integration engine, keeps the store
+as current as the systems that sent it. This is how the operational data platform in
+[Annex C](AnnexC-NWGenomicsDataProducts.md#the-operational-data-platform) is populated.
+
+### 4. Event Streaming: CQRS and projections
+
+**Event Streaming** treats the messages as a continuous stream, and builds a **projection** from
+it: a read model, shaped for the questions it has to answer. This is **CQRS** (Command Query
+Responsibility Segregation): the systems that accept commands, such as the LIMS, are separate from
+the read models that answer queries.
+
+In health the projection is often an **aggregate**: a Genomic Test Request with its specimen,
+status, results and report, assembled from many messages using the shared identifiers
+([Chapter 25: assembling the aggregate from many messages](25-InformaticsModels.md#assembling-the-aggregate-from-many-messages)).
+If the events themselves are also kept as the source of truth, and the read model can be rebuilt
+from them, that is **Event Sourcing**.
+
+### 5. Document assembly
+
+**Document assembly** builds a document, a FHIR `Composition` or a CDA document, from data held in
+two or three stores: the report, its results, and the patient and order details
+([Chapter 14: assembling the document from the wagons](14-SharedCareRecordsAndSPR.md#assembling-the-document-from-the-wagons)).
+It is usually used with **document repositories**, regional or national, such as shared care
+records, the UGR and the SPR.
+
+It is not used for most data pipelines or messaging, unless it is populating a data store. The
+document is a read model of the data products, assembled for a reader, not the products
+themselves
+([Chapter 28: archetypes, not compositions](28-CancerRecordModels.md#one-operational-plane-per-bounded-context)).
+Don't confuse it with **API Composition** (pattern 6), which combines API calls, not documents.
+
+### 6. Query: read it where it lives
+
+Not every consumer needs a copy. **Query** reads the data where it lives, through an API, when it
+is needed: FHIR REST, IHE QEDm
+([Chapter 5: query for existing data](05-ProcessModels.md#query-for-existing-data)), or an API
+Gateway and API Composition that combine several sources into one answer
+([Chapter 13: API Composition](13-APIImplementationPatterns.md#3-api-composition-one-call-many-systems-one-result)).
+
+Nothing is stored, so there is nothing to keep in step. The trade-off is that every query depends
+on the source being available, and fast enough, at the moment it is asked. The pipeline question
+is always the same: **copy it, or ask for it?**
+
 ## The same four steps every time
 
 Each pipeline does the same four things, in the same order:
@@ -157,6 +257,10 @@ every code and never invent values (the data engineering ones).
 
 ## Summary
 
+- Six data pipeline patterns: ETL (with ELT and bulk files), Change Data Capture, Messaging
+  (command, event and document; event notification or event-carried state transfer), Event
+  Streaming (CQRS projections), Document assembly and Query. Messaging and event streaming
+  populate operational stores in real time; ETL populates warehouses in batches.
 - A lot of diagnostic data starts as files: CSVs, VCFs and spreadsheets. Loading it onto the
   network's wagons is a data pipeline: extract, map, validate, load.
 - The target is a profile or message designed by someone else, so validation against the

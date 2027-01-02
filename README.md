@@ -294,6 +294,7 @@ Where software engineering hands over to data engineering: the data mesh pattern
 
 ### 21. [Data Pipelines from Files to FHIR: Loading the Wagons](21-DataPipelines.md)
 
+- [Data pipeline patterns](21-DataPipelines.md#data-pipeline-patterns): ETL (with ELT and bulk files), Change Data Capture, Messaging (command, event and document messages), Event Streaming (CQRS and projections), Document assembly, and Query
 - [The same four steps every time](21-DataPipelines.md#the-same-four-steps-every-time)
 - [An order from a CSV](21-DataPipelines.md#an-order-from-a-csv)
 - [Test results from a VCF](21-DataPipelines.md#test-results-from-a-vcf)
