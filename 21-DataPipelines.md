@@ -37,7 +37,7 @@ The notebooks in this chapter load files. That is one way to move data, not the 
 act on it is operational exchange
 ([Chapter 9](09-EventNotifications.md#three-kinds-of-message-command-event-and-document)), not a
 pipeline. A **data pipeline** is any route that copies data into a store, whether the store is a
-warehouse, an operational data store or a read model, and whichever plane it sits on
+warehouse, an operational data platform or a read model, and whichever plane it sits on
 ([Chapter 20: the great divide of data](20-DataEngineeringPatterns.md#the-great-divide-of-data)).
 Five patterns copy; the sixth, Query, is the alternative to copying:
 
@@ -102,13 +102,18 @@ Martin Fowler's names for the same split are in brackets:
 So messaging has two destinations: the **receiving system**, such as the EHR, which acts on the
 message, and an **operational data platform**, which keeps a copy. The messages themselves are
 exchange, not a pipeline. The pipeline is the **copy**: the key point
-for data engineers is that a copy of the messages can populate an **operational data store with
-real-time data**. A copy of each message, taken as it passes through the integration engine, keeps
-the store as current as the systems that sent it, without changing the exchange. Chapter 20 calls
-the result an
-[operational data lake](20-DataEngineeringPatterns.md#the-great-divide-of-data): the pipeline
-becomes the event stream itself. This is how the operational data platform in
+for data engineers is that a copy of the messages can populate an **operational data platform
+with real-time data**. A copy of each message, taken as it passes through the integration engine,
+keeps the platform as current as the systems that sent it, without changing the exchange
+([Chapter 15: every train leaves a copy in the yard](15-GenomicClinicalRepository.md#every-train-leaves-a-copy-in-the-yard)).
+This is how the operational data platform in
 [Annex C](AnnexC-NWGenomicsDataProducts.md#the-operational-data-platform) is populated.
+
+The same thing goes by other names in this handbook. Chapter 20 calls the idea an
+[operational data lake](20-DataEngineeringPatterns.md#the-great-divide-of-data): the pipeline
+becomes the event stream itself. Chapter 15 calls its example, the Genomic Clinical Repository, an
+[operational data repository](15-GenomicClinicalRepository.md#an-operational-yard-not-a-clearing-house).
+This chapter uses **operational data platform** throughout.
 
 ### 4. Event Streaming: CQRS and projections
 
@@ -120,6 +125,9 @@ the read models that answer queries.
 In health the projection is often an **aggregate**: a Genomic Test Request with its specimen,
 status, results and report, assembled from many messages using the shared identifiers
 ([Chapter 25: assembling the aggregate from many messages](25-InformaticsModels.md#assembling-the-aggregate-from-many-messages)).
+Chapter 15 describes the same assembly in railway terms: the wagons sorted by the labels they
+already carry, so the genomic record is
+[assembled during the pathway](15-GenomicClinicalRepository.md#every-train-leaves-a-copy-in-the-yard).
 If the events themselves are also kept as the source of truth, and the read model can be rebuilt
 from them, that is **Event Sourcing**. Where CQRS and Event Sourcing sit in the move from messaging
 to APIs is in
@@ -140,6 +148,11 @@ themselves
 ([Chapter 28: archetypes, not compositions](28-CancerRecordModels.md#one-operational-plane-per-bounded-context)).
 Don't confuse it with **API Composition** (pattern 6), which combines API calls, not documents.
 
+The same assembly can feed a **message** as well as a document. In **message enrichment**, the
+integration engine reads the operational data platform and adds the structured results to a report
+message as it passes
+([Chapter 15: picking up wagons](15-GenomicClinicalRepository.md#picking-up-wagons-message-enrichment)).
+
 ### 6. Query: read it where it lives
 
 Not every consumer needs a copy. **Query** is not a pipeline but the alternative to one: it reads
@@ -156,6 +169,11 @@ the data where it lives, through an API, when it is needed. It has three common 
   **analytical consumers**, analysts and data scientists, through FHIR search and SQL on FHIR. This
   is the [operational data lake](20-DataEngineeringPatterns.md#the-great-divide-of-data): one store,
   populated by the messaging copy, serving both planes.
+
+Chapter 15's [queries on the wagons](15-GenomicClinicalRepository.md#queries-on-the-wagons) shows
+all three for the Genomic Clinical Repository: queried directly inside the network, through the
+Regional Genomic Document API for clinical systems, and in future through the Regional Genomic Data
+API. As chapter 15 puts it, sending and asking are separated.
 
 Chapter 25's [API and event model](25-InformaticsModels.md#api-and-event-model) shows Query as the
 end state: each system exposes its own FHIR Query API, with no central copy.
