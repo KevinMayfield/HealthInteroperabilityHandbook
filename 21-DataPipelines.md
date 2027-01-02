@@ -1,4 +1,4 @@
-# Data Pipelines from Files to FHIR: Loading the Wagons
+# Data Pipeline Patterns: Loading the Wagons
 
 <div class="alert alert-danger" role="alert">
 Draft chapter. This is for information and analysis purposes only and is not in active development.
@@ -21,7 +21,9 @@ files is what **data engineering** does every day. The wagons the data has to fi
 profiles, messages and APIs, are what **software engineering** builds. A data pipeline that
 ends in a FHIR resource is where the two meet.
 
-This chapter follows three worked examples, each a notebook you can read with its outputs:
+This chapter first sets out the [data pipeline patterns](#data-pipeline-patterns): six ways data
+moves into a store, or is read where it lives. It then follows three worked examples of the
+first pattern, loading files, each a notebook you can read with its outputs:
 
 | Notebook | The file | What it becomes |
 |---|---|---|
@@ -39,6 +41,8 @@ act on it is operational exchange
 pipeline. A **data pipeline** is any route that copies data into a store, whether the store is a
 warehouse, an operational data platform or a read model, and whichever plane it sits on
 ([Chapter 20: the great divide of data](20-DataEngineeringPatterns.md#the-great-divide-of-data)).
+Chapter 14 says the same in railway terms:
+[messages move, depots keep](14-SharedCareRecordsAndSPR.md#messages-move-depots-keep).
 Five patterns copy; the sixth, Query, is the alternative to copying:
 
 | Pattern | How data moves | Timing | Typical target | Indicative standards |
@@ -47,11 +51,11 @@ Five patterns copy; the sixth, Query, is the alternative to copying:
 | [2. Change Data Capture](#2-change-data-capture) | Changes copied from the source database's log | Near real time | Data platform, warehouse | Database-specific; no health standard |
 | [3. Messaging](#3-messaging-command-event-and-document-messages) | Command, event and document messages: the exchange to the receiving system, and a copy to a store | Real time | Receiving system (exchange); operational data platform (copy) | HL7 v2, FHIR Messaging |
 | [4. Event Streaming](#4-event-streaming-cqrs-and-projections) | A stream of events, projected into a read model | Real time | Operational read model (CQRS) | HL7 v2 or FHIR messages as events |
-| [5. Document assembly](#5-document-assembly) | A document assembled from two or three stores | On demand or on an event | Regional or national document repository | FHIR Document, HL7 CDA |
-| [6. Query](#6-query-read-it-where-it-lives) | Read through an API, not copied: the alternative to a pipeline. Sources: a system's API, a document repository, or an operational data platform | On demand | None: the consumer, clinical or analytical | FHIR REST, HL7 IPA, IHE QEDm, IHE XDS and MHD, SQL on FHIR |
+| [5. Document assembly](#5-document-assembly) | A document assembled from one report message, or from two or three stores | On demand or on an event | Regional or national document repository | FHIR Document, HL7 CDA |
+| [6. Query](#6-query-read-it-where-it-lives) | Read through an API, not copied: the alternative to a pipeline. Sources: a system's API, a document repository, or an operational data platform | On demand | None: the consumer, clinical or analytical | FHIR REST, HL7 IPA, IHE QEDm, IHE XDS and MHD, SQL on FHIR, openEHR AQL |
 {:.grid}
 
-![Data pipeline patterns: ETL (data exchange) from source systems and files to a data warehouse; Change Data Capture from a source database to a data platform; Messaging, from a sending system to a receiving system such as the EHR (the exchange) and an operational data platform (the copy); Event Streaming from a message stream to a read model; Document assembly from two or three stores to a document repository; and Query, the alternative to a pipeline, where a consumer reads a source API (FHIR REST, IPA, QEDm), a document repository or an operational data platform, the last also by analytical consumers, and nothing is copied](images/data-pipeline-patterns.svg)
+![Data pipeline patterns: ETL (data exchange) from source systems and files to a data warehouse; Change Data Capture from a source database to a data platform; Messaging, from a sending system to a receiving system such as the EHR (the exchange) and an operational data platform, FHIR or openEHR (the copy); Event Streaming from a message stream to a read model; Document assembly from one report message, or two or three stores, to a document repository; and Query, the alternative to a pipeline, where a consumer reads a source API (FHIR REST, IPA, QEDm), a document repository or an operational data platform (FHIR, SQL on FHIR or openEHR AQL), the last also by analytical consumers, and nothing is copied](images/data-pipeline-patterns.svg)
 
 ### 1. ETL: extract, transform, load
 
@@ -122,7 +126,10 @@ The same thing goes by other names in this handbook. Chapter 20 calls the idea a
 [operational data lake](20-DataEngineeringPatterns.md#the-great-divide-of-data): the pipeline
 becomes the event stream itself. Chapter 15 calls its example, the Genomic Clinical Repository, an
 [operational data repository](15-GenomicClinicalRepository.md#an-operational-yard-not-a-clearing-house).
-This chapter uses **operational data platform** throughout.
+This chapter uses **operational data platform** throughout. The platform can be a **FHIR
+repository**, like the Genomic Clinical Repository, or an **openEHR clinical data repository**,
+which stores the same data as archetypes and templates
+([Chapter 27](27-HealthRecordModels.md)). Either way it is fed by the same copy of the messages.
 
 ### 4. Event Streaming: CQRS and projections
 
@@ -144,9 +151,22 @@ to APIs is in
 
 ### 5. Document assembly
 
-**Document assembly** builds a document, a FHIR `Composition` or a CDA document, from data held in
-two or three stores: the report, its results, and the patient and order details
-([Chapter 14: assembling the document from the wagons](14-SharedCareRecordsAndSPR.md#assembling-the-document-from-the-wagons)).
+**Document assembly** builds a document, a FHIR `Composition` or a CDA document. It starts from
+one of two places:
+
+- **One report message.** The integration engine assembles the document in flight, mapping each
+  segment of an `ORU_R01` to the document's header and sections
+  ([Chapter 14: assembling the document from the wagons](14-SharedCareRecordsAndSPR.md#assembling-the-document-from-the-wagons)).
+- **Two or three stores.** Where no single message carries everything, the document is assembled
+  from the stores that hold the report, its results, and the patient and order details, such as
+  the UGR fed from the operational data platform in
+  [Annex C](AnnexC-NWGenomicsDataProducts.md#the-ugr-and-the-single-patient-record).
+
+One report often feeds two patterns at once. Chapter 14 splits it at the
+[depot gate](14-SharedCareRecordsAndSPR.md#unloading-at-the-depot-gate): the coded results are
+copied into a data store (pattern 3), and the report as a whole is assembled into a document
+(this pattern). A PDF sent with metadata, as in `MDM_T02`, needs no assembly: it is only wrapped.
+
 It is usually used with **document repositories**, regional or national, such as shared care
 records, the UGR and the SPR, fed with `MDM_T02`, XDS ITI-41 or MHD ITI-65
 ([Chapter 18: enterprise document sharing](18-DocumentAndDataSharingInfrastructure.md#typical-flows)): the Report Composition in
@@ -178,8 +198,9 @@ the data where it lives, through an API, when it is needed. It has three common 
 - **A document repository:** the documents that Document assembly (pattern 5) put there, found and
   retrieved through IHE XDS or MHD
   ([Chapter 18](18-DocumentAndDataSharingInfrastructure.md#modernising-xds-mhd-adds-a-fhir-api)).
-- **An operational data platform:** read by clinicians and applications through FHIR REST, and by
-  **analytical consumers**, analysts and data scientists, through FHIR search and SQL on FHIR. This
+- **An operational data platform:** read by clinicians and applications through FHIR REST, or the
+  openEHR REST API for an openEHR repository, and by **analytical consumers**, analysts and data
+  scientists, through FHIR search and SQL on FHIR, or openEHR's Archetype Query Language (AQL). This
   is the [operational data lake](20-DataEngineeringPatterns.md#the-great-divide-of-data): one store,
   populated by the messaging copy, serving both planes.
 

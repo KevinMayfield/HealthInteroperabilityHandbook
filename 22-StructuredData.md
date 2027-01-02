@@ -136,7 +136,7 @@ That is why coded data is a shared problem, not a data engineering one:
 
 ## Further reading
 
-- [Chapter 21: Data Pipelines](21-DataPipelines.md): pipelines from files to FHIR
+- [Chapter 21: Data Pipeline Patterns](21-DataPipelines.md): pipelines from files to FHIR
 - [Chapter 23: Terminology Patterns](23-TerminologyPatterns.md): translating codes and units
 - [Chapter 25: Informatics Models](25-InformaticsModels.md): archetypes, templates and data
   contracts

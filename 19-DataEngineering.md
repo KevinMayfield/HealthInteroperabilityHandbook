@@ -134,7 +134,7 @@ The rest of this part follows data from the railway into data engineering:
 - [Chapter 20: Data Engineering Patterns](20-DataEngineeringPatterns.md) takes the four data mesh
   principles as patterns: domain ownership, data as a product (data contracts), the self-serve data
   platform, and federated computational governance.
-- [Chapter 21: Data Pipelines](21-DataPipelines.md) is the reverse journey: pipelines that
+- [Chapter 21: Data Pipeline Patterns](21-DataPipelines.md) is the reverse journey: pipelines that
   load files, such as CSVs, VCFs and spreadsheets, onto the network's wagons, validated against
   the profiles.
 - [Chapter 22: From Free Text to Coded Data](22-StructuredData.md) covers coded data: why analytics

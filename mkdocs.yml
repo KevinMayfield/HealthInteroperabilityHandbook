@@ -115,7 +115,7 @@ nav:
   - "Part 4: Data engineering: from messages to data":
       - "19. Data Engineering: Domains, Contracts and APIs on the Railway": 19-DataEngineering.md
       - "20. Data Engineering Patterns: Domains, Products and Contracts": 20-DataEngineeringPatterns.md
-      - "21. Data Pipelines from Files to FHIR: Loading the Wagons": 21-DataPipelines.md
+      - "21. Data Pipeline Patterns: Loading the Wagons": 21-DataPipelines.md
       - "22. From Free Text to Coded Data: Labelling the Wagons": 22-StructuredData.md
       - "23. Terminology Patterns: Translating Codes and Units": 23-TerminologyPatterns.md
       - "24. Monitoring Network Performance: Data Engineering with NDRS, FDP and OMOP": 24-MonitoringNetworkPerformance.md
