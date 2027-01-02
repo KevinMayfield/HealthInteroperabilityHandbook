@@ -204,22 +204,34 @@ to be queried and published while they are needed, as
 [Chapter 15: an operational yard, not a clearing house](15-GenomicClinicalRepository.md#an-operational-yard-not-a-clearing-house)
 describes. The data warehouse remains the analytical store.
 
-**How it is populated.** Two routes feed it:
+**How it is populated: message flows into an aggregate.** Everything goes through the message
+broker, the analysers and data processing included. Orders, status updates, results and reports
+flow as messages, much like event streams:
 
-- **Workflow interactions between the Trusts and the LIMS.** Each Genomic Test Request, status
-  update and report that passes through the message broker is also written to the operational data
-  platform, so it holds the order and the report as well as the LIMS does
-  ([Chapter 15: every train leaves a copy in the yard](15-GenomicClinicalRepository.md#every-train-leaves-a-copy-in-the-yard)).
-- **Data pipelines from the analysers and data processing.** The entities the LIMS doesn't hold,
-  such as the reportable variants, are loaded by data pipelines
-  ([Chapter 21: data pipelines from files to FHIR](21-DataPipelines.md)).
+- **Workflow between the Trusts and the LIMS:** Genomic Test Requests, status updates and reports.
+- **The analysers and data processing:** the results the LIMS doesn't hold, such as the reportable
+  variants.
 
-The two meet on the shared identifiers, such as the Order Placer Number, NHS Number and MRN
-([Annex A](AnnexA-IdentifiersAndCodes.md)): the results from the analysers are linked to the order
-they answer. The platform then holds the complete data products, to the NW Genomics Implementation
-Guide's profiles, whichever system produced each part.
+Each message is a domain event that carries its own state, not just a notification that something
+changed: **event-carried state transfer**. The message broker does two things with it, in
+Enterprise Integration Patterns terms. A **Message Dispatcher** sends a copy of each message to the
+operational data platform without disturbing the flow to its destination. An **Aggregator**
+combines related messages, using the shared identifiers (Order Placer Number, Filler Order Number,
+NHS Number, MRN and Account Number, see [Annex A](AnnexA-IdentifiersAndCodes.md)) as correlation
+identifiers.
 
-![The operational data platform: requests, status updates and reports pass between the NHS Trusts and the LIMS through the message broker, which writes a copy of each to the platform; data pipelines load the variants and other entities from the analysers and data processing; the message broker publishes the data products to the shared care records (MDM_T02, IHE MHD) and to NHS England's UGR (a FHIR Document)](images/nw-genomics-operational-data-platform.svg)
+The result, for each Genomic Test Request, is a **DDD aggregate**: the request and everything
+attached to it (the specimen, the status, the results from the analysers and the report), held
+together as one unit. No single message carries the whole picture; the aggregate is assembled from
+all of them
+([Chapter 25: assembling the aggregate from many messages](25-InformaticsModels.md#assembling-the-aggregate-from-many-messages)).
+Strictly, in DDD, an aggregate is owned and changed by one bounded context. What the platform holds
+is a **read model** of that aggregate, a projection of the messages, so the systems that produce
+each part, the LIMS and the analysers, remain its systems of record. The platform then holds the
+complete data products, to the NW Genomics Implementation Guide's profiles, whichever system
+produced each part.
+
+![The operational data platform: requests, status updates, results and reports pass through the message broker, between the NHS Trusts, the LIMS and the analysers and data processing; the message broker copies each message to the platform, which assembles one aggregate per Genomic Test Request; the message broker publishes the data products to the shared care records (MDM_T02, IHE MHD) and to NHS England's UGR (a FHIR Document)](images/nw-genomics-operational-data-platform.svg)
 
 ## Adding GOMS
 
@@ -274,7 +286,7 @@ sends a report (`ORU_R01`) through the message broker, that triggers the publica
 and the results for that order are taken from the operational data platform, assembled into the
 FHIR Document, and sent. The UGR doesn't need its own interface to any LIMS.
 
-![The UGR: the LIMS report (ORU_R01) triggers publication; the message broker takes the report and the results for that order from the operational data platform, fed by data pipelines from the analysers, assembles the FHIR Document and sends it to UGR Phase 2; Phase 1 receives the report as a PDF, found through the NRL; the Single Patient Record follows later](images/nw-genomics-ugr.svg)
+![The UGR: the LIMS report (ORU_R01) triggers publication; the message broker takes the report and the results for that order from the operational data platform, assembles the FHIR Document and sends it to UGR Phase 2; Phase 1 receives the report as a PDF, found through the NRL; the Single Patient Record follows later](images/nw-genomics-ugr.svg)
 
 Detail: [UGR Delivery](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/UGRDelivery.md) and
 [ctDNA UGR](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/ctDNAUGR.md).
