@@ -354,11 +354,59 @@ So the boundary follows the domain, not the organisation: MFT and NW Genomics ar
 but two bounded contexts, and NW Genomics and the other Trusts' laboratories belong to the same
 kind of context, whichever organisation hosts them.
 
-**NW Genomics has no EHR.** Its systems are laboratory systems: several LIMS (iGene, the master
-LIMS; StarLIMS; Shire LIMS for cytogenetics), the Omics DSS, analysers, and its own integration and
-FHIR repository
-([Chapter 29: internal connections](29-InformaticsIssues.md#internal-connections)). *To write: the
-full list of systems, such as bioinformatics pipelines and sample tracking.*
+**NW Genomics has no EHR.** Its systems are laboratory systems: several LIMS, with iGene as the
+master LIMS, analysers, a message broker and a data warehouse. *To write: the full list of
+systems.*
+
+### The basic data flows
+
+NW Genomics has three basic data flows today, two operational and one analytical, either side of the
+[great divide](#the-great-divide-of-data):
+
+- **Orders in (operational plane).** Requesters, the NHS Trusts, send Genomic Test Requests to the
+  LIMS.
+- **Reports out (operational plane).** The LIMS sends reports back to the Requesters.
+- **Statistics (analytical plane).** Data from the LIMS is extracted to a data warehouse, and
+  statistical reports are sent to NHS England, in the format set by NHS England's
+  [Genomics testing reporting specification](https://www.england.nhs.uk/publication/genomics-testing-reporting-specification/)
+  (version 8, May 2025).
+
+These are the same basic flows as an NHS Trust's: orders and reports on the operational plane, and
+extracts on the analytical plane. NHS England's flows today are primarily **analytical**, to
+systems such as the National Disease Registration Service (NDRS) or the Federated Data Platform
+(FDP) ([Chapter 24](24-MonitoringNetworkPerformance.md)). The UGR, the SPR and GOMS are different:
+they bring NHS England onto the **operational** plane, as a consumer of reports and a broker of
+orders.
+
+> **Two kinds of "report".** The same word is used on both planes, and they are different things:
+>
+> | | Genomic test report | Genomics testing reporting |
+> |---|---|---|
+> | **Plane** | Operational | Analytical |
+> | **What it is** | The clinical result for one patient, authorised by the laboratory | Genomic testing data, in a uniform format, for commissioners |
+> | **Who reads it** | The Requester's clinicians; later, through the UGR and SPR, any clinician caring for the patient | NHS England commissioners and analysts |
+> | **Defined by** | The report layout and FHIR profiles (GOMS, the UGR, the NW Genomics IG) | The [Genomics testing reporting specification](https://www.england.nhs.uk/publication/genomics-testing-reporting-specification/) |
+> | **Comes from** | The LIMS, through the message broker | The data warehouse |
+>
+> In this use case, "report" means the genomic test report unless it says otherwise. The same
+> words meaning different things on each plane is a theme of
+> [Chapter 24: same railway, different words](24-MonitoringNetworkPerformance.md#same-railway-different-words).
+
+Electronic orders and reports pass between the Requesters and the LIMS through a **message
+broker**: a
+separate instance of MFT's Trust integration engine. This is the bounded context again, this time
+in the infrastructure. NW Genomics uses the same integration product as MFT, but its own instance,
+so its messages, mappings and data stay on its own side of the boundary.
+
+![NW Genomics basic data flows: orders from NHS Trusts to the LIMS and reports back, through the message broker, a separate instance of MFT's integration engine; data extracted from the LIMS to a data warehouse, and statistical reports sent to NHS England](images/nw-genomics-data-flows.svg)
+
+The terms follow NHS England's
+[Requirements Specification for NHS Genomics Order Management](https://digital.nhs.uk/binaries/content/assets/website-assets/corporate-information/directions-and-data-provision-notices/secretary-of-state-directions/nhs-genomic-medicine-services-directions-2026/genomics-order-management-requirements-specification-v1.0.pdf)
+(GOMS): Requester, Genomic Test Request, EPR and LIMS. In GOMS, NHS England's **Central Broker**
+orchestrates Genomic Test Requests and test and sample status updates across organisational
+boundaries, and EPRs and LIMS connect to it. NW Genomics' message broker is the local
+counterpart: the one place its LIMS connect to the outside world, and so the natural place to
+connect to the Central Broker.
 
 ### What NHS England is asking for
 
@@ -389,7 +437,7 @@ UGR and the SPR are consumers of two products:
 - **The report**, as authorised in the LIMS and already sent to the ordering Trust (`ORU_R01`). For
   Phase 2 a second feed carries each report section as its own `OBX`, so the sections can fill the
   document.
-- **The results**, such as the reportable variants, held in the FHIR repository.
+- **The results**, such as the reportable variants.
 
 The FHIR Document is then a **read model**, assembled from those products for the national
 consumer, not a product of its own
@@ -399,16 +447,16 @@ The contract is the NW Genomics
 built on the HL7 Europe Laboratory Report and HL7 Genomics Reporting. Its layout is a clinical
 decision, and it changes every report, including those already sent to Trusts.
 
-**3. Self-serve platform: one route out, whichever LIMS wrote the report.** Each LIMS shouldn't build
-its own interface to the UGR, then another to the SPR. The ROX and the
-[Genomic Clinical Repository](15-GenomicClinicalRepository.md) do the publishing: the ROX converts the
-report to a FHIR `Composition`, adds the results from the repository, and sends the document. iGene's
-ctDNA reports already reach the ROX; StarLIMS's pharmacogenomic reports don't yet.
+**3. Self-serve platform: one route out, whichever LIMS wrote the report.** The UGR and the SPR
+are new consumers of the reports that already flow out through the message broker, not new
+sources. Each LIMS shouldn't build its own interface to the UGR, then another to the SPR. The message
+broker does the publishing: it converts the report to a FHIR `Composition`, adds the results, and
+sends the document, as it already sends reports to the Requesters.
 
 **4. Federated computational governance: three levels of rules.** National: the UGR and SPR
 specifications and the National Genomic Test Directory. Regional: the NW Genomics Implementation
 Guide. Local: each LIMS's report sections and codes, mapped to the regional sections. Each document
-is validated against the profiles before it leaves the ROX.
+is validated against the profiles before it leaves the message broker.
 
 ### Open questions
 
@@ -433,7 +481,7 @@ is validated against the profiles before it leaves the ROX.
 - **Federated Computational Governance**: national, regional and local rules, enforced by validation at every
   boundary.
 - **Use case, the UGR and the SPR** (draft): NW Genomics, a laboratory domain with no EHR, publishes
-  its reports and results once, through the ROX; the national FHIR Document is a read model
+  its reports and results once, through its message broker; the national FHIR Document is a read model
   assembled from them.
 - **Layered models**: conceptual, logical and physical, as in DAPB4121 and EHDS. One logical model, several
   physical models, one per technology or plane. A region reuses the logical model and contributes the physical
