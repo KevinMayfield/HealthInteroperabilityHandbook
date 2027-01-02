@@ -32,13 +32,13 @@ The first step is to ask, for each item, which service produces it and owns it: 
 [bounded context](25-InformaticsModels.md#bounded-contexts). The diagram keeps mCODE's groups,
 and colours each item by its candidate owner:
 
-![mCODE's six groups, with each item coloured by the bounded context that owns it: pathology, imaging, genomics, the clinical team and MDT, the treating teams, or patient administration. Only genomics has an operational model today](images/cancer-record-groups.svg)
+![mCODE's six groups, with each item coloured by the bounded context that owns it: pathology, imaging, the laboratory (genomics), the clinical team and MDT, the treating teams, or patient administration. Only genomics has an operational model today](images/cancer-record-groups.svg)
 
 | Candidate bounded context | Items (from mCODE's groups) | Operational plane model today |
 |---|---|---|
-| **Pathology laboratory** | Specimen, histology and grade, pathological TNM, tumour markers (immunohistochemistry), laboratory results | None. The content is collated in the Cancer Pathway proof of concept, with COSD Pathology as its requirements source; the producer side has no NHS owner ([Chapter 29, R18](29-InformaticsIssues.md#recommendations)) |
+| **Pathology laboratory** | Specimen, histology and grade, pathological TNM, tumour markers (immunohistochemistry), laboratory results | None. The content is collated in the Cancer Pathway proof of concept, with COSD Pathology as its requirements source; the producer side has no NHS owner ([Chapter 29, R18](29-InformaticsIssues.md#recommendations)). Sources for the archetypes: the [RCPath cancer datasets](https://www.rcpath.org/profession/publications/cancer-datasets.html) for the content, tumour by tumour, with SNOMED CT codes; openEHR archetypes for part of it, such as [pathological TNM](https://ckm.openehr.org/ckm/archetypes/1013.1.4191) and tumour-specific grading and microscopy (mostly drafts); and generic laboratory profiles in UK Core and the [NHS England Pathology FHIR IG](https://simplifier.net/guide/pathology-fhir-implementation-guide), not specific to cancer |
 | **Imaging** | Clinical TNM, imaging findings, tumour size and response | None; no Imaging Report is specified for NIR yet ([Chapter 16](16-EUReportsAndSPR.md#one-pattern-three-reports)) |
-| **Genomic laboratory** | Genomic report, variants, region studied, diagnostic and therapeutic implications, tumour mutation burden, microsatellite instability | The [NW Genomics Implementation Guide](https://nw-gmsa.github.io/en/) |
+| **Laboratory** | [Genomic report](https://hl7.org/fhir/uv/genomics-reporting/StructureDefinition-genomic-report.html), [variants](https://hl7.org/fhir/uv/genomics-reporting/StructureDefinition-variant.html), [region studied](https://hl7.org/fhir/uv/genomics-reporting/StructureDefinition-region-studied.html), [diagnostic](https://hl7.org/fhir/uv/genomics-reporting/StructureDefinition-diagnostic-implication.html) and [therapeutic implications](https://hl7.org/fhir/uv/genomics-reporting/StructureDefinition-therapeutic-implication.html), [tumour mutation burden](https://hl7.org/fhir/uv/genomics-reporting/StructureDefinition-tmb.html), [microsatellite instability](https://hl7.org/fhir/uv/genomics-reporting/StructureDefinition-msi.html) | [HL7 FHIR Genomics Reporting](https://hl7.org/fhir/uv/genomics-reporting/), profiled for the NHS in the [NW Genomics Implementation Guide](https://nw-gmsa.github.io/en/) |
 | **Clinical team and MDT** | Cancer condition (the diagnosis), integrated stage, performance status, comorbidities, vital signs, disease status | None beyond the EPR |
 | **Treating teams** | Systemic anti-cancer therapy, surgery, radiotherapy | None |
 | **Patient administration** (generic) | The patient, date of death | The core wagons ([Chapter 8](08-CoreDataModel.md)) and the national patient demographics |
@@ -60,7 +60,7 @@ first release leaves out genomics and the treatment plan. The Cancer Pathway pro
 ## One operational plane per bounded context
 
 The NW Genomics Implementation Guide is a model of the **operational plane** for one bounded
-context, the genomic laboratory: the orders, results and reports exchanged while the patient is on
+context, the laboratory: the orders, results and reports exchanged while the patient is on
 the pathway, not the copies used later for analysis
 ([Chapter 20: the great divide of data](20-DataEngineeringPatterns.md#the-great-divide-of-data)).
 Pathology and imaging need the same, and so, in time, do the clinical and treating teams.
@@ -90,12 +90,12 @@ purpose.
   bounded contexts: mCODE's groups are for teaching, and the proof of concept collates the pathway
   for analysis.
 - Re-cut by who owns the data, a cancer record spans six candidate bounded contexts: pathology,
-  imaging, the genomic laboratory, the clinical team and MDT, the treating teams, and patient
+  imaging, the laboratory, the clinical team and MDT, the treating teams, and patient
   administration.
 - One concept can span several contexts. Stage is pathological, clinical and integrated, each
   with its own owner.
-- Only the genomic laboratory has an operational plane model today, the NW Genomics
-  Implementation Guide. Pathology and imaging need the same.
+- Only the laboratory has an operational plane model today: HL7 FHIR Genomics Reporting, profiled
+  for the NHS in the NW Genomics Implementation Guide. Pathology and imaging need the same.
 - Each context owns its model, and over time publishes archetypes, not compositions, as data
   products. Compositions are read models.
 
