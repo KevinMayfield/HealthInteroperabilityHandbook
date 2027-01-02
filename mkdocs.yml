@@ -137,6 +137,7 @@ nav:
   - Annexes:
       - "Annex A: Identifiers and Codes": AnnexA-IdentifiersAndCodes.md
       - "Annex B: FDP Canonical Data Model": AnnexB-FDPCanonicalDataModel.md
+      - "Annex C: NW Genomics, the UGR and the SPR": AnnexC-NWGenomicsDataProducts.md
   - About:
       - Contents: contents.md
       - All notebooks: notebooks/README.md

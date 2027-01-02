@@ -90,6 +90,7 @@ Where software engineering hands over to data engineering: the data mesh pattern
 |---|---|---|
 | A | [Identifiers and Codes, the Links Between the Models](AnnexA-IdentifiersAndCodes.md) | How HL7 v2, the NW Genomics and Interweave FHIR IGs, GP Connect and the NHS FDP Canonical Data Model hold the key identifiers (NHS Number, MRN, spell, placer and filler, accession, UBRN, PPID, ODS) and national code systems: the join keys between operational and analytic models |
 | B | [The NHS FDP Canonical Data Model and the Upstream Operational Models](AnnexB-FDPCanonicalDataModel.md) | Which Canonical Data Model (the FDP CDM and NHS England's DAPB4121), the operational and data engineering models beneath a national standard, and a comparison of the NW Genomics and Interweave (YHCR) FHIR IGs, GP Connect and the FDP CDM by FHIR module |
+| C | [NW Genomics, the UGR and the Single Patient Record](AnnexC-NWGenomicsDataProducts.md) | An illustrative example (draft): NW Genomics as a bounded context inside MFT; its data products, following the cancer record model (separated by domain, archetypes aligned across openEHR, FHIR and HL7 v2, international standards with NHS additions, openly published); where they go today; the basic data flows through the message broker (the RIE); and publishing once to the UGR and SPR |
 
 ## Chapter outlines
 
@@ -289,7 +290,7 @@ Where software engineering hands over to data engineering: the data mesh pattern
 - [3. Self-Serve Data Platform](20-DataEngineeringPatterns.md#3-self-serve-data-platform-shared-infrastructure-and-tooling): the ROX, repositories, terminology services and the IG toolchain; the IGs are contracts, not the platform
 - [4. Federated Computational Governance](20-DataEngineeringPatterns.md#4-federated-computational-governance-shared-rules-checked-by-machine): national, regional and local rules, enforced by validation
 - [Layered models: conceptual, logical and physical](20-DataEngineeringPatterns.md#layered-models-conceptual-logical-and-physical): the DAPB4121 layers, with NHS England, EHDS (HL7 Europe Base and Core) and NW Genomics as examples; a region reuses the logical model and contributes the physical model and the contract
-- [Illustrative example: NW Genomics, the UGR and the Single Patient Record](20-DataEngineeringPatterns.md#illustrative-example-nw-genomics-the-ugr-and-the-single-patient-record) (draft): NW Genomics (the NW GMSA) as a bounded context inside MFT; [its data products, following the cancer record model](20-DataEngineeringPatterns.md#our-data-products-following-the-cancer-record-model) (separated by domain, archetypes aligned across openEHR, FHIR and HL7 v2, international standards with NHS additions, openly published); where they go today; the basic data flows through the message broker (the RIE); and publishing once to the UGR and SPR
+- [Illustrative example: NW Genomics](20-DataEngineeringPatterns.md#illustrative-example-nw-genomics): see Annex C
 
 ### 21. [Data Pipelines from Files to FHIR: Loading the Wagons](21-DataPipelines.md)
 
