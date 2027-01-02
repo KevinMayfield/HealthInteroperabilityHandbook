@@ -274,6 +274,8 @@ sends a report (`ORU_R01`) through the message broker, that triggers the publica
 and the results for that order are taken from the operational data platform, assembled into the
 FHIR Document, and sent. The UGR doesn't need its own interface to any LIMS.
 
+![The UGR: the LIMS report (ORU_R01) triggers publication; the message broker takes the report and the results for that order from the operational data platform, fed by data pipelines from the analysers, assembles the FHIR Document and sends it to UGR Phase 2; Phase 1 receives the report as a PDF, found through the NRL; the Single Patient Record follows later](images/nw-genomics-ugr.svg)
+
 Detail: [UGR Delivery](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/UGRDelivery.md) and
 [ctDNA UGR](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/ctDNAUGR.md).
 
