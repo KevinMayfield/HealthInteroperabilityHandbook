@@ -45,6 +45,8 @@ real-time messages that populate an operational store:
 | [6. Query](#6-query-read-it-where-it-lives) | Read through an API, not copied | On demand | None: the consumer |
 {:.grid}
 
+![Data pipeline patterns: ETL from source systems and files to a data warehouse; Change Data Capture from a source database to a data platform; Messaging from a sending system to a receiving system and operational data store; Event Streaming from a message stream to a read model; Document assembly from two or three stores to a document repository; and Query, where the consumer reads the source API and nothing is copied](images/data-pipeline-patterns.svg)
+
 ### 1. ETL: extract, transform, load
 
 The basic construct for populating a **data warehouse**: extract from the source, transform to
