@@ -256,6 +256,8 @@ NW Genomics also sends its reports to the regional and ICS shared care records
 - **Moving to FHIR, IHE MHD**, for the more advanced data products
   ([Chapter 18: MHD adds a FHIR API](18-DocumentAndDataSharingInfrastructure.md#modernising-xds-mhd-adds-a-fhir-api)).
 
+![Shared care records: the LIMS sends the report (ORU_R01) through the message broker to the Requesters and, today as HL7 v2 MDM_T02, to the regional and ICS shared care records; for the more advanced data products, drawn from the operational data platform, it is moving to FHIR, IHE MHD](images/nw-genomics-shared-care-records.svg)
+
 ## The UGR and the Single Patient Record
 
 NHS England is asking for:
