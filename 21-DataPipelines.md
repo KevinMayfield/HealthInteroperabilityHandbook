@@ -79,13 +79,15 @@ An order is a command, an admission is an event, a report is a document. HL7 v2 
 each message is raised by a **trigger event**, so technically an HL7 v2 message is a collection of
 events, each carrying the state of its segments.
 
-Events come in two kinds
-([Chapter 9: three kinds of announcement](09-EventNotifications.md#three-kinds-of-announcement-anemic-event-event-message-and-full-payload)):
+What matters for a pipeline is how much each message carries. Chapter 9 names three styles
+([Chapter 9: three kinds of announcement](09-EventNotifications.md#three-kinds-of-announcement-anemic-event-event-message-and-full-payload));
+Martin Fowler's names for the same split are in brackets:
 
-- **Event Notification:** "something changed, come and get it". The message carries little more
-  than an identifier, as NHS England's MNS and FHIR Subscriptions do.
-- **Event-Carried State Transfer:** the message carries the data. HL7 v2 works this way, which is
-  why HL7 v2 messages can populate a data store directly.
+- **Notification only, an anemic event** (Fowler: *Event Notification*): "something changed, come
+  and get it". The message carries little more than a reference, as NHS England's MNS does. It
+  can't populate a store on its own: the receiver has to call back for the data.
+- **Event message and full payload** (Fowler: *Event-Carried State Transfer*): the message carries
+  the data, as HL7 v2 ADT, `OML_O21` and `ORU_R01` do. These can populate a data store directly.
 
 The key point for data engineers: messages can populate an **operational data store with real-time
 data**. A copy of each message, taken as it passes through the integration engine, keeps the store
@@ -103,7 +105,9 @@ In health the projection is often an **aggregate**: a Genomic Test Request with 
 status, results and report, assembled from many messages using the shared identifiers
 ([Chapter 25: assembling the aggregate from many messages](25-InformaticsModels.md#assembling-the-aggregate-from-many-messages)).
 If the events themselves are also kept as the source of truth, and the read model can be rebuilt
-from them, that is **Event Sourcing**.
+from them, that is **Event Sourcing**. Where CQRS and Event Sourcing sit in the move from messaging
+to APIs is in
+[Chapter 25: from document messaging to domain events and resource APIs](25-InformaticsModels.md#5-from-document-messaging-to-domain-events-and-resource-apis).
 
 ### 5. Document assembly
 
@@ -111,7 +115,8 @@ from them, that is **Event Sourcing**.
 two or three stores: the report, its results, and the patient and order details
 ([Chapter 14: assembling the document from the wagons](14-SharedCareRecordsAndSPR.md#assembling-the-document-from-the-wagons)).
 It is usually used with **document repositories**, regional or national, such as shared care
-records, the UGR and the SPR.
+records, the UGR and the SPR: the Report Composition in
+[Chapter 25's messaging and document repository model](25-InformaticsModels.md#messaging-and-document-repository-model).
 
 It is not used for most data pipelines or messaging, unless it is populating a data store. The
 document is a read model of the data products, assembled for a reader, not the products
@@ -126,6 +131,9 @@ is needed: FHIR REST, IHE QEDm
 ([Chapter 5: query for existing data](05-ProcessModels.md#query-for-existing-data)), or an API
 Gateway and API Composition that combine several sources into one answer
 ([Chapter 13: API Composition](13-APIImplementationPatterns.md#3-api-composition-one-call-many-systems-one-result)).
+
+Chapter 25's [API and event model](25-InformaticsModels.md#api-and-event-model) shows Query as the
+end state: each system exposes its own FHIR Query API, with no central copy.
 
 Nothing is stored, so there is nothing to keep in step. The trade-off is that every query depends
 on the source being available, and fast enough, at the moment it is asked. The pipeline question
@@ -260,7 +268,7 @@ every code and never invent values (the data engineering ones).
 ## Summary
 
 - Six data pipeline patterns: ETL (with ELT and bulk files), Change Data Capture, Messaging
-  (command, event and document; event notification or event-carried state transfer), Event
+  (command, event and document; anemic events, or messages that carry the data), Event
   Streaming (CQRS projections), Document assembly and Query. Messaging and event streaming
   populate operational stores in real time; ETL populates warehouses in batches.
 - A lot of diagnostic data starts as files: CSVs, VCFs and spreadsheets. Loading it onto the
