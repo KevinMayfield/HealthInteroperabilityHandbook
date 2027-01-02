@@ -326,14 +326,12 @@ Genomic Record (UGR) and Single Patient Record (SPR)?
 
 ### The organisations
 
-Three organisations are involved, and they are easily confused. They are different domains, with
-different data:
+Two organisations are involved, and they are easily confused, because one is part of the other:
 
 | Organisation | What it is | Its data |
 |---|---|---|
-| **NW Genomic Medicine Service Alliance (NW GMSA)** | Formed in April 2026. Like the other six GMSAs, it is not an independent entity: it is hosted by an NHS Trust. It funds clinical leadership (such as regional medical directors, chief pharmacists and lead nurses), project management, education, and local transformation projects that embed genomics in everyday hospital and primary care pathways | Leads change on the pathway; it is not the source of genomic test data. *To confirm: what data, if any, it needs, such as monitoring how genomics is embedded ([Chapter 24](24-MonitoringNetworkPerformance.md))* |
-| **NW Genomics** (the genomic laboratory service) | Part of Manchester University NHS Foundation Trust (MFT), but acts as a separate entity: a logical separation of concerns. Referrals go to NW Genomics, not to MFT, and its data is not stored in MFT's Epic EHR | The genomic orders, results and reports for the region |
-| **MFT** | The NHS Trust that NW Genomics is part of, with its own EHR (Epic), laboratories and other clinical systems | Its own patient record. For genomic testing it is one of the Trusts that order tests and receive reports |
+| **NW Genomics** (the NW Genomic Medicine Service Alliance, NW GMSA) | Formed in April 2026. Like the other six GMSAs, it is not an independent entity: it is part of its host NHS Trust, Manchester University NHS Foundation Trust (MFT), but acts as a separate entity, a logical separation of concerns. Referrals go to NW Genomics, not to MFT, and its data is not stored in MFT's Epic EHR. It runs the genomic laboratory service, and funds clinical leadership (such as regional medical directors, chief pharmacists and lead nurses), project management, education, and local transformation projects that embed genomics in everyday hospital and primary care pathways | The genomic orders, results and reports for the region |
+| **MFT** | The NHS Trust that hosts NW Genomics, with its own EHR (Epic), laboratories and other clinical systems | Its own patient record. For genomic testing it is one of the Trusts that order tests and receive reports |
 {:.grid}
 
 **In DDD terms, NW Genomics is a bounded context inside MFT, not a department of its EHR.** MFT is
@@ -393,10 +391,17 @@ orders.
 > [Chapter 24: same railway, different words](24-MonitoringNetworkPerformance.md#same-railway-different-words).
 
 Electronic orders and reports pass between the Requesters and the LIMS through a **message
-broker**: a
+broker**, more commonly known as the **Regional Integration Engine** (RIE; the
+[ROX](07-ImplementationPatterns.md) in this handbook): a
 separate instance of MFT's Trust integration engine. This is the bounded context again, this time
 in the infrastructure. NW Genomics uses the same integration product as MFT, but its own instance,
 so its messages, mappings and data stay on its own side of the boundary.
+
+**The message broker hides NW Genomics' internal structure from the NHS Trusts.** The Trusts are
+NW Genomics' primary data consumers. They see one standardised interface, HL7 v2 messaging or FHIR,
+whichever LIMS, laboratory or site does the work behind it. In DDD terms the message broker is an
+[Open Host Service](25-InformaticsModels.md#data-contracts) speaking a
+[Published Language](05-ProcessModels.md#bounded-context).
 
 ![NW Genomics basic data flows: orders from NHS Trusts to the LIMS and reports back, through the message broker, a separate instance of MFT's integration engine; data extracted from the LIMS to a data warehouse, and statistical reports sent to NHS England](images/nw-genomics-data-flows.svg)
 
@@ -407,6 +412,87 @@ orchestrates Genomic Test Requests and test and sample status updates across org
 boundaries, and EPRs and LIMS connect to it. NW Genomics' message broker is the local
 counterpart: the one place its LIMS connect to the outside world, and so the natural place to
 connect to the Central Broker.
+
+### Status
+
+<div class="alert alert-info" role="alert">
+<b>Status, January 2027.</b>
+<ul>
+<li><b>Requesters:</b> Alder Hey, Liverpool Women's and MFT are using electronic workflows.</li>
+<li><b>LIMS:</b> the iGene electronic workflow (from the Manchester GLH) is live. The StarLIMS
+electronic workflow (from the Liverpool GLH) is in progress.</li>
+<li><b>Services:</b> being reconfigured from location to test type. For example, Liverpool will
+mostly handle pharmacogenomics.</li>
+</ul>
+</div>
+
+The reconfiguration is the same idea as the bounded context: services organised by what they do,
+the test type, rather than where they are. Because services can be reconfigured, electronic orders
+may be diverted to the appropriate LIMS by the message broker, so the Requester doesn't need to
+know which site does the test, and doesn't need to change when a service moves.
+
+### Our data products, in a cancer record
+
+Cancer is a significant part of NW Genomics' testing, so a cancer record is a good place to start
+explaining its data products. The principles apply to the other high-level models too, such as
+the patient summary ([Chapter 27](27-HealthRecordModels.md)).
+
+[Chapter 28](28-CancerRecordModels.md#re-cutting-by-who-owns-the-data) takes the contents of a
+cancer record, grouped as mCODE groups them, and colours each item by the bounded context that owns
+it:
+
+![mCODE's six groups, with each item coloured by the bounded context that owns it: pathology, imaging, genomics, the clinical team and MDT, the treating teams, or patient administration. Only genomics has an operational model today](images/cancer-record-groups.svg)
+
+**NW Genomics is separated by domain.** It owns one bounded context, the genomic laboratory (green):
+the genomic report, the variants, their diagnostic and therapeutic implications, and tumour mutation
+burden and microsatellite instability. These are its data products. The rest of the record belongs
+to other contexts: pathology, imaging, the clinical team and MDT, the treating teams and patient
+administration. It is also the only context with an operational plane model today, the NW Genomics
+Implementation Guide.
+
+**The data products are aligned across three standards.** This is a major difference from a health
+informatics perspective. NW Genomics' data products, its archetypes, are aligned at entity and
+semantic level in openEHR, FHIR and HL7 v2. A reportable variant, for example, is the same concept,
+with the same elements and codes, in each:
+
+| Standard | The variant | Message or document |
+|---|---|---|
+| **openEHR** | [Genomic variant result](https://ckm.openehr.org/ckm/archetypes/1013.1.3759) archetype | Composition |
+| **FHIR** | [HL7 Genomics Reporting](https://hl7.org/fhir/uv/genomics-reporting/) Variant profile | Genomic report (`DiagnosticReport`, FHIR Document) |
+| **HL7 v2** | HL7 v2.5.1 Lab Results Interface (LRI), discrete genetic variant panel | `ORU_R01` |
+{:.grid}
+
+So a consumer can take the same data product in whichever standard its system uses, without losing
+meaning in translation. Few other contexts in the diagram have this: their concepts are usually
+defined differently, or only in one standard. See the NW Genomics Implementation Guide:
+[reportable variant](https://nw-gmsa.github.io/en/StructureDefinition-GenomicTestReport.html#reportable-variant).
+
+**Based on international standards, with NHS additions, openly published.** All of NW Genomics'
+data products are based on international standards. The main changes are additions: the
+**workflow** (orders, status and reports, from IHE LTW) and **NHS data items** such as the Order
+Placer Number, MRN, NHS Number and Account Number
+([Annex A](AnnexA-IdentifiersAndCodes.md)). The result is openly published as a FHIR
+Implementation Guide. In data mesh terms the guide is what makes the products
+[**discoverable, addressable and self-describing**](#2-data-as-a-product-published-to-a-contract);
+building on international standards is what makes them **interoperable**, governed by standards
+agreed outside the domain. In DDD terms it is a
+[Published Language](05-ProcessModels.md#bounded-context).
+
+**Where the data products go today:**
+
+- **Operational plane: mostly as a PDF.** The data products are not often part of an EHR. In
+  England only one provider can consume them as structured data at present, so most Requesters
+  receive the PDF version of the report. The variants and implications reach the clinician, but
+  as text to read, not data the EHR can use.
+- **Analytical plane: mostly not at all.** The data products are not often found in analytical data
+  stores. Central systems such as NDRS may contain an extract. *To confirm: whether NW Genomics
+  produces that extract.*
+
+So the products exist, with contracts, but most consumers take the composition, the PDF, rather
+than the archetypes behind it
+([Chapter 28: archetypes, not compositions](28-CancerRecordModels.md#one-operational-plane-per-bounded-context)).
+The UGR Phase 2 and the SPR are the first national consumers that could take the structured data
+products.
 
 ### What NHS England is asking for
 
@@ -428,11 +514,24 @@ and it is the only place their quality can be fixed. Because it is a bounded con
 and not part of MFT's EHR, it publishes to the UGR and the SPR for itself, for the whole region,
 rather than through any one Trust's record. This is the
 [IHE split](#1-domain-ownership-the-source-owns-the-data) in practice: by domain, not by
-organisation. The NW GMSA leads the pathway, but the data it changes belongs to NW Genomics and
-the Trusts.
+organisation.
 
-**2. Data as a product: the results are the product; the document is assembled from them.** The
-UGR and the SPR are consumers of two products:
+**2. Data as a product: NW Genomics already has data products.** What NW Genomics publishes to the
+Trusts is already a set of data products, with contracts:
+
+| Data mesh | Integration | FHIR | HL7 v2 |
+|---|---|---|---|
+| Data products | Canonical Data Model | Standard FHIR profiles ([NW Genomics Implementation Guide](https://nw-gmsa.github.io/en/)) | Standardised messaging ([HL7 v2.5.1](https://nw-gmsa.github.io/en/hl7v2.html), based on IHE LTW) |
+{:.grid}
+
+The same thing has several names, depending on who is describing it. Integration engineers call it
+a **Canonical Data Model**: one model that every system connects to, rather than to each other
+([Chapter 8: the Canonical Data Model](08-CoreDataModel.md#the-integration-pattern-why-the-other-patterns-stay-simple);
+[Chapter 29, 2.7](29-InformaticsIssues.md#27-case-study-nw-genomics-canonical-model)). This is not
+the FDP Canonical Data Model: NHS England uses the same term on the analytical plane, another word
+shared by both planes, like "report".
+
+The UGR and the SPR are new consumers of the same products, not new ones. They consume two:
 
 - **The report**, as authorised in the LIMS and already sent to the ordering Trust (`ORU_R01`). For
   Phase 2 a second feed carries each report section as its own `OBX`, so the sections can fill the
@@ -447,9 +546,7 @@ The contract is the NW Genomics
 built on the HL7 Europe Laboratory Report and HL7 Genomics Reporting. Its layout is a clinical
 decision, and it changes every report, including those already sent to Trusts.
 
-**3. Self-serve platform: one route out, whichever LIMS wrote the report.** The UGR and the SPR
-are new consumers of the reports that already flow out through the message broker, not new
-sources. Each LIMS shouldn't build its own interface to the UGR, then another to the SPR. The message
+**3. Self-serve platform: one route out, whichever LIMS wrote the report.** Each LIMS shouldn't build its own interface to the UGR, then another to the SPR. The message
 broker does the publishing: it converts the report to a FHIR `Composition`, adds the results, and
 sends the document, as it already sends reports to the Requesters.
 
@@ -465,9 +562,10 @@ is validated against the profiles before it leaves the message broker.
 - Which systems NW Genomics holds beyond its LIMS, and which of them produce data products.
 - Whether UGR Phase 1 and Phase 2, and the SPR, can share one publication route, or whether each
   needs its own.
-- Who agrees the report layout: NW Genomics, the ordering Trusts' clinicians, the NW GMSA, or NHS
+- Who agrees the report layout: NW Genomics, the ordering Trusts' clinicians, or NHS
   England.
-- What the NW GMSA needs from the products, if anything, to monitor its transformation projects.
+- What NW Genomics needs from its own products to monitor its transformation projects.
+- Whether NW Genomics produces the extract that NDRS holds, or NDRS receives it another way.
 
 ## Summary
 
