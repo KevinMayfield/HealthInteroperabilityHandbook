@@ -30,7 +30,7 @@ the same railway described in the terms you already use:
 | What you know | What the earlier parts call it | Where to read about it |
 |---|---|---|
 | Source system | A system of record: the EPR, the laboratory system (LIMS), the radiology system | [Chapter 2](02-DistributedIntegrationPatterns.md) |
-| Change data capture, a change feed | **Event messages**: HL7 v2 `ADT` (admitted, discharged), `ORU_R01` (a result), FHIR Event Messages and subscriptions | [Chapter 9](09-EventNotifications.md), [Chapter 10](10-DirectoryServicesAndRouting.md#subscriptions-the-receiver-decides) |
+| Change data capture, a change feed | **Event messages** are the nearest equivalent: a change feed published to a contract, rather than read from the database log. HL7 v2 `ADT` (admitted, discharged), `ORU_R01` (a result), FHIR Event Messages and subscriptions | [Chapter 9](09-EventNotifications.md), [Chapter 10](10-DirectoryServicesAndRouting.md#subscriptions-the-receiver-decides), [Chapter 21: CDC and messaging](21-DataPipelines.md#2-change-data-capture) |
 | A row, a record | A **message** (one order, one result) or a **resource** (one `Patient`, one `Observation`) | [Chapter 7](07-ImplementationPatterns.md) |
 | Table schema | A **profile**: a FHIR profile or an HL7 v2 conformance profile | [Chapter 8](08-CoreDataModel.md) |
 | Primary and foreign keys | **Identifiers** (NHS Number, hospital number, spell number, order numbers) and **references** between resources | [Chapter 8: Closing the loop](08-CoreDataModel.md#closing-the-loop-identifiers) |
@@ -134,9 +134,10 @@ The rest of this part follows data from the railway into data engineering:
 - [Chapter 20: Data Engineering Patterns](20-DataEngineeringPatterns.md) takes the four data mesh
   principles as patterns: domain ownership, data as a product (data contracts), the self-serve data
   platform, and federated computational governance.
-- [Chapter 21: Data Pipeline Patterns](21-DataPipelines.md) is the reverse journey: pipelines that
-  load files, such as CSVs, VCFs and spreadsheets, onto the network's wagons, validated against
-  the profiles.
+- [Chapter 21: Data Pipeline Patterns](21-DataPipelines.md) sets out six ways data moves into a
+  store, from ETL to messaging and event streaming, with Query as the alternative to copying; then
+  worked examples of loading files, such as CSVs, VCFs and spreadsheets, onto the network's wagons,
+  validated against the profiles.
 - [Chapter 22: From Free Text to Coded Data](22-StructuredData.md) covers coded data: why analytics
   depends on codes that only operational systems can add.
 - [Chapter 23: Terminology Patterns](23-TerminologyPatterns.md) covers translating codes and units:

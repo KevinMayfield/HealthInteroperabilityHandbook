@@ -186,7 +186,13 @@ message as it passes
 ### 6. Query: read it where it lives
 
 Not every consumer needs a copy. **Query** is not a pipeline but the alternative to one: it reads
-the data where it lives, through an API, when it is needed. It has three common sources:
+the data where it lives, through an API, when it is needed. The same API can also start a
+pipeline: reading it to keep a copy in a warehouse is ETL (pattern 1), with the API as its extract.
+What makes it Query is that nothing is kept. Chapter 19 sets out the advantages of sourcing from
+these APIs, and their limits: most are built for one patient at a time, and access for direct care
+doesn't automatically permit secondary use
+([Chapter 19: the main link](19-DataEngineering.md#the-main-link-data-and-document-apis)).
+Query has three common sources:
 
 - **A system's own API:** FHIR REST, HL7 IPA and IHE QEDm
   ([Chapter 5: query for existing data](05-ProcessModels.md#query-for-existing-data)), or an API
