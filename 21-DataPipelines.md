@@ -54,7 +54,8 @@ the warehouse's model, load in a batch, usually overnight. The steps are the sam
 notebooks below.
 
 - **ELT** is the same pattern in a different order: load the raw data first, then transform it
-  inside the platform. Cloud data platforms, such as the FDP, tend to work this way.
+  inside the platform. Cloud data platforms tend to work this way. How the FDP is fed is in
+  [Chapter 24](24-MonitoringNetworkPerformance.md#where-the-federated-data-platform-blurs-the-line).
 - **Bulk and file transfer** is how many ETL pipelines extract: CSV and VCF files, FHIR Bulk Data
   `$export`, or files sent over MESH. The notebooks in this chapter are examples.
 
@@ -69,7 +70,8 @@ ETL and messaging: near real time, but reading the source's own tables, in the s
 
 In health it is the option when a system has no message feed, or to keep a data platform close to
 a LIMS or EPR database. The cost is coupling: the pipeline depends on the source's internal schema,
-which can change with any upgrade, rather than on a published contract.
+which can change with any upgrade, rather than on a published contract (see
+[Chapter 24: putting the contract in the wrong place](24-MonitoringNetworkPerformance.md#putting-the-contract-in-the-wrong-place)).
 
 ### 3. Messaging: command, event and document messages
 

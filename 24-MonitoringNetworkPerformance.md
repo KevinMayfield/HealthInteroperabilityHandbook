@@ -124,14 +124,17 @@ The two sides answer different questions, so they need different views.
 
 The difference is time. Clinical repositories are up to date. Analytic
 databases lag behind the operational systems, because they are built by data
-engineering from copies, often through many overnight ETL jobs, so a report
+engineering from copies, often through many overnight ETL jobs
+([Chapter 21: ETL](21-DataPipelines.md#1-etl-extract-transform-load)), so a report
 usually shows yesterday or last week, not now.
 
 They can be brought closer to real time by building in features of the
 operational network: feeding the registers from the network's events rather
 than from overnight extracts, using the agreed identifiers so copies can be
 joined without rework, and taking a copy of the traffic as it passes, as the
-[telegraph](#the-telegraph-watching-the-network) already does for NE&Y.
+[telegraph](#the-telegraph-watching-the-network) already does for NE&Y. These are the
+[messaging](21-DataPipelines.md#3-messaging-command-event-and-document-messages) and
+[event streaming](21-DataPipelines.md#4-event-streaming-cqrs-and-projections) pipeline patterns.
 
 ### Same railway, different words
 
@@ -149,7 +152,7 @@ be built to before it could run on every company's line
 | The running line | Interfaces, messaging, APIs | Upstream systems |
 | The wagon specification | FHIR profiles, HL7 v2 conformance profiles, openEHR archetypes and templates | Data contracts |
 | Depots | Clinical data repositories: EPR, openEHR, shared care records, SPR | Source systems |
-| Copies to the clearing house | Feeds and extracts | Ingestion, ETL / ELT pipelines |
+| Copies to the clearing house | Feeds and extracts | Ingestion, ETL / ELT pipelines ([Chapter 21: data pipeline patterns](21-DataPipelines.md#data-pipeline-patterns)) |
 | The clearing house | Secondary uses | Data warehouse, data lake, analytical platform |
 
 ### Where the Federated Data Platform blurs the line
