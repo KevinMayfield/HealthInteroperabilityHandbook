@@ -48,10 +48,10 @@ Five patterns copy; the sixth, Query, is the alternative to copying:
 | [3. Messaging](#3-messaging-command-event-and-document-messages) | Command, event and document messages: the exchange to the receiving system, and a copy to a store | Real time | Receiving system (exchange); operational data platform (copy) | HL7 v2, FHIR Messaging |
 | [4. Event Streaming](#4-event-streaming-cqrs-and-projections) | A stream of events, projected into a read model | Real time | Operational read model (CQRS) | HL7 v2 or FHIR messages as events |
 | [5. Document assembly](#5-document-assembly) | A document assembled from two or three stores | On demand or on an event | Regional or national document repository | FHIR Document, HL7 CDA |
-| [6. Query](#6-query-read-it-where-it-lives) | Read through an API, not copied: the alternative to a pipeline. Sources: a system's API, a document repository, or an operational data platform | On demand | None: the consumer, clinical or analytical | FHIR REST, IHE QEDm, IHE XDS and MHD, SQL on FHIR |
+| [6. Query](#6-query-read-it-where-it-lives) | Read through an API, not copied: the alternative to a pipeline. Sources: a system's API, a document repository, or an operational data platform | On demand | None: the consumer, clinical or analytical | FHIR REST, HL7 IPA, IHE QEDm, IHE XDS and MHD, SQL on FHIR |
 {:.grid}
 
-![Data pipeline patterns: ETL (data exchange) from source systems and files to a data warehouse; Change Data Capture from a source database to a data platform; Messaging, from a sending system to a receiving system such as the EHR (the exchange) and an operational data platform (the copy); Event Streaming from a message stream to a read model; Document assembly from two or three stores to a document repository; and Query, the alternative to a pipeline, where a consumer reads a source API, a document repository or an operational data platform, the last also by analytical consumers, and nothing is copied](images/data-pipeline-patterns.svg)
+![Data pipeline patterns: ETL (data exchange) from source systems and files to a data warehouse; Change Data Capture from a source database to a data platform; Messaging, from a sending system to a receiving system such as the EHR (the exchange) and an operational data platform (the copy); Event Streaming from a message stream to a read model; Document assembly from two or three stores to a document repository; and Query, the alternative to a pipeline, where a consumer reads a source API (FHIR REST, IPA, QEDm), a document repository or an operational data platform, the last also by analytical consumers, and nothing is copied](images/data-pipeline-patterns.svg)
 
 ### 1. ETL: extract, transform, load
 
@@ -107,7 +107,16 @@ with real-time data**. A copy of each message, taken as it passes through the in
 keeps the platform as current as the systems that sent it, without changing the exchange
 ([Chapter 15: every train leaves a copy in the yard](15-GenomicClinicalRepository.md#every-train-leaves-a-copy-in-the-yard)).
 This is how the operational data platform in
-[Annex C](AnnexC-NWGenomicsDataProducts.md#the-operational-data-platform) is populated.
+[Annex C](AnnexC-NWGenomicsDataProducts.md#the-operational-data-platform) is populated. At the scale
+of a health information exchange, the same pattern is a
+[Centralised Clinical Repository](18-DocumentAndDataSharingInfrastructure.md#centralised-a-centralised-clinical-repository),
+kept current by feeds from each data producer.
+
+Feed the platform **events**, and let it work out what to store. A pipeline that writes to it
+resource by resource, with FHIR RESTful `PUT`, `POST` and `PATCH`, has to keep every resource
+right itself, in the right order, and repair it when a write fails: a system's internal job, not
+a pipeline's
+([Chapter 18: prefer event feeds to RESTful writes](18-DocumentAndDataSharingInfrastructure.md#centralised-a-centralised-clinical-repository)).
 
 The same thing goes by other names in this handbook. Chapter 20 calls the idea an
 [operational data lake](20-DataEngineeringPatterns.md#the-great-divide-of-data): the pipeline
@@ -139,7 +148,8 @@ to APIs is in
 two or three stores: the report, its results, and the patient and order details
 ([Chapter 14: assembling the document from the wagons](14-SharedCareRecordsAndSPR.md#assembling-the-document-from-the-wagons)).
 It is usually used with **document repositories**, regional or national, such as shared care
-records, the UGR and the SPR: the Report Composition in
+records, the UGR and the SPR, fed with `MDM_T02`, XDS ITI-41 or MHD ITI-65
+([Chapter 18: enterprise document sharing](18-DocumentAndDataSharingInfrastructure.md#typical-flows)): the Report Composition in
 [Chapter 25's messaging and document repository model](25-InformaticsModels.md#messaging-and-document-repository-model).
 
 It is not used for most data pipelines or messaging, unless it is populating a data store. The
@@ -158,10 +168,13 @@ message as it passes
 Not every consumer needs a copy. **Query** is not a pipeline but the alternative to one: it reads
 the data where it lives, through an API, when it is needed. It has three common sources:
 
-- **A system's own API:** FHIR REST, IHE QEDm
+- **A system's own API:** FHIR REST, HL7 IPA and IHE QEDm
   ([Chapter 5: query for existing data](05-ProcessModels.md#query-for-existing-data)), or an API
   Gateway and API Composition that combine several sources into one answer
   ([Chapter 13: API Composition](13-APIImplementationPatterns.md#3-api-composition-one-call-many-systems-one-result)).
+  Across organisations the same idea is the federated health information exchange, which scatters
+  one request to each EHR's API and gathers the answers
+  ([Chapter 18](18-DocumentAndDataSharingInfrastructure.md#federated-the-hie-version-of-xca)).
 - **A document repository:** the documents that Document assembly (pattern 5) put there, found and
   retrieved through IHE XDS or MHD
   ([Chapter 18](18-DocumentAndDataSharingInfrastructure.md#modernising-xds-mhd-adds-a-fhir-api)).
@@ -178,9 +191,10 @@ API. As chapter 15 puts it, sending and asking are separated.
 Chapter 25's [API and event model](25-InformaticsModels.md#api-and-event-model) shows Query as the
 end state: each system exposes its own FHIR Query API, with no central copy.
 
-Nothing is stored, so there is nothing to keep in step. The trade-off is that every query depends
-on the source being available, and fast enough, at the moment it is asked. The pipeline question
-is always the same: **copy it, or ask for it?**
+Nothing is stored, so there is nothing to keep in step, but every query depends on the source at
+the moment it is asked. The pipeline question is always the same: **copy it, or ask for it?**
+Chapter 18 compares the two in full:
+[federated or centralised?](18-DocumentAndDataSharingInfrastructure.md#federated-or-centralised)
 
 ## The same four steps every time
 
