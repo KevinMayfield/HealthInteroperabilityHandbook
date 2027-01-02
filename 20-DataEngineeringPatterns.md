@@ -316,6 +316,111 @@ national question in [Annex B](AnnexB-FDPCanonicalDataModel.md#which-canonical-d
 layer, which both the operational and the analytical models should share, and which regions should reuse rather
 than reinvent.
 
+## Use case: an approach to the UGR and the Single Patient Record
+
+<div class="alert alert-warning" role="alert">
+<b>Early draft.</b> This use case is being fleshed out. It applies the four patterns above to one
+question: how should a regional genomic laboratory service publish to NHS England's Unified
+Genomic Record (UGR) and Single Patient Record (SPR)?
+</div>
+
+### The organisations
+
+Three organisations are involved, and they are easily confused. They are different domains, with
+different data:
+
+| Organisation | What it is | Its data |
+|---|---|---|
+| **NW Genomic Medicine Service Alliance (NW GMSA)** | Formed in April 2026. Like the other six GMSAs, it is not an independent entity: it is hosted by an NHS Trust. It funds clinical leadership (such as regional medical directors, chief pharmacists and lead nurses), project management, education, and local transformation projects that embed genomics in everyday hospital and primary care pathways | Leads change on the pathway; it is not the source of genomic test data. *To confirm: what data, if any, it needs, such as monitoring how genomics is embedded ([Chapter 24](24-MonitoringNetworkPerformance.md))* |
+| **NW Genomics** (the genomic laboratory service) | Part of Manchester University NHS Foundation Trust (MFT), but acts as a separate entity: a logical separation of concerns. Referrals go to NW Genomics, not to MFT, and its data is not stored in MFT's Epic EHR | The genomic orders, results and reports for the region |
+| **MFT** | The NHS Trust that NW Genomics is part of, with its own EHR (Epic), laboratories and other clinical systems | Its own patient record. For genomic testing it is one of the Trusts that order tests and receive reports |
+{:.grid}
+
+**In DDD terms, NW Genomics is a bounded context inside MFT, not a department of its EHR.** MFT is
+one organisation that spans several [subdomains](05-ProcessModels.md#subdomain), such as care
+coordination (its Epic EHR), its own laboratories and imaging. Genomic testing is another
+subdomain, and NW Genomics is its [bounded context](05-ProcessModels.md#bounded-context): it has
+its own model, its own language (test directory codes, variants, genomic reports), its own systems
+and its own data. The "separate entity" is that boundary:
+
+- **Referrals cross the boundary.** They go to NW Genomics, not to MFT. MFT's clinicians order
+  genomic tests across the same boundary as clinicians in any other Trust.
+- **The data stays on its own side.** Genomic data is not stored in MFT's Epic EHR. What MFT's
+  record receives is the report, as any ordering Trust does.
+- **What crosses is agreed in a [Published Language](05-ProcessModels.md#bounded-context):** the
+  NW Genomics Implementation Guide, based on IHE LTW, the same for MFT as for every other Trust.
+
+So the boundary follows the domain, not the organisation: MFT and NW Genomics are one organisation
+but two bounded contexts, and NW Genomics and the other Trusts' laboratories belong to the same
+kind of context, whichever organisation hosts them.
+
+**NW Genomics has no EHR.** Its systems are laboratory systems: several LIMS (iGene, the master
+LIMS; StarLIMS; Shire LIMS for cytogenetics), the Omics DSS, analysers, and its own integration and
+FHIR repository
+([Chapter 29: internal connections](29-InformaticsIssues.md#internal-connections)). *To write: the
+full list of systems, such as bioinformatics pipelines and sample tracking.*
+
+### What NHS England is asking for
+
+- **UGR Phase 1:** genomic reports shared as a PDF, found through the National Record Locator.
+- **UGR Phase 2:** ctDNA and pharmacogenomic reports shared as a FHIR Document conforming to the
+  HL7 Europe Laboratory Report, with the reportable variants as structured entries.
+- **The SPR:** reports found through the National Record Locator and their data held by the Patient
+  Data Manager, expected to follow the HL7 Europe report standards
+  ([Chapter 16](16-EUReportsAndSPR.md)).
+
+Detail: [UGR Delivery](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/UGRDelivery.md) and
+[ctDNA UGR](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/ctDNAUGR.md).
+
+### The approach, pattern by pattern
+
+**1. Domain ownership: NW Genomics owns its bounded context, and is only a producer.** With no
+EHR, NW Genomics doesn't hold a patient record. It owns the genomic orders, results and reports,
+and it is the only place their quality can be fixed. Because it is a bounded context of its own,
+and not part of MFT's EHR, it publishes to the UGR and the SPR for itself, for the whole region,
+rather than through any one Trust's record. This is the
+[IHE split](#1-domain-ownership-the-source-owns-the-data) in practice: by domain, not by
+organisation. The NW GMSA leads the pathway, but the data it changes belongs to NW Genomics and
+the Trusts.
+
+**2. Data as a product: the results are the product; the document is assembled from them.** The
+UGR and the SPR are consumers of two products:
+
+- **The report**, as authorised in the LIMS and already sent to the ordering Trust (`ORU_R01`). For
+  Phase 2 a second feed carries each report section as its own `OBX`, so the sections can fill the
+  document.
+- **The results**, such as the reportable variants, held in the FHIR repository.
+
+The FHIR Document is then a **read model**, assembled from those products for the national
+consumer, not a product of its own
+([Chapter 28: archetypes, not compositions](28-CancerRecordModels.md#one-operational-plane-per-bounded-context)).
+The contract is the NW Genomics
+[Composition Genomic Report](https://nw-gmsa.github.io/en/StructureDefinition-Composition-GenomicReport.html),
+built on the HL7 Europe Laboratory Report and HL7 Genomics Reporting. Its layout is a clinical
+decision, and it changes every report, including those already sent to Trusts.
+
+**3. Self-serve platform: one route out, whichever LIMS wrote the report.** Each LIMS shouldn't build
+its own interface to the UGR, then another to the SPR. The ROX and the
+[Genomic Clinical Repository](15-GenomicClinicalRepository.md) do the publishing: the ROX converts the
+report to a FHIR `Composition`, adds the results from the repository, and sends the document. iGene's
+ctDNA reports already reach the ROX; StarLIMS's pharmacogenomic reports don't yet.
+
+**4. Federated computational governance: three levels of rules.** National: the UGR and SPR
+specifications and the National Genomic Test Directory. Regional: the NW Genomics Implementation
+Guide. Local: each LIMS's report sections and codes, mapped to the regional sections. Each document
+is validated against the profiles before it leaves the ROX.
+
+### Open questions
+
+*To write:*
+
+- Which systems NW Genomics holds beyond its LIMS, and which of them produce data products.
+- Whether UGR Phase 1 and Phase 2, and the SPR, can share one publication route, or whether each
+  needs its own.
+- Who agrees the report layout: NW Genomics, the ordering Trusts' clinicians, the NW GMSA, or NHS
+  England.
+- What the NW GMSA needs from the products, if anything, to monitor its transformation projects.
+
 ## Summary
 
 - Data mesh's four principles are patterns for the railway, and they depend on Domain Driven Design.
@@ -327,6 +432,9 @@ than reinvent.
   the IGs themselves are contracts and rules, not the platform.
 - **Federated Computational Governance**: national, regional and local rules, enforced by validation at every
   boundary.
+- **Use case, the UGR and the SPR** (draft): NW Genomics, a laboratory domain with no EHR, publishes
+  its reports and results once, through the ROX; the national FHIR Document is a read model
+  assembled from them.
 - **Layered models**: conceptual, logical and physical, as in DAPB4121 and EHDS. One logical model, several
   physical models, one per technology or plane. A region reuses the logical model and contributes the physical
   model and the contract.

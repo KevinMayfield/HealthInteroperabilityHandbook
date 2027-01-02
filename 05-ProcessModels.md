@@ -360,6 +360,16 @@ that context can be right for its service and still cut across the pathway:
 - **The patterns below are not reused.** Orders, reports and identifiers that
   Trusts and regional services already handle in common ways are modelled
   again, differently, for each national service.
+- **Secondary care is assumed to work like primary care.** Central NHS is used
+  to working with suppliers, especially in primary care, where a small number
+  of GP clinical system suppliers work under nationally run frameworks, so a
+  national standard can be delivered through them. Secondary care is different.
+  Each Trust buys its own EPR, laboratory and radiology systems from many
+  suppliers, and joins them up in its own integration engine. A national
+  standard can't be switched on through a national contract: each Trust has to
+  ask its own suppliers for it, often as an HL7 v2 upgrade, and build the
+  translation itself
+  ([Chapter 29, 2.3 and 2.4](29-InformaticsIssues.md#23-the-cost-falls-on-nhs-trusts-not-suppliers)).
 
 This is no one's fault. A national programme is funded and governed for its
 own service, not for the pathway, so it is in the same position as the

@@ -289,6 +289,7 @@ Where software engineering hands over to data engineering: the data mesh pattern
 - [3. Self-Serve Data Platform](20-DataEngineeringPatterns.md#3-self-serve-data-platform-shared-infrastructure-and-tooling): the ROX, repositories, terminology services and the IG toolchain; the IGs are contracts, not the platform
 - [4. Federated Computational Governance](20-DataEngineeringPatterns.md#4-federated-computational-governance-shared-rules-checked-by-machine): national, regional and local rules, enforced by validation
 - [Layered models: conceptual, logical and physical](20-DataEngineeringPatterns.md#layered-models-conceptual-logical-and-physical): the DAPB4121 layers, with NHS England, EHDS (HL7 Europe Base and Core) and NW Genomics as examples; a region reuses the logical model and contributes the physical model and the contract
+- [Use case: an approach to the UGR and the Single Patient Record](20-DataEngineeringPatterns.md#use-case-an-approach-to-the-ugr-and-the-single-patient-record) (draft): the NW GMSA, NW Genomics and MFT as different domains; NW Genomics, with no EHR, publishes its reports and results once through the ROX
 
 ### 21. [Data Pipelines from Files to FHIR: Loading the Wagons](21-DataPipelines.md)
 
