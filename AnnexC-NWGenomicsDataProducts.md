@@ -219,6 +219,8 @@ The two meet on the shared identifiers, such as the Order Placer Number, NHS Num
 they answer. The platform then holds the complete data products, to the NW Genomics Implementation
 Guide's profiles, whichever system produced each part.
 
+![The operational data platform: requests, status updates and reports pass between the NHS Trusts and the LIMS through the message broker, which writes a copy of each to the platform; data pipelines load the variants and other entities from the analysers and data processing; the message broker publishes the data products to the shared care records (MDM_T02, IHE MHD) and to NHS England's UGR (a FHIR Document)](images/nw-genomics-operational-data-platform.svg)
+
 ## Adding GOMS
 
 NHS England's Genomics Order Management Service (GOMS) has three parts: a **Central Broker**, which
