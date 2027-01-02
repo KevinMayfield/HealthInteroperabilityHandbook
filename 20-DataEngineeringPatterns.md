@@ -319,8 +319,8 @@ than reinvent.
 ## Illustrative example: NW Genomics
 
 [Annex C](AnnexC-NWGenomicsDataProducts.md) is an illustrative example of these patterns: how NW
-Genomics has followed them for its data products, and what that means for publishing to NHS
-England's Unified Genomic Record (UGR) and Single Patient Record (SPR).
+Genomics has followed them for its data products, and how they reach the Trusts, the shared care
+records and NHS England's GOMS, Unified Genomic Record (UGR) and Single Patient Record (SPR).
 
 ## Summary
 
@@ -344,4 +344,4 @@ England's Unified Genomic Record (UGR) and Single Patient Record (SPR).
 - [Chapter 8: Core Data Model](08-CoreDataModel.md): the data contract and the five wagons
 - [Chapter 23: Terminology Patterns](23-TerminologyPatterns.md): who owns the translation
 - [Annex B: The NHS FDP Canonical Data Model and the Upstream Operational Models](AnnexB-FDPCanonicalDataModel.md)
-- [Annex C: NW Genomics, the UGR and the Single Patient Record](AnnexC-NWGenomicsDataProducts.md): an illustrative example
+- [Annex C: NW Genomics Interoperability, an Illustrative Example](AnnexC-NWGenomicsDataProducts.md)
